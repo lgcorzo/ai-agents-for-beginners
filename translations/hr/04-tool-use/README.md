@@ -1,79 +1,79 @@
-[![Kako dizajnirati dobre AI agente](../../../translated_images/hr/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
+[![Kako osmisliti dobre AI agente](../../../translated_images/hr/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
-> _(Kliknite na sliku iznad za gledanje videa ove lekcije)_
+> _(Kliknite gornju sliku za prikaz videozapisa ove lekcije)_
 
-# Dizajnerski obrazac korištenja alata
+# Obrazac dizajna uporabe alata
 
-Alati su zanimljivi jer AI agentima omogućuju širi raspon mogućnosti. Umjesto da agent ima ograničen skup radnji koje može izvesti, dodavanjem alata agent sada može izvršavati širok spektar radnji. U ovom poglavlju ćemo pogledati Dizajnerski obrazac korištenja alata, koji opisuje kako AI agenti mogu koristiti specifične alate za postizanje svojih ciljeva.
+Alati su zanimljivi jer AI agentima omogućuju širi raspon mogućnosti. Umjesto da agent ima ograničen skup radnji koje može izvršiti, dodavanjem alata agent sada može izvršavati širok raspon radnji. U ovom ćemo poglavlju razmotriti obrazac dizajna uporabe alata, koji opisuje kako AI agenti mogu upotrebljavati određene alate za postizanje svojih ciljeva.
 
 ## Uvod
 
-U ovoj lekciji želimo odgovoriti na sljedeća pitanja:
+U ovoj lekciji nastojimo odgovoriti na sljedeća pitanja:
 
-- Što je dizajnerski obrazac korištenja alata?
-- Koje su primjene na koje se može primijeniti?
-- Koji su elementi/gradivni blokovi potrebni za implementaciju dizajnerskog obrasca?
-- Koje su posebne napomene za korištenje dizajnerskog obrasca korištenja alata u izgradnji pouzdanih AI agenata?
+- Što je obrazac dizajna uporabe alata?
+- Za koje se slučajeve uporabe može primijeniti?
+- Koji su elementi/gradivni blokovi potrebni za implementaciju obrasca dizajna?
+- Koja posebna razmatranja treba uzeti u obzir pri uporabi obrasca dizajna uporabe alata za izradu pouzdanih AI agenata?
 
 ## Ciljevi učenja
 
-Nakon završetka ove lekcije, moći ćete:
+Nakon završetka ove lekcije moći ćete:
 
-- Definirati dizajnerski obrazac korištenja alata i njegovu svrhu.
-- Identificirati primjene gdje je dizajnerski obrazac korištenja alata primjenjiv.
-- Razumjeti ključne elemente potrebne za implementaciju dizajnerskog obrasca.
-- Prepoznati napomene za osiguravanje pouzdanosti AI agenata koji koriste ovaj dizajnerski obrazac.
+- Definirati obrazac dizajna uporabe alata i njegovu svrhu.
+- Prepoznati slučajeve uporabe za koje je primjenjiv obrazac dizajna uporabe alata.
+- Razumjeti ključne elemente potrebne za implementaciju obrasca dizajna.
+- Prepoznati što treba uzeti u obzir kako bi se osigurala pouzdanost AI agenata koji upotrebljavaju ovaj obrazac dizajna.
 
-## Što je dizajnerski obrazac korištenja alata?
+## Što je obrazac dizajna uporabe alata?
 
-**Dizajnerski obrazac korištenja alata** fokusira se na pružanje mogućnosti LLM-ovima da komuniciraju s vanjskim alatima kako bi postigli specifične ciljeve. Alati su kodovi koje agent može izvršiti za izvođenje radnji. Alat može biti jednostavna funkcija poput kalkulatora, ili API poziv prema trećoj strani kao što je provjera cijena dionica ili meteorološka prognoza. U kontekstu AI agenata, alati su dizajnirani da budu izvršeni od strane agenata kao odgovor na **pozive funkcijama generirane od modela**.
+Obrazac **dizajna uporabe alata** usredotočuje se na to da LLM-ovima omogući interakciju s vanjskim alatima radi postizanja određenih ciljeva. Alati su kod koji agent može izvršiti kako bi obavio radnje. Alat može biti jednostavna funkcija, primjerice kalkulator, ili poziv API-ja usluge treće strane, primjerice za dohvaćanje cijena dionica ili vremenske prognoze. U kontekstu AI agenata alati su osmišljeni tako da ih agenti izvršavaju kao odgovor na **pozive funkcija koje generira model**.
 
-## Koje su primjene na koje se može primijeniti?
+## Za koje se slučajeve uporabe može primijeniti?
 
-AI agenti mogu koristiti alate za obavljanje složenih zadataka, dohvat informacija ili donošenje odluka. Dizajnerski obrazac korištenja alata često se koristi u scenarijima koji zahtijevaju dinamičnu interakciju s vanjskim sustavima, poput baza podataka, web usluga ili interpreterima koda. Ova sposobnost korisna je za različite slučajeve upotrebe uključujući:
+AI agenti mogu se poslužiti alatima za izvršavanje složenih zadataka, dohvaćanje informacija ili donošenje odluka. Obrazac dizajna uporabe alata često se primjenjuje u scenarijima koji zahtijevaju dinamičku interakciju s vanjskim sustavima, primjerice bazama podataka, web-uslugama ili interpreterima koda. Ta je mogućnost korisna u nizu različitih slučajeva uporabe, uključujući:
 
-- **Dinamičan dohvat informacija:** Agenti mogu upitavati vanjske API-je ili baze podataka kako bi dohvatili najnovije podatke (npr. upit SQLite baze za analizu podataka, dohvat cijena dionica ili vremenske prognoze).
-- **Izvršavanje i interpretacija koda:** Agenti mogu izvršavati kod ili skripte za rješavanje matematičkih problema, generiranje izvještaja ili izvođenje simulacija.
-- **Automatizacija radnih tijekova:** Automatiziranje ponavljajućih ili višestepenih radnih tijekova integriranjem alata kao što su raspoređivači zadataka, e-mail usluge ili podatkovni tokovi.
-- **Korisnička podrška:** Agenti mogu komunicirati s CRM sustavima, platformama za upravljanje zahtjevima ili bazama znanja za rješavanje korisničkih upita.
-- **Generiranje i uređivanje sadržaja:** Agenti mogu koristiti alate poput provjere gramatike, sažimanja teksta ili evaluacije sigurnosti sadržaja za pomoć u zadacima stvaranja sadržaja.
+- **Dinamičko dohvaćanje informacija:** Agenti mogu slati upite vanjskim API-jima ili bazama podataka kako bi dohvatili ažurne podatke (npr. slanje upita SQLite bazi podataka radi analize podataka, dohvaćanje cijena dionica ili vremenskih informacija).
+- **Izvršavanje i tumačenje koda:** Agenti mogu izvršavati kod ili skripte radi rješavanja matematičkih problema, generiranja izvješća ili izvođenja simulacija.
+- **Automatizacija tijekova rada:** Automatiziranje ponavljajućih tijekova rada ili tijekova rada s više koraka integracijom alata kao što su planeri zadataka, usluge e-pošte ili podatkovni cjevovodi.
+- **Korisnička podrška:** Agenti mogu komunicirati sa sustavima CRM, platformama za obradu zahtjeva ili bazama znanja kako bi riješili upite korisnika.
+- **Generiranje i uređivanje sadržaja:** Agenti se mogu poslužiti alatima kao što su provjera gramatike, sažimanje teksta ili procjena sigurnosti sadržaja kako bi pomogli u izradi sadržaja.
 
-## Koji su elementi/gradivni blokovi potrebni za implementaciju dizajnerskog obrasca korištenja alata?
+## Koji su elementi/gradivni blokovi potrebni za implementaciju obrasca dizajna uporabe alata?
 
-Ovi gradivni blokovi omogućuju AI agentu da izvršava širok spektar zadataka. Pogledajmo ključne elemente potrebne za implementaciju dizajnerskog obrasca korištenja alata:
+Ti gradivni blokovi omogućuju AI agentu izvršavanje širokog raspona zadataka. Pogledajmo ključne elemente potrebne za implementaciju obrasca dizajna uporabe alata:
 
-- **Sheme funkcija/alata**: Detaljni opisi dostupnih alata, uključujući naziv funkcije, svrhu, potrebne parametre i očekivane izlaze. Ove sheme omogućuju LLM-u da razumije koji su alati dostupni i kako konstruirati valjane zahtjeve.
+- **Sheme/funkcija**: Detaljne definicije dostupnih alata, uključujući naziv funkcije, njezinu svrhu, obavezne parametre i očekivane izlaze. Te sheme omogućuju LLM-u da razumije koji su alati dostupni i kako sastaviti valjane zahtjeve.
 
-- **Logika izvršavanja funkcija**: Upravljanje načinom i vremenom pozivanja alata na temelju korisničke namjere i konteksta razgovora. To može uključivati planere, mehanizme usmjeravanja ili uvjetne tokove koje dinamički određuju korištenje alata.
+- **Logika izvršavanja funkcija**: Upravlja time kako i kada se alati pozivaju na temelju korisnikove namjere i konteksta razgovora. To može uključivati module za planiranje, mehanizme usmjeravanja ili uvjetne tokove koji dinamički određuju uporabu alata.
 
-- **Sustav za rukovanje porukama**: Komponente koje upravljaju razgovornim tokom između korisničkih unosa, LLM odgovora, poziva alata i izlaza iz alata.
+- **Sustav za obradu poruka**: Komponente koje upravljaju tijekom razgovora između korisničkih unosa, odgovora LLM-a, poziva alata i izlaza alata.
 
-- **Okvir za integraciju alata**: Infrastruktura koja povezuje agenta s različitim alatima, bilo da se radi o jednostavnim funkcijama ili složenim vanjskim uslugama.
+- **Okvir za integraciju alata**: Infrastruktura koja povezuje agenta s raznim alatima, bilo da se radi o jednostavnim funkcijama ili složenim vanjskim uslugama.
 
-- **Rukovanje pogreškama i validacija**: Mehanizmi za upravljanje neuspjesima u izvršavanju alata, validaciju parametara i rukovanje neočekivanim odgovorima.
+- **Rukovanje pogreškama i provjera valjanosti**: Mehanizmi za obradu pogrešaka pri izvršavanju alata, provjeru valjanosti parametara i upravljanje neočekivanim odgovorima.
 
-- **Upravljanje stanjem**: Praćenje konteksta razgovora, prethodnih interakcija s alatima i trajnih podataka kako bi se osigurala dosljednost tijekom višekratnih interakcija.
+- **Upravljanje stanjem**: Prati kontekst razgovora, prethodne interakcije s alatima i trajne podatke kako bi se osigurala dosljednost tijekom interakcija s više izmjena.
 
-Sljedeće ćemo detaljnije pogledati pozivanje funkcija/alata.
+Zatim ćemo podrobnije razmotriti/pozivanje funkcija/alata.
  
-### Pozivanje funkcija/alata
+### Pozivanje/funkcija/alata
 
-Pozivanje funkcija je glavni način na koji omogućavamo Large Language Models (LLM-ovima) interakciju s alatima. Često ćete vidjeti da se "funkcija" i "alat" koriste naizmjenično jer su "funkcije" (blokovi ponovo iskoristivog koda) alati koje agenti koriste za obavljanje zadataka. Da bi kod funkcije bio pozvan, LLM mora usporediti korisnički zahtjev s opisom funkcije. Za to se šalje shema koja sadrži opise svih dostupnih funkcija LLM-u. LLM tada odabire najprikladniju funkciju za zadatak i vraća njen naziv i argumente. Odabrana funkcija se poziva, njen odgovor se šalje natrag LLM-u, koji koristi informacije za odgovor na korisnički zahtjev.
+Pozivanje funkcija glavni je način na koji modelima velikog jezika ((LLM-ovima)) omogućujemo interakciju s alatima. Često ćete vidjeti da se izrazi „funkcija” i „alat” upotrebljavaju kao istoznačnice jer su „funkcije” (blokovi koda za višekratnu uporabu) „alati” kojima se agenti služe za izvršavanje zadataka. Da bi se izvršio kod neke funkcije, LLM mora usporediti korisnikov zahtjev s opisom funkcije. U tu se svrhu LLM-u šalje shema koja sadrži opise svih dostupnih funkcija. LLM zatim odabire funkciju koja najviše odgovara zadatku i vraća njezin naziv i argumente. Odabrana funkcija se poziva, a njezin se odgovor šalje natrag LLM-u, koji te informacije upotrebljava za odgovor na korisnikov zahtjev.
 
-Za programere koji žele implementirati pozivanje funkcija za agente, potrebni su:
+Da bi razvojni inženjeri implementirali pozivanje funkcija za agente, potrebno je sljedeće:
 
-1. LLM model koji podržava pozivanje funkcija
-2. Shema koja sadrži opise funkcija
+1. Model LLM-a koji podržava pozivanje funkcija
+2. Shema s opisima funkcija
 3. Kod za svaku opisanu funkciju
 
-Upotrijebimo primjer kako dobiti trenutno vrijeme u gradu:
+Za ilustraciju upotrijebimo primjer dohvaćanja trenutačnog vremena u nekom gradu:
 
 1. **Inicijalizirajte LLM koji podržava pozivanje funkcija:**
 
-    Nisu svi modeli podržavaju pozivanje funkcija, pa je važno provjeriti podržava li LLM koji koristite. <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> podržava pozivanje funkcija. Možemo započeti inicijalizacijom OpenAI klijenta prema Azure OpenAI **Responses API** (stabilni `/openai/v1/` endpoint — nije potreban `api_version`). 
+    Ne podržavaju svi modeli pozivanje funkcija, stoga je važno provjeriti podržava li ga LLM koji upotrebljavate.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> podržava pozivanje funkcija. Za početak možemo inicijalizirati klijent OpenAI za Azure OpenAI **Responses API** (stabilnu `/openai/v1/` krajnju točku — nije potreban `api_version` dodatak). 
 
     ```python
-    # Inicijalizirajte OpenAI klijent za Azure OpenAI (Responses API, v1 endpoint)
+    # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
     client = OpenAI(
         base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
         api_key=os.environ["AZURE_OPENAI_API_KEY"],
@@ -81,13 +81,13 @@ Upotrijebimo primjer kako dobiti trenutno vrijeme u gradu:
     deployment_name = os.environ["AZURE_OPENAI_DEPLOYMENT"]
     ```
 
-1. **Kreirajte shemu funkcije**:
+1. **Stvorite shemu funkcije**:
 
-    Sljedeće definiramo JSON shemu koja sadrži naziv funkcije, opis onoga što funkcija radi, te nazive i opise parametara funkcije.
-    Nakon toga ćemo tu shemu poslati klijentu kreiranom ranije zajedno s korisničkim zahtjevom za pronalaskom vremena u San Franciscu. Važno je napomenuti da se vraća **poziv alatu**, a **ne** konačan odgovor na pitanje. Kao što je spomenuto ranije, LLM vraća naziv funkcije koju je odabrao za zadatak i argumente koji će joj biti proslijeđeni.
+    Zatim ćemo definirati JSON shemu koja sadrži naziv funkcije, opis njezina rada te nazive i opise parametara funkcije.
+    Potom ćemo tu shemu proslijediti prethodno stvorenom klijentu, zajedno s korisnikovim zahtjevom za dohvaćanje vremena u San Franciscu. Važno je napomenuti da se vraća **poziv alata** , a **ne** konačan odgovor na pitanje. Kao što je ranije spomenuto, LLM vraća naziv funkcije koju je odabrao za zadatak i argumente koji će joj se proslijediti.
 
     ```python
-    # Opis funkcije za model da pročita (format alata Responses API flat)
+    # Function description for the model to read (Responses API flat tool format)
     tools = [
         {
             "type": "function",
@@ -109,10 +109,10 @@ Upotrijebimo primjer kako dobiti trenutno vrijeme u gradu:
    
     ```python
   
-    # Početna korisnička poruka
+    # Initial user message
     messages = [{"role": "user", "content": "What's the current time in San Francisco"}]
 
-    # Prvi API poziv: Zatražite od modela da koristi funkciju
+    # First API call: Ask the model to use the function
     response = client.responses.create(
         model=deployment_name,
         input=messages,
@@ -121,8 +121,8 @@ Upotrijebimo primjer kako dobiti trenutno vrijeme u gradu:
         store=False,
     )
 
-    # Responses API vraća pozive alata kao stavke function_call u response.output.
-    # Dodajte ih u razgovor kako bi model imao puni kontekst u sljedećem koraku.
+    # The Responses API returns tool calls as function_call items in response.output.
+    # Append them to the conversation so the model has full context on the next turn.
     messages += response.output
 
     print("Model's response:")
@@ -135,10 +135,10 @@ Upotrijebimo primjer kako dobiti trenutno vrijeme u gradu:
     [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-1. **Kod funkcije potreban za izvođenje zadatka:**
+1. **Kod funkcije potreban za izvršavanje zadatka:**
 
-    Sada kada je LLM odabrao koju funkciju treba pokrenuti, potrebno je implementirati i izvršiti kod koji obavlja zadatak.
-    Kod za dohvat trenutnog vremena možemo implementirati u Pythonu. Također treba napisati kod za izdvajanje naziva i argumenata iz response_message kako bismo dobili konačni rezultat.
+    Sada kada je LLM odabrao funkciju koju treba pokrenuti, potrebno je implementirati i izvršiti kod koji obavlja zadatak.
+    Možemo implementirati kod za dohvaćanje trenutačnog vremena u Pythonu. Trebat ćemo napisati i kod za izdvajanje naziva i argumenata iz response_message kako bismo dobili konačni rezultat.
 
     ```python
       def get_current_time(location):
@@ -160,7 +160,7 @@ Upotrijebimo primjer kako dobiti trenutno vrijeme u gradu:
     ```
 
      ```python
-    # Obrada poziva funkcija
+    # Handle function calls
     tool_calls = [item for item in response.output if item.type == "function_call"]
     if tool_calls:
         for tool_call in tool_calls:
@@ -172,7 +172,7 @@ Upotrijebimo primjer kako dobiti trenutno vrijeme u gradu:
                     location=function_args.get("location")
                 )
 
-                # Vratite rezultat alata kao stavku function_call_output
+                # Return the tool result as a function_call_output item
                 messages.append({
                     "type": "function_call_output",
                     "call_id": tool_call.call_id,
@@ -181,7 +181,7 @@ Upotrijebimo primjer kako dobiti trenutno vrijeme u gradu:
     else:
         print("No tool calls were made by the model.")
 
-    # Drugi API poziv: Dohvatite konačni odgovor iz modela
+    # Second API call: Get the final response from the model
     final_response = client.responses.create(
         model=deployment_name,
         input=messages,
@@ -198,22 +198,22 @@ Upotrijebimo primjer kako dobiti trenutno vrijeme u gradu:
       The current time in San Francisco is 09:24 AM.
      ```
 
-Pozivanje funkcija je u srcu većine, ako ne i svih dizajna korištenja alata u agentima, no implementacija od nule ponekad može biti izazovna.
-Kao što smo naučili u [Lekciji 2](../../../02-explore-agentic-frameworks), agentni okviri pružaju nam predizrađene gradivne blokove za implementaciju korištenja alata.
+Pozivanje funkcija temelj je većine, ako ne i svih dizajna uporabe alata agenata, no implementacija od početka ponekad može biti zahtjevna.
+Kao što smo naučili u [2. lekciji](../../../02-explore-agentic-frameworks) okviri za izradu agenata pružaju nam unaprijed izrađene gradivne blokove za implementaciju uporabe alata.
  
-## Primjeri korištenja alata s agentnim okvirima
+## Primjeri uporabe alata u okvirima za izradu agenata
 
-Evo nekoliko primjera kako možete implementirati dizajnerski obrazac korištenja alata koristeći različite agentne okvire:
+Evo nekoliko primjera implementacije obrasca dizajna uporabe alata s pomoću različitih okvira za izradu agenata:
 
 ### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework</a> je open-source AI okvir za izgradnju AI agenata. Pojednostavljuje proces korištenja pozivanja funkcija omogućujući vam da definirate alate kao Python funkcije s dekoratorom `@tool`. Okvir upravlja komunikacijom između modela i vašeg koda. Također pruža pristup predizgrađenim alatima poput File Search i Code Interpreter putem `FoundryChatClient`.
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> okvir je otvorenog koda za izradu AI agenata. Pojednostavljuje postupak uporabe pozivanja funkcija tako što vam omogućuje definiranje alata kao Python funkcija s `@tool` dekoratorom. Okvir upravlja povratnom komunikacijom između modela i vašeg koda. Omogućuje i pristup unaprijed izrađenim alatima kao što su File Search i Code Interpreter putem `FoundryChatClient`.
 
-Sljedeća shema ilustrira proces pozivanja funkcija s Microsoft Agent Frameworkom:
+Sljedeći dijagram prikazuje postupak pozivanja funkcija u okviru Microsoft Agent Framework:
 
 ![pozivanje funkcija](../../../translated_images/hr/functioncalling-diagram.a84006fc287f6014.webp)
 
-U Microsoft Agent Frameworku alati su definirani kao dekorirane funkcije. Funkciju `get_current_time` koju smo ranije vidjeli možemo pretvoriti u alat koristeći dekorator `@tool`. Okvir će automatski serijalizirati funkciju i njene parametre, kreirajući shemu za slanje LLM-u.
+U okviru Microsoft Agent Framework alati se definiraju kao funkcije s dekoratorima. Funkciju koju smo ranije vidjeli možemo pretvoriti u alat tako da upotrijebimo `get_current_time` funkciju o kojoj smo ranije govorili s pomoću `@tool` dekoratora. Okvir će automatski serijalizirati funkciju i njezine parametre te stvoriti shemu za slanje LLM-u.
 
 ```python
 import os
@@ -226,112 +226,108 @@ def get_current_time(location: str) -> str:
     """Get the current time for a given location"""
     ...
 
-# Kreirajte klijenta
+# Create the client
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
     model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
     credential=AzureCliCredential(),
 )
 
-# Kreirajte agenta i pokrenite ga s alatom
+# Create an agent and run with the tool
 agent = provider.as_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
 response = await agent.run("What time is it?")
 ```
+
+#### Alati s MCP poslužitelja
+
+Alati ne moraju biti funkcije u vašem kodu. Poslužitelj koji podržava Model Context Protocol ((MCP, obrađen u [11. lekciji](../11-agentic-protocols/README.md)) ) objavljuje svoje alate zajedno s njihovim shemama, a okvir ih može učitati na isti način na koji serijalizira funkciju s dekoratorom. `MCPStreamableHTTPTool` povezuje se s takvim poslužiteljem putem HTTP-a, čita sheme alata i nudi ih modelu uz sve lokalne alate.
+
+U primjeru u nastavku upotrebljava se poslužitelj za pretraživanje weba čiji je domaćin <a href="https://keenable.ai" target="_blank">Keenable</a>. Može se besplatno upotrebljavati bez računa ili API ključa (zahtjevi su ograničeni po IP adresi), pa su vam potrebne samo vjerodajnice za vaš model. Kao i kod svakog udaljenog alata, upiti koje model sastavlja šalju se tom poslužitelju.
+
+```python
+from agent_framework import MCPStreamableHTTPTool
+
+web_search = MCPStreamableHTTPTool(
+    name="Keenable web search",
+    url="https://api.keenable.ai/mcp",
+)
+
+# Connecting loads the server's tool schemas; the agent decides when to call them
+async with web_search:
+    agent = provider.as_agent(
+        name="ResearchAgent",
+        instructions="Use available tools to answer questions.",
+        tools=[web_search],
+    )
+    response = await agent.run("What is new in the latest Python release?")
+    print(response.text)
+```
+
+Poslužitelj objavljuje dva alata, `search_web_pages` i `fetch_page_content`. Kad je za neko pitanje potrebno ažurno znanje, model poziva `search_web_pages`, prima naslove, URL-ove i tekstualne isječke te na temelju njih sastavlja odgovor, u istom ciklusu kao u `get_current_time` gornjem primjeru.
   
 ### Microsoft Foundry Agent Service
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> je noviji agentni okvir dizajniran kako bi programerima omogućio sigurno izgrađivanje, implementaciju i skaliranje visokokvalitetnih i proširivih AI agenata bez potrebe za upravljanjem osnovnim računalnim i spremišnim resursima. Posebno je koristan za enterprise aplikacije jer je potpuno upravljana usluga s enterprise razinom sigurnosti.
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) upravljana je usluga, a ne drugi okvir za izradu agenata. Važno je gdje se alat izvršava: Foundry izvršava hostirane alate kao što je Code Interpreter, dok vaša aplikacija mora izvršiti poziv prilagođene funkcije i vratiti njezin rezultat. Razgovor može pohraniti povijest tijekom više izmjena; klasični API/za pokretanje niti nije potreban.
 
-U usporedbi s razvojem direktno s LLM API-jem, Microsoft Foundry Agent Service nudi nekoliko prednosti, uključujući:
+Zamislite analitičara prodaje u tvrtki Contoso. Lokalna funkcija mogla bi dohvatiti ovlaštene podatke o prodaji. Hostirani alat zatim bi mogao analizirati te podatke bez izvršavanja koda koji je generirao model na radnoj stanici analitičara.
 
-- Automatsko pozivanje alata – nije potrebno parsirati poziv alatu, pokretati alat i upravljati odgovorom; sve se to sada obavlja na strani servera
-- Sigurno upravljani podaci – umjesto upravljanja vlastitim stanjem razgovora, možete se osloniti na teme (threads) za pohranu svih potrebnih informacija
-- Alati spremni za korištenje – alati kojima možete upravljati za interakciju s izvorima podataka poput Bing, Azure AI Search i Azure Functions.
+![Agentic Service na djelu](../../../translated_images/hr/agent-service-in-action.34fb465c9a84659e.webp)
 
-Alati dostupni u Microsoft Foundry Agent Service mogu se podijeliti u dvije kategorije:
+Sljedeći primjer izdvaja korak analize s pomoću sintetičkih podataka. Izravno poziva Responses API projekta, bez stvaranja trajnog agenta. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) zahtijeva podržani model i regiju te može prouzročiti zaseban trošak za spremnik. Nije **obavezan** za bilježnicu ove lekcije.
 
-1. Alati znanja:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">Povezivanje s Bing pretraživanjem</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">Pretraživanje datoteka</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=overview-azure-ai-search" target="_blank">Azure AI pretraživanje</a>
-
-2. Alati za akciju:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/function-calling?tabs=python&pivots=overview" target="_blank">Pozivanje funkcija</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">Interpreter koda</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">Alati definirani OpenAPI-jem</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-functions?pivots=overview" target="_blank">Azure Functions</a>
-
-Agent Service nam omogućuje korištenje ovih alata zajedno kao `toolset`. Također koristi `threads` koji prate povijest poruka iz određenog razgovora.
-
-Zamislite da ste prodajni agent u tvrtki Contoso. Želite razviti razgovornog agenta koji može odgovarati na pitanja o vašim prodajnim podacima.
-
-Sljedeća slika ilustrira kako biste mogli koristiti Microsoft Foundry Agent Service za analizu vaših prodajnih podataka:
-
-![Agentni servis u akciji](../../../translated_images/hr/agent-service-in-action.34fb465c9a84659e.webp)
-
-Za korištenje bilo kojeg od ovih alata uz servis možemo kreirati klijenta i definirati alat ili skup alata. Kako to praktično implementirati, možemo koristiti sljedeći Python kod. LLM će moći pogledati skup alata i odlučiti hoće li koristiti korisnički definiranu funkciju `fetch_sales_data_using_sqlite_query`, ili predizgrađeni Code Interpreter, ovisno o korisničkom zahtjevu.
-
-```python 
+```python
 import os
+
 from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
-from fetch_sales_data_functions import fetch_sales_data_using_sqlite_query # funkcija fetch_sales_data_using_sqlite_query koja se može pronaći u datoteci fetch_sales_data_functions.py.
-from azure.ai.projects.models import ToolSet, FunctionTool, CodeInterpreterTool
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
 
-project_client = AIProjectClient.from_connection_string(
-    credential=DefaultAzureCredential(),
-    conn_str=os.environ["PROJECT_CONNECTION_STRING"],
-)
-
-# Inicijaliziraj skup alata
-toolset = ToolSet()
-
-# Inicijaliziraj agenta za pozivanje funkcija s funkcijom fetch_sales_data_using_sqlite_query i dodaj ga u skup alata
-fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
-toolset.add(fetch_data_function)
-
-# Inicijaliziraj alat za tumač koda i dodaj ga u skup alata.
-code_interpreter = CodeInterpreterTool()toolset.add(code_interpreter)
-
-agent = project_client.agents.create_agent(
-    model="gpt-5-mini", name="my-agent", instructions="You are helpful agent", 
-    toolset=toolset
-)
+load_dotenv()
+credential = AzureCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID") or "")
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    with project.get_openai_client() as client:
+        response = client.responses.create(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            tools=[{"type": "code_interpreter", "container": {"type": "auto"}}],
+            input="Use Python to calculate the mean of these quarterly sales figures: 120, 135, 128, 157.",
+        )
+        print(response.output_text)
 ```
 
-## Koje su posebne napomene za korištenje dizajnerskog obrasca korištenja alata u izgradnji pouzdanih AI agenata?
+## Koja posebna razmatranja treba uzeti u obzir pri uporabi obrasca dizajna uporabe alata za izradu pouzdanih AI agenata?
 
-Česta briga kod SQL-a dinamički generiranog od LLM-a je sigurnost, posebno rizik od SQL injekcija ili zlonamjernih radnji poput brisanja ili izmjene baze podataka. Iako su ove brige opravdane, mogu se učinkovito ublažiti pravilnim konfiguriranjem dozvola pristupa bazi podataka. Za većinu baza to uključuje konfiguriranje baze kao samo za čitanje. Za baze kao što su PostgreSQL ili Azure SQL, aplikaciji se treba dodijeliti samo uloga za čitanje (SELECT).
+Česta je nedoumica u vezi sa SQL-om koji LLM-ovi dinamički generiraju sigurnost, osobito rizik od SQL injekcije ili zlonamjernih radnji, kao što su brisanje baze podataka ili neovlašteno mijenjanje njezina sadržaja. Iako su te nedoumice opravdane, mogu se učinkovito ublažiti pravilnim konfiguriranjem dozvola za pristup bazi podataka. Za većinu baza podataka to podrazumijeva postavljanje baze u način rada samo za čitanje. Za usluge baza podataka kao što su PostgreSQL ili Azure SQL aplikaciji treba dodijeliti ulogu (SELECT) samo za čitanje.
 
-Pokretanje aplikacije u sigurnom okruženju dodatno povećava zaštitu. U poslovnim scenarijima podaci se obično izvlače i transformiraju iz operativnih sustava u bazu samo za čitanje ili skladište podataka s jednostavnom shemom. Ovaj pristup osigurava sigurnost podataka, optimizaciju za performanse i pristupačnost te da aplikacija ima ograničen pristup samo za čitanje.
+Pokretanje aplikacije u sigurnom okruženju dodatno povećava zaštitu. U poslovnim okruženjima podaci se obično izdvajaju iz operativnih sustava i transformiraju u bazu podataka ili skladište podataka samo za čitanje sa shemom prilagođenom korisnicima. Tim se pristupom osigurava da su podaci zaštićeni i optimizirani za performanse i pristupačnost te da aplikacija ima ograničen pristup samo za čitanje.
 
-## Primjeri koda
+## Ogledni kodovi
+
+Dovršite [postavljanje bilježnice u Foundryju](../00-course-setup/README.md#verify-your-setup). Pythonova bilježnica upotrebljava lokalne funkcije alata; nije joj potreban udaljeni poslužitelj alata ni API ključ modela.
 
 - Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
-## Imate li dodatnih pitanja o dizajnerskim obrascima korištenja alata?
+## Imate li još pitanja o obrascima dizajna uporabe alata?
 
-Pridružite se [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) da upoznate druge učenike, sudjelujete u uredskim satima i dobijete odgovore na pitanja o AI agentima.
+Pridružite se poslužitelju [Microsoft Foundry na Discordu](https://discord.com/invite/ATgtXmAS5D) kako biste se upoznali s drugim polaznicima, sudjelovali u terminima za konzultacije i dobili odgovore na pitanja o AI agentima.
 
 ## Dodatni resursi
 
-- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service radionica</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writer radionica s više agenata</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Pregled Microsoft Agent Frameworka</a>
+- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Radionica Azure AI Agents Service</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Radionica Contoso Creative Writer Multi-Agent</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Pregled okvira Microsoft Agent Framework</a>
 
+## Brzo testiranje ovog agenta (Neobavezno)
 
-## Osnovno testiranje ovog agenta (neobavezno)
-
-Nakon što naučite kako postaviti agente u [Lekcija 16](../16-deploying-scalable-agents/README.md), možete osnovno testirati `TravelToolAgent` iz ove lekcije (još uvijek poziva svoje alate i odgovara?) s [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Pogledajte [`tests/README.md`](../tests/README.md) kako ga pokrenuti.
+Nakon što naučite implementirati agente u [16. lekciji](../16-deploying-scalable-agents/README.md), možete brzo testirati agenta iz ove lekcije: `TravelToolAgent` (poziva li i dalje svoje alate i odgovara li?) pomoću [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Upute za pokretanje potražite u [`tests/README.md`](../tests/README.md) .
 
 ## Prethodna lekcija
 
-[Razumijevanje agentičkih dizajnerskih obrazaca](../03-agentic-design-patterns/README.md)
+[Razumijevanje obrazaca dizajna za agente](../03-agentic-design-patterns/README.md)
 
 ## Sljedeća lekcija
 
-[Agentički RAG](../05-agentic-rag/README.md)
+[Agentic RAG](../05-agentic-rag/README.md)
 
 ---
 

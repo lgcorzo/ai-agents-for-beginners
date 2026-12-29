@@ -1,34 +1,34 @@
 # AGENTS.md
 
-## Tổng Quan Dự Án
+## Tổng quan dự án
 
-Kho lưu trữ này chứa "Tác nhân AI cho Người Mới Bắt Đầu" - một khóa học giáo dục toàn diện dạy mọi thứ cần thiết để xây dựng Tác nhân AI. Khóa học gồm 18 bài học (đánh số 00-18) bao gồm các kiến thức cơ bản, mẫu thiết kế, khung làm việc, triển khai sản xuất, tác nhân tại chỗ/trên thiết bị, và bảo mật cho tác nhân AI.
+Kho lưu trữ này chứa “AI Agents for Beginners” — một khóa học toàn diện, hướng dẫn mọi kiến thức cần thiết để xây dựng AI Agent. Khóa học gồm 18 bài học (được đánh số từ 00 đến 18) bao gồm kiến thức cơ bản, mẫu thiết kế, framework, triển khai trong môi trường production, agent chạy cục bộ/trên thiết bị và bảo mật cho AI agent.
 
 **Công nghệ chính:**
-- Python 3.12+
-- Jupyter Notebooks cho học tương tác
-- Khung AI: Microsoft Agent Framework (MAF)
-- Dịch vụ AI Azure: Microsoft Foundry, Microsoft Foundry Agent Service V2
+- Python 3.12 trở lên
+- Jupyter Notebook để học tập tương tác
+- Framework AI: Microsoft Agent Framework (MAF)
+- Nền tảng đám mây: Microsoft Foundry và Microsoft Foundry Agent Service
 
 **Kiến trúc:**
-- Cấu trúc dựa trên bài học (thư mục 00-15+)
-- Mỗi bài học bao gồm: tài liệu README, mẫu mã (Jupyter notebooks), và hình ảnh
-- Hỗ trợ đa ngôn ngữ qua hệ thống dịch tự động
-- Một notebook Python cho mỗi bài học dùng Microsoft Agent Framework
+- Cấu trúc theo bài học (Các thư mục 00-18)
+- Mỗi bài học gồm: tài liệu README, mã mẫu (Jupyter Notebook)và hình ảnh
+- Hỗ trợ nhiều ngôn ngữ thông qua hệ thống dịch tự động
+- Các bài học sử dụng Python Notebook, chủ yếu dùng Microsoft Agent Framework cho ví dụ trên đám mây, cùng một số ngoại lệ dành riêng cho nhà cung cấp và môi trường chạy cục bộ
 
-## Lệnh Cài Đặt
+## Lệnh thiết lập
 
-### Yêu Cầu Trước
+### Điều kiện tiên quyết
 - Python 3.12 trở lên
-- Tài khoản Azure đăng ký (cho Microsoft Foundry)
-- Cài đặt và đăng nhập Azure CLI (`az login`)
+- Gói đăng ký Azure (dành cho Microsoft Foundry)
+- Đã cài đặt và xác thực Azure CLI (`az login`)
 
-### Thiết Lập Ban Đầu
+### Thiết lập ban đầu
 
-1. **Sao chép hoặc fork kho lưu trữ:**
+1. **Sao chép hoặc tạo fork kho lưu trữ:**
    ```bash
    gh repo fork microsoft/ai-agents-for-beginners --clone
-   # HOẶC
+   # OR
    git clone https://github.com/microsoft/ai-agents-for-beginners.git
    cd ai-agents-for-beginners
    ```
@@ -36,109 +36,110 @@ Kho lưu trữ này chứa "Tác nhân AI cho Người Mới Bắt Đầu" - m�
 2. **Tạo và kích hoạt môi trường ảo Python:**
    ```bash
    python3 -m venv venv
-   source venv/bin/activate  # Trên Windows: venv\Scripts\activate
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
-3. **Cài đặt các phụ thuộc:**
+3. **Cài đặt các phần phụ thuộc:**
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **Thiết lập biến môi trường:**
+4. **Thiết lập các biến môi trường:**
    ```bash
    cp .env.example .env
-   # Chỉnh sửa .env với các khóa API và điểm cuối của bạn
+   # Add the endpoints and deployment names needed by the sample you are running.
+   # Add API keys only for samples that explicitly use key-based authentication.
    ```
 
-### Biến Môi Trường Cần Thiết
+### Các biến môi trường bắt buộc
 
-Cho **Microsoft Foundry** (Bắt buộc):
-- `AZURE_AI_PROJECT_ENDPOINT` - điểm cuối dự án Microsoft Foundry
-- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - tên triển khai mô hình (ví dụ: gpt-5-mini)
+Đối với **Microsoft Foundry** (bắt buộc):
+- `AZURE_AI_PROJECT_ENDPOINT` - Điểm cuối dự án Microsoft Foundry
+- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - Tên triển khai mô hình (ví dụ: gpt-5-mini)
 
-Cho **Azure AI Search** (Bài 05 - RAG):
-- `AZURE_SEARCH_SERVICE_ENDPOINT` - điểm cuối Azure AI Search
-- `AZURE_SEARCH_API_KEY` - khóa API Azure AI Search
+Đối với tích hợp tìm kiếm tùy chọn **trong Bài học 16**:
+- `AZURE_SEARCH_SERVICE_ENDPOINT` - Foundry IQ (Azure AI Search) - Điểm cuối dịch vụ
+- `AZURE_SEARCH_API_KEY` - Khóa truy vấn cho chỉ mục hiện có. Python Notebook của Bài học 05 sử dụng dữ liệu trong bộ nhớ.
 
-Xác thực: Chạy `az login` trước khi chạy notebooks (sử dụng `AzureCliCredential`).
+Xác thực: Chạy `az login` trước khi chạy các notebook (sử dụng `AzureCliCredential`).
 
-## Quy Trình Phát Triển
+## Quy trình phát triển
 
-### Chạy Jupyter Notebooks
+### Chạy Jupyter Notebook
 
-Mỗi bài học chứa nhiều Jupyter notebooks cho các khung làm việc khác nhau:
+Mỗi bài học có nhiều Jupyter Notebook dành cho các framework khác nhau:
 
 1. **Khởi động Jupyter:**
    ```bash
    jupyter notebook
    ```
 
-2. **Đi đến thư mục bài học** (ví dụ, `01-intro-to-ai-agents/code_samples/`)
+2. **Chuyển đến thư mục bài học** (ví dụ: `01-intro-to-ai-agents/code_samples/`)
 
-3. **Mở và chạy các notebook:**
+3. **Mở và chạy notebook:**
    - `*-python-agent-framework.ipynb` - Sử dụng Microsoft Agent Framework (Python)
    - `*-dotnet-agent-framework.ipynb` - Sử dụng Microsoft Agent Framework (.NET)
 
 ### Làm việc với Microsoft Agent Framework
 
 **Microsoft Agent Framework + Microsoft Foundry:**
-- Yêu cầu tài khoản Azure đăng ký
-- Dùng `FoundryChatClient` cho Agent Service V2 (tác nhân hiện trên portal Foundry)
-- Sẵn sàng sản xuất với tính năng giám sát tích hợp
-- Mẫu tệp: `*-python-agent-framework.ipynb`
+- Yêu cầu gói đăng ký Azure
+- Sử dụng `FoundryChatClient` Responses API của dự án; `as_agent()` tạo agent trong tiến trình, không phải tài nguyên trên cổng thông tin.
+- Sẵn sàng cho môi trường production, có tích hợp sẵn khả năng quan sát
+- Mẫu tên tệp: `*-python-agent-framework.ipynb`
 
-## Hướng Dẫn Kiểm Thử
+## Hướng dẫn kiểm thử
 
-Đây là kho lưu trữ giáo dục với mã ví dụ thay vì mã sản xuất có kiểm thử tự động. Để xác minh thiết lập và thay đổi:
+Đây là kho lưu trữ phục vụ giáo dục với mã ví dụ, không phải mã production có kiểm thử tự động. Để xác minh thiết lập và các thay đổi của bạn:
 
-### Kiểm Thử Thủ Công
+### Kiểm thử thủ công
 
-1. **Kiểm thử môi trường Python:**
+1. **Kiểm tra môi trường Python:**
    ```bash
-   python --version  # Nên là 3.12 trở lên
+   python --version  # Should be 3.12+
    pip list | grep -E "(agent-framework|azure-ai|azure-identity)"
    ```
 
-2. **Kiểm thử thực thi notebook:**
+2. **Kiểm tra việc chạy notebook:**
    ```bash
-   # Chuyển đổi sổ tay thành tập lệnh và chạy (kiểm tra các thư viện nhập)
+   # Convert notebook to script and run (tests imports)
    jupyter nbconvert --to script <lesson-folder>/code_samples/<notebook>.ipynb --stdout | python
    ```
 
-3. **Xác minh biến môi trường:**
+3. **Xác minh các biến môi trường:**
    ```bash
    python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ AZURE_AI_PROJECT_ENDPOINT' if os.getenv('AZURE_AI_PROJECT_ENDPOINT') else '✗ AZURE_AI_PROJECT_ENDPOINT missing')"
    ```
 
-### Chạy Các Notebook Riêng Lẻ
+### Chạy từng notebook riêng lẻ
 
-Mở notebook trong Jupyter và thực thi các ô theo thứ tự. Mỗi notebook đều tự chứa và bao gồm:
+Mở notebook trong Jupyter và chạy lần lượt từng ô. Mỗi notebook độc lập và bao gồm:
 - Các câu lệnh import
 - Tải cấu hình
-- Ví dụ thực hiện tác nhân
-- Kết quả kỳ vọng trong các ô markdown
+- Ví dụ triển khai agent
+- Kết quả mong đợi trong các ô Markdown
 
-### Kiểm Tra Đơn Giản Cho Tác Nhân Được Triển Khai
+### Kiểm tra nhanh agent đã triển khai
 
-Với các bài học có tác nhân được triển khai làm tác nhân được lưu trữ bởi Microsoft Foundry (01, 04, 05, 16), repo cung cấp catalog kiểm tra đơn giản ở thư mục `tests/` được chạy bởi workflow `.github/workflows/smoke-test.yml` qua hành động [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test). Đây là bước kiểm thử nhẹ sau triển khai (tác nhân có thể truy cập và tuân thủ yêu cầu cơ bản không?), bổ sung cho pipeline đánh giá trong Bài 10 và 16. Xem [tests/README.md](./tests/README.md) để xem bảng ánh xạ catalog-bài học-tác nhân. Bài 17 chạy cục bộ với Foundry Local và không có điểm cuối lưu trữ, nên được kiểm tra bằng cách chạy trực tiếp notebook của nó.
+Đối với các bài học triển khai agent dưới dạng agent được lưu trữ trên Microsoft Foundry (01, 04, 05, 16), kho lưu trữ cung cấp các danh mục kiểm tra nhanh trong `tests/` được chạy bởi quy trình `.github/workflows/smoke-test.yml` thông qua hành động [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) . Đây là bước kiểm tra nhẹ sau triển khai (để xác nhận agent có thể truy cập được và tuân theo các yêu cầu cơ bản trong lời nhắc hay không), bổ sung cho quy trình đánh giá trong Bài học 10 và 16. Xem [thư mục tests/README.md](./tests/README.md) để biết ánh xạ giữa danh mục, bài học và agent. Bài học 17 chạy cục bộ với Foundry Local và không có điểm cuối được lưu trữ, vì vậy hãy xác thực bằng cách chạy trực tiếp notebook của bài học.
 
-## Phong Cách Mã Nguồn
+## Quy ước về kiểu mã
 
-### Quy Ước Python
+### Quy ước Python
 
 - **Phiên bản Python**: 3.12+
-- **Phong cách mã nguồn**: Tuân theo chuẩn PEP 8 Python
-- **Notebooks**: Sử dụng ô markdown rõ ràng để giải thích khái niệm
-- **Nhập liệu**: Nhóm theo thư viện chuẩn, bên thứ ba, nhập liệu địa phương
+- **Kiểu mã**: Tuân theo các quy ước Python PEP 8 tiêu chuẩn
+- **Notebook**: Dùng các ô Markdown rõ ràng để giải thích khái niệm
+- **Các lệnh import**: Nhóm theo thư viện chuẩn, thư viện bên thứ ba và các lệnh import cục bộ
 
-### Quy Ước Jupyter Notebook
+### Quy ước Jupyter Notebook
 
-- Bao gồm ô markdown mô tả trước ô mã
-- Thêm ví dụ đầu ra trong notebooks để tham khảo
-- Sử dụng tên biến rõ ràng phù hợp với khái niệm bài học
+- Thêm các ô Markdown mô tả trước các ô mã
+- Thêm ví dụ đầu ra vào notebook để tham khảo
+- Dùng tên biến rõ ràng, phù hợp với các khái niệm trong bài học
 - Giữ thứ tự chạy notebook theo trình tự tuyến tính (ô 1 → 2 → 3...)
 
-### Tổ Chức Tệp
+### Tổ chức tệp
 
 ```
 <lesson-number>-<lesson-name>/
@@ -150,165 +151,167 @@ Với các bài học có tác nhân được triển khai làm tác nhân đư�
     └── *.png
 ```
 
-## Xây Dựng và Triển Khai
+## Xây dựng và triển khai
 
 ### Xây dựng tài liệu
 
-Kho lưu trữ dùng Markdown cho tài liệu:
-- Các tệp README.md trong mỗi thư mục bài học
-- README.md chính ở thư mục gốc kho lưu trữ
-- Hệ thống dịch tự động qua GitHub Actions
+Kho lưu trữ này sử dụng Markdown cho tài liệu:
+- Tệp README.md trong từng thư mục bài học
+- Tệp README.md chính ở thư mục gốc của kho lưu trữ
+- Hệ thống dịch tự động thông qua GitHub Actions
 
-### Pipeline CI/CD
+### Quy trình CI/CD
 
 Nằm trong `.github/workflows/`:
 
-1. **co-op-translator.yml** - Dịch tự động sang hơn 50 ngôn ngữ
+1. **co-op-translator.yml** - Tự động dịch sang hơn 50 ngôn ngữ
 2. **welcome-issue.yml** - Chào mừng người tạo issue mới
 3. **welcome-pr.yml** - Chào mừng người đóng góp pull request mới
 
 ### Triển khai
 
-Đây là kho lưu trữ giáo dục - không có quy trình triển khai. Người dùng:
-1. Fork hoặc sao chép kho lưu trữ
-2. Chạy notebooks cục bộ hoặc trong GitHub Codespaces
-3. Học bằng cách sửa đổi và thử nghiệm ví dụ
+Đây là kho lưu trữ phục vụ giáo dục — không có quy trình triển khai. Người dùng có thể:
+1. Tạo fork hoặc sao chép kho lưu trữ
+2. Chạy notebook cục bộ hoặc trong GitHub Codespaces
+3. Học bằng cách chỉnh sửa và thử nghiệm các ví dụ
 
-## Hướng Dẫn Pull Request
+## Hướng dẫn pull request
 
-### Trước Khi Gửi
+### Trước khi gửi
 
-1. **Kiểm tra thay đổi của bạn:**
-   - Chạy hoàn chỉnh các notebook bị ảnh hưởng
-   - Đảm bảo tất cả các ô chạy không lỗi
-   - Kiểm tra đầu ra phù hợp
+1. **Kiểm thử các thay đổi:**
+   - Chạy đầy đủ các notebook bị ảnh hưởng
+   - Xác minh tất cả ô chạy mà không có lỗi
+   - Kiểm tra đầu ra có phù hợp hay không
 
 2. **Cập nhật tài liệu:**
-   - Cập nhật README.md nếu thêm khái niệm mới
-   - Thêm chú thích trong notebook cho mã phức tạp
-   - Đảm bảo ô markdown giải thích mục đích
+   - Cập nhật README.md nếu bổ sung khái niệm mới
+   - Thêm chú thích vào notebook cho đoạn mã phức tạp
+   - Đảm bảo các ô Markdown giải thích mục đích
 
 3. **Thay đổi tệp:**
-   - Tránh commit tệp `.env` (dùng `.env.example`)
-   - Không commit thư mục `venv/` hay `__pycache__/`
-   - Giữ đầu ra notebook khi thể hiện khái niệm
-   - Xóa tệp tạm thời và notebooks sao lưu (`*-backup.ipynb`)
+   - Tránh commit các tệp `.env` trong (sử dụng `.env.example`)
+   - Không commit `venv/` hoặc `__pycache__/` thư mục
+   - Giữ lại đầu ra notebook khi chúng minh họa các khái niệm
+   - Xóa tệp tạm và notebook sao lưu (`*-backup.ipynb`)
 
-### Định Dạng Tiêu Đề PR
+### Định dạng tiêu đề PR
 
-Dùng tiêu đề mô tả:
-- `[Lesson-XX] Thêm ví dụ mới cho <khái niệm>`
-- `[Fix] Sửa lỗi chính tả trong README bài học-XX`
-- `[Update] Cải thiện mẫu mã trong bài học-XX`
-- `[Docs] Cập nhật hướng dẫn cài đặt`
+Dùng tiêu đề mô tả rõ ràng:
+- `[Lesson-XX] Add new example for <concept>`
+- `[Fix] Correct typo in lesson-XX README`
+- `[Update] Improve code sample in lesson-XX`
+- `[Docs] Update setup instructions`
 
-### Kiểm Tra Bắt Buộc
+### Các bước kiểm tra bắt buộc
 
-- Notebooks phải chạy không lỗi
+- Notebook phải chạy mà không có lỗi
 - Tệp README phải rõ ràng và chính xác
-- Tuân theo mẫu mã hiện có trong kho lưu trữ
-- Duy trì sự nhất quán với các bài học khác
+- Tuân theo các mẫu mã hiện có trong kho lưu trữ
+- Đảm bảo nhất quán với các bài học khác
 
-## Ghi Chú Bổ Sung
+## Ghi chú bổ sung
 
-### Các Lỗi Thường Gặp
+### Một số lỗi thường gặp
 
-1. **Sai phiên bản Python:**
-   - Đảm bảo sử dụng Python 3.12+
-   - Một số gói có thể không hoạt động với phiên bản cũ
-   - Dùng `python3 -m venv` để chỉ rõ phiên bản Python
+1. **Không khớp phiên bản Python:**
+   - Đảm bảo sử dụng Python 3.12 trở lên
+   - Một số gói có thể không hoạt động với phiên bản cũ hơn
+   - Sử dụng `python3 -m venv` để chỉ định phiên bản Python một cách rõ ràng
 
 2. **Biến môi trường:**
-   - Luôn tạo `.env` từ `.env.example`
-   - Không commit tệp `.env` (nằm trong `.gitignore`)
+   - Luôn tạo tệp `.env` từ `.env.example`
+   - Không commit tệp `.env` vào kho lưu trữ (tệp này nằm trong `.gitignore`)
    - Đăng nhập bằng `az login` để xác thực Entra ID không cần khóa
 
 3. **Xung đột gói:**
-   - Dùng môi trường ảo mới
+   - Sử dụng môi trường ảo mới
    - Cài đặt từ `requirements.txt` thay vì từng gói riêng lẻ
-   - Một số notebook có thể yêu cầu thêm gói được đề cập trong ô markdown
+   - Một số notebook có thể yêu cầu các gói bổ sung được đề cập trong ô Markdown
 
 4. **Dịch vụ Azure:**
-   - Dịch vụ AI Azure yêu cầu đăng ký hoạt động
-   - Một số tính năng chỉ có ở vùng cụ thể
-   - Đảm bảo triển khai mô hình Azure OpenAI của bạn hỗ trợ API Responses
+   - Dịch vụ Azure AI yêu cầu gói đăng ký còn hiệu lực
+   - Một số tính năng chỉ khả dụng ở một số khu vực
+   - Đảm bảo triển khai mô hình Azure OpenAI của bạn hỗ trợ Responses API
 
-### Lộ Trình Học Tập
+### Lộ trình học tập
 
-Khuyến nghị tiến trình qua các bài học:
-1. **00-course-setup** - Bắt đầu với thiết lập môi trường
-2. **01-intro-to-ai-agents** - Hiểu cơ bản về tác nhân AI
-3. **02-explore-agentic-frameworks** - Tìm hiểu về các khung khác nhau
-4. **03-agentic-design-patterns** - Mẫu thiết kế cốt lõi
-5. Tiếp tục lần lượt qua các bài đánh số
+Lộ trình đề xuất qua các bài học:
+1. **00-course-setup** - Bắt đầu tại đây để thiết lập môi trường
+2. **01-intro-to-ai-agents** - Tìm hiểu kiến thức cơ bản về AI agent
+3. **02-explore-agentic-frameworks** - Tìm hiểu về các framework khác nhau
+4. **03-agentic-design-patterns** - Các mẫu thiết kế cốt lõi
+5. Tiếp tục lần lượt qua các bài học được đánh số
 
-### Lựa Chọn Khung Làm Việc
+### Lựa chọn framework
 
-Chọn khung dựa vào mục tiêu của bạn:
-- **Tất cả các bài học**: Microsoft Agent Framework (MAF) với `FoundryChatClient`
-- **Tác nhân đăng ký phía máy chủ** trong Microsoft Foundry Agent Service V2 và hiển thị trên portal Foundry
+Chọn framework và môi trường chạy dựa trên mục tiêu của bạn:
+- **Hầu hết ví dụ Python trên đám mây**: Microsoft Agent Framework (MAF) với `FoundryChatClient`; `as_agent()` tạo agent trong tiến trình.
+- **Ngoại lệ**: Một số ví dụ gọi trực tiếp Azure OpenAI, còn Bài học 17 sử dụng Foundry Local. Xem README của bài học để biết các điều kiện tiên quyết.
+- **Agent lời nhắc phía máy chủ** yêu cầu gọi rõ ràng để tạo phiên bản agent. Lưu trữ mã framework là một bước triển khai riêng; xem Bài học 02 và 16.
 
-### Nhận Trợ Giúp
+### Nhận trợ giúp
 
-- Tham gia [Cộng đồng Microsoft Foundry Discord](https://aka.ms/ai-agents/discord)
-- Xem tệp README của bài học để có hướng dẫn cụ thể
-- Kiểm tra [README.md](./README.md) chính để xem tổng quan khóa học
-- Tham khảo [Course Setup](./00-course-setup/README.md) để biết hướng dẫn thiết lập chi tiết
+- Tham gia [Microsoft Foundry Community Discord](https://aka.ms/ai-agents/discord)
+- Xem tệp README của bài học để biết hướng dẫn cụ thể
+- Xem [README.md](./README.md) chính để biết tổng quan khóa học
+- Tham khảo [Thiết lập khóa học](./00-course-setup/README.md) để xem hướng dẫn thiết lập chi tiết
 
-### Đóng Góp
+### Đóng góp
 
-Đây là dự án giáo dục mở. Hoan nghênh đóng góp:
-- Cải thiện ví dụ mã
-- Sửa lỗi chính tả hoặc lỗi
-- Thêm chú thích làm rõ
-- Đề nghị chủ đề bài học mới
+Đây là một dự án giáo dục mã nguồn mở. Chúng tôi hoan nghênh đóng góp:
+- Cải thiện các ví dụ mã
+- Sửa lỗi chính tả hoặc lỗi khác
+- Thêm chú thích giúp làm rõ
+- Đề xuất chủ đề bài học mới
 - Dịch sang các ngôn ngữ khác
 
-Xem các [Vấn đề trên GitHub](https://github.com/microsoft/ai-agents-for-beginners/issues) để biết nhu cầu hiện tại.
+Xem [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) để biết các nhu cầu hiện tại.
 
-## Bối Cảnh Riêng Dự Án
+## Thông tin riêng của dự án
 
-### Hỗ Trợ Đa Ngôn Ngữ
+### Hỗ trợ nhiều ngôn ngữ
 
 Kho lưu trữ này sử dụng hệ thống dịch tự động:
 - Hỗ trợ hơn 50 ngôn ngữ
-- Dịch nằm ở thư mục `/translations/<mã-ngôn-ngữ>/`
-- Workflow GitHub Actions xử lý cập nhật dịch
-- Các tệp gốc bằng tiếng Anh ở thư mục gốc kho lưu trữ
+- Bản dịch trong các thư mục `/translations/<lang-code>/` riêng biệt
+- Quy trình GitHub Actions xử lý các bản cập nhật bản dịch
+- Các tệp nguồn bằng tiếng Anh nằm ở thư mục gốc của kho lưu trữ
 
-### Cấu Trúc Bài Học
+### Cấu trúc bài học
 
-Mỗi bài học theo một mẫu nhất quán:
-1. Ảnh thu nhỏ video có liên kết
-2. Nội dung bài học viết (README.md)
-3. Mẫu mã trong nhiều khung làm việc
-4. Mục tiêu học tập và yêu cầu trước
-5. Liên kết tài nguyên học tập thêm
+Mỗi bài học tuân theo một cấu trúc nhất quán:
+1. Hình thu nhỏ video có liên kết
+2. Nội dung bài học dạng văn bản (README.md)
+3. Ví dụ mã trên nhiều framework
+4. Mục tiêu học tập và điều kiện tiên quyết
+5. Liên kết đến tài nguyên học tập bổ sung
 
-### Đặt Tên Mẫu Mã
+### Quy ước đặt tên ví dụ mã
 
 Định dạng: `<lesson-number>-python-agent-framework.ipynb`
-- `01-python-agent-framework.ipynb` - Bài 1, MAF Python
-- `14-sequential.ipynb` - Bài 14, mẫu nâng cao MAF
-- `16-python-agent-framework.ipynb` - Bài 16, tác nhân hỗ trợ khách hàng sản xuất
-- `17-local-agent-foundry-local.ipynb` - Bài 17, tác nhân cục bộ với Foundry Local + Qwen
+- `01-python-agent-framework.ipynb` - Bài học 1, MAF Python
+- `14-sequential.ipynb` - Bài học 14, các mẫu nâng cao của MAF
+- `16-python-agent-framework.ipynb` - Bài học 16, agent hỗ trợ khách hàng production
+- `17-local-agent-foundry-local.ipynb` - Bài học 17, agent cục bộ với Foundry Local + Qwen
 
-### Thư Mục Đặc Biệt
+### Các thư mục đặc biệt
 
-- `translated_images/` - Hình ảnh bản địa hóa cho dịch
+- `translated_images/` - Hình ảnh đã bản địa hóa cho các bản dịch
 - `images/` - Hình ảnh gốc cho nội dung tiếng Anh
-- `.devcontainer/` - cấu hình container phát triển VS Code
-- `.github/` - workflows và mẫu GitHub Actions
+- `.devcontainer/` - Cấu hình container phát triển VS Code
+- `.github/` - Quy trình và mẫu GitHub Actions
 
-### Phụ Thuộc
+### Các phần phụ thuộc
 
-Gói chính từ `requirements.txt`:
-- `agent-framework` - Microsoft Agent Framework
-- `a2a-sdk` - Hỗ trợ giao thức Agent-to-Agent
-- `azure-ai-inference`, `azure-ai-projects` - Dịch vụ AI Azure
+Các gói chính từ `requirements.txt`:
+- `agent-framework-core`, `agent-framework-foundry`, `agent-framework-openai`, `agent-framework-orchestrations` - Microsoft Agent Framework và các tích hợp của khóa học
+- `azure-ai-projects` - Dự án Microsoft Foundry và phiên bản agent
 - `azure-identity` - Xác thực Azure (AzureCliCredential)
 - `azure-search-documents` - Tích hợp Azure AI Search
 - `mcp[cli]` - Hỗ trợ Model Context Protocol
+
+Các client A2A từ xa tùy chọn sử dụng `agent-framework-a2a` và `a2a-sdk`, được ghim phiên bản riêng trong `11-agentic-protocols/code_samples/requirements-a2a.txt`.
 
 ---
 

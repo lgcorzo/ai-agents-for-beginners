@@ -1,25 +1,25 @@
-# Ejen AI untuk Pemula - Satu Kursus
+# Ejen AI untuk Pemula - Sebuah Kursus
 
 ![Ejen AI untuk Pemula](../../translated_images/ms/repo-thumbnailv3.917487e234b90100.webp)
 
-## Satu kursus yang mengajar segala yang anda perlu tahu untuk mula membina Ejen AI
+## Kursus yang mengajar segala-galanya yang perlu anda ketahui untuk mula membina Ejen AI
 
-[![GitHub license](https://img.shields.io/github/license/microsoft/ai-agents-for-beginners.svg)](https://github.com/microsoft/ai-agents-for-beginners/blob/master/LICENSE?WT.mc_id=academic-105485-koreyst)
-[![GitHub contributors](https://img.shields.io/github/contributors/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/graphs/contributors/?WT.mc_id=academic-105485-koreyst)
-[![GitHub issues](https://img.shields.io/github/issues/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/issues/?WT.mc_id=academic-105485-koreyst)
-[![GitHub pull-requests](https://img.shields.io/github/issues-pr/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/pulls/?WT.mc_id=academic-105485-koreyst)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com?WT.mc_id=academic-105485-koreyst)
+[![Lesen GitHub](https://img.shields.io/github/license/microsoft/ai-agents-for-beginners.svg)](https://github.com/microsoft/ai-agents-for-beginners/blob/master/LICENSE?WT.mc_id=academic-105485-koreyst)
+[![Penyumbang GitHub](https://img.shields.io/github/contributors/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/graphs/contributors/?WT.mc_id=academic-105485-koreyst)
+[![Isu GitHub](https://img.shields.io/github/issues/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/issues/?WT.mc_id=academic-105485-koreyst)
+[![Permintaan tarik GitHub](https://img.shields.io/github/issues-pr/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/pulls/?WT.mc_id=academic-105485-koreyst)
+[![Kami mengalu-alukan PR](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com?WT.mc_id=academic-105485-koreyst)
 
 ### 🌐 Sokongan Pelbagai Bahasa
 
-#### Disokong melalui GitHub Action (Automatik & Sentiasa Dikemas Kini)
+#### Terjemahan diselenggarakan dengan [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](./README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[Arab](../ar/README.md) | [Benggali](../bn/README.md) | [Bulgaria](../bg/README.md) | [Burma (Myanmar)](../my/README.md) | [Cina (Ringkas)](../zh-CN/README.md) | [Cina (Tradisional, Hong Kong)](../zh-HK/README.md) | [Cina (Tradisional, Macau)](../zh-MO/README.md) | [Cina (Tradisional, Taiwan)](../zh-TW/README.md) | [Croatia](../hr/README.md) | [Czech](../cs/README.md) | [Denmark](../da/README.md) | [Belanda](../nl/README.md) | [Estonia](../et/README.md) | [Finland](../fi/README.md) | [Perancis](../fr/README.md) | [Jerman](../de/README.md) | [Yunani](../el/README.md) | [Ibrani](../he/README.md) | [Hindi](../hi/README.md) | [Hungary](../hu/README.md) | [Indonesia](../id/README.md) | [Itali](../it/README.md) | [Jepun](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korea](../ko/README.md) | [Lithuania](../lt/README.md) | [Bahasa Melayu](./README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepal](../ne/README.md) | [Pidgin Nigeria](../pcm/README.md) | [Norway](../no/README.md) | [Parsi (Farsi)](../fa/README.md) | [Poland](../pl/README.md) | [Portugis (Brazil)](../pt-BR/README.md) | [Portugis (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romania](../ro/README.md) | [Rusia](../ru/README.md) | [Serbia (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenia](../sl/README.md) | [Sepanyol](../es/README.md) | [Swahili](../sw/README.md) | [Sweden](../sv/README.md) | [Tagalog (Filipina)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turki](../tr/README.md) | [Ukraine](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnam](../vi/README.md)
 
-> **Lebih Suka untuk Klon Secara Tempatan?**
+> **Lebih suka mengklon secara setempat?**
 >
-> Repositori ini termasuk lebih daripada 50 terjemahan bahasa yang secara signifikan meningkatkan saiz muat turun. Untuk klon tanpa terjemahan, gunakan semakan jarang (sparse checkout):
+> Repositori ini merangkumi lebih daripada 50 terjemahan bahasa, yang meningkatkan saiz muat turun dengan ketara. Untuk mengklon tanpa terjemahan, gunakan sparse checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -35,84 +35,86 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Ini memberikan anda segala yang anda perlukan untuk menyiapkan kursus dengan muat turun yang jauh lebih pantas.
+> Dengan ini, anda mendapat segala-galanya yang diperlukan untuk menamatkan kursus dengan muat turun yang jauh lebih pantas.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-**Jika anda ingin sokongan tambahan bahasa terjemahan, ia disenaraikan [di sini](https://github.com/Azure/co-op-translator/blob/main/getting_started/supported-languages.md).**
+**Untuk pilihan bahasa tambahan, lihat [bahasa yang disokong oleh Co-op Translator](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md).**
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/ai-agents-for-beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/ai-agents-for-beginners/watchers/?WT.mc_id=academic-105485-koreyst)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/ai-agents-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/ai-agents-for-beginners/network/?WT.mc_id=academic-105485-koreyst)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/ai-agents-for-beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/ai-agents-for-beginners/stargazers/?WT.mc_id=academic-105485-koreyst)
+[![Pemerhati GitHub](https://img.shields.io/github/watchers/microsoft/ai-agents-for-beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/ai-agents-for-beginners/watchers/?WT.mc_id=academic-105485-koreyst)
+[![Fork GitHub](https://img.shields.io/github/forks/microsoft/ai-agents-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/ai-agents-for-beginners/network/?WT.mc_id=academic-105485-koreyst)
+[![Bintang GitHub](https://img.shields.io/github/stars/microsoft/ai-agents-for-beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/ai-agents-for-beginners/stargazers/?WT.mc_id=academic-105485-koreyst)
 
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/ATgtXmAS5D)](https://discord.com/invite/ATgtXmAS5D)
+[![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/ATgtXmAS5D)](https://discord.com/invite/ATgtXmAS5D)
 
 
-## 🌱 Memulakan
+## 🌱 Bermula
 
-Kursus ini mempunyai pelajaran yang merangkumi asas-asas membina Ejen AI. Setiap pelajaran merangkumi topik sendiri jadi mulakan di mana sahaja anda suka!
+Kursus ini mempunyai pelajaran yang merangkumi asas-asas pembinaan Ejen AI. Setiap pelajaran membincangkan topiknya sendiri, jadi mulakanlah di mana-mana sahaja yang anda suka!
 
-Kursus ini mempunyai sokongan pelbagai bahasa. Pergi ke [bahasa yang tersedia di sini](#-multi-language-support). 
+Kursus ini menyokong pelbagai bahasa. Pergi ke [bahasa yang tersedia di sini](#-multi-language-support). 
 
-Jika ini kali pertama anda membina dengan model AI Generatif, lihat kursus kami [Generative AI For Beginners](https://aka.ms/genai-beginners), yang mengandungi 21 pelajaran tentang membina dengan GenAI.
+Jika anda mahukan laluan pembelajaran yang disarankan dan soalan ulang kaji bagi setiap pelajaran, lihat [Panduan Belajar](./STUDY_GUIDE.md).
 
-Jangan lupa untuk [bintang (🌟) repositori ini](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) dan [fork repositori ini](https://github.com/microsoft/ai-agents-for-beginners/fork) untuk menjalankan kod.
+Jika ini kali pertama anda membina sesuatu dengan model AI Generatif, lihat kursus [AI Generatif untuk Pemula](https://aka.ms/genai-beginners) kami, yang merangkumi 21 pelajaran tentang pembinaan dengan GenAI.
 
-### Berjumpa Pelajar Lain, Dapatkan Soalan Anda Dijawab
+Jangan lupa untuk [memberikan bintang (🌟) kepada repositori ini](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) dan [fork repositori ini](https://github.com/microsoft/ai-agents-for-beginners/fork) untuk menjalankan kod.
 
-Jika anda tersekat atau mempunyai sebarang soalan tentang membina Ejen AI, sertai Saluran Discord khas kami di [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord).
+### Temui Pelajar Lain, Dapatkan Jawapan kepada Soalan Anda
 
-### Apa Yang Anda Perlukan 
+Jika anda menghadapi masalah atau mempunyai sebarang soalan tentang pembinaan Ejen AI, sertai Saluran Discord khusus kami di [Discord Microsoft Foundry](https://aka.ms/ai-agents/discord).
 
-Setiap pelajaran dalam kursus ini termasuk contoh kod, yang boleh didapati dalam folder code_samples. Anda boleh [fork repositori ini](https://github.com/microsoft/ai-agents-for-beginners/fork) untuk membuat salinan anda sendiri.  
+### Perkara yang Anda Perlukan 
 
-Contoh kod dalam latihan ini menggunakan Microsoft Agent Framework dengan Microsoft Foundry Agent Service V2:
+Setiap pelajaran dalam kursus ini merangkumi contoh kod, yang boleh ditemukan dalam folder code_samples. Anda boleh [fork repositori ini](https://github.com/microsoft/ai-agents-for-beginners/fork) untuk mencipta salinan anda sendiri.  
 
-- [Microsoft Foundry](https://aka.ms/ai-agents-beginners/ai-foundry) - Akaun Azure Diperlukan
+Notebook Python utama menjalankan ejen Microsoft Agent Framework dalam kernel Jupyter anda dan memanggil Responses API pada projek Microsoft Foundry. Menjalankan notebook tidak menggunakan ejen. Pelajaran seterusnya merangkumi ejen gesaan terurus dan penggunaan kod anda sendiri sebagai ejen yang dihoskan.
 
-Kursus ini menggunakan rangka kerja dan perkhidmatan Ejen AI berikut dari Microsoft:
+- [Microsoft Foundry](https://aka.ms/ai-agents-beginners/ai-foundry) — langganan Azure diperlukan untuk contoh awan. Akaun Microsoft peribadi boleh digunakan; akaun kerja atau sekolah dan penyewa baharu tidak diperlukan. Lihat [Persediaan Kursus](./00-course-setup/README.md) untuk akses log masuk dan projek.
+
+Kursus ini menggunakan rangka kerja dan perkhidmatan Ejen AI berikut daripada Microsoft:
 
 - [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/agent-framework/overview/)
-- [Microsoft Foundry Agent Service V2](https://aka.ms/ai-agents-beginners/ai-agent-service)
+- [Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)
 
-Beberapa contoh kod juga menyokong pembekal alternatif yang serasi dengan OpenAI seperti [MiniMax](https://platform.minimaxi.com/), yang menawarkan model konteks besar (sehingga 204K token). Lihat [Penetapan Kursus](./00-course-setup/README.md) untuk butiran konfigurasi.
+Sesetengah contoh kod turut menyokong penyedia alternatif yang serasi dengan OpenAI seperti [MiniMax](https://platform.minimaxi.com/), yang menawarkan model konteks besar (sehingga 204K token). Lihat [Persediaan Kursus](./00-course-setup/README.md) untuk butiran konfigurasi.
 
-Untuk maklumat lanjut tentang menjalankan kod untuk kursus ini, pergi ke [Penetapan Kursus](./00-course-setup/README.md).
+Untuk mendapatkan maklumat lanjut tentang menjalankan kod bagi kursus ini, pergi ke [Persediaan Kursus](./00-course-setup/README.md).
 
 ## 🙏 Mahu membantu?
 
-Adakah anda mempunyai cadangan atau menemui kesalahan ejaan atau kod? [Timbulkan isu](https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst) atau [Buat permintaan tarik](https://github.com/microsoft/ai-agents-for-beginners/pulls?WT.mc_id=academic-105485-koreyst)
+Adakah anda mempunyai cadangan atau menemui kesilapan ejaan atau kod? [Laporkan isu](https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst) atau [Cipta permintaan tarik](https://github.com/microsoft/ai-agents-for-beginners/pulls?WT.mc_id=academic-105485-koreyst)
 
 
 
-## 📂 Setiap pelajaran termasuk
+## 📂 Setiap pelajaran merangkumi
 
-- Pelajaran bertulis yang terletak di README dan video pendek
-- Contoh kod Python menggunakan Microsoft Agent Framework dengan Microsoft Foundry
+- Pelajaran bertulis dalam README, dengan video jika tersedia
+- Contoh kod Python dan/atau .NET; kebanyakan contoh Python awan menggunakan Microsoft Agent Framework dengan Microsoft Foundry
 - Pautan ke sumber tambahan untuk meneruskan pembelajaran anda
 
 
 ## 🗃️ Pelajaran
 
-| **Pelajaran**                                | **Teks & Kod**                                     | **Video**                                                  | **Pembelajaran Tambahan**                              |
-|----------------------------------------------|----------------------------------------------------|------------------------------------------------------------|--------------------------------------------------------|
-| Pengenalan kepada Ejen AI dan Kes Penggunaan Ejen | [Pautan](./01-intro-to-ai-agents/README.md)        | [Video](https://youtu.be/3zgm60bXmQk?si=z8QygFvYQv-9WtO1)  | [Pautan](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Meneroka Rangka Kerja Agentic AI               | [Pautan](./02-explore-agentic-frameworks/README.md) | [Video](https://youtu.be/ODwF-EZo_O8?si=Vawth4hzVaHv-u0H)  | [Pautan](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Memahami Corak Reka Bentuk Agentic AI          | [Pautan](./03-agentic-design-patterns/README.md)   | [Video](https://youtu.be/m9lM8qqoOEA?si=BIzHwzstTPL8o9GF)  | [Pautan](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Corak Reka Bentuk Penggunaan Alat               | [Pautan](./04-tool-use/README.md)                  | [Video](https://youtu.be/vieRiPRx-gI?si=2z6O2Xu2cu_Jz46N)  | [Pautan](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Agentic RAG                                    | [Pautan](./05-agentic-rag/README.md)               | [Video](https://youtu.be/WcjAARvdL7I?si=gKPWsQpKiIlDH9A3)  | [Pautan](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Membina Ejen AI yang Boleh Dipercayai            | [Pautan](./06-building-trustworthy-agents/README.md) | [Video](https://youtu.be/iZKkMEGBCUQ?si=jZjpiMnGFOE9L8OK ) | [Pautan](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Corak Reka Bentuk Perancangan                   | [Pautan](./07-planning-design/README.md)           | [Video](https://youtu.be/kPfJ2BrBCMY?si=6SC_iv_E5-mzucnC)  | [Pautan](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Corak Reka Bentuk Multi-Ejen                     | [Pautan](./08-multi-agent/README.md)               | [Video](https://youtu.be/V6HpE9hZEx0?si=rMgDhEu7wXo2uo6g)  | [Pautan](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Corak Reka Bentuk Metakognisi               | [Link](./09-metacognition/README.md)               | [Video](https://youtu.be/His9R6gw6Ec?si=8gck6vvdSNCt6OcF)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Ejen AI dalam Pengeluaran                     | [Link](./10-ai-agents-production/README.md)        | [Video](https://youtu.be/l4TP6IyJxmQ?si=31dnhexRo6yLRJDl)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Menggunakan Protokol Agen (MCP, A2A dan NLWeb) | [Link](./11-agentic-protocols/README.md)           | [Video](https://youtu.be/X-Dh9R3Opn8)                                 | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Kejuruteraan Konteks untuk Ejen AI            | [Link](./12-context-engineering/README.md)         | [Video](https://youtu.be/F5zqRV7gEag)                                 | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Mengurus Memori Agen                           | [Link](./13-agent-memory/README.md)     |      [Video](https://youtu.be/QrYbHesIxpw?si=vZkVwKrQ4ieCcIPx)                                                      |                                                                                        |
-| Meneroka Rangka Kerja Ejen Microsoft                          | [Link](./14-microsoft-agent-framework/README.md)                            |                                                            |                                                                                        |
-| Membina Ejen Penggunaan Komputer (CUA)         | [Link](./15-browser-use/README.md)     |                                                            | [Link](https://docs.browser-use.com/examples/templates/playwright-integration)         |
-| Menyebarkan Ejen Skala Besar                  | [Link](./16-deploying-scalable-agents/README.md) |                                                    | [Link](https://learn.microsoft.com/azure/ai-foundry/agents/overview)                   |
-| Mewujudkan Ejen AI Tempatan                    | [Link](./17-creating-local-ai-agents/README.md)  |                                                    | [Link](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)                    |
-| Menjamin Keselamatan Ejen AI                   | [Link](./18-securing-ai-agents/README.md)  |                                                            | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| **Pelajaran**                                   | **Teks & Kod**                                    | **Video**                                                  | **Pembelajaran Tambahan**                                                                     |
+|----------------------------------------------|----------------------------------------------------|------------------------------------------------------------|----------------------------------------------------------------------------------------|
+| Pengenalan kepada Ejen AI dan Kes Penggunaan Ejen       | [Pautan](./01-intro-to-ai-agents/README.md)          | [Video](https://youtu.be/3zgm60bXmQk?si=z8QygFvYQv-9WtO1)  | [Pautan](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Meneroka Rangka Kerja Ejen AI              | [Pautan](./02-explore-agentic-frameworks/README.md)  | [Video](https://youtu.be/ODwF-EZo_O8?si=Vawth4hzVaHv-u0H)  | [Pautan](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Memahami Corak Reka Bentuk Ejen AI     | [Pautan](./03-agentic-design-patterns/README.md)     | [Video](https://youtu.be/m9lM8qqoOEA?si=BIzHwzstTPL8o9GF)  | [Pautan](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Corak Reka Bentuk Penggunaan Alat                      | [Pautan](./04-tool-use/README.md)                    | [Video](https://youtu.be/vieRiPRx-gI?si=2z6O2Xu2cu_Jz46N)  | [Pautan](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| RAG Beragen                                  | [Pautan](./05-agentic-rag/README.md)                 | [Video](https://youtu.be/WcjAARvdL7I?si=gKPWsQpKiIlDH9A3)  | [Pautan](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Membina Ejen AI yang Boleh Dipercayai               | [Pautan](./06-building-trustworthy-agents/README.md) | [Video](https://youtu.be/iZKkMEGBCUQ?si=jZjpiMnGFOE9L8OK ) | [Pautan](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Corak Reka Bentuk Perancangan                      | [Pautan](./07-planning-design/README.md)             | [Video](https://youtu.be/kPfJ2BrBCMY?si=6SC_iv_E5-mzucnC)  | [Pautan](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Corak Reka Bentuk Berbilang Ejen                   | [Pautan](./08-multi-agent/README.md)                 | [Video](https://youtu.be/V6HpE9hZEx0?si=rMgDhEu7wXo2uo6g)  | [Pautan](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Corak Reka Bentuk Metakognisi                 | [Pautan](./09-metacognition/README.md)               | [Video](https://youtu.be/His9R6gw6Ec?si=8gck6vvdSNCt6OcF)  | [Pautan](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Ejen AI dalam Pengeluaran                      | [Pautan](./10-ai-agents-production/README.md)        | [Video](https://youtu.be/l4TP6IyJxmQ?si=31dnhexRo6yLRJDl)  | [Pautan](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Menggunakan Protokol Beragen (MCP, A2A dan NLWeb) | [Pautan](./11-agentic-protocols/README.md)           | [Video](https://youtu.be/X-Dh9R3Opn8)                                 | [Pautan](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Kejuruteraan Konteks untuk Ejen AI            | [Pautan](./12-context-engineering/README.md)         | [Video](https://youtu.be/F5zqRV7gEag)                                 | [Pautan](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Mengurus Memori Beragen                      | [Pautan](./13-agent-memory/README.md)     |      [Video](https://youtu.be/QrYbHesIxpw?si=vZkVwKrQ4ieCcIPx)                                                      |                                                                                        |
+| Meneroka Microsoft Agent Framework                         | [Pautan](./14-microsoft-agent-framework/README.md)                            |                                                            |                                                                                        |
+| Membina Ejen Penggunaan Komputer (CUA)           | [Pautan](./15-browser-use/README.md)     |                                                            | [Pautan](https://docs.browser-use.com/examples/templates/playwright-integration)         |
+| Menggunakan Ejen Berskala                    | [Pautan](./16-deploying-scalable-agents/README.md) |                                                    | [Pautan](https://learn.microsoft.com/azure/foundry/agents/overview)                      |
+| Mencipta Ejen AI Setempat                     | [Pautan](./17-creating-local-ai-agents/README.md)  |                                                    | [Pautan](https://learn.microsoft.com/azure/foundry-local/get-started)                   |
+| Melindungi Ejen AI                           | [Pautan](./18-securing-ai-agents/README.md)  |                                                            | [Pautan](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
 
 ## 🎒 Kursus Lain
 
@@ -158,42 +160,42 @@ Pasukan kami menghasilkan kursus lain! Lihat:
 [![Pengembaraan Copilot](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
-## 🌟 Terima Kasih Komuniti
+## 🌟 Penghargaan Komuniti
 
-Terima kasih kepada [Shivam Goyal](https://www.linkedin.com/in/shivam2003/) atas sumbangan contoh kod penting yang menunjukkan Agentic RAG.
+Terima kasih kepada [Shivam Goyal](https://www.linkedin.com/in/shivam2003/) kerana menyumbangkan sampel kod penting yang menunjukkan RAG Agentik. 
 
 ## Menyumbang
 
-Projek ini mengalu-alukan sumbangan dan cadangan. Kebanyakan sumbangan memerlukan anda bersetuju dengan
-Perjanjian Lesen Penyumbang (CLA) yang menyatakan bahawa anda mempunyai hak, dan sebenarnya memberikan,
-hak untuk menggunakan sumbangan anda. Untuk maklumat lanjut, lawati <https://cla.opensource.microsoft.com>.
+Projek ini mengalu-alukan sumbangan dan cadangan.  Kebanyakan sumbangan menghendaki anda bersetuju dengan
+Perjanjian Lesen Penyumbang (CLA) yang menyatakan bahawa anda mempunyai hak untuk memberikan, dan benar-benar memberikan, kepada kami
+hak untuk menggunakan sumbangan anda. Untuk butiran, lawati <https://cla.opensource.microsoft.com>.
 
-Apabila anda menghantar permintaan tarik, bot CLA akan secara automatik menentukan sama ada anda perlu menyediakan
-CLA dan menghias PR dengan sewajarnya (contoh: semakan status, komen). Ikut arahan
-yang diberikan oleh bot. Anda hanya perlu melakukan ini sekali sahaja untuk semua repositori yang menggunakan CLA kami.
+Apabila anda menyerahkan permintaan tarik, bot CLA akan menentukan secara automatik sama ada anda perlu memberikan
+CLA dan menghias PR dengan sewajarnya (cth., semakan status, ulasan). Ikut sahaja arahan
+yang diberikan oleh bot. Anda hanya perlu melakukan ini sekali sahaja merentas semua repo yang menggunakan CLA kami.
 
-Projek ini telah mengguna pakai [Kod Etika Sumber Terbuka Microsoft](https://opensource.microsoft.com/codeofconduct/).
-Untuk maklumat lanjut, lihat [Soalan Lazim Kod Etika](https://opensource.microsoft.com/codeofconduct/faq/) atau
-hubungi [opencode@microsoft.com](mailto:opencode@microsoft.com) untuk sebarang soalan atau komen tambahan.
+Projek ini telah menerima pakai [Tatakelakuan Sumber Terbuka Microsoft](https://opensource.microsoft.com/codeofconduct/).
+Untuk maklumat lanjut, lihat [Soalan Lazim Tatakelakuan](https://opensource.microsoft.com/codeofconduct/faq/) atau
+hubungi [opencode@microsoft.com](mailto:opencode@microsoft.com) jika ada soalan atau komen tambahan.
 
-## Cap Dagangan
+## Tanda Dagangan
 
-Projek ini mungkin mengandungi cap dagang atau logo untuk projek, produk, atau perkhidmatan. Penggunaan berlesen cap dagang Microsoft
-atau logo tertakluk kepada dan mesti mengikuti
-[Garis Panduan Cap Dagang & Jenama Microsoft](https://www.microsoft.com/legal/intellectualproperty/trademarks/usage/general).
-Penggunaan cap dagang atau logo Microsoft dalam versi diubah suai projek ini mesti tidak menyebabkan kekeliruan atau menyiratkan penajaan Microsoft.
-Sebarang penggunaan cap dagang atau logo pihak ketiga adalah tertakluk kepada dasar pihak ketiga tersebut.
+Projek ini mungkin mengandungi tanda dagangan atau logo untuk projek, produk atau perkhidmatan. Penggunaan tanda dagangan atau logo Microsoft yang dibenarkan
+tertakluk kepada dan mesti mematuhi
+[Garis Panduan Tanda Dagangan & Jenama Microsoft](https://www.microsoft.com/legal/intellectualproperty/trademarks/usage/general).
+Penggunaan tanda dagangan atau logo Microsoft dalam versi projek ini yang diubah suai tidak boleh menimbulkan kekeliruan atau membayangkan tajaan Microsoft.
+Sebarang penggunaan tanda dagangan atau logo pihak ketiga tertakluk kepada dasar pihak ketiga tersebut.
 
 ## Mendapatkan Bantuan
 
 
-Jika anda tersekat atau mempunyai sebarang pertanyaan mengenai pembinaan aplikasi AI, sertai:
+Jika anda menghadapi kesukaran atau mempunyai soalan tentang membina aplikasi AI, sertai:
 
-[![Microsoft Foundry Discord](https://img.shields.io/badge/Discord-Azure_AI_Foundry_Community_Discord-blue?style=for-the-badge&logo=discord&color=5865f2&logoColor=fff)](https://aka.ms/foundry/discord)
+[![Discord Microsoft Foundry](https://img.shields.io/badge/Discord-Azure_AI_Foundry_Community_Discord-blue?style=for-the-badge&logo=discord&color=5865f2&logoColor=fff)](https://aka.ms/foundry/discord)
 
-Jika anda mempunyai maklum balas produk atau ralat semasa membina, lawati:
+Jika anda mempunyai maklum balas produk atau mengalami ralat semasa membina, lawati:
 
-[![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Azure_AI_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
+[![Forum Pembangun Microsoft Foundry](https://img.shields.io/badge/GitHub-Azure_AI_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
 ---
 

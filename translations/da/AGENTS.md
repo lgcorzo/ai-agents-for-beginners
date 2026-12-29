@@ -2,141 +2,142 @@
 
 ## Projektoversigt
 
-Dette repository indeholder "AI-agenter for begyndere" - et omfattende undervisningsforløb, der lærer alt, hvad der er nødvendigt for at bygge AI-agenter. Kurset består af 18 lektioner (nummereret 00-18), der dækker grundlæggende principper, designmønstre, frameworks, produktion-udrulning, lokale/enhedsbårne agenter og sikkerhed for AI-agenter.
+Dette repository indeholder "AI Agents for Beginners" – et omfattende undervisningskursus, der lærer alt, hvad du skal vide for at bygge AI-agenter. Kurset består af 18 lektioner (nummereret 00-18) der dækker grundlæggende emner, designmønstre, frameworks, produktionsudrulning, lokale/agenter på enheden og sikkerhed for AI-agenter.
 
 **Nøgleteknologier:**
 - Python 3.12+
-- Jupyter Notebooks til interaktiv læring
-- AI Frameworks: Microsoft Agent Framework (MAF)
-- Azure AI Services: Microsoft Foundry, Microsoft Foundry Agent Service V2
+- Jupyter-notebooks til interaktiv læring
+- AI-frameworks: Microsoft Agent Framework (MAF)
+- Cloudplatform: Microsoft Foundry og Microsoft Foundry Agent Service
 
 **Arkitektur:**
-- Lektion-baseret struktur (00-15+ mapper)
-- Hver lektion indeholder: README-dokumentation, kodeeksempler (Jupyter notebooks) og billeder
-- Multisprog-understøttelse via automatiseret oversættelsessystem
-- Ét Python-notebook per lektion der bruger Microsoft Agent Framework
+- Lektionsbaseret struktur (mapperne 00-18)
+- Hver lektion indeholder: README-dokumentation, kodeeksempler (Jupyter-notebooks)og billeder
+- Understøttelse af flere sprog via et automatisk oversættelsessystem
+- Python-notebooks fordelt på lektionerne, primært med Microsoft Agent Framework til cloud-eksempler, med undtagelser for bestemte udbydere og lokale runtime-miljøer
 
 ## Opsætningskommandoer
 
 ### Forudsætninger
 - Python 3.12 eller nyere
 - Azure-abonnement (til Microsoft Foundry)
-- Azure CLI installeret og autentificeret (`az login`)
+- Azure CLI installeret og godkendt (`az login`)
 
-### Initial opsætning
+### Indledende opsætning
 
-1. **Klon eller fork repositoryet:**
+1. **Klon eller fork repository'et:**
    ```bash
    gh repo fork microsoft/ai-agents-for-beginners --clone
-   # ELLER
+   # OR
    git clone https://github.com/microsoft/ai-agents-for-beginners.git
    cd ai-agents-for-beginners
    ```
 
-2. **Opret og aktiver Python virtual environment:**
+2. **Opret og aktivér et virtuelt Python-miljø:**
    ```bash
    python3 -m venv venv
-   source venv/bin/activate  # På Windows: venv\Scripts\activate
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
-3. **Installer afhængigheder:**
+3. **Installér afhængigheder:**
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **Sæt miljøvariabler op:**
+4. **Konfigurér miljøvariabler:**
    ```bash
    cp .env.example .env
-   # Rediger .env med dine API-nøgler og slutpunkter
+   # Add the endpoints and deployment names needed by the sample you are running.
+   # Add API keys only for samples that explicitly use key-based authentication.
    ```
 
-### Krævede miljøvariabler
+### Nødvendige miljøvariabler
 
-For **Microsoft Foundry** (påkrævet):
-- `AZURE_AI_PROJECT_ENDPOINT` - Microsoft Foundry projekt endepunkt
-- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - Modeludrulningsnavn (f.eks. gpt-5-mini)
+Til **Microsoft Foundry** (påkrævet):
+- `AZURE_AI_PROJECT_ENDPOINT` - Microsoft Foundry-projektets endpoint
+- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - Modeludrulningens navn (f.eks. gpt-5-mini)
 
-For **Azure AI Search** (Lektion 05 - RAG):
-- `AZURE_SEARCH_SERVICE_ENDPOINT` - Azure AI Search endepunkt
-- `AZURE_SEARCH_API_KEY` - Azure AI Search API nøgle
+Til **den valgfri søgeintegration i lektion 16**:
+- `AZURE_SEARCH_SERVICE_ENDPOINT` - Foundry IQ (Azure AI Search) serviceendpoint
+- `AZURE_SEARCH_API_KEY` - Forespørgselsnøgle til et eksisterende indeks. Python-notebooken i lektion 05 bruger data i hukommelsen.
 
-Autentificering: Kør `az login` før du kører notebooks (benytter `AzureCliCredential`).
+Godkendelse: Kør `az login` før du kører notebooks (bruger `AzureCliCredential`).
 
 ## Udviklingsworkflow
 
-### Kørsel af Jupyter Notebooks
+### Kørsel af Jupyter-notebooks
 
-Hver lektion indeholder flere Jupyter notebooks for forskellige frameworks:
+Hver lektion indeholder flere Jupyter-notebooks til forskellige frameworks:
 
 1. **Start Jupyter:**
    ```bash
    jupyter notebook
    ```
 
-2. **Naviger til en lektionsmappe** (f.eks. `01-intro-to-ai-agents/code_samples/`)
+2. **Gå til en lektionsmappe** (f.eks. `01-intro-to-ai-agents/code_samples/`)
 
 3. **Åbn og kør notebooks:**
-   - `*-python-agent-framework.ipynb` - Brug af Microsoft Agent Framework (Python)
-   - `*-dotnet-agent-framework.ipynb` - Brug af Microsoft Agent Framework (.NET)
+   - `*-python-agent-framework.ipynb` - Med Microsoft Agent Framework (Python)
+   - `*-dotnet-agent-framework.ipynb` - Med Microsoft Agent Framework (.NET)
 
 ### Arbejde med Microsoft Agent Framework
 
 **Microsoft Agent Framework + Microsoft Foundry:**
-- Kræver Azure-abonnement
-- Bruger `FoundryChatClient` for Agent Service V2 (agenter synlige i Foundry-portalen)
-- Produktionsklar med indbygget observabilitet
+- Kræver et Azure-abonnement
+- Bruger `FoundryChatClient` til projektets Responses API; `as_agent()` opretter en agent i processen, ikke en portalressource.
+- Klar til produktion med indbygget observerbarhed
 - Filmønster: `*-python-agent-framework.ipynb`
 
-## Testinstruktioner
+## Testvejledning
 
-Dette er et undervisningsrepository med eksempel-kode i stedet for produktionskode med automatiserede tests. For at verificere din opsætning og ændringer:
+Dette er et undervisningsrepository med eksempelkode snarere end produktionskode med automatiserede tests. Sådan kontrollerer du din opsætning og dine ændringer:
 
 ### Manuel test
 
 1. **Test Python-miljøet:**
    ```bash
-   python --version  # Skal være 3.12+
+   python --version  # Should be 3.12+
    pip list | grep -E "(agent-framework|azure-ai|azure-identity)"
    ```
 
-2. **Test notebook-eksekvering:**
+2. **Test kørsel af notebooks:**
    ```bash
-   # Konverter note bog til script og kør (tester imports)
+   # Convert notebook to script and run (tests imports)
    jupyter nbconvert --to script <lesson-folder>/code_samples/<notebook>.ipynb --stdout | python
    ```
 
-3. **Verificer miljøvariabler:**
+3. **Kontrollér miljøvariabler:**
    ```bash
    python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ AZURE_AI_PROJECT_ENDPOINT' if os.getenv('AZURE_AI_PROJECT_ENDPOINT') else '✗ AZURE_AI_PROJECT_ENDPOINT missing')"
    ```
 
 ### Kørsel af individuelle notebooks
 
-Åbn notebooks i Jupyter og udfør cellerne sekventielt. Hver notebook er selvstændig og indeholder:
+Åbn notebooks i Jupyter, og kør cellerne sekventielt. Hver notebook er selvstændig og indeholder:
 - Import-sætninger
-- Konfigurationsindlæsning
-- Eksempel på agent-implementeringer
-- Forventede output i markdown-celler
+- Indlæsning af konfiguration
+- Eksempler på agentimplementeringer
+- Forventede resultater i Markdown-celler
 
 ### Smoke-test af udrullede agenter
 
-For lektioner, hvor en agent er udrullet som en Microsoft Foundry-hostet agent (01, 04, 05, 16), leverer repoet smoke-test kataloger under `tests/`, som køres af `.github/workflows/smoke-test.yml` workflowet via [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) actionen. Disse er en letvægts post-udrulnings-gate (er agenten tilgængelig og følger basale promptforventninger?), som supplerer evalueringspipelinens lektioner 10 og 16. Se [tests/README.md](./tests/README.md) for katalog-til-lektion-til-agent mapping. Lektion 17 kører lokalt med Foundry Local og har ikke noget hostet endepunkt, så den valideres ved direkte kørsel af dens notebook.
+For lektioner, hvor en agent udrulles som en Microsoft Foundry-hostet agent (01, 04, 05, 16)indeholder repository'et smoke-testkataloger under `tests/` som køres af `.github/workflows/smoke-test.yml` workflowet via handlingen [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) Disse er en letvægtskontrol efter udrulning (Kan man få forbindelse til agenten, og følger den grundlæggende forventninger til prompten?), som supplerer evalueringsforløbet i lektion 10 og 16. Se [testenes/README.md](./tests/README.md) for tilknytningen mellem katalog, lektion og agent. Lektion 17 køres lokalt med Foundry Local og har intet hostet endpoint, så den valideres ved at køre dens notebook direkte.
 
 ## Kodestil
 
 ### Python-konventioner
 
-- **Python Version**: 3.12+
-- **Kodestil**: Følg standard Python PEP 8 konventioner
-- **Notebooks**: Brug klare markdown-celler til at forklare koncepter
-- **Imports**: Grupper efter standardbibliotek, tredjepart, lokale imports
+- **Python-version**: 3.12+
+- **Kodestil**: Følg standardkonventionerne i Python PEP 8
+- **Notebooks**: Brug tydelige Markdown-celler til at forklare begreber
+- **Imports**: Gruppér efter standardbibliotek, tredjepartsbiblioteker og lokale imports
 
-### Jupyter Notebook-konventioner
+### Konventioner for Jupyter-notebooks
 
-- Inkluder beskrivende markdown-celler før kodeceller
-- Tilføj output-eksempler i notebooks til reference
-- Brug klare variabelnavne, der matcher lektionskoncepter
-- Hold notebook-eksekveringsrækkefølgen lineær (celle 1 → 2 → 3...)
+- Indsæt beskrivende Markdown-celler før kodeceller
+- Tilføj eksempler på output i notebooks som reference
+- Brug tydelige variabelnavne, der passer til lektionens begreber
+- Sørg for, at rækkefølgen for kørsel af notebooken er lineær (celle 1 → 2 → 3...)
 
 ### Filorganisation
 
@@ -150,165 +151,167 @@ For lektioner, hvor en agent er udrullet som en Microsoft Foundry-hostet agent (
     └── *.png
 ```
 
-## Byg og Udrul
+## Byg og udrulning
 
-### Byg dokumentation
+### Opbygning af dokumentation
 
 Dette repository bruger Markdown til dokumentation:
-- README.md filer i hver lektionsmappe
-- Hoved-README.md i repositoryets rod
-- Automatiseret oversættelsessystem via GitHub Actions
+- README.md-filer i hver lektionsmappe
+- Den primære README.md i roden af repository'et
+- Automatisk oversættelsessystem via GitHub Actions
 
-### CI/CD Pipeline
+### CI/CD-pipeline
 
-Placering i `.github/workflows/`:
+Placeret i `.github/workflows/`:
 
-1. **co-op-translator.yml** - Automatisk oversættelse til 50+ sprog
-2. **welcome-issue.yml** - Velkomst til nye issue-oprettere
-3. **welcome-pr.yml** - Velkomst til nye pull request-bidragsydere
+1. **co-op-translator.yml** - Automatisk oversættelse til mere end 50 sprog
+2. **welcome-issue.yml** - Byder nye bidragydere til issues velkommen
+3. **welcome-pr.yml** - Byder nye bidragydere til pull requests velkommen
 
 ### Udrulning
 
-Dette er et undervisningsrepository - ingen udrulningsproces. Brugere:
-1. Fork eller klon repositoryet
-2. Kør notebooks lokalt eller i GitHub Codespaces
-3. Lær ved at modificere og eksperimentere med eksempler
+Dette er et undervisningsrepository – der er ingen udrulningsproces. Brugere kan:
+1. Forke eller klone repository'et
+2. Køre notebooks lokalt eller i GitHub Codespaces
+3. Lære ved at ændre og eksperimentere med eksemplerne
 
-## Retningslinjer for Pull Requests
+## Retningslinjer for pull requests
 
-### Før indsendelse
+### Før du indsender
 
 1. **Test dine ændringer:**
-   - Kør de berørte notebooks fuldstændigt
-   - Bekræft at alle celler kører uden fejl
-   - Kontrollér at output er passende
+   - Kør de berørte notebooks helt igennem
+   - Kontrollér, at alle celler køres uden fejl
+   - Kontrollér, at outputtene er passende
 
-2. **Opdater dokumentation:**
-   - Opdater README.md hvis nye koncepter tilføjes
+2. **Opdatering af dokumentation:**
+   - Opdatér README.md, hvis du tilføjer nye begreber
    - Tilføj kommentarer i notebooks til kompleks kode
-   - Sørg for, at markdown-celler forklarer formålet
+   - Sørg for, at Markdown-celler forklarer formålet
 
 3. **Filændringer:**
-   - Undgå at commite `.env` filer (brug `.env.example`)
-   - Commit ikke `venv/` eller `__pycache__/` mapper
-   - Behold notebook-output når de viser koncepter
-   - Fjern midlertidige filer og backup-notebooks (`*-backup.ipynb`)
+   - Undgå at indsende `.env` filer (brug `.env.example`)
+   - Indsend ikke `venv/` eller `__pycache__/` mapper
+   - Behold notebook-output, når de demonstrerer begreber
+   - Fjern midlertidige filer og sikkerhedskopier af notebooks (`*-backup.ipynb`)
 
-### PR-titel format
+### Format for PR-titel
 
 Brug beskrivende titler:
-- `[Lesson-XX] Tilføj nyt eksempel til <concept>`
-- `[Fix] Rettelse af fejl i lesson-XX README`
-- `[Update] Forbedr kodeeksempel i lesson-XX`
-- `[Docs] Opdater opstillingsinstruktioner`
+- `[Lesson-XX] Add new example for <concept>`
+- `[Fix] Correct typo in lesson-XX README`
+- `[Update] Improve code sample in lesson-XX`
+- `[Docs] Update setup instructions`
 
-### Påkrævede checks
+### Påkrævede kontroller
 
-- Notebooks skal køre uden fejl
-- README-filer skal være klare og korrekte
-- Følg eksisterende kode-mønstre i repositoryet
-- Oprethold konsistens med andre lektioner
+- Notebooks skal kunne køres uden fejl
+- README-filer skal være tydelige og præcise
+- Følg eksisterende kodemønstre i repository'et
+- Sørg for ensartethed med de øvrige lektioner
 
-## Yderligere noter
+## Yderligere bemærkninger
 
 ### Almindelige faldgruber
 
-1. **Python version mismatch:**
-   - Sikr brug af Python 3.12+
-   - Nogle pakker virker måske ikke på ældre versioner
-   - Brug `python3 -m venv` for eksplicit at specificere Python-version
+1. **Uoverensstemmelse i Python-version:**
+   - Sørg for at bruge Python 3.12+
+   - Nogle pakker fungerer muligvis ikke med ældre versioner
+   - Brug `python3 -m venv` til at angive Python-versionen eksplicit
 
 2. **Miljøvariabler:**
-   - Opret altid en `.env` fra `.env.example`
-   - Commit ikke `.env` filen (den er i `.gitignore`)
-   - Log ind med `az login` for nøglefri Entra ID-autentificering
+   - Opret altid `.env` fra `.env.example`
+   - Indsend ikke `.env` fil (den findes i `.gitignore`)
+   - Log ind med `az login` for nøglefri Entra ID-godkendelse
 
-3. **Pakke-konflikter:**
-   - Brug et frisk virtual environment
-   - Installer fra `requirements.txt` fremfor enkeltpakker
-   - Nogle notebooks kan kræve ekstra pakker nævnt i deres markdown-celler
+3. **Pakkekonflikter:**
+   - Brug et nyt virtuelt miljø
+   - Installér fra `requirements.txt` i stedet for individuelle pakker
+   - Nogle notebooks kræver muligvis yderligere pakker, som nævnes i deres Markdown-celler
 
-4. **Azure services:**
-   - Azure AI services kræver aktivt abonnement
+4. **Azure-tjenester:**
+   - Azure AI-tjenester kræver et aktivt abonnement
    - Nogle funktioner er regionsspecifikke
-   - Sikr at din Azure OpenAI modeludrulning understøtter Responses API
+   - Sørg for, at din Azure OpenAI-modeludrulning understøtter Responses API
 
-### Læringsvej
+### Læringsforløb
 
-Anbefalet progression gennem lektionerne:
-1. **00-course-setup** - Start her for miljøopsætning
-2. **01-intro-to-ai-agents** - Forståelse af AI-agenters grundlæggende
+Anbefalet rækkefølge for lektionerne:
+1. **00-course-setup** - Start her for at konfigurere miljøet
+2. **01-intro-to-ai-agents** - Forstå grundlæggende principper for AI-agenter
 3. **02-explore-agentic-frameworks** - Lær om forskellige frameworks
-4. **03-agentic-design-patterns** - Centrale designmønstre
-5. Fortsæt gennem nummererede lektioner sekventielt
+4. **03-agentic-design-patterns** - Grundlæggende designmønstre
+5. Fortsæt gennem lektionerne i nummereret rækkefølge
 
-### Framework valg
+### Valg af framework
 
-Vælg framework baseret på dine mål:
-- **Alle lektioner**: Microsoft Agent Framework (MAF) med `FoundryChatClient`
-- **Agenter registreres server-side** i Microsoft Foundry Agent Service V2 og er synlige i Foundry-portalen
+Vælg framework og runtime ud fra dine mål:
+- **De fleste cloud-eksempler i Python**: Microsoft Agent Framework (MAF) med `FoundryChatClient`; `as_agent()` opretter en agent i processen.
+- **Undtagelser**: Nogle eksempler kalder Azure OpenAI direkte, og lektion 17 bruger Foundry Local. Se lektionens README for forudsætninger.
+- **Prompt-agenter på serversiden** kræver et eksplicit kald for oprettelse af agentversion. Hosting af framework-kode er et separat udrulningstrin; se lektion 02 og 16.
 
 ### Få hjælp
 
 - Deltag i [Microsoft Foundry Community Discord](https://aka.ms/ai-agents/discord)
-- Gennemgå lektions-README filer for specifik vejledning
-- Se hoved-[README.md](./README.md) for kursusoversigt
-- Henvis til [Course Setup](./00-course-setup/README.md) for detaljerede opsætningsinstruktioner
+- Se README-filerne for lektionerne for specifik vejledning
+- Se den primære [README.md](./README.md) for at få et kursusoverblik
+- Se [Course Setup](./00-course-setup/README.md) for detaljerede opsætningsinstruktioner
 
 ### Bidrag
 
 Dette er et åbent undervisningsprojekt. Bidrag er velkomne:
 - Forbedr kodeeksempler
-- Rett fejl eller slå fejl op
+- Ret slåfejl eller fejl
 - Tilføj forklarende kommentarer
-- Foreslå nye lektionsemner
-- Oversæt til yderligere sprog
+- Foreslå emner til nye lektioner
+- Oversæt til flere sprog
 
-Se [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) for nuværende behov.
+Se [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) for aktuelle behov.
 
 ## Projektspecifik kontekst
 
-### Flersproget understøttelse
+### Understøttelse af flere sprog
 
-Dette repository bruger et automatiseret oversættelsessystem:
-- 50+ sprog understøttet
+Dette repository bruger et automatisk oversættelsessystem:
+- Understøttelse af mere end 50 sprog
 - Oversættelser i `/translations/<lang-code>/` mapper
-- GitHub Actions workflow håndterer oversættelsesopdateringer
-- Kildefiler er på engelsk i repository-roden
+- GitHub Actions-workflowet håndterer oversættelsesopdateringer
+- Kildefilerne er på engelsk i roden af repository'et
 
 ### Lektionsstruktur
 
 Hver lektion følger et ensartet mønster:
-1. Videominiature med link
+1. Videominiaturebillede med link
 2. Skriftligt lektionsindhold (README.md)
 3. Kodeeksempler i flere frameworks
 4. Læringsmål og forudsætninger
-5. Ekstra læringsressourcer linket
+5. Links til yderligere læringsressourcer
 
 ### Navngivning af kodeeksempler
 
 Format: `<lesson-number>-python-agent-framework.ipynb`
 - `01-python-agent-framework.ipynb` - Lektion 1, MAF Python
-- `14-sequential.ipynb` - Lektion 14, MAF avancerede mønstre
-- `16-python-agent-framework.ipynb` - Lektion 16, produktions kundeservice agent
+- `14-sequential.ipynb` - Lektion 14, avancerede MAF-mønstre
+- `16-python-agent-framework.ipynb` - Lektion 16, produktionsklar kundesupportagent
 - `17-local-agent-foundry-local.ipynb` - Lektion 17, lokal agent med Foundry Local + Qwen
 
-### Specielle mapper
+### Særlige mapper
 
 - `translated_images/` - Lokaliserede billeder til oversættelser
 - `images/` - Originale billeder til engelsk indhold
-- `.devcontainer/` - VS Code udviklingscontainer konfiguration
-- `.github/` - GitHub Actions workflows og skabeloner
+- `.devcontainer/` - Konfiguration af udviklingscontainer til VS Code
+- `.github/` - GitHub Actions-workflows og skabeloner
 
 ### Afhængigheder
 
-Nøglepakker fra `requirements.txt`:
-- `agent-framework` - Microsoft Agent Framework
-- `a2a-sdk` - Agent-til-agent protokol support
-- `azure-ai-inference`, `azure-ai-projects` - Azure AI services
-- `azure-identity` - Azure autentificering (AzureCliCredential)
-- `azure-search-documents` - Azure AI Search integration
-- `mcp[cli]` - Model Context Protocol support
+Vigtige pakker fra `requirements.txt`:
+- `agent-framework-core`, `agent-framework-foundry`, `agent-framework-openai`, `agent-framework-orchestrations` - Microsoft Agent Framework og kursusintegrationer
+- `azure-ai-projects` - Microsoft Foundry-projekter og agentversioner
+- `azure-identity` - Azure-godkendelse (AzureCliCredential)
+- `azure-search-documents` - Azure AI Search-integration
+- `mcp[cli]` - Understøttelse af Model Context Protocol
+
+Valgfrie eksterne A2A-klienter bruger `agent-framework-a2a` og `a2a-sdk`, fastlåst separat i `11-agentic-protocols/code_samples/requirements-a2a.txt`.
 
 ---
 

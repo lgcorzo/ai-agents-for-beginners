@@ -1,63 +1,107 @@
-# Các mẫu Biên nhận
+# Mẫu Chứng Từ Biên Lai
 
-Ba tệp biên nhận được tạo sẵn để kiểm tra mà không cần chạy sổ tay.
+Bốn tệp biên lai được tạo sẵn để kiểm tra mà không cần chạy notebook.
 
 | Tệp | Đây là gì |
 |---|---|
-| `01_valid_receipt.json` | Một biên nhận hợp lệ đã được ký cho một lần gọi công cụ `lookup_flights`. Việc xác minh trả về True. |
-| `02_tampered_receipt.json` | Cùng một biên nhận với một trường bị chỉnh sửa sau khi ký. Việc xác minh trả về False. |
-| `03_chain_three_receipts.json` | Một chuỗi ba biên nhận hợp lệ (tìm kiếm, giữ chỗ, đặt chỗ) với `previous_receipt_hash` liên kết mỗi biên nhận với biên nhận trước đó. |
+| `01_valid_receipt.json` | Một biên lai hợp lệ đã ký cho một cuộc gọi công cụ `lookup_flights`. Việc xác minh trả về True. |
+| `02_tampered_receipt.json` | Cùng một biên lai với một trường bị thay đổi sau khi ký. Việc xác minh trả về False. |
+| `03_chain_three_receipts.json` | Một chuỗi ba biên lai hợp lệ (tìm kiếm, giữ chỗ, đặt chỗ) với `previous_receipt_hash` liên kết từng cái với cái trước đó. |
+| `04_resigned_receipt.json` | Cùng một biên lai bị giả mạo và sau đó được ký lại bởi kẻ tấn công, với khóa công khai riêng của kẻ tấn công được nhúng. Xác minh dựa trên khóa bên trong nó. Thất bại khi xác minh bằng khóa của người phát hành. |
 
-Các mẫu ký trực tiếp các byte JCS chuẩn của payload với Ed25519.
-SHA-256 vẫn được sử dụng cho các bản tóm tắt nội dung và các liên kết chuỗi biên nhận, không như một
-bước tiền băm bổ sung trước khi ký.
+Các mẫu này ký trực tiếp các byte JCS chuẩn của phần tải bằng Ed25519.
+SHA-256 vẫn được sử dụng cho các bản tóm tắt nội dung và các liên kết chuỗi biên lai, không phải như một
+bước tiền-hash bổ sung trước khi ký.
 
 ## Xác minh các mẫu
 
-Sổ tay hướng dẫn xác minh qua bốn phần. Để kiểm tra các mẫu này
-trực tiếp mà không cần qua phần giải thích của sổ tay:
+Trong `18-signed-receipts.ipynb`, chạy Setup và các Mục 1 đến 3 trước.
+Mục 3 định nghĩa `verify_chain`; chỉ Mục 1 và 2 thì không đủ.
+Sau đó chạy đoạn mã dưới đây trong một ô mới, với thư mục làm việc của notebook
+được đặt thành `18-securing-ai-agents/code_samples`. Các đường dẫn mẫu bên dưới là đường dẫn tương đối
+đến thư mục đó.
 
 ```python
 import json
 from pathlib import Path
 
-# Giả sử bạn đã hoàn thành việc nhập khẩu và các hàm trợ giúp
-# từ các phần 1 và 2 của 18-signed-receipts.ipynb.
+fixture_dir = Path("sample_receipts")
 
-valid = json.loads(Path("01_valid_receipt.json").read_text())
-print(f"Valid receipt: {verify_receipt(valid)}")        # Đúng
+# The issuer's key, pinned here rather than read from any receipt. In a real
+# deployment it comes from the issuer's JWK Set or a pinned config value.
+# This is the public half of the fixed signing key in generate_fixtures.py.
+ISSUER_KEY = "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
 
-tampered = json.loads(Path("02_tampered_receipt.json").read_text())
-print(f"Tampered receipt: {verify_receipt(tampered)}")  # Sai
+valid = json.loads((fixture_dir / "01_valid_receipt.json").read_text(encoding="utf-8"))
+print(f"Valid receipt: {verify_receipt(valid, ISSUER_KEY)}")        # True
 
-chain = json.loads(Path("03_chain_three_receipts.json").read_text())
-for r in verify_chain(chain):
+tampered = json.loads((fixture_dir / "02_tampered_receipt.json").read_text(encoding="utf-8"))
+print(f"Tampered receipt: {verify_receipt(tampered, ISSUER_KEY)}")  # False
+
+chain = json.loads((fixture_dir / "03_chain_three_receipts.json").read_text(encoding="utf-8"))
+for r in verify_chain(chain, ISSUER_KEY):
     print(f"  Receipt {r['index']} ({r['tool']}): {'VALID' if r['overall_valid'] else 'INVALID'}")
+
+# The forgery. Verified against the key it carries, it passes. Against the
+# issuer's key, it fails. Only the second question is worth asking.
+forged = json.loads((fixture_dir / "04_resigned_receipt.json").read_text(encoding="utf-8"))
+print(f"Forged, checked against its own key: "
+      f"{verify_receipt(forged, forged['signature']['public_key'])}")  # True
+print(f"Forged, checked against issuer key:  "
+      f"{verify_receipt(forged, ISSUER_KEY)}")                        # False
 ```
 
-## Cách các mẫu này được tạo ra
+### Kiểm tra ví dụ mà không dùng Jupyter
 
-Các mẫu sử dụng cùng đoạn mã với sổ tay, với một khóa ký cố định
-và dấu thời gian cố định để tái tạo byte. Để tạo lại:
+Từ thư mục gốc của kho lưu trữ, cài đặt các phụ thuộc bài học và chạy:
+
+```bash
+python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
+python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
+```
+
+Những kiểm tra này thực thi các ví dụ Python trong notebook và chính xác đoạn README
+ở trên. Chúng cũng kiểm tra việc giả mạo và các khóa không được cố định có bị từ chối bởi
+bộ xác minh hay không. Các kiểm tra bỏ qua ô thiết lập `%pip` của notebook vì các phụ thuộc
+được cài đặt riêng. Chúng không thay đổi notebook hoặc các mẫu.
+
+## Cách những mẫu này được tạo ra
+
+Các mẫu sử dụng cùng một đường dẫn mã như notebook, với một khóa ký cố định
+và dấu thời gian cố định để đảm bảo tái tạo byte. Để tái tạo:
 
 ```bash
 python3 generate_fixtures.py
 ```
 
-(Kịch bản nằm ở `generate_fixtures.py` trong thư mục này.)
+(Script nằm tại `generate_fixtures.py` trong thư mục này.)
 
-## Những gì sinh viên học được khi kiểm tra JSON thô
+`../test_signed_receipts.py` kiểm tra tất cả tự động: nó chạy
+mã sổ tay, xác minh bốn thành phần cố định này với sổ tay
+`verify_receipt` và `verify_chain`, và xác nhận rằng việc tái tạo lại
+các thành phần cố định cho ra các byte giống hệt nhau. Từ `code_samples`:
 
-Đọc định dạng biên nhận thô giúp xây dựng trực giác mà các ô trong sổ tay
-không phải lúc nào cũng cung cấp. Sinh viên thường nhận thấy khi lướt qua JSON:
+```bash
+python -m unittest test_signed_receipts
+```
 
-1. Chữ ký là một chuỗi base64url khó hiểu, nhưng mọi trường khác đều là JSON dễ đọc
-   bình thường. Chữ ký không mã hóa nội dung; nó chỉ xác nhận nội dung đó.
-2. `public_key` được nhúng trong biên nhận. Một kiểm toán viên không cần gì thêm
-   để xác minh (miễn là tin tưởng rằng khóa thực sự thuộc về người phát hành được khẳng định;
-   xem README bài học về hạ tầng nhận dạng).
-3. Thay đổi một ký tự bất kỳ trong bất cứ trường nào, rồi so sánh lại tệp này với
-   `02_tampered_receipt.json`, làm rõ cơ chế ở cấp byte.
+## Học sinh học được gì từ việc kiểm tra JSON thô
+
+Đọc định dạng biên nhận thô xây dựng trực giác mà các ô trong sổ tay
+không phải lúc nào cũng cung cấp. Các học sinh lướt qua JSON thường nhận thấy:
+
+1. Chữ ký là một chuỗi base64url không thể nhìn thấu, nhưng mọi trường khác đều là JSON
+   có thể đọc được. Chữ ký không mã hóa nội dung; nó xác nhận nội dung đó.
+2. `public_key` được nhúng trong biên nhận, làm cho tệp
+   tự chứa nhưng không phải là thứ mà kiểm toán viên xác minh. So sánh
+   `02_tampered_receipt.json` với `04_resigned_receipt.json`: cả hai đều
+   bị thay đổi sau khi ký, nhưng bản thứ hai được ký lại bằng
+   khóa của kẻ tấn công, nên nó xác minh được bằng khóa mà nó mang theo. Khóa được nhúng
+   cho bạn biết tệp này nhất quán bên trong. Chỉ có một khóa lấy
+   từ nơi khác mới cho biết ai đã phát hành nó.
+3. Sửa đổi một ký tự duy nhất của bất kỳ trường nào ngoài `signature`, sau đó
+   so sánh lại tệp này với `02_tampered_receipt.json`, làm cho cơ chế
+   cấp byte trở nên rõ ràng.
 
 ---
 

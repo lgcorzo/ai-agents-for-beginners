@@ -1,48 +1,51 @@
-[Urmărește videoclipul lecției: Asigurarea agenților AI cu chitanțe criptografice](https://youtu.be/PLACEHOLDER_VIDEO_ID)
+[Urmăriți videoclipul lecției: Securizarea agenților AI cu chitanțe criptografice](https://youtu.be/PLACEHOLDER_VIDEO_ID)
 
-> _(Videoclipul lecției și miniatura vor fi adăugate de echipa de conținut Microsoft după fuziune, în conformitate cu modelul lecției 14 / 15.)_
+> _(Videoclipul lecției și miniatura vor fi adăugate de echipa de conținut Microsoft după îmbinare, urmând modelul lecțiilor 14 / 15.)_
 
-# Asigurarea agenților AI cu chitanțe criptografice
+# Securizarea agenților AI cu chitanțe criptografice
 
 ## Introducere
 
-Această lecție va acoperi:
+În această lecție veți învăța despre:
 
-- De ce sunt importante urmele de audit pentru agenții AI în conformitate, depanare și încredere.
-- Ce este o chitanță criptografică și cum diferă de o linie de jurnal nesemnată.
-- Cum să produci o chitanță semnată pentru un apel instrument al unui agent în Python simplu.
-- Cum să verifici o chitanță offline și să detectezi modificările neautorizate.
-- Cum să legi chitanțele astfel încât eliminarea sau reordonarea uneia să strice șirul.
-- Ce demonstrează chitanțele și ce NU demonstrează în mod explicit.
+- De ce sunt importante pistele de audit pentru agenții AI în ceea ce privește conformitatea, depanarea și încrederea.
+- Ce este o chitanță criptografică și prin ce diferă de o linie de jurnal nesemnată.
+- Cum să produceți o chitanță semnată pentru un apel de instrument al unui agent, în Python simplu.
+- Cum să verificați o chitanță offline și să detectați manipulările.
+- Cum să înlănțuiți chitanțele astfel încât eliminarea sau reordonarea uneia să rupă lanțul.
+- Ce dovedesc chitanțele și ce nu dovedesc în mod explicit.
 
 ## Obiective de învățare
 
-După ce parcurgi această lecție, vei ști cum să:
+După finalizarea acestei lecții, veți ști cum să:
 
-- Identifici modurile de defectare care motivează proveniența criptografică pentru acțiunile agentului.
-- Produci o chitanță semnată Ed25519 peste un payload JSON canonic.
-- Verifici o chitanță independent folosind doar cheia publică a semnatarului.
-- Detectezi modificările neautorizate reexecutând verificarea asupra unei chitanțe modificate.
-- Construiești o secvență de chitanțe legate prin hash și explici de ce șirul contează.
-- Recunoști granița dintre ceea ce demonstrează chitanțele (atribuirea, integritatea, ordinea) și ceea ce NU demonstrează (corectitudinea acțiunii, validitatea politicii).
+- Identificați modurile de eșec care justifică proveniența criptografică a acțiunilor agenților.
+- Produceți o chitanță semnată cu Ed25519 peste un payload JSON canonic.
+- Verificați independent o chitanță folosind doar cheia publică a semnatarului.
+- Detectați manipulările reluând verificarea unei chitanțe modificate.
+- Construiți o secvență de chitanțe înlănțuite prin hash și explicați de ce contează lanțul.
+- Recunoașteți limita dintre ceea ce dovedesc chitanțele (atribuire, integritate, ordine) și ceea ce nu dovedesc (corectitudinea acțiunii, validitatea politicii).
 
-## Problema: Urma de audit a agentului tău
+## Problema: pista de audit a agentului dvs.
 
-Imaginează-ți că ai implementat un agent AI pentru Contoso Travel. Agentul citește cererile clienților, apelează un API de zboruri pentru a căuta opțiuni și rezervă locuri în numele clientului. În ultimul trimestru, agentul a procesat 50.000 de rezervări.
+Imaginați-vă că ați implementat un agent AI pentru Contoso Travel. Agentul citește solicitările clienților, apelează un API de zboruri pentru a căuta opțiuni și rezervă locuri în numele clientului. În trimestrul trecut, agentul a procesat 50.000 de rezervări.
 
-Astăzi sosește un auditor. El pune o întrebare simplă: "Arată-mi ce a făcut agentul tău."
+Astăzi apare un auditor. Pune o întrebare simplă: „Arătați-mi ce a făcut agentul dvs.”
 
-Îi dai fișierele tale jurnal. Auditorul le privește și pune o întrebare mai dificilă: "Cum știu că aceste jurnale nu au fost editate?"
+Îi înmânați fișierele jurnal. Auditorul se uită la ele și pune întrebarea mai dificilă: „De unde știu că aceste jurnale nu au fost editate?”
 
-Aceasta este problema urmei de audit. Majoritatea implementărilor de agenți din prezent se bazează pe:
+Aceasta este problema pistei de audit. Majoritatea implementărilor de agenți de astăzi se bazează pe:
 
-- **Jurnale de aplicație**: scrise de agent însuși, editabile de oricine are acces la sistemul de fișiere.
-- **Servicii de jurnalizare în cloud**: evidențiază modificările la nivel de platformă, dar doar dacă auditorul are încredere în operatorul platformei.
-- **Jurnale de tranzacții în baza de date**: bine adaptate pentru modificările bazei de date, dar nu pentru apeluri arbitrare ale instrumentelor.
+- **Jurnale ale aplicației**: scrise chiar de agent, editabile de oricine are acces la sistemul de fișiere.
+- **Servicii de jurnalizare în cloud**: rezistente la manipulare la nivel de platformă, dar numai dacă auditorul are încredere în operatorul platformei.
+- **Jurnale de tranzacții ale bazei de date**: potrivite pentru modificările bazei de date, dar nu pentru apeluri arbitrare de instrumente.
 
-Niciunul dintre acestea nu poate răspunde întrebării auditorului fără ca auditorul să aibă încredere în cineva (în tine, furnizorul tău de cloud, vânzătorul bazei de date). Pentru utilizarea internă, această încredere este adesea acceptabilă. Pentru sarcinile reglementate (finanțe, sănătate, orice subiect al Regulamentului UE privind AI), nu este.
+Niciuna dintre acestea nu poate răspunde la întrebarea auditorului fără să-i ceară să aibă încredere în cineva (în dvs., furnizorul dvs. de cloud, furnizorul bazei dvs. de date). Pentru utilizarea internă, această încredere este adesea acceptabilă. Pentru sarcinile de lucru reglementate (finanțe, sănătate, orice intră sub incidența Actului UE privind IA), nu este.
 
-Chitanțele criptografice rezolvă această problemă făcând ca fiecare acțiune a agentului să fie verificabilă independent. Auditorul nu trebuie să aibă încredere în tine. Are nevoie doar de cheia ta publică și de chitanța în sine.
+Chitanțele criptografice restrâng această problemă făcând o declarație semnată verificabilă
+independent. Auditorul are în continuare nevoie de un motiv independent pentru a avea încredere în cheia de semnare și
+în componenta care a produs declarația. O cheie încorporată dovedește coerența internă,
+nu identitatea emitentului sau locul în care a fost aplicată măsura.
 
 ## Ce este o chitanță criptografică?
 
@@ -50,14 +53,14 @@ O chitanță este un obiect JSON care înregistrează ce a făcut un agent, semn
 
 ```mermaid
 flowchart LR
-    A[Agentul apelează un instrument] --> B[Construiește sarcina de date a chitanței]
-    B --> C[Canonicalizează JSON RFC 8785]
-    C --> E[Semnează biții canonici Ed25519]
-    E --> F[Chitanță cu semnătură]
-    F --> G[Auditorul verifică offline]
-    G --> H{Semnătura este validă?}
-    H -- yes --> I[Dovadă evidentă de manipulare]
-    H -- no --> J[Chitanță respinsă]
+    A[Agent invokes a tool] --> B[Build receipt payload]
+    B --> C[Canonicalize JSON RFC 8785]
+    C --> E[Ed25519 sign canonical bytes]
+    E --> F[Receipt with signature]
+    F --> G[Auditor verifies offline]
+    G --> H{Signature valid?}
+    H -- yes --> I[Signed statement is intact]
+    H -- no --> J[Receipt rejected]
 ```
 
 O chitanță minimală arată astfel:
@@ -81,32 +84,32 @@ O chitanță minimală arată astfel:
 }
 ```
 
-Trei proprietăți fac toată treaba:
+Trei proprietăți fac posibil acest lucru:
 
-1. **Semnătura**. Chitanța este semnată de gateway-ul agentului folosind o cheie privată Ed25519. Oricine are cheia publică corespunzătoare poate verifica semnătura offline. Orice modificare a unui câmp invalidează semnătura.
+1. **Semnătura**. Chitanța este semnată de gateway-ul agentului folosind o cheie privată Ed25519. Oricine deține cheia publică corespunzătoare poate verifica semnătura offline. O parte care se bazează pe aceasta trebuie să fixeze cheia sau să o obțină dintr-un registru de încredere din afara chitanței. Modificarea oricărui câmp semnat invalidează semnătura.
 
-2. **Codificare canonică**. Înainte de semnare, chitanța este serializată folosind Schema de Canonicalizare JSON (JCS, RFC 8785). Acest lucru asigură că două implementări care produc aceeași chitanță logică produc ieșire identică la nivel de byte. Fără canonicalizare, diverși serializatori JSON ar produce semnături diferite pentru același conținut.
+2. **Codificarea canonică**. Înainte de semnare, chitanța este serializată folosind JSON Canonicalization Scheme (JCS, RFC 8785). Astfel se asigură că două implementări care produc aceeași chitanță logică generează rezultate identice la nivel de octeți. Fără canonicalizare, serializatoare JSON diferite ar produce semnături diferite pentru același conținut.
 
-3. **Lanț de hash-uri**. Câmpul `previous_receipt_hash` leagă fiecare chitanță de cea anterioară. Eliminarea sau reordonarea unei chitanțe strică fiecare chitanță care a urmat după. Modificările devin vizibile la nivelul lanțului chiar dacă semnăturile individuale sunt ocolite.
+3. **Înlanțuirea hashurilor**. Câmpul `previous_receipt_hash` leagă fiecare chitanță de cea anterioară. Eliminarea sau reordonarea unei chitanțe rupe secvența prezentată. Detectarea trunchierii sau a unei rescrieri controlate de semnatar necesită, de asemenea, un capăt curent al lanțului fixat, un punct de control confirmat independent sau un angajament autentificat pentru o populație închisă.
 
 Împreună, aceste proprietăți oferă trei garanții:
 
-- **Atribuire**: această cheie a semnat acest conținut.
-- **Integritate**: conținutul nu s-a schimbat de la semnare.
-- **Ordine**: această chitanță a venit după acea chitanță în lanț.
+- **Atribuire unei chei**: această cheie a semnat acest conținut. Identitatea organizațională sau umană necesită o asociere de încredere cu cheia.
+- **Integritate**: conținutul nu s-a modificat de la semnare.
+- **Ordine în secvența verificată**: această chitanță este legată de predecesoarea respectivă.
 
-## Producerea unei chitanțe în Python
+## Generarea unei chitanțe în Python
 
-Nu ai nevoie de o bibliotecă specială pentru a produce o chitanță. Primitivele criptografice sunt disponibile pe scară largă iar logica este de câteva zeci de linii de Python.
+Nu aveți nevoie de o bibliotecă specială pentru a genera o chitanță. Primitivele criptografice sunt disponibile pe scară largă, iar logica poate fi scrisă în câteva zeci de linii de Python.
 
-Exercițiile practice din `code_samples/18-signed-receipts.ipynb` parcurg fluxul complet. Varianta rezumat:
+Exercițiile practice din `code_samples/18-signed-receipts.ipynb` parcurg întregul flux. Fișierul `code_samples/18-signed-receipts.execution-receipt.json` aflat sub controlul versiunilor înregistrează hashul exact al notebookului, mediul Python, numărul de celule și verificările din cea mai recentă execuție curată, fără să modifice rezultatele salvate ale lecției. Iată versiunea de sinteză:
 
 ```python
 import json
 import hashlib
 import base64
 from nacl import signing
-from jcs import canonicalize  # JSON canonic RFC 8785
+from jcs import canonicalize  # RFC 8785 canonical JSON
 
 def b64url_nopad(data: bytes) -> str:
     return base64.urlsafe_b64encode(data).decode("ascii").rstrip("=")
@@ -115,11 +118,12 @@ def sha256_canonical(obj) -> str:
     """SHA-256 of a Python object's JCS-canonical JSON form."""
     return f"sha256:{hashlib.sha256(canonicalize(obj)).hexdigest()}"
 
-# Generează sau încarcă o cheie de semnare (în producție, stochează într-un seif de chei)
+# Generate or load a signing key (in production, store in a key vault)
 signing_key = signing.SigningKey.generate()
 verify_key = signing_key.verify_key
+TRUSTED_PUBLIC_KEYS = {b64url_nopad(bytes(verify_key))}  # pinned out of band by the verifier
 
-# Construiește sarcina de date a chitanței (fără semnătură încă)
+# Build the receipt payload (no signature yet)
 tool_args = {"origin": "SYD", "destination": "LAX"}
 tool_result = [{"flight": "QF11", "price": 1850, "stops": 0}]
 
@@ -135,11 +139,11 @@ payload = {
     "previous_receipt_hash": None,
 }
 
-# Canonicizează și semnează direct octeții JCS. PureEdDSA realizează intern hashing.
+# Canonicalize and sign the JCS bytes directly. PureEdDSA hashes internally.
 canonical_bytes = canonicalize(payload)
 signature_bytes = signing_key.sign(canonical_bytes).signature
 
-# Atașează un obiect de semnătură structurat.
+# Attach a structured signature object.
 receipt = {
     **payload,
     "signature": {
@@ -150,9 +154,9 @@ receipt = {
 }
 ```
 
-Acesta este întregul flux de semnare. Exercițiile din notebook explică fiecare pas.
+Acesta este întregul flux de semnare. Exercițiile din notebook parcurg fiecare etapă.
 
-## Verificarea unei chitanțe și detectarea modificărilor neautorizate
+## Verificarea unei chitanțe și detectarea manipulărilor
 
 Verificarea este operația inversă:
 
@@ -160,232 +164,273 @@ Verificarea este operația inversă:
 import base64
 import hashlib
 from nacl import signing
-from nacl.exceptions import BadSignatureError
+from nacl.exceptions import CryptoError
 from jcs import canonicalize
 
 def b64url_decode(s: str) -> bytes:
+    # Strict: Python's decoder skips characters outside the alphabet and also
+    # accepts padding, the standard +/ alphabet and non-zero spare bits.
+    # Re-encoding and comparing accepts only the one unpadded base64url form.
     padding = "=" * ((4 - len(s) % 4) % 4)
-    return base64.urlsafe_b64decode(s + padding)
+    data = base64.urlsafe_b64decode(s + padding)
+    if base64.urlsafe_b64encode(data).decode("ascii").rstrip("=") != s:
+        raise ValueError("not canonical unpadded base64url")
+    return data
 
-def verify_receipt(receipt: dict) -> bool:
-    # Semnătura este un obiect structurat: {"alg", "sig", "public_key"}.
+def verify_receipt(receipt: dict, trusted_public_key: str) -> bool:
+    # trusted_public_key is the issuer's key, obtained from somewhere other
+    # than this receipt. Never use receipt["signature"]["public_key"] here:
+    # see "What Receipts Prove (and What They Do Not)" below.
+    # Fails closed: anything malformed returns False instead of raising.
+    if not isinstance(receipt, dict) or not isinstance(trusted_public_key, str):
+        return False
     sig_obj = receipt.get("signature")
-    if not sig_obj or sig_obj.get("alg") != "EdDSA":
+    if not isinstance(sig_obj, dict) or sig_obj.get("alg") != "EdDSA":
+        return False
+    sig_b64 = sig_obj.get("sig")
+    if not isinstance(sig_b64, str):
         return False
 
-    # Reconstruiește payload-ul care a fost de fapt semnat (totul în afară de semnătură).
-    payload = {k: v for k, v in receipt.items() if k != "signature"}
-
-    canonical_bytes = canonicalize(payload)
-
     try:
-        verify_key = signing.VerifyKey(b64url_decode(sig_obj["public_key"]))
-        verify_key.verify(canonical_bytes, b64url_decode(sig_obj["sig"]))
+        # Reconstruct the payload that was actually signed (everything except signature).
+        payload = {k: v for k, v in receipt.items() if k != "signature"}
+        canonical_bytes = canonicalize(payload)
+        verify_key = signing.VerifyKey(b64url_decode(trusted_public_key))
+        verify_key.verify(canonical_bytes, b64url_decode(sig_b64))
         return True
-    except BadSignatureError:
+    except (CryptoError, TypeError, ValueError, KeyError, OverflowError):
+        return False
+    except Exception:
+        # An undecodable key or signature, or a payload that cannot be
+        # canonicalized: fail closed rather than raise.
         return False
 ```
 
-Această funcție primește o chitanță și returnează `True` dacă semnătura este validă, `False` altfel. Fără apeluri de rețea, fără dependențe de servicii, fără încredere în terți.
+Această funcție primește o chitanță și cheia publică a emitentului și returnează `True` dacă semnătura este validă și `False` în caz contrar, inclusiv dacă intrarea este malformată. Nu este nevoie de un apel de rețea sau de un serviciu de verificare: odată ce dețineți cheia emitentului, verificarea se face integral local și offline. Totuși, este necesar să obțineți cheia dintr-o sursă diferită de chitanța însăși.
 
-Pentru a vedea detectarea modificărilor în acțiune, notebook-ul parcurge:
+Pentru a vedea detectarea manipulărilor în acțiune, notebookul parcurge următoarele:
 
-1. Producerea unei chitanțe valide și confirmarea verificării acesteia.
+1. Generarea unei chitanțe valide și confirmarea faptului că se verifică.
 2. Modificarea unui octet din câmpul `tool_args_hash`.
-3. Reexecutarea verificării și vizualizarea eșecului.
+3. Reluarea verificării și observarea eșecului.
+4. Manipularea din nou, dar de data aceasta resemnarea cu o cheie generată de atacator și încorporarea acelei chei în chitanță.
 
-Aceasta este demonstrația practică că chitanțele sunt evidente la modificări neautorizate: orice modificare, oricât de mică, strică semnătura.
+Merită să zăboviți asupra pasului 4. Chitanța este coerentă intern: semnătura sa este autentică pentru conținutul său și pentru cheia pe care o conține, deci se verifică folosind cheia din interiorul ei. Eșuează numai când este verificată cu cheia reală a emitentului. Pașii 2 și 3 detectează un atacator care nu s-a obosit să semneze din nou; pasul 4 îl detectează pe cel care a făcut-o.
 
-## Legarea chitanțelor pentru agenți cu mai mulți pași
+Aceasta este demonstrația practică a faptului că chitanțele fac manipulările detectabile: orice modificare a unui câmp semnat invalidează semnătura, cu condiția să verificați folosind o cheie pe care atacatorul nu a furnizat-o. Obiectul `signature` în sine nu face parte din octeții semnați, de aceea cheia cu care verificați trebuie să provină dintr-o sursă diferită de chitanță.
+
+## Înlanțuirea chitanțelor pentru agenți cu mai mulți pași
 
 O singură chitanță semnată protejează o acțiune. Un lanț de chitanțe protejează o secvență.
 
 ```mermaid
 flowchart LR
-    R0[Chitanță 0<br/>genesis] --> R1[Chitanță 1]
-    R1 --> R2[Chitanță 2]
-    R2 --> R3[Chitanță 3]
+    R0[Receipt 0<br/>genesis] --> R1[Receipt 1]
+    R1 --> R2[Receipt 2]
+    R2 --> R3[Receipt 3]
     R1 -. previous_receipt_hash .-> R0
     R2 -. previous_receipt_hash .-> R1
     R3 -. previous_receipt_hash .-> R2
 ```
 
-Fiecare chitanță înregistrează hash-ul chitanței anterioare. Pentru a elimina chitanța 2 fără urmă, un atacator ar trebui să:
+Fiecare chitanță înregistrează hashul chitanței anterioare. Pentru a elimina pe ascuns chitanța 2, un atacator ar trebui fie:
 
-- Modifice câmpul `previous_receipt_hash` din chitanța 3 (strică semnătura chitanței 3), SAU
-- Forgeze o semnătură nouă pe o chitanță 3 modificată (necesită cheia privată a agentului).
+- Să modifice câmpul `previous_receipt_hash` al chitanței 3 (ceea ce invalidează semnătura chitanței 3), SAU
+- Să falsifice o nouă semnătură pentru o chitanță 3 modificată (ceea ce necesită cheia privată a agentului).
 
-Dacă cheia privată este într-un seif hardware și publici cheia publică cu fiecare chitanță, niciunul dintre aceste atacuri nu este fezabil fără a fi detectat.
+Dacă cheia privată se află într-un seif hardware pentru chei, iar verificatorii controlează fiecare chitanță folosind cheia publică a emitentului, obținută independent (un JWK Set publicat sau o valoare fixată în configurație), niciunul dintre atacuri nu este fezabil fără a fi detectat. Publicarea cheii în fiecare chitanță nu este suficientă: un atacator poate semna din nou cu propria cheie și o poate încorpora pe aceea în locul celeilalte; acesta este cazul fixture `04_resigned_receipt.json`.
 
-Notebook-ul parcurge:
+Notebookul parcurge următoarele:
 
 1. Construirea unui lanț de trei chitanțe.
-2. Verificarea că `previous_receipt_hash` a fiecărei chitanțe corespunde hash-ului real al chitanței anterioare.
-3. Modificarea unei chitanțe din mijloc și vizualizarea opririi lanțului exact în acel punct.
+2. Verificarea faptului că `previous_receipt_hash` al fiecărei chitanțe corespunde hashului real al chitanței anterioare.
+3. Manipularea unei chitanțe din mijloc și observarea ruperii lanțului exact în acel punct.
 
-Așa produci o urmă de audit pe care un auditor extern o poate verifica fără să aibă încredere în tine.
+Astfel se produce o pistă de audit pe care un auditor extern o poate verifica folosind
+propriile chei de emitent fixate și punctele de control ale lanțului, fără să aibă încredere în depozitul dvs. de jurnale modificabil.
 
-## Ce demonstrează chitanțele (și ce NU demonstrează)
+## Ce dovedesc chitanțele (și ce nu dovedesc)
 
-Aceasta este secțiunea cea mai importantă a acestei lecții. Chitanțele sunt puternice, dar puterea lor este limitată.
+Aceasta este cea mai importantă secțiune a lecției. Chitanțele sunt puternice, dar puterea lor are limite.
 
-**Chitanțele demonstrează trei lucruri:**
+**Chitanțele dovedesc trei lucruri:**
 
-1. **Atribuire**: o anumită cheie a semnat un payload specific.
-2. **Integritate**: payload-ul nu s-a schimbat de la semnare.
-3. **Ordine**: această chitanță a venit după acea chitanță în lanțul de hash-uri.
+1. **Atribuirea**: o anumită cheie a semnat un anumit payload.
+2. **Integritatea**: payloadul nu s-a modificat de la semnare.
+3. **Ordinea într-o secvență prezentată și verificată**: această chitanță este legată de predecesoarea respectivă.
 
-**Chitanțele NU demonstrează:**
+**Chitanțele NU dovedesc:**
 
-1. **Corectitudinea**: că acțiunea agentului a fost corectă. O chitanță poate fi semnată atât pentru un răspuns greșit, cât și pentru unul corect.
-2. **Conformitatea cu politica**: că politica indicată în `policy_id` a fost efectiv evaluată sau că ar fi permis această acțiune dacă ar fi fost verificată. Chitanța înregistrează ceea ce s-a afirmat, nu ceea ce a fost impus.
-3. **Identitatea dincolo de cheie**: chitanța spune "această cheie a semnat acest conținut." Nu spune "această persoană a autorizat asta." Legarea unei chei de o persoană sau organizație necesită o infrastructură separată de identitate (un director, un registru de chei publice etc.).
-4. **Adevărul datelor de intrare**: dacă agentul primește un prompt manipulat și acționează conform lui, chitanța înregistrează acțiunea fidel. Chitanțele sunt în aval de validarea intrărilor, nu un substitut pentru aceasta.
+1. **Corectitudinea**: faptul că acțiunea agentului a fost cea potrivită. O chitanță poate fi semnată la fel de corect pentru un răspuns greșit ca pentru unul corect.
+2. **Conformitatea cu politica**: faptul că politica la care se face referire în `policy_id` a fost evaluată efectiv sau că ar fi permis această acțiune dacă ar fi fost verificată. Chitanța înregistrează ceea ce s-a afirmat, nu ceea ce s-a impus.
+3. **Identitatea dincolo de cheie**: chitanța spune „această cheie a semnat acest conținut”. Nu spune „acest om a autorizat acest lucru”. Asocierea unei chei cu o persoană sau o organizație necesită o infrastructură de identitate separată (un director, un registru de chei publice etc.).
+4. **Adevărul intrărilor**: dacă agentul primește un prompt manipulat și acționează în baza lui, chitanța înregistrează fidel acțiunea. Chitanțele sunt ulterioare validării intrărilor, nu un substitut pentru aceasta.
+5. **Executarea sau efectul în lumea reală**: o chitanță emisă după apel înregistrează ceea ce emitentul pretinde că s-a întâmplat. Dovedirea acceptării sau reconcilierea unui efect extern necesită dovezi de la executorul efectiv sau de la limita furnizorului.
+6. **Exhaustivitatea**: absența unei chitanțe poate însemna că acțiunea a fost blocată, omisă, pierdută sau neinstrumentată. Absența devine o dovadă numai într-o populație închisă și autentificată.
+7. **Timpul de încredere**: un marcaj temporal semnat dovedește că semnatarul a furnizat acea valoare, nu că valoarea era corectă. Timpul de încredere necesită o autoritate temporală separată sau un punct de control confirmat.
 
-Această graniță este importantă din două motive:
+**Cheia din chitanță nu este cheia cu care verificați.** Acest lucru decurge din punctul 3 și este locul în care distincția trebuie să vă schimbe codul, nu doar înțelegerea. `public_key` din exemplul de mai sus este inclus pentru ca exemplul să fie autonom. Un verificator nu trebuie să aibă niciodată încredere în ea. Oricine poate lua o chitanță, o poate modifica, o poate semna cu o cheie generată de el și poate încorpora acea cheie; rezultatul se verifică perfect în raport cu sine însuși. Acesta este fixture `04_resigned_receipt.json` din `sample_receipts/` și de aceea `verify_receipt` de mai sus primește cheia ca argument în loc să o citească din chitanță. Obțineți cheia emitentului independent, din JWK Set din Lista de verificare pentru producție de mai jos sau dintr-o altă ancoră fixată în prealabil, și verificați folosind acea cheie. O semnătură verificată cu o cheie primită în același plic dovedește doar că plicul este coerent intern.
 
-- Îți spune pentru ce sunt utile chitanțele: pentru a face comportamentul agentului auditabil și evident modificărilor neautorizate, chiar și peste granițele organizaționale.
-- Îți spune ce straturi suplimentare ai nevoie: validarea intrărilor (Lecția 6), aplicarea politicilor (acoperită pe scurt mai jos) și infrastructura de identitate (în afara scopului acestei lecții).
+Această limită contează din două motive:
 
-O greșeală frecventă este să presupui că "avem chitanțe" înseamnă "suntem guvernați." Nu este așa. Chitanțele sunt o bază. Guvernanța este sistemul pe care îl construiești peste această bază.
+- Vă arată la ce sunt utile chitanțele: fac comportamentul agentului auditabil și rezistent la manipulare, inclusiv între organizații.
+- Vă arată de ce straturi suplimentare aveți în continuare nevoie: validarea intrărilor (Lecția 6), aplicarea politicilor (abordată pe scurt mai jos) și infrastructura de identitate (în afara scopului acestei lecții).
 
-## Demonstrând că un om a aprobat acțiunea exactă
+O greșeală frecventă este să presupuneți că „avem chitanțe” înseamnă „suntem guvernați”. Nu înseamnă. Chitanțele sunt o fundație. Guvernanța este sistemul construit deasupra acesteia.
 
-Punctul 3 de mai sus merită propria secțiune: o chitanță de acțiune spune "această cheie a semnat acest conținut," niciodată "un om a autorizat asta." Pentru acțiuni cu risc ridicat (returnări, ștergeri, transferuri bancare), cadrele de guvernanță cer din ce în ce mai mult această afirmație lipsă, iar ea poate fi produsă cu aceleași primitive pe care le-ai construit în această lecție.
+## Asocierea semnăturii unui aprobator cu acțiunea exactă
 
-Notebook-ul următor `code_samples/human-authorization-receipts.ipynb` adaugă un al doilea tip de chitanță, `human.approval.v1`, în aceeași formă de plic ca și chitanțele lecției (un payload tipizat semnat Ed25519 peste octeții săi JCS canonici, cu obiectul `signature` în afara octeților semnați). Un semnatar numit semnează **acțiunea canonică completă și digestul acesteia** înainte de execuție; chitanța de acțiune a agentului poartă **același digest de acțiune** și o referință `parent_approval_ref`, hash-ul chitanței aprobării, aceeași convenție ca `previous_receipt_hash` în lanțul construit anterior. O singură funcție `verify_chain` verifică ambele artefacte sub **registre separate de chei fixate** (cheile aprobatorului vs cheile agentului), deci drumul codului este comun, dar autoritățile nu sunt.
+Punctul 3 de mai sus merită propria secțiune: o chitanță de acțiune spune „această cheie a semnat acest conținut”, niciodată „un om a autorizat acest lucru”. Pentru acțiunile cu risc ridicat (rambursări, ștergeri, transferuri bancare), o semnătură separată a aprobatorului poate asocia acțiunea exactă. Asocierea acelei chei cu un om și verificarea prezenței omului rămân responsabilități separate.
 
-Proprietatea obținută, exprimată cu atenție: *omul a aprobat această acțiune exactă, iar agentul a executat exact acea acțiune aprobată.* Facilitățile de refuz din notebook sunt ceea ce face această proprietate reală și nu doar afirmată:
+Notebookul următor `code_samples/human-authorization-receipts.ipynb` adaugă un al doilea tip de chitanță, `human.approval.v1`, cu aceeași structură de plic ca chitanțele lecției (un payload tipizat semnat cu Ed25519 peste octeții săi canonici JCS, iar obiectul `signature` în afara octeților semnați). O cheie de aprobator semnează **acțiunea canonică integrală și digestul acesteia**; o cheie de agent semnează o afirmație care conține **același digest al acțiunii** și un `parent_approval_ref`, `receipt_hash` al aprobării, aceeași convenție ca `previous_receipt_hash` din lanțul construit mai sus. Un singur `verify_chain` parcurge ambele artefacte folosind **registre de chei fixate separate** (cheile aprobatorilor față de cheile agenților), astfel încât traseul de cod este comun, dar autoritățile nu se confundă niciodată.
 
-- setul clasic: manipulare, reprezentant confuz, redare (replay), chei false pe oricare parte, intrare malformată;
-- **autoritate expirată**: o semnătură care încă verifică, dar este totuși refuzată deoarece versiunea politicii s-a schimbat, cheia aprobatorului a fost rotită în afara registrului fixat, sau aprobarea a expirat înainte de execuție;
-- **substituție de digest**: o chitanță de acțiune valid semnată indicând o aprobare *reală* care leagă o acțiune canonică *diferită*.
+Proprietatea oferită, formulată cu atenție: *cheia fixată a aprobatorului a semnat exact această
+acțiune, iar cheia agentului a semnat ulterior o declarație care conține același digest al acțiunii.*
+Aceasta este o dovadă utilă, dar nu demonstrează de la sine că acțiunea a fost executată. Pentru
+a controla execuția, aprobarea exactă trebuie, de asemenea, rezervată și consumată o singură dată la
+limita executorului efectiv; rezultatele necunoscute de la furnizor trebuie să rămână necunoscute, în loc să fie
+reîncercate orbește. Fixture-urile de refuz din notebook testează stratul lanțului de chitanțe:
 
-Fiecare eșec refuză cu un motiv distinct, astfel că un auditor care citește refuzul poate spune dacă autoritatea a expirat sau acțiunea executată s-a schimbat. Regula pe care o predă notebook-ul: o aprobare semnată nu este autoritate de una singură. Autoritatea există numai dacă ambele chitanțe încă leagă aceeași acțiune canonică la momentul execuției. Chitanța de aprobare umană este o compoziție educațională definită de această lecție, nu un tip de chitanță definit de `draft-farley-acta-signed-receipts`.
+- manipularea, confuzia de autoritate delegată, cheile falsificate de oricare dintre părți și intrările malformate;
+- **autoritatea expirată**: o semnătură care încă se verifică, dar este oricum refuzată deoarece versiunea politicii s-a schimbat, cheia aprobatorului a fost retrasă din registrul fixat sau aprobarea a expirat înainte de momentul de verificare furnizat;
+- **substituirea digestului**: o chitanță de acțiune semnată valid care indică o aprobare *reală* ce autorizează o acțiune canonică *diferită*.
+
+Fiecare eșec este refuzat cu un motiv distinct, astfel încât auditorul care citește un refuz poate afla dacă autoritatea a expirat sau dacă acțiunea declarată s-a schimbat. Verificarea este doar pentru citire și poate fi repetată: nu consumă aprobarea și nu invocă un furnizor. Un executor separat are nevoie de protecție durabilă și atomică împotriva reluării și de rezultate explicite de succes, eșec și nedeterminare. Chitanța de aprobare umană este o compoziție didactică definită de această lecție, nu un tip de chitanță definit de `draft-farley-acta-signed-receipts`.
 
 ## Referințe pentru producție
 
-Codul Python din această lecție este intenționat minim pentru a putea citi fiecare linie și a înțelege exact ce se întâmplă. În producție, ai două opțiuni:
+Codul Python din această lecție este intenționat minimal, astfel încât să puteți citi fiecare linie și să înțelegeți exact ce se întâmplă. În producție, aveți două opțiuni:
 
-1. **Construiește direct pe primitivele criptografice.** Cele 50 de linii pe care le-ai văzut mai sus sunt suficiente pentru multe cazuri de utilizare. PyNaCl (Ed25519) și pachetul `jcs` (JSON canonic) sunt biblioteci bine întreținute și auditate.
+1. **Construiți direct pe baza primitivelor criptografice.** Cele 50 de linii pe care le-ați văzut mai sus sunt suficiente pentru multe cazuri de utilizare. PyNaCl (Ed25519) și pachetul `jcs` (JSON canonic) sunt biblioteci bine întreținute și auditate.
 
-2. **Folosește o bibliotecă de chitanțe pentru producție.** Mai multe proiecte open-source implementează același model cu funcționalități suplimentare (rotația cheilor, verificare în lot, distribuția setului JWK, integrare cu motoare de politici):
-   - Fluxul de semnare folosește convențiile JCS și de domeniu al semnăturii într-un Internet-Draft IETF independent ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), revizia 02). Chitanța educațională plată a lecției diferă de plicul `{payload, signature}` al draftului și nu este prezentată ca o implementare conformă. Draftul publică un set de conformitate comun ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) pentru implementările care vizează formatul său de interschimb.
-   - Microsoft Agent Governance Toolkit compune chitanțele cu decizii bazate pe politică Cedar; vezi Tutorialul 33 din acel depozit pentru un exemplu complet de la un capăt la altul.
-   - Pachetele `protect-mcp` (npm) și `@veritasacta/verify` (npm) oferă o implementare bazată pe Node pentru semnarea chitanțelor și verificarea offline, concepută pentru a înveli orice server MCP cu o urmă de audit evidentă pentru modificări, inclusiv un flux de co-semnare în care o acțiune pusă pe pauză emite o chitanță de aprobare legată de digestul acțiunii (susținută WebAuthn în fluxul desktop), același model de chitanță de aprobare ca în notebook-ul de autorizare umană de mai sus.
-   - SDK-ul Python **[nobulex](https://github.com/arian-gogani/nobulex)** (`pip install nobulex`) oferă același model Ed25519 + JCS în Python cu integrări LangChain și CrewAI, inclusiv vectori de testare pentru validare încrucișată publicați și o mapare de conformitate contribuită prin [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
+2. **Folosiți o bibliotecă de producție pentru chitanțe.** Mai multe proiecte open-source implementează același tipar cu funcționalități suplimentare (rotația cheilor, verificare în lot, distribuirea seturilor JWK, integrare cu motoare de politici):
+   - Fluxul de semnare folosește convențiile JCS și privind domeniul de aplicare al semnăturii dintr-un Internet-Draft IETF independent ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), revizia 02). Chitanța educațională simplă din această lecție diferă de anvelopa `{payload, signature}` din draft și nu este prezentată ca o implementare conformă. Draftul publică o suită comună de teste de conformitate ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) pentru implementările care vizează formatul său de transfer.
+   - Microsoft Agent Governance Toolkit compune chitanțele cu decizii de politică bazate pe Cedar; consultați Tutorialul 33 din acel depozit pentru un exemplu de la un capăt la altul.
+   - Pachetele `protect-mcp` (npm) și `@veritasacta/verify` (npm) oferă o implementare bazată pe Node pentru semnarea chitanțelor și verificarea offline, concepută pentru a integra orice server MCP cu o pistă de audit cu dovezi de falsificare, inclusiv un flux de co-semnare în așteptare în care o acțiune pusă pe pauză emite o chitanță de aprobare asociată cu digestul acțiunii (susținută de WebAuthn în fluxul desktop), același tipar de chitanță de aprobare ca în notebookul de mai sus privind autorizarea umană.
+   - SDK-ul Python **[nobulex](https://github.com/arian-gogani/nobulex)** (`pip install nobulex`) oferă același tipar de semnare Ed25519 + JCS în Python, cu integrări LangChain și CrewAI, inclusiv vectori de testare pentru validare încrucișată publicați și o mapare de conformitate contribuită prin [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
+   - **[EMILIA Protocol](https://github.com/emiliaprotocol/emilia-protocol)** oferă un nivel complementar de aplicare a acțiunilor exacte: chitanțe de aprobare verificabile offline, autoritate WebAuthn sau de cvorum fixată, consumare unică la limita executorului și o cale explicită pentru rezultate nedeterminate. Adaptoarele sale pentru cadre de lucru tratează o chitanță drept dovadă necesară, nu drept dovadă că a avut loc un efect extern.
 
-Decizia dintre a scrie propriul cod și a folosi o bibliotecă reflectă decizia dintre a scrie propria bibliotecă JWT și a folosi una testată: ambele sunt rezonabile; biblioteca economisește timp și reduce suprafața de audit; abordarea de la zero te obligă să înțelegi fiecare primitiv. Această lecție predă drumul de la zero pentru a avea fundația pentru oricare opțiune.
+Alegerea între a vă construi propria soluție și a folosi o bibliotecă reflectă alegerea dintre a vă scrie propria bibliotecă JWT și a folosi una testată: ambele variante sunt rezonabile; biblioteca economisește timp și reduce suprafața de audit; abordarea de la zero vă obligă să înțelegeți fiecare primitivă. Această lecție vă învață abordarea de la zero, astfel încât să aveți bazele pentru oricare dintre opțiuni.
 
-## Verificare a cunoștințelor
+## Verificarea cunoștințelor
 
-Testează-ți înțelegerea înainte de a trece la exercițiul practic.
+Testați-vă înțelegerea înainte de a trece la exercițiul practic.
 
 **1. O chitanță este semnată cu cheia privată Ed25519 a agentului. Auditorul are doar cheia publică. Poate auditorul verifica chitanța offline?**
 
 <details>
 <summary>Răspuns</summary>
 
-Da. Verificarea Ed25519 necesită doar cheia publică și octeții semnați. Fără apeluri de rețea, fără dependențe de servicii. Aceasta este proprietatea care face chitanțele utile în mediile izolate (air-gapped), cu mai multe organizații sau în audituri cu încredere redusă.
+Da, verificarea criptografică necesită doar cheia publică și octeții semnați. Auditorul
+trebuie totuși să obțină și să fixeze cheia publică acceptată independent de chitanță.
+După stabilirea acelei configurații de încredere, nu este necesar niciun apel de rețea.
 </details>
 
-**2. Un atacator modifică câmpul `policy_id` al unei chitanțe pentru a susține că a fost guvernată de o politică mai permisivă. Semnătura a fost făcută peste payload-ul original. Ce se întâmplă în timpul verificării?**
+**2. Un atacator modifică câmpul `policy_id` al unei chitanțe pentru a pretinde că aceasta a fost guvernată de o politică mai permisivă. Semnătura a fost calculată pentru payloadul original. Ce se întâmplă în timpul verificării?**
 
 <details>
 <summary>Răspuns</summary>
 
-
-Verificarea eșuează. Semnătura a fost calculată peste octeții canonici ai încărcăturii originale; modificarea oricărui câmp schimbă acei octeți, ceea ce face ca semnătura să fie invalidă. Atacatorul ar avea nevoie de cheia privată pentru a produce o semnătură validă nouă, pe care nu o deține.
+Verificarea eșuează. Semnătura a fost calculată pentru octeții canonici ai payloadului original; modificarea oricărui câmp al payloadului schimbă acei octeți, ceea ce invalidează semnătura. Atacatorul ar avea nevoie de cheia privată pentru a produce o nouă semnătură validă, pe care nu o deține.
 </details>
 
-**3. De ce chitanța include un `tool_args_hash` și `result_hash` în loc de argumentele brute și rezultatul brut?**
+**3. De ce include chitanța un `tool_args_hash` și un `result_hash` în locul argumentelor și rezultatului brute?**
 
 <details>
 <summary>Răspuns</summary>
 
-Două motive. În primul rând, chitanța poate trebui arhivată sau transmisă în medii în care scurgerea conținutului brut (PII, date de afaceri) este o problemă. Hash-ul păstrează chitanța mică și conținutul privat; auditorul verifică că hash-ul corespunde unei copii stocate separat a conținutului actual. În al doilea rând, hash-urile au o dimensiune fixă; o chitanță cu hash-uri are o dimensiune limitată indiferent cât de mari au fost intrările și ieșirile.
+Din două motive. În primul rând, poate fi necesar ca chitanța să fie arhivată sau transmisă în medii în care divulgarea conținutului brut (date cu caracter personal, date comerciale) este o problemă. Hasharea menține chitanța compactă și păstrează confidențialitatea conținutului; auditorul verifică dacă hashul corespunde unei copii stocate separat a conținutului real. În al doilea rând, hashurile au o dimensiune fixă; dimensiunea unei chitanțe care conține hashuri este limitată, indiferent de mărimea intrărilor și ieșirilor.
 </details>
 
-**4. Câmpul `previous_receipt_hash` leagă fiecare chitanță de cea precedentă. Dacă un atacator șterge în liniște o chitanță din mijlocul lanțului, ce devine invalid?**
+**4. Câmpul `previous_receipt_hash` leagă fiecare chitanță de predecesoarea sa. Dacă un atacator șterge în tăcere o chitanță din mijlocul unui lanț, ce devine invalid?**
 
 <details>
 <summary>Răspuns</summary>
 
-Fiecare chitanță care a venit după cea ștearsă. Câmpurile lor `previous_receipt_hash` nu mai corespund lanțului real (pentru că chitanța la care făceau referire nu mai există sau lanțul acum indică un alt precedent). Pentru a ascunde ștergerea, atacatorul ar trebui să re-semneze fiecare chitanță ulterioară, ceea ce necesită cheia privată.
+Toate chitanțele care au urmat celei șterse. Câmpurile lor `previous_receipt_hash` nu mai corespund lanțului real (deoarece chitanța la care făceau referire nu mai există sau lanțul indică acum un alt predecesor). Pentru a ascunde ștergerea, atacatorul ar trebui să semneze din nou toate chitanțele ulterioare, ceea ce necesită cheia privată a emitentului. O nouă semnătură cu orice altă cheie nu trece verificarea efectuată cu cheia emitentului.
 </details>
 
-**5. O chitanță este verificată cu succes. Asta dovedește că acțiunea agentului a fost corectă, solidă sau conformă cu politica?**
+**5. O chitanță se verifică fără probleme. Dovedește acest lucru că acțiunea agentului a fost corectă, validă sau conformă cu politica?**
 
 <details>
 <summary>Răspuns</summary>
 
-Nu. O chitanță validă dovedește trei lucruri: atribuirea (această cheie a semnat acest conținut), integritatea (conținutul nu s-a schimbat) și ordonarea (această chitanță a venit după acea chitanță). NU dovedește că acțiunea a fost corectă, că politica indicată în `policy_id` a fost efectiv evaluată sau că agentul a respectat fiecare regulă. Chitanțele fac comportamentul agentului auditable, nu neapărat corect. Aceasta este cea mai importantă delimitare din lecție.
+Nu. În contextul unei chei fixate și al lanțului, o chitanță validă dovedește atribuirea semnăturii,
+integritatea conținutului și legătura cu predecesorul prezentat. NU dovedește că
+acțiunea a fost corectă sau executată, că politica a fost evaluată, că marca temporală este
+de încredere sau că setul de înregistrări este complet. Aceasta este cea mai importantă limită a lecției.
 </details>
 
-## Exercițiu Practic
+## Exercițiu practic
 
-Deschide `code_samples/18-signed-receipts.ipynb` și completează toate cele patru secțiuni:
+Deschideți `code_samples/18-signed-receipts.ipynb` și completați toate cele patru secțiuni:
 
-1. **Secțiunea 1**: Semnează prima ta chitanță și verific-o.
-2. **Secțiunea 2**: Modifică chitanța și observă eșecul verificării.
-3. **Secțiunea 3**: Construiește un lanț de trei chitanțe și verifică integritatea lanțului.
-4. **Secțiunea 4**: Aplică modelul unui agent construit cu Microsoft Agent Framework: înfășoară un apel de tool în semnarea chitanței, apoi verifică chitanța independent.
+1. **Secțiunea 1**: Semnați prima chitanță și verificați-o.
+2. **Secțiunea 2**: Modificați chitanța și observați eșecul verificării.
+3. **Secțiunea 3**: Construiți un lanț de trei chitanțe și verificați integritatea lanțului.
+4. **Secțiunea 4**: Aplicați tiparul unui agent construit cu Microsoft Agent Framework: integrați un apel de instrument în semnarea chitanței, apoi verificați chitanța în mod independent.
 
-**Provocare suplimentară 1:** extinde schema chitanței cu un câmp suplimentar ales de tine (de exemplu, un ID de cerere pentru trasabilitate), actualizează logica canonicală de semnare pentru a-l include și confirmă că chitanța încă trece verificarea. Apoi modifică câmpul după semnare și confirmă că verificarea eșuează. Acest lucru te forțează să înțelegi cum contribuie fiecare octet din codificarea canonică la semnătură.
+**Provocare suplimentară 1:** extindeți schema chitanței cu un câmp suplimentar la alegere (de exemplu, un ID de solicitare pentru urmărire), actualizați logica de semnare canonică pentru a-l include și confirmați că verificarea permite în continuare serializarea și deserializarea chitanței fără modificări. Apoi modificați câmpul după semnare și confirmați că verificarea eșuează. Astfel veți înțelege cum contribuie fiecare octet al codificării canonice la semnătură.
 
-**Provocare suplimentară 2:** Aplică SHA-256 pe două dintre chitanțele tale concatenate în ordine deterministă și încorporează digestul obținut ca un câmp nou pe o a treia chitanță înainte de semnare. Verifică că toate cele trei chitanțe trec verificarea. Tocmai ai construit o dovadă de includere într-un pas: oricine deține a treia chitanță poate demonstra că primele două existau la momentul semnării, fără a dezvălui conținutul lor. Acesta este modelul folosit la scară largă de chitanțele cu dezvăluire selectivă (angajamente Merkle, RFC 6962).
+**Provocare suplimentară 2:** calculați hashul SHA-256 pentru două dintre chitanțele voastre (concatenând octeții lor canonici într-o ordine deterministă) și încorporați digestul rezultat ca un câmp nou într-o a treia chitanță înainte de a o semna. Verificați că toate cele trei chitanțe pot fi în continuare serializate și deserializate fără modificări. Tocmai ați construit o dovadă de includere cu un singur pas: oricine deține a treia chitanță poate dovedi că primele două existau în momentul semnării acesteia, fără a dezvălui conținutul lor. Acesta este tiparul folosit la scară de chitanțele cu divulgare selectivă (angajamente Merkle, RFC 6962).
 
 ## Concluzie
 
 Chitanțele criptografice oferă agenților AI o pistă de audit care este:
 
-- **Verificabilă independent**: orice parte cu cheia publică poate verifica, fără dependență de serviciu.
-- **Evidențiere a modificărilor**: orice modificare invalidează semnătura.
+- **Verificabilă independent pe baza unei încrederi fixate**: o parte care deține cheile publice acceptate și octeții semnați poate verifica fără dependență de un serviciu.
+- **Cu dovezi de falsificare**: orice modificare invalidează semnătura.
 - **Portabilă**: o chitanță este un fișier JSON mic; poate fi arhivată, transmisă și verificată oriunde.
-- **Aliniată la standarde**: construită pe Ed25519 (RFC 8032), JCS (RFC 8785) și SHA-256, toate primitive larg implementate.
+- **Aliniată la standarde**: construită pe Ed25519 (RFC 8032), JCS (RFC 8785) și SHA-256, primitive utilizate pe scară largă.
 
-Nu sunt un substitut pentru validarea intrărilor, aplicarea politicilor sau infrastructura de identitate. Sunt o fundație pentru aceste nivele. Când implementezi agenți în sarcini reglementate, în fluxuri multi-organizaționale sau orice context în care un auditor viitor nu poate fi presupus să aibă încredere în tine, chitanțele sunt modul prin care faci pista de audit onestă.
+Ele nu înlocuiesc validarea intrărilor, aplicarea politicilor, admiterea executorului,
+dovezile privind rezultatul, controalele de exhaustivitate sau infrastructura de identitate. Ele sunt o bază
+pentru aceste niveluri. În fluxurile de lucru reglementate sau dintre mai multe organizații, chitanțele fac ca declarațiile specifice ale
+emitentului să poată fi verificate independent folosind propria configurație de încredere a auditorului.
 
-Cel mai important mesaj: chitanțele dovedesc cine a spus ce și când. Nu dovedesc că ceea ce a fost spus este adevărat sau corect. Păstrează această distincție strâns. Este diferența dintre un sistem de proveniență onest și unul înșelător.
+Cea mai importantă idee de reținut: chitanțele dovedesc că o anumită cheie a semnat un anumit
+conținut. O marcă temporală inclusă este o declarație a semnatarului, dacă nu este atestată temporal separat. O
+chitanță nu dovedește că conținutul ei era adevărat, că o acțiune a fost executată sau că
+setul de înregistrări este complet. Păstrați clar aceste distincții.
 
-## Lista de verificare pentru producție
+## Listă de verificare pentru producție
 
-Când ești gata să treci de la această lecție la implementarea agenților cu chitanțe semnate într-un mediu real:
+Când sunteți gata să treceți de la această lecție la implementarea agenților cu chitanțe semnate într-un mediu real:
 
-- [ ] **Mută cheia de semnare de pe laptopul dezvoltatorului.** Folosește Azure Key Vault, AWS KMS sau un modul hardware de securitate. Cheia privată care semnează chitanțele tale nu trebuie să existe niciodată în controlul sursei sau în clar pe mașinile aplicației.
-- [ ] **Publică cheia publică de verificare.** Auditorii au nevoie să verifice offline. Modelul standard este un JWK Set la un URL binecunoscut (RFC 7517), de ex., `https://your-org.example.com/.well-known/agent-keys.json`.
-- [ ] **Ancorează lanțul extern.** Periodic scrie hash-ul capului lanțului într-un jurnal de transparență (Sigstore Rekor, autoritate de timestamp RFC 3161 sau un al doilea sistem intern) pentru ca o parte externă să poată confirma „acest lanț a existat la acest moment.”
-- [ ] **Stochează chitanțele imuabil.** Stocarea tip append-only (Azure Storage cu politici de imuabilitate, AWS S3 Object Lock) împiedică un insider să rescrie istoricul la nivel de stocare.
-- [ ] **Decide păstrarea.** Multe regimuri de conformitate cer păstrare pe mai mulți ani. Planifică creșterea volumului de chitanțe (fiecare chitanță are ~500 de octeți; un agent care face 10K apeluri pe zi produce ~1.8 GB pe an).
-- [ ] **Documentează ce nu acoperă chitanțele.** Chitanțele dovedesc atribuirea, integritatea și ordonarea. Manualul tău de proceduri trebuie să listeze explicit ce controale suplimentare (validarea intrărilor, aplicarea politicilor, limitarea ratei, infrastructura de identitate) funcționează împreună cu chitanțele în postura ta de guvernanță.
+- [ ] **Mutați cheia de semnare în afara laptopului de dezvoltare.** Folosiți Azure Key Vault, AWS KMS sau un modul de securitate hardware. Cheia privată care semnează chitanțele nu trebuie să se afle niciodată în controlul versiunilor sau în text simplu pe mașinile aplicației.
+- [ ] **Stabiliți încrederea în cheile verificatorului.** Publicați cheile printr-un set JWK sau un registru, apoi configurați părțile care se bazează pe ele să fixeze identitatea acceptată a emitentului, setul de chei și politica de rotație în afara chitanțelor individuale. O cheie inclusă direct nu este singură un punct de ancorare a încrederii.
+- [ ] **Ancorați lanțul extern.** Scrieți periodic hashul celei mai recente valori de capăt a lanțului într-un jurnal de transparență (Sigstore Rekor, o autoritate de marcare temporală RFC 3161 sau un al doilea sistem intern), astfel încât o parte externă să poată confirma „acest lanț exista la acest moment”.
+- [ ] **Stocați chitanțele în mod imuabil.** Stocarea de obiecte cu adăugare exclusivă (Azure Storage cu politici de imuabilitate, AWS S3 Object Lock) împiedică un angajat din interior să rescrie istoricul la nivelul stocării.
+- [ ] **Stabiliți perioada de păstrare.** Multe regimuri de conformitate impun păstrarea pe mai mulți ani. Planificați creșterea volumului de chitanțe (fiecare chitanță are ~500 de octeți; un agent care face 10K de apeluri pe zi produce ~1,8 GB pe an).
+- [ ] **Documentați ce nu acoperă chitanțele.** Chitanțele dovedesc atribuirea, integritatea și ordonarea. Ghidul vostru de operare ar trebui să enumere explicit ce controale suplimentare (validarea intrărilor, aplicarea politicilor, limitarea ratei, infrastructura de identitate) fac parte din postura voastră de guvernanță alături de chitanțe.
 
-### Mai ai întrebări despre securizarea agenților AI?
+### Aveți mai multe întrebări despre securizarea agenților AI?
 
-Alătură-te [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) pentru a întâlni alți învățăcei, a participa la ore de consultanță și a primi răspunsuri la întrebările tale despre agenții AI.
+Alăturați-vă [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) pentru a întâlni alți cursanți, a participa la sesiuni de consultanță și a primi răspunsuri la întrebările voastre despre agenții AI.
 
 ## Dincolo de această lecție
 
-Această lecție acoperă semnarea unei singure chitanțe și secvențe înlănțuite prin hash. Aceleași primitive formează mai multe modele avansate pe care le poți întâlni pe măsură ce postura ta de guvernanță se maturizează:
+Această lecție acoperă semnarea unei singure chitanțe și secvențele legate prin hashuri. Aceleași primitive pot fi combinate în mai multe tipare avansate pe care le-ați putea întâlni pe măsură ce postura voastră de guvernanță se maturizează:
 
-- **Dezvăluire selectivă.** Când câmpurile unei chitanțe sunt angajate independent (arbore Merkle stil RFC 6962), poți dezvălui câmpuri specifice auditorilor specifici și dovedi că celelalte nu s-au schimbat fără a le expune. Util când aceeași chitanță trebuie să satisfacă atât un audit cuprinzător (care vrea completitudine), cât și reglementări de minimizare a datelor ca GDPR (care vor ca auditorul să vadă cât mai puțin posibil).
-- **Revocarea chitanțelor.** Dacă o cheie de semnare este compromisă, ai nevoie de o modalitate de a marca toate chitanțele semnate cu acea cheie ca neîncredere de la un anumit punct în timp încolo. Modele standard: chei de semnare temporare plus o listă de revocare publicată, sau un jurnal de transparență cu intrări de revocare.
-- **Chitanțe bilaterale / cu semnătură divizată.** Unele implementări împart încărcătura semnată în jumătățile pre-execuție (`authorization_*`) și post-execuție (`result_*`) cu semnături independente, utile când decizia de autorizare și rezultatul observat sunt produse de actori diferiți sau la momente diferite. Acest model se adaugă peste formatul chitanței predat în această lecție.
-- **Compunerea încărcăturii.** O chitanță sigilează orice octeți pui în `result_hash`. Încărcăturile din lumea reală sunt adesea mai bogate decât un simplu rezultat apel tool: raționamentul pre-decidere (predicția modelului, opțiunile considerate, dovezile și cât de complete sunt, postura de risc, lanțul de responsabilitate, rezultatul porții) pot trăi toate în încărcătură, sigilate de o singură chitanță. Aceasta păstrează formatul chitanței minimal, permițând totodată evoluția schemelor specifice domeniului.
-- **Conformitate cross-implementare.** Mai multe implementări independente ale aceluiași format de chitanță (Python, TypeScript, Rust, Go) verifică transversal vectori de test comuni. Dacă construiești propria implementare, validarea cu vectori publicați confirmă compatibilitatea la nivel de protocol.
-- **Migrarea post-cuantică.** Ed25519 este larg folosit azi, dar nu este rezistent la computere cuantice. Formatul chitanței este agil față de algoritmi: câmpul `signature.alg` poate purta `ML-DSA-65` (standardul NIST de semnătură post-cuantică) când ai nevoie să migrezi. Planifică o perioadă de tranziție în care chitanțele sunt semnate dual.
+- **Divulgare selectivă.** Când câmpurile unei chitanțe sunt angajate independent (arbore Merkle de tip RFC 6962), puteți dezvălui anumite câmpuri anumitor auditori și puteți dovedi că restul nu au fost modificate, fără a le expune. Este util când aceeași chitanță trebuie să satisfacă atât un audit cuprinzător (care cere exhaustivitate), cât și reglementări privind minimizarea datelor, precum GDPR (care impun ca auditorul să vadă cât mai puțin posibil).
+- **Revocarea chitanțelor.** Dacă o cheie de semnare este compromisă, aveți nevoie de o modalitate de a marca drept nefiabile toate chitanțele semnate cu acea cheie începând cu un anumit moment. Tipare standard: chei de semnare cu durată scurtă de viață plus o listă de revocare publicată sau un jurnal de transparență cu înregistrări de revocare.
+- **Chitanțe bilaterale / cu semnături separate.** Unele implementări împart payloadul semnat în jumătăți anterioare execuției (`authorization_*`) și ulterioare execuției (`result_*`), cu semnături independente; acest lucru este util când decizia de autorizare și rezultatul observat sunt produse de actori diferiți sau în momente diferite. Acest tipar se adaugă formatului de chitanță predat în această lecție.
+- **Compoziția payloadului.** O chitanță sigilează orice octeți includeți în `result_hash`. În practică, payloadurile sunt adesea mai bogate decât rezultatul unui singur apel de instrument: raționamentul anterior deciziei (predicția modelului, opțiunile luate în considerare, dovezile și exhaustivitatea lor, postura de risc, lanțul de responsabilitate, rezultatul porții de control) poate fi inclus în payload și sigilat printr-o singură chitanță. Astfel, formatul chitanței rămâne minimal, permițând în același timp evoluția schemelor payloadurilor în funcție de domeniu.
+- **Conformitatea între implementări.** Mai multe implementări independente ale aceluiași format de chitanță (Python, TypeScript, Rust, Go) se verifică reciproc folosind vectori de testare comuni. Dacă vă construiți propria implementare, validarea ei cu vectorii publicați confirmă compatibilitatea formatului de transfer.
+- **Migrarea post-cuantică.** Ed25519 este utilizat pe scară largă astăzi, dar nu este rezistent la calculul cuantic. O etichetă `alg` singură nu înseamnă migrare: un profil trebuie să definească codificarea cheilor ML-DSA, octeții semnați canonici, verificarea, politica părții care se bazează pe semnătură, rezistența la retrogradare și semantica tranziției. Planificați și testați o tranziție cu semnături duale folosind vectori comuni înainte de a face afirmații privind compatibilitatea.
 
 ## Resurse suplimentare
 
-- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">IETF Internet-Draft: Chitanțe semnate pentru controlul accesului machine-to-machine</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Prezentare generală AI responsabil (Azure AI)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Algoritmul de semnătură digitală Edwards-Curve (EdDSA)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: Schema de Canonicalizare JSON (JCS)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Transparența Certificatelor</a> (construcție arbore Merkle folosită de chitanțele cu dezvăluire selectivă)
-- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, Tutorial 33: Chitanțe de decizie verificabile offline</a>
-- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Vectori de test pentru conformitatea cross-implementare</a> pentru formatul chitanței folosit în această lecție (Apache-2.0)
+- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">Internet-Draft IETF: Chitanțe de decizie semnate pentru controlul accesului de la mașină la mașină</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">IA responsabilă pentru Microsoft Foundry</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Algoritmul de semnătură digitală pe curbe Edwards (EdDSA)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: Schema de canonizare JSON (JCS)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Transparența certificatelor</a> (construcție de arbore Merkle folosită de chitanțele cu divulgare selectivă)
+- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, Tutorialul 33: Chitanțe de decizie verificabile offline</a>
+- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Vectori de testare a conformității între implementări</a> pentru formatul chitanței folosit în această lecție (Apache-2.0)
 - <a href="https://pynacl.readthedocs.io/" target="_blank">Documentația PyNaCl</a> (Ed25519 în Python)
 
-## Lecția Anterioară
+## Lecția anterioară
 
 [Crearea agenților AI locali](../17-creating-local-ai-agents/README.md)
 

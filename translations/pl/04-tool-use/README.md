@@ -1,79 +1,79 @@
-[![Jak zaprojektować dobre agenty AI](../../../translated_images/pl/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
+[![Jak projektować dobrych agentów AI](../../../translated_images/pl/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
-> _(Kliknij powyższy obraz, aby obejrzeć wideo z tej lekcji)_
+> _(Kliknij obraz powyżej, aby obejrzeć nagranie tej lekcji)_
 
 # Wzorzec projektowy użycia narzędzi
 
-Narzędzia są interesujące, ponieważ pozwalają agentom AI posiadać szerszy zakres możliwości. Zamiast agenta dysponującego ograniczonym zestawem akcji, które może wykonać, dodając narzędzie, agent może teraz wykonywać szeroki zakres działań. W tym rozdziale przyjrzymy się Wzorcowi projektowemu użycia narzędzi, który opisuje, jak agenci AI mogą korzystać ze specyficznych narzędzi, aby osiągnąć swoje cele.
+Narzędzia są interesujące, ponieważ pozwalają agentom AI korzystać ze znacznie szerszego zakresu możliwości. Zamiast ograniczonego zestawu działań, które agent może wykonać, po dodaniu narzędzia agent może wykonywać wiele różnych działań. W tym rozdziale omówimy wzorzec projektowy użycia narzędzi, który opisuje, jak agenci AI mogą używać konkretnych narzędzi do osiągania swoich celów.
 
 ## Wprowadzenie
 
-W tej lekcji chcemy odpowiedzieć na następujące pytania:
+W tej lekcji odpowiemy na następujące pytania:
 
 - Czym jest wzorzec projektowy użycia narzędzi?
-- Do jakich przypadków użycia może być stosowany?
-- Jakie są elementy/bloki budulcowe potrzebne do implementacji tego wzorca?
-- Jakie są specjalne rozważania dotyczące korzystania z wzorca użycia narzędzi, aby budować godnych zaufania agentów AI?
+- W jakich przypadkach można go zastosować?
+- Jakie są elementy/— podstawowe składniki potrzebne do wdrożenia tego wzorca projektowego?
+- O czym należy pamiętać, stosując wzorzec projektowy użycia narzędzi do tworzenia godnych zaufania agentów AI?
 
 ## Cele nauki
 
-Po ukończeniu tej lekcji będziesz potrafił:
+Po ukończeniu tej lekcji będziesz umieć:
 
-- Zdefiniować wzorzec projektowy użycia narzędzi i jego cel.
-- Zidentyfikować przypadki użycia, w których wzorzec użycia narzędzi jest stosowalny.
-- Zrozumieć kluczowe elementy potrzebne do implementacji wzorca.
-- Rozpoznać rozważania zapewniające wiarygodność agentów AI korzystających z tego wzorca.
+- Zdefiniować wzorzec projektowy użycia narzędzi i wyjaśnić jego cel.
+- Wskazać przypadki, w których można zastosować wzorzec projektowy użycia narzędzi.
+- Zrozumieć kluczowe elementy potrzebne do wdrożenia tego wzorca projektowego.
+- Rozpoznać kwestie, które należy wziąć pod uwagę, aby agenci AI korzystający z tego wzorca projektowego byli godni zaufania.
 
 ## Czym jest wzorzec projektowy użycia narzędzi?
 
-**Wzorzec projektowy użycia narzędzi** koncentruje się na umożliwieniu modelom LLM interakcji z zewnętrznymi narzędziami w celu osiągnięcia konkretnych celów. Narzędzia to kod, który może być wykonywany przez agenta, aby realizować działania. Narzędzie może być prostą funkcją, taką jak kalkulator, lub wywołaniem API do usługi zewnętrznej, takiej jak sprawdzanie cen akcji lub prognoza pogody. W kontekście agentów AI narzędzia są zaprojektowane tak, aby agent mógł je wywołać w odpowiedzi na **funkcje wywołane przez model**.
+Wzorzec **projektowy użycia narzędzi** koncentruje się na umożliwieniu LLM-om korzystania z zewnętrznych narzędzi w celu osiągania konkretnych celów. Narzędzia to kod, który agent może wykonać, aby przeprowadzić określone działania. Narzędziem może być prosta funkcja, na przykład kalkulator, albo wywołanie API usługi zewnętrznej, na przykład służącej do sprawdzania cen akcji lub prognozy pogody. W kontekście agentów AI narzędzia są przeznaczone do uruchamiania przez agentów w odpowiedzi na **wywołania funkcji wygenerowane przez model**.
 
-## Do jakich przypadków użycia można go zastosować?
+## W jakich przypadkach można go zastosować?
 
-Agenci AI mogą wykorzystywać narzędzia do realizacji złożonych zadań, pobierania informacji lub podejmowania decyzji. Wzorzec użycia narzędzi jest często stosowany w scenariuszach wymagających dynamicznej interakcji z zewnętrznymi systemami, takimi jak bazy danych, usługi internetowe lub interpretery kodu. Ta zdolność jest przydatna w wielu różnych przypadkach użycia, w tym:
+Agenci AI mogą korzystać z narzędzi, aby wykonywać złożone zadania, pobierać informacje lub podejmować decyzje. Wzorzec projektowy użycia narzędzi jest często stosowany w sytuacjach wymagających dynamicznej interakcji z systemami zewnętrznymi, takimi jak bazy danych, usługi internetowe lub interpretery kodu. Możliwość ta przydaje się w wielu różnych przypadkach, między innymi:
 
-- **Dynamiczne pobieranie informacji:** Agenci mogą wysyłać zapytania do zewnętrznych API lub baz danych, aby pobrać aktualne dane (np. zapytanie do bazy SQLite na potrzeby analizy danych, pobieranie cen akcji lub informacji pogodowych).
-- **Wykonywanie i interpretacja kodu:** Agenci mogą uruchamiać kod lub skrypty, aby rozwiązywać problemy matematyczne, generować raporty lub przeprowadzać symulacje.
-- **Automatyzacja przepływów pracy:** Automatyzacja powtarzalnych lub wieloetapowych procesów poprzez integrację narzędzi takich jak planery zadań, usługi e-mail albo potoki danych.
-- **Wsparcie klienta:** Agenci mogą wchodzić w interakcje z systemami CRM, platformami ticketingowymi lub bazami wiedzy, aby rozwiązywać zapytania użytkowników.
-- **Generowanie i edycja treści:** Agenci mogą wykorzystywać narzędzia takie jak korektory gramatyczne, streszczacze tekstu lub oceny bezpieczeństwa treści, aby pomagać w zadaniach tworzenia treści.
+- **Dynamiczne pobieranie informacji:** Agenci mogą odpytywać zewnętrzne interfejsy API lub bazy danych, aby pobierać aktualne dane (np. odpytywanie bazy danych SQLite na potrzeby analizy danych, pobieranie cen akcji lub informacji o pogodzie).
+- **Wykonywanie i interpretowanie kodu:** Agenci mogą wykonywać kod lub skrypty, aby rozwiązywać problemy matematyczne, generować raporty lub przeprowadzać symulacje.
+- **Automatyzacja przepływów pracy:** Automatyzowanie powtarzalnych lub wieloetapowych przepływów pracy przez integrację narzędzi, takich jak harmonogramy zadań, usługi poczty e-mail czy potoki danych.
+- **Obsługa klienta:** Agenci mogą korzystać z systemów CRM, platform obsługi zgłoszeń lub baz wiedzy, aby rozwiązywać problemy użytkowników.
+- **Tworzenie i edycja treści:** Agenci mogą korzystać z narzędzi, takich jak korektory gramatyczne, narzędzia do streszczania tekstu czy narzędzia do oceny bezpieczeństwa treści, aby wspomagać tworzenie treści.
 
-## Jakie są elementy/bloki budulcowe potrzebne do implementacji wzorca użycia narzędzi?
+## Jakie są elementy/— podstawowe składniki potrzebne do wdrożenia wzorca projektowego użycia narzędzi?
 
-Te bloki budulcowe pozwalają agentowi AI wykonywać szeroki zakres zadań. Przyjrzyjmy się kluczowym elementom potrzebnym do implementacji Wzorca projektowego użycia narzędzi:
+Te podstawowe składniki pozwalają agentowi AI wykonywać wiele różnych zadań. Przyjrzyjmy się kluczowym elementom potrzebnym do wdrożenia wzorca projektowego użycia narzędzi:
 
-- **Schematy funkcji/narzędzi**: Szczegółowe definicje dostępnych narzędzi, obejmujące nazwę funkcji, cel, wymagane parametry i oczekiwane wyniki. Te schematy umożliwiają modelowi LLM zrozumienie, jakie narzędzia są dostępne i jak tworzyć poprawne zapytania.
+- **Schematy funkcji/narzędzi**: Szczegółowe definicje dostępnych narzędzi, obejmujące nazwę funkcji, jej przeznaczenie, wymagane parametry i oczekiwane wyniki. Schematy te pozwalają LLM-owi zrozumieć, jakie narzędzia są dostępne i jak tworzyć prawidłowe żądania.
 
-- **Logika wykonania funkcji**: Reguluje, jak i kiedy narzędzia są wywoływane na podstawie intencji użytkownika i kontekstu rozmowy. Może to obejmować moduły planujące, mechanizmy trasowania lub warunkowe przepływy decydujące o dynamicznym użyciu narzędzi.
+- **Logika wykonywania funkcji**: Określa, jak i kiedy wywoływane są narzędzia na podstawie intencji użytkownika i kontekstu rozmowy. Może obejmować moduły planowania, mechanizmy routingu lub przepływy warunkowe, które dynamicznie decydują o użyciu narzędzi.
 
-- **System obsługi wiadomości**: Komponenty zarządzające przepływem konwersacji między wejściami użytkownika, odpowiedziami LLM, wywołaniami funkcji narzędzi i ich wynikami.
+- **System obsługi wiadomości**: Komponenty zarządzające przebiegiem rozmowy między danymi wejściowymi użytkownika, odpowiedziami LLM-a, wywołaniami narzędzi i wynikami ich działania.
 
-- **Infrastruktura integracji narzędzi**: Struktura łącząca agenta z różnymi narzędziami, czy to prostymi funkcjami, czy złożonymi usługami zewnętrznymi.
+- **Platforma integracji narzędzi**: Infrastruktura łącząca agenta z różnymi narzędziami, zarówno prostymi funkcjami, jak i złożonymi usługami zewnętrznymi.
 
-- **Obsługa błędów i walidacja**: Mechanizmy obsługi niepowodzeń podczas wykonywania narzędzi, walidacji parametrów oraz zarządzania nieoczekiwanymi odpowiedziami.
+- **Obsługa błędów i walidacja**: Mechanizmy obsługi błędów podczas wykonywania narzędzi, walidowania parametrów i zarządzania nieoczekiwanymi odpowiedziami.
 
-- **Zarządzanie stanem**: Śledzi kontekst rozmowy, wcześniejsze interakcje z narzędziami oraz dane trwałe, aby zapewnić spójność podczas wieloetapowych interakcji.
+- **Zarządzanie stanem**: Śledzi kontekst rozmowy, wcześniejsze interakcje z narzędziami i trwałe dane, aby zapewnić spójność w rozmowach wieloetapowych.
 
-Następnie przyjrzyjmy się szczegółowiej wywoływaniu funkcji/narzędzi.
+Następnie przyjrzyjmy się wywoływaniu/funkcji i narzędzi.
  
-### Wywoływanie funkcji/narzędzi
+### Wywoływanie/funkcji i narzędzi
 
-Wywoływanie funkcji to główny sposób, w jaki umożliwiamy dużym modelom językowym (LLM) interakcję z narzędziami. Często nazwy „Funkcja” i „Narzędzie” używane są zamiennie, ponieważ „funkcje” (bloki wielokrotnego użytku kodu) to „narzędzia”, z których agenci korzystają do wykonywania zadań. Aby wywołać kod funkcji, LLM musi porównać żądanie użytkownika z opisem funkcji. W tym celu do LLM przesyłany jest schemat zawierający opisy wszystkich dostępnych funkcji. LLM wybiera wtedy najbardziej odpowiednią funkcję do zadania i zwraca jej nazwę oraz argumenty. Wybrana funkcja jest wywoływana, jej odpowiedź wysyłana z powrotem do LLM, który używa tych informacji do odpowiedzi na prośbę użytkownika.
+Wywoływanie funkcji to podstawowy sposób umożliwiający dużym modelom językowym (LLM-om) korzystanie z narzędzi. Często można spotkać zamienne użycie określeń „funkcja” i „narzędzie”, ponieważ „funkcje” — (bloki wielokrotnego użytku z kodem —) to „narzędzia”, których agenci używają do wykonywania zadań. Aby można było uruchomić kod funkcji, LLM musi porównać żądanie użytkownika z opisem funkcji. W tym celu do LLM-a wysyłany jest schemat zawierający opisy wszystkich dostępnych funkcji. Następnie LLM wybiera funkcję najlepiej dopasowaną do zadania i zwraca jej nazwę oraz argumenty. Wybrana funkcja zostaje uruchomiona, a jej odpowiedź jest przekazywana z powrotem do LLM-a, który wykorzystuje te informacje do odpowiedzi na żądanie użytkownika.
 
-Aby deweloperzy mogli zaimplementować wywoływanie funkcji dla agentów, potrzebują:
+Aby zaimplementować wywoływanie funkcji w agentach, programiści potrzebują:
 
 1. Modelu LLM obsługującego wywoływanie funkcji
-2. Schematów opisujących funkcje
-3. Kodu dla każdej opisanej funkcji
+2. Schemat zawierający opisy funkcji
+3. Kodu każdej opisanej funkcji
 
-Posłużmy się przykładem pobierania aktualnego czasu w mieście, aby to zilustrować:
+Przyjrzyjmy się przykładowi pobierania aktualnej godziny w mieście:
 
-1. **Zainicjuj model LLM obsługujący wywoływanie funkcji:**
+1. **Zainicjuj LLM obsługujący wywoływanie funkcji:**
 
-    Nie wszystkie modele obsługują wywoływanie funkcji, dlatego ważne jest sprawdzenie, czy używany model to wspiera.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> obsługuje wywoływanie funkcji. Możemy zacząć od inicjacji klienta OpenAI z użyciem Azure OpenAI **Responses API** (stabilny endpoint `/openai/v1/` — bez potrzeby podawania `api_version`). 
+    Nie wszystkie modele obsługują wywoływanie funkcji, dlatego ważne jest, aby sprawdzić, czy używany LLM je obsługuje.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> obsługuje wywoływanie funkcji. Możemy zacząć od zainicjowania klienta OpenAI dla Azure OpenAI **Responses API** (stabilnego `/openai/v1/` punktu końcowego — nie jest `api_version` wymagany). 
 
     ```python
-    # Zainicjuj klienta OpenAI dla Azure OpenAI (Responses API, punkt końcowy v1)
+    # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
     client = OpenAI(
         base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
         api_key=os.environ["AZURE_OPENAI_API_KEY"],
@@ -83,11 +83,11 @@ Posłużmy się przykładem pobierania aktualnego czasu w mieście, aby to zilus
 
 1. **Utwórz schemat funkcji**:
 
-    Następnie zdefiniujemy schemat JSON zawierający nazwę funkcji, opis jej działania oraz nazwy i opisy parametrów.
-    Przekażemy ten schemat do klienta stworzonego wcześniej, wraz z prośbą użytkownika o sprawdzenie czasu w San Francisco. Ważne jest, aby zaznaczyć, że zwracane jest **wywołanie narzędzia**, a **nie** ostateczna odpowiedź na pytanie. Jak wspomniano wcześniej, LLM zwraca nazwę wybranej funkcji oraz argumenty, które zostaną do niej przekazane.
+    Następnie zdefiniujemy schemat JSON zawierający nazwę funkcji, opis jej działania oraz nazwy i opisy parametrów funkcji.
+    Następnie przekażemy ten schemat utworzonemu wcześniej klientowi wraz z żądaniem użytkownika o podanie godziny w San Francisco. Należy pamiętać, że zwracane jest **wywołanie narzędzia** a **nie** ostateczna odpowiedź na pytanie. Jak wspomniano wcześniej, LLM zwraca nazwę wybranej funkcji i argumenty, które zostaną jej przekazane.
 
     ```python
-    # Opis funkcji do odczytu przez model (format narzędzia Responses API flat)
+    # Function description for the model to read (Responses API flat tool format)
     tools = [
         {
             "type": "function",
@@ -109,10 +109,10 @@ Posłużmy się przykładem pobierania aktualnego czasu w mieście, aby to zilus
    
     ```python
   
-    # Początkowa wiadomość użytkownika
+    # Initial user message
     messages = [{"role": "user", "content": "What's the current time in San Francisco"}]
 
-    # Pierwsze wywołanie API: Poproś model o użycie funkcji
+    # First API call: Ask the model to use the function
     response = client.responses.create(
         model=deployment_name,
         input=messages,
@@ -121,8 +121,8 @@ Posłużmy się przykładem pobierania aktualnego czasu w mieście, aby to zilus
         store=False,
     )
 
-    # API odpowiedzi zwraca wywołania narzędzi jako elementy function_call w response.output.
-    # Dołącz je do konwersacji, aby model miał pełny kontekst przy następnym ruchu.
+    # The Responses API returns tool calls as function_call items in response.output.
+    # Append them to the conversation so the model has full context on the next turn.
     messages += response.output
 
     print("Model's response:")
@@ -135,10 +135,10 @@ Posłużmy się przykładem pobierania aktualnego czasu w mieście, aby to zilus
     [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-1. **Kod funkcji wymagany do realizacji zadania:**
+1. **Kod funkcji potrzebny do wykonania zadania:**
 
-    Teraz, gdy LLM wybrał, która funkcja ma zostać uruchomiona, trzeba zaimplementować i wykonać kod realizujący zadanie.
-    Możemy zaimplementować kod pobierający aktualny czas w Pythonie. Musimy też napisać kod do wyodrębnienia nazwy i argumentów z `response_message`, aby uzyskać ostateczny wynik.
+    Teraz, gdy LLM wybrał funkcję do uruchomienia, należy zaimplementować i wykonać kod realizujący zadanie.
+    Możemy zaimplementować w Pythonie kod pobierający aktualną godzinę. Musimy też napisać kod, który wyodrębni nazwę i argumenty z response_message aby uzyskać ostateczny wynik.
 
     ```python
       def get_current_time(location):
@@ -160,7 +160,7 @@ Posłużmy się przykładem pobierania aktualnego czasu w mieście, aby to zilus
     ```
 
      ```python
-    # Obsłuż wywołania funkcji
+    # Handle function calls
     tool_calls = [item for item in response.output if item.type == "function_call"]
     if tool_calls:
         for tool_call in tool_calls:
@@ -172,7 +172,7 @@ Posłużmy się przykładem pobierania aktualnego czasu w mieście, aby to zilus
                     location=function_args.get("location")
                 )
 
-                # Zwróć wynik narzędzia jako element function_call_output
+                # Return the tool result as a function_call_output item
                 messages.append({
                     "type": "function_call_output",
                     "call_id": tool_call.call_id,
@@ -181,7 +181,7 @@ Posłużmy się przykładem pobierania aktualnego czasu w mieście, aby to zilus
     else:
         print("No tool calls were made by the model.")
 
-    # Drugie wywołanie API: Pobierz ostateczną odpowiedź od modelu
+    # Second API call: Get the final response from the model
     final_response = client.responses.create(
         model=deployment_name,
         input=messages,
@@ -198,22 +198,22 @@ Posłużmy się przykładem pobierania aktualnego czasu w mieście, aby to zilus
       The current time in San Francisco is 09:24 AM.
      ```
 
-Wywoływanie funkcji jest sercem większości, jeśli nie wszystkich, projektów użycia narzędzi w agentach, jednak implementacja od podstaw może być czasem wyzwaniem.
-Jak nauczyliśmy się w [Lekcji 2](../../../02-explore-agentic-frameworks), frameworki agentyczne dostarczają gotowe bloki budulcowe do implementacji użycia narzędzi.
+Wywoływanie funkcji stanowi podstawę większości, jeśli nie wszystkich, rozwiązań wykorzystujących narzędzia przez agentów, jednak samodzielne zaimplementowanie go może czasami sprawiać trudności.
+Jak dowiedzieliśmy się na [lekcji 2](../../../02-explore-agentic-frameworks) frameworki agentowe udostępniają gotowe podstawowe składniki do implementacji użycia narzędzi.
  
-## Przykłady użycia narzędzi z frameworkami agentycznymi
+## Przykłady użycia narzędzi z frameworkami agentowymi
 
-Oto kilka przykładów, jak możesz zaimplementować Wzorzec projektowy użycia narzędzi przy użyciu różnych frameworków agentycznych:
+Oto przykłady implementacji wzorca projektowego użycia narzędzi z wykorzystaniem różnych frameworków agentowych:
 
 ### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework</a> to otwarty framework AI do tworzenia agentów AI. Upraszcza on proces wywoływania funkcji, pozwalając definiować narzędzia jako funkcje Pythona z dekoratorem `@tool`. Framework zarządza komunikacją między modelem a twoim kodem. Ponadto zapewnia dostęp do wbudowanych narzędzi, takich jak Wyszukiwanie plików i Interpreter kodu przez `FoundryChatClient`.
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> to framework AI typu open source do tworzenia agentów AI. Upraszcza wywoływanie funkcji, umożliwiając definiowanie narzędzi jako funkcji Pythona z użyciem `@tool` dekoratora. Framework obsługuje wymianę komunikatów między modelem a kodem. Zapewnia także dostęp do gotowych narzędzi, takich jak File Search i Code Interpreter, za pośrednictwem `FoundryChatClient`.
 
-Poniższy diagram ilustruje proces wywoływania funkcji w Microsoft Agent Framework:
+Poniższy diagram przedstawia proces wywoływania funkcji w Microsoft Agent Framework:
 
-![function calling](../../../translated_images/pl/functioncalling-diagram.a84006fc287f6014.webp)
+![wywoływanie funkcji](../../../translated_images/pl/functioncalling-diagram.a84006fc287f6014.webp)
 
-W Microsoft Agent Framework narzędzia są definiowane jako dekorowane funkcje. Możemy przekształcić funkcję `get_current_time`, którą widzieliśmy wcześniej, w narzędzie używając dekoratora `@tool`. Framework automatycznie zserializuje funkcję i jej parametry, tworząc schemat do wysłania do LLM.
+W Microsoft Agent Framework narzędzia definiuje się jako funkcje z dekoratorami. Możemy przekształcić `get_current_time` funkcję, którą widzieliśmy wcześniej, w narzędzie, używając `@tool` dekoratora. Framework automatycznie serializuje funkcję i jej parametry, tworząc schemat do wysłania do LLM-a.
 
 ```python
 import os
@@ -226,112 +226,108 @@ def get_current_time(location: str) -> str:
     """Get the current time for a given location"""
     ...
 
-# Utwórz klienta
+# Create the client
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
     model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
     credential=AzureCliCredential(),
 )
 
-# Utwórz agenta i uruchom za pomocą narzędzia
+# Create an agent and run with the tool
 agent = provider.as_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
 response = await agent.run("What time is it?")
 ```
+
+#### Narzędzia z serwera MCP
+
+Narzędzia nie muszą być funkcjami w Twoim własnym kodzie. Serwer obsługujący Model Context Protocol (MCP, omawiany na [lekcji 11](../11-agentic-protocols/README.md)) udostępnia swoje narzędzia wraz z ich schematami, a framework może je wczytać w taki sam sposób, w jaki serializuje funkcję z dekoratorem. `MCPStreamableHTTPTool` łączy się z takim serwerem przez HTTP, odczytuje schematy narzędzi i udostępnia je modelowi obok narzędzi lokalnych.
+
+Poniższy przykład korzysta z serwera wyszukiwania w internecie hostowanego przez <a href="https://keenable.ai" target="_blank">Keenable</a>. Jest on bezpłatny i nie wymaga konta ani klucza API (liczba żądań z jednego adresu IP jest ograniczona), więc jedyne dane uwierzytelniające, których potrzebujesz, dotyczą Twojego modelu. Podobnie jak w przypadku każdego zdalnego narzędzia, zapytania tworzone przez model są wysyłane na ten serwer.
+
+```python
+from agent_framework import MCPStreamableHTTPTool
+
+web_search = MCPStreamableHTTPTool(
+    name="Keenable web search",
+    url="https://api.keenable.ai/mcp",
+)
+
+# Connecting loads the server's tool schemas; the agent decides when to call them
+async with web_search:
+    agent = provider.as_agent(
+        name="ResearchAgent",
+        instructions="Use available tools to answer questions.",
+        tools=[web_search],
+    )
+    response = await agent.run("What is new in the latest Python release?")
+    print(response.text)
+```
+
+Serwer udostępnia dwa narzędzia: `search_web_pages` oraz `fetch_page_content`. Gdy pytanie wymaga aktualnych informacji, model wywołuje `search_web_pages`, otrzymuje tytuły, adresy URL i fragmenty tekstu, a następnie formułuje na ich podstawie odpowiedź — tak samo jak w `get_current_time` powyższym przykładzie.
   
 ### Microsoft Foundry Agent Service
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> to nowszy framework agentyczny zaprojektowany tak, aby umożliwić deweloperom bezpieczne budowanie, wdrażanie i skalowanie wysokiej jakości i rozszerzalnych agentów AI bez konieczności zarządzania podstawowymi zasobami obliczeniowymi i storage. Jest szczególnie przydatny w zastosowaniach korporacyjnych, ponieważ jest to w pełni zarządzana usługa z zabezpieczeniami na poziomie przedsiębiorstwa.
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) to zarządzana usługa, a nie drugi framework agentowy. Istotne jest to, gdzie działa narzędzie: Foundry wykonuje narzędzia hostowane, takie jak Code Interpreter, natomiast aplikacja musi wykonać wywołanie funkcji niestandardowej i zwrócić jego wynik. Konwersacja może przechowywać historię kolejnych tur; klasyczne API/run wątków nie jest potrzebne.
 
-W porównaniu do bezpośredniego używania API LLM, Microsoft Foundry Agent Service oferuje kilka zalet, w tym:
+Wyobraź sobie analityka sprzedaży w firmie Contoso. Funkcja lokalna mogłaby pobrać autoryzowane dane sprzedażowe. Następnie narzędzie hostowane mogłoby je przeanalizować bez uruchamiania kodu wygenerowanego przez model na komputerze analityka.
 
-- Automatyczne wywoływanie narzędzi – nie trzeba samodzielnie parsować wywołania narzędzia, uruchamiać go i obsługiwać odpowiedzi; wszystko to odbywa się teraz po stronie serwera
-- Bezpiecznie zarządzane dane – zamiast zarządzać własnym stanem rozmowy, można polegać na wątkach, które przechowują wszystkie potrzebne informacje
-- Narzędzia gotowe do użycia – narzędzia, które można wykorzystać do interakcji z twoimi źródłami danych, takimi jak Bing, Azure AI Search oraz Azure Functions.
+![Agent Service w działaniu](../../../translated_images/pl/agent-service-in-action.34fb465c9a84659e.webp)
 
-Dostępne narzędzia w Microsoft Foundry Agent Service można podzielić na dwie kategorie:
+Poniższy przykład pokazuje osobno etap analizy, korzystając z danych syntetycznych. Wywołuje bezpośrednio Responses API projektu, bez tworzenia trwałego agenta. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) wymaga obsługiwanego modelu i regionu oraz może wiązać się z osobną opłatą za kontener. Nie jest **wymagany** w notatniku tej lekcji.
 
-1. Narzędzia wiedzy:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">Grounding z Bing Search</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">Wyszukiwanie plików</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=overview-azure-ai-search" target="_blank">Azure AI Search</a>
-
-2. Narzędzia akcji:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/function-calling?tabs=python&pivots=overview" target="_blank">Wywoływanie funkcji</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">Interpreter kodu</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">Narzędzia definiowane przez OpenAPI</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-functions?pivots=overview" target="_blank">Azure Functions</a>
-
-Usługa Agent Service pozwala korzystać z tych narzędzi razem jako `zestaw narzędzi`. Korzysta też z `wątków`, które śledzą historię wiadomości danej rozmowy.
-
-Wyobraź sobie, że jesteś agentem sprzedaży w firmie o nazwie Contoso. Chcesz stworzyć agenta konwersacyjnego, który będzie odpowiadać na pytania o dane sprzedażowe.
-
-Poniższy obraz ilustruje, jak możesz użyć Microsoft Foundry Agent Service do analizy danych sprzedaży:
-
-![Agentic Service In Action](../../../translated_images/pl/agent-service-in-action.34fb465c9a84659e.webp)
-
-Aby korzystać z tych narzędzi z usługą, możemy utworzyć klienta i zdefiniować narzędzie lub zestaw narzędzi. W praktyce możemy użyć następującego kodu Python. Model LLM będzie mógł spojrzeć na zestaw narzędzi i zdecydować, czy użyć funkcji stworzonej przez użytkownika `fetch_sales_data_using_sqlite_query`, czy gotowego interpretera kodu, w zależności od prośby użytkownika.
-
-```python 
+```python
 import os
+
 from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
-from fetch_sales_data_functions import fetch_sales_data_using_sqlite_query # funkcja fetch_sales_data_using_sqlite_query, którą można znaleźć w pliku fetch_sales_data_functions.py.
-from azure.ai.projects.models import ToolSet, FunctionTool, CodeInterpreterTool
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
 
-project_client = AIProjectClient.from_connection_string(
-    credential=DefaultAzureCredential(),
-    conn_str=os.environ["PROJECT_CONNECTION_STRING"],
-)
-
-# Inicjalizacja zestawu narzędzi
-toolset = ToolSet()
-
-# Inicjalizacja agenta wywołującego funkcje z funkcją fetch_sales_data_using_sqlite_query i dodanie go do zestawu narzędzi
-fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
-toolset.add(fetch_data_function)
-
-# Inicjalizacja narzędzia Code Interpreter i dodanie go do zestawu narzędzi.
-code_interpreter = CodeInterpreterTool()toolset.add(code_interpreter)
-
-agent = project_client.agents.create_agent(
-    model="gpt-5-mini", name="my-agent", instructions="You are helpful agent", 
-    toolset=toolset
-)
+load_dotenv()
+credential = AzureCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID") or "")
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    with project.get_openai_client() as client:
+        response = client.responses.create(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            tools=[{"type": "code_interpreter", "container": {"type": "auto"}}],
+            input="Use Python to calculate the mean of these quarterly sales figures: 120, 135, 128, 157.",
+        )
+        print(response.output_text)
 ```
 
-## Jakie są specjalne rozważania dotyczące korzystania z Wzorca projektowego użycia narzędzi, aby budować godnych zaufania agentów AI?
+## O czym należy pamiętać, stosując wzorzec projektowy użycia narzędzi do tworzenia godnych zaufania agentów AI?
 
-Powszechnym zmartwieniem dotyczącym dynamicznie generowanego przez LLM SQL jest bezpieczeństwo, szczególnie ryzyko wstrzyknięcia SQL lub działania złośliwe, takie jak usuwanie czy manipulacja bazą danych. Chociaż te obawy są uzasadnione, można je skutecznie złagodzić odpowiednią konfiguracją uprawnień dostępu do bazy danych. Dla większości baz polega to na skonfigurowaniu bazy jako tylko do odczytu. Dla baz danych takich jak PostgreSQL czy Azure SQL aplikacja powinna mieć przypisaną rolę tylko do odczytu (SELECT).
+Częstą obawą dotyczącą zapytań SQL generowanych dynamicznie przez LLM-y jest bezpieczeństwo, w szczególności ryzyko wstrzyknięcia SQL lub złośliwych działań, takich jak usunięcie bazy danych albo manipulowanie jej zawartością. Obawy te są uzasadnione, ale można skutecznie im zaradzić, odpowiednio konfigurując uprawnienia dostępu do bazy danych. W przypadku większości baz danych oznacza to skonfigurowanie ich jako tylko do odczytu. W przypadku usług bazodanowych, takich jak PostgreSQL lub Azure SQL, aplikacji należy przypisać rolę tylko do odczytu (SELECT) .
 
-Uruchamianie aplikacji w bezpiecznym środowisku dodatkowo zwiększa ochronę. W scenariuszach korporacyjnych dane są zazwyczaj wyodrębniane i transformowane z systemów operacyjnych do bazy lub hurtowni danych tylko do odczytu ze schema przyjaznym użytkownikowi. Takie podejście zapewnia, że dane są bezpieczne, zoptymalizowane pod względem wydajności i dostępności, a aplikacja ma ograniczony, tylko do odczytu dostęp.
+Uruchomienie aplikacji w bezpiecznym środowisku dodatkowo zwiększa ochronę. W środowiskach korporacyjnych dane są zwykle wyodrębniane z systemów operacyjnych i przekształcane na potrzeby bazy danych lub hurtowni danych tylko do odczytu, wyposażonej w przyjazny dla użytkownika schemat. Dzięki temu dane są bezpieczne i zoptymalizowane pod kątem wydajności oraz dostępności, a aplikacja ma ograniczony dostęp tylko do odczytu.
 
-## Przykładowe kody
+## Przykładowy kod
+
+Dokończ [konfigurację notatnika Foundry](../00-course-setup/README.md#verify-your-setup). Notatnik Pythona korzysta z lokalnych funkcji narzędziowych; nie wymaga zdalnego serwera narzędzi ani klucza API modelu.
 
 - Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
-## Masz więcej pytań na temat Wzorców projektowych użycia narzędzi?
+## Masz więcej pytań dotyczących wzorców projektowych użycia narzędzi?
 
-Dołącz do [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), aby spotkać innych uczących się, uczestniczyć w godzinach konsultacji i uzyskać odpowiedzi na pytania dotyczące agentów AI.
+Dołącz do [serwera Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) , aby poznać innych uczestników kursu, wziąć udział w dyżurach konsultacyjnych i uzyskać odpowiedzi na pytania dotyczące agentów AI.
 
-## Dodatkowe zasoby
+## Dodatkowe materiały
 
 - <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Warsztaty Azure AI Agents Service</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Warsztaty Multi-Agent Contoso Creative Writer</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Przegląd Microsoft Agent Framework</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Warsztaty Contoso Creative Writer Multi-Agent</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Omówienie Microsoft Agent Framework</a>
 
+## Testy dymne tego agenta (Opcjonalnie)
 
-## Testowanie wstępne tego agenta (opcjonalne)
-
-Po nauce wdrażania agentów w [Lekcji 16](../16-deploying-scalable-agents/README.md), możesz wykonać test wstępny `TravelToolAgent` z tej lekcji (czy nadal wywołuje swoje narzędzia i odpowiada?) za pomocą [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Zobacz [`tests/README.md`](../tests/README.md), aby dowiedzieć się, jak go uruchomić.
+Po zapoznaniu się z wdrażaniem agentów na [lekcji 16](../16-deploying-scalable-agents/README.md)możesz przeprowadzić test dymny agenta z tej lekcji: sprawdzić, `TravelToolAgent` (czy nadal wywołuje swoje narzędzia i odpowiada?) za pomocą [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Zobacz [`tests/README.md`](../tests/README.md) , jak go uruchomić.
 
 ## Poprzednia lekcja
 
-[Zrozumienie wzorców projektowych agentów](../03-agentic-design-patterns/README.md)
+[Poznawanie agentowych wzorców projektowych](../03-agentic-design-patterns/README.md)
 
 ## Następna lekcja
 
-[Agentic RAG](../05-agentic-rag/README.md)
+[Agentowy RAG](../05-agentic-rag/README.md)
 
 ---
 

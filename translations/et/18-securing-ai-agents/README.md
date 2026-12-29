@@ -1,66 +1,69 @@
-[Vaadake õppetunni videot: AI agentide turvamine krüptograafiliste kviitungitega](https://youtu.be/PLACEHOLDER_VIDEO_ID)
+[Vaata õppevideot: tehisaruagentide turvamine krüptograafiliste tõenditega](https://youtu.be/PLACEHOLDER_VIDEO_ID)
 
-> _(Õppetunni video ja pisipilt lisatakse Microsofti sisutiimi poolt pärast ühendamist, järgides õppetunni 14 / 15 mustrit.)_
+> _(Microsofti sisutiim lisab õppevideo ja pisipildi pärast ühendamist, järgides 14. / 15. õppetunni mustrit.)_
 
-# AI agentide turvamine krüptograafiliste kviitungitega
+# Tehisaruagentide turvamine krüptograafiliste tõenditega
 
 ## Sissejuhatus
 
-See õppetund käsitleb:
+Selles õppetunnis käsitletakse järgmist:
 
-- Miks AI agentide auditeerimisjäljed on olulised vastavuse, veaotsingu ja usalduse seisukohalt.
-- Mis on krüptograafiline kviitung ja kuidas see erineb allkirjastamata logireast.
-- Kuidas toota allkirjastatud kviitungit agendi tööriista kõne jaoks tavapärases Pythoni keeles.
-- Kuidas kviitungit võrrelda võrguühenduseta ja avastada manipuleerimist.
-- Kuidas keti moodustada nii, et ühe kviitungi eemaldamine või ümberjärjestamine katki lõhub kogu ketti.
-- Mida kviitungid tõestavad ja mida nad otseselt ei tõesta.
+- Miks on tehisaruagentide auditijäljed olulised nõuetele vastavuse, silumise ja usalduse jaoks.
+- Mis on krüptograafiline tõend ja kuidas see erineb allkirjastamata logikirjest.
+- Kuidas luua agendi tööriistakutse kohta allkirjastatud tõend tavalises Pythonis.
+- Kuidas kontrollida tõendit võrguühenduseta ja tuvastada selle muutmist.
+- Kuidas ühendada tõendid ahelaks nii, et ühe eemaldamine või ümberjärjestamine lõhub ahela.
+- Mida tõendid tõestavad ja mida need selgesõnaliselt ei tõesta.
 
 ## Õpieesmärgid
 
-Pärast selle õppetunni lõpetamist oskad sa:
+Pärast selle õppetunni läbimist oskad:
 
-- Tuvastada rikeviise, mis motiveerivad krüptograafilist päritolu agentide tegevuste puhul.
-- Toota Ed25519 allkirjastatud kviitungit kanonilise JSON andmepaketi üle.
-- Kontrollida kviitungit iseseisvalt, kasutades ainult allkirjastaja avalikku võtit.
-- Avastada manipuleerimist, kui kviitungit muudetud kujul uuesti kontrollitakse.
-- Koostada räsi-põhine kviitungite jada ja selgitada, miks see jada on oluline.
-- Eristada, mida kviitungid tõestavad (attribuut, terviklikkus, järjestus) ja mida nad ei tõesta (tegevuse korrektsus, poliitika õigsus).
+- Tuvastada probleemid, mille tõttu on agendi tegevuste krüptograafiline päritolutõend vajalik.
+- Luua kanoonilise JSON-andmesisu kohta Ed25519-ga allkirjastatud tõendi.
+- Kontrollida tõendit sõltumatult, kasutades ainult allkirjastaja avalikku võtit.
+- Tuvastada muutmist, kontrollides muudetud tõendit uuesti.
+- Koostada räsiahelaga ühendatud tõendite jada ja selgitada, miks ahel on oluline.
+- Eristada, mida tõendid tõestavad (võtmega seostamist, terviklust ja järjestust) ja mida need ei tõesta (tegevuse õigsust ja poliitika põhjendatust).
 
-## Probleem: Sinu Agendi Auditeerimisjälg
+## Probleem: sinu agendi auditijälg
 
-Kujuta ette, et oled rakendanud AI agendi Contoso Travel jaoks. Agent loeb klientide päringuid, kutsub lendude API-d, et otsida võimalusi, ja broneerib istekohti kliendi nimel. Eelmisel kvartalil töötles agent 50 000 broneeringut.
+Kujuta ette, et oled Contoso Traveli jaoks juurutanud tehisaruagendi. Agent loeb klientide päringuid, kutsub valikute leidmiseks välja lendude API ja broneerib kliendi nimel kohti. Eelmisel kvartalil töötles agent 50 000 broneeringut.
 
-Täna ilmub audiitor. Ta küsib lihtsa küsimuse: "Näita mulle, mida sinu agent tegi."
+Täna saabub audiitor. Ta esitab lihtsa küsimuse: „Näidake mulle, mida teie agent tegi.”
 
-Sa annad üle oma logifailid. Audiitor vaatab neid ja esitab raskema küsimuse: "Kuidas ma tean, et neid logisid ei muudetud?"
+Annad üle oma logifailid. Audiitor vaatab need läbi ja esitab keerulisema küsimuse: „Kuidas ma tean, et neid logisid ei ole muudetud?”
 
-See on auditeerimisjälje probleem. Enamik agendi rakendusi tänapäeval toetub järgnevatele:
+See ongi auditijälje probleem. Enamik praeguseid agendilahendusi tugineb järgmisele:
 
-- **Rakenduse logid**: kirjed agenti poolt, mida võib muuta igaüks, kellel on failisüsteemi ligipääs.
-- **Pilve logiteenused**: platvormil manipuleerimise tuvastus, kuid ainult juhul, kui audiitor usaldab platvormi haldajat.
-- **Andmebaasi tehingulogid**: sobivad hästi andmebaasi muudatusteks, kuid mitte suvaliste tööriistakõnede jaoks.
+- **Rakenduslogid**: agendi enda kirjutatud ja muudetavad igaühele, kellel on juurdepääs failisüsteemile.
+- **Pilve logimisteenused**: muutmine on platvormi tasemel tuvastatav, kuid ainult siis, kui audiitor usaldab platvormi operaatorit.
+- **Andmebaasi tehingulogid**: sobivad hästi andmebaasimuudatuste, kuid mitte suvaliste tööriistakutsete jaoks.
 
-Ükski neist ei suuda audiitori küsimusele vastata ilma, et audiitor peaks kedagi usaldama (sind, sinu pilveteenuse pakkujat, sinu andmebaasi pakkujat). Siseotstarbel on see usaldus sageli vastuvõetav. Reguleeritud töökoormuste puhul (finants, tervishoid, mis iganes Euroopa Liidu AI seaduse alla kuulub) see ei kehti.
+Ükski neist ei vasta audiitori küsimusele, nõudmata, et audiitor kedagi usaldaks (sind, sinu pilveteenuse pakkujat või andmebaasi tarnijat). Sisekasutuses on selline usaldus sageli vastuvõetav. Reguleeritud töökoormuste puhul (rahandus, tervishoid ja kõik, millele kohaldub ELi tehisintellektimäärus)see nii ei ole.
 
-Krüptograafilised kviitungid lahendavad selle, muutes iga agendi tegevuse iseseisvalt kontrollitavaks. Audiitor ei pea sind usaldama. Tal on vaja vaid sinu avalikku võtit ja kviitungit ennast.
+Krüptograafilised tõendid leevendavad seda probleemi, muutes allkirjastatud väite sõltumatult
+kontrollitavaks. Audiitor vajab endiselt eraldi alust, et usaldada allkirjastamisvõtit ja
+väite koostanud komponenti. Tõendisse lisatud võti tõestab sisemist kooskõla,
+mitte väljastaja identiteeti ega seda, kus nõudeid jõustatakse.
 
-## Mis on krüptograafiline kviitung?
+## Mis on krüptograafiline tõend?
 
-Kviitung on JSON-objekt, mis salvestab, mida agent tegi, allkirjastatud digitaalse allkirjaga.
+Tõend on digitaalallkirjaga allkirjastatud JSON-objekt, mis salvestab agendi tegevuse.
 
 ```mermaid
 flowchart LR
-    A[Esindaja kutsub tööriista] --> B[Koosta kviitungi andmepakett]
-    B --> C[Kanoniseeri JSON RFC 8785 järgi]
-    C --> E[Ed25519 allkirjasta kanonilised baitid]
-    E --> F[Kviitung koos allkirjaga]
-    F --> G[Audiitor kontrollib võrguühenduseta]
-    G --> H{Kas allkiri on kehtiv?}
-    H -- yes --> I[Välistegijate puutumatu tõend]
-    H -- no --> J[Kviitung lükati tagasi]
+    A[Agent invokes a tool] --> B[Build receipt payload]
+    B --> C[Canonicalize JSON RFC 8785]
+    C --> E[Ed25519 sign canonical bytes]
+    E --> F[Receipt with signature]
+    F --> G[Auditor verifies offline]
+    G --> H{Signature valid?}
+    H -- yes --> I[Signed statement is intact]
+    H -- no --> J[Receipt rejected]
 ```
 
-Minimalistlik kviitung näeb välja selline:
+Minimaalne tõend näeb välja järgmine:
 
 ```json
 {
@@ -81,32 +84,32 @@ Minimalistlik kviitung näeb välja selline:
 }
 ```
 
-Kolm omadust teevad selle töö:
+Selle toimimise tagavad kolm omadust:
 
-1. **Allkiri**. Kviitungi allkirjastab agendi värav Ed25519 privaatvõtmega. Kõik, kellel on vastav avalik võti, saavad allkirja võrguühenduseta kontrollida. Välja muutmine rikub allkirja.
+1. **Allkiri**. Agendi lüüs allkirjastab tõendi Ed25519 privaatvõtmega. Igaüks, kellel on vastav avalik võti, saab allkirja võrguühenduseta kontrollida. Kontrolliv osapool peab selle võtme eelnevalt fikseerima või hankima selle väljaspool tõendit asuvast usaldusväärsest registrist. Mis tahes allkirjastatud välja muutmine muudab allkirja kehtetuks.
 
-2. **Kanoniline kodeerimine**. Enne allkirjastamist serialiseeritakse kviitung JSON-i kanoniseerimisskeemi (JCS, RFC 8785) järgi. See tagab, et kaks erinevat rakendust, mis toodavad sama loogilist kviitungit, annavad baiti täpselt võrdsed tulemused. Ilma kanoniseerimiseta tooteks erinevad allkirjad.
+2. **Kanooniline kodeering**. Enne allkirjastamist serialiseeritakse tõend JSON-i kanoonimise skeemi järgi (JCS, RFC 8785). See tagab, et sama loogilise tõendi loovad teostused annavad baiditäpselt ühesuguse väljundi. Ilma kanoonimiseta annaksid erinevad JSON-i serialiseerijad sama sisu kohta erinevad allkirjad.
 
-3. **Räsiketting**. Välja `previous_receipt_hash` ühendab iga kviitungi eelmisega. Kviitungi eemaldamine või ümberjärjestamine katki lõhub kõiki pärast seda olevaid kviitungeid. Manipuleerimine muutub nähtavaks ka keti tasemel, isegi kui üksikud allkirjad jäävad vahele.
+3. **Räsiahel**. Väli `previous_receipt_hash` seob iga tõendi sellele eelnevaga. Tõendi eemaldamine või ümberjärjestamine lõhub esitatud jada. Jada kärpimise või allkirjastaja tehtud ümberkirjutuse tuvastamiseks on vaja ka fikseeritud ahela praegust tippu, sõltumatult tunnistatud kontrollpunkti või autentitud suletud kogumi kohustust.
 
-Koos annavad need kolm omadust kolm garantiid:
+Koos annavad need omadused kolm tagatist:
 
-- **Attribuut**: see võti allkirjastas selle sisu.
-- **Terviklikkus**: sisu ei ole pärast allkirjastamist muutunud.
-- **Järjestus**: see kviitung tuli selle kviitungi järel ketis.
+- **Võtmega seostamine**: see võti allkirjastas selle sisu. Organisatsiooni või inimese identiteedi tõendamiseks on vaja usaldusväärset seost võtmega.
+- **Terviklus**: sisu ei ole pärast allkirjastamist muutunud.
+- **Järjestus kontrollitud jadas**: see tõend on seotud nimetatud eelkäijaga.
 
-## Kviitungi tootmine Pythoni abil
+## Tõendi loomine Pythonis
 
-Sul ei ole vaja spetsiaalset teeki kviitungi tootmiseks. Krüptograafilised primitiivid on laialdaselt kättesaadavad ning loogika on paarikümne rea pikkune Python.
+Tõendi loomiseks ei ole vaja spetsiaalset teeki. Krüptograafilised primitiivid on laialdaselt kättesaadavad ja loogika mahub mõnekümnele Pythoni koodireale.
 
-Praktilistes harjutustes failis `code_samples/18-signed-receipts.ipynb` on kogu protsess samm-sammult lahti kirjutatud. Kokkuvõte:
+Praktilised harjutused failis `code_samples/18-signed-receipts.ipynb` näitavad kogu töövoogu. Lähtekoodihalduses olev fail `code_samples/18-signed-receipts.execution-receipt.json` salvestab viimase puhta käivituse täpse märkmiku räsi, Pythoni keskkonna, lahtrite arvu ja kontrollid, muutmata õppetunni salvestatud väljundeid. Kokkuvõtlik versioon:
 
 ```python
 import json
 import hashlib
 import base64
 from nacl import signing
-from jcs import canonicalize  # RFC 8785 kanoniline JSON
+from jcs import canonicalize  # RFC 8785 canonical JSON
 
 def b64url_nopad(data: bytes) -> str:
     return base64.urlsafe_b64encode(data).decode("ascii").rstrip("=")
@@ -115,11 +118,12 @@ def sha256_canonical(obj) -> str:
     """SHA-256 of a Python object's JCS-canonical JSON form."""
     return f"sha256:{hashlib.sha256(canonicalize(obj)).hexdigest()}"
 
-# Genereeri või laadi allkirjastamise võti (tootmises hoia võtmekeldris)
+# Generate or load a signing key (in production, store in a key vault)
 signing_key = signing.SigningKey.generate()
 verify_key = signing_key.verify_key
+TRUSTED_PUBLIC_KEYS = {b64url_nopad(bytes(verify_key))}  # pinned out of band by the verifier
 
-# Koosta kviitungi laad (veel allkirjata)
+# Build the receipt payload (no signature yet)
 tool_args = {"origin": "SYD", "destination": "LAX"}
 tool_result = [{"flight": "QF11", "price": 1850, "stops": 0}]
 
@@ -135,11 +139,11 @@ payload = {
     "previous_receipt_hash": None,
 }
 
-# Kanoniliseeri ja allkirjasta JCS baitid otse. Puhtalt EdDSA räsi seesmiselt.
+# Canonicalize and sign the JCS bytes directly. PureEdDSA hashes internally.
 canonical_bytes = canonicalize(payload)
 signature_bytes = signing_key.sign(canonical_bytes).signature
 
-# Lisa struktureeritud allkirjaobjekt.
+# Attach a structured signature object.
 receipt = {
     **payload,
     "signature": {
@@ -150,244 +154,285 @@ receipt = {
 }
 ```
 
-See on kogu allkirjastamise torujuhe. Harjutused märkmikus selgitavad kõiki samme.
+See ongi kogu allkirjastamise töövoog. Märkmiku harjutused selgitavad iga sammu.
 
-## Kviitungi kontrollimine ja manipuleerimise avastamine
+## Tõendi kontrollimine ja muutmise tuvastamine
 
-Kontrollimine on vastupidine protsess:
+Kontrollimine on pöördtehe:
 
 ```python
 import base64
 import hashlib
 from nacl import signing
-from nacl.exceptions import BadSignatureError
+from nacl.exceptions import CryptoError
 from jcs import canonicalize
 
 def b64url_decode(s: str) -> bytes:
+    # Strict: Python's decoder skips characters outside the alphabet and also
+    # accepts padding, the standard +/ alphabet and non-zero spare bits.
+    # Re-encoding and comparing accepts only the one unpadded base64url form.
     padding = "=" * ((4 - len(s) % 4) % 4)
-    return base64.urlsafe_b64decode(s + padding)
+    data = base64.urlsafe_b64decode(s + padding)
+    if base64.urlsafe_b64encode(data).decode("ascii").rstrip("=") != s:
+        raise ValueError("not canonical unpadded base64url")
+    return data
 
-def verify_receipt(receipt: dict) -> bool:
-    # Allkiri on struktureeritud objekt: {"alg", "sig", "public_key"}.
+def verify_receipt(receipt: dict, trusted_public_key: str) -> bool:
+    # trusted_public_key is the issuer's key, obtained from somewhere other
+    # than this receipt. Never use receipt["signature"]["public_key"] here:
+    # see "What Receipts Prove (and What They Do Not)" below.
+    # Fails closed: anything malformed returns False instead of raising.
+    if not isinstance(receipt, dict) or not isinstance(trusted_public_key, str):
+        return False
     sig_obj = receipt.get("signature")
-    if not sig_obj or sig_obj.get("alg") != "EdDSA":
+    if not isinstance(sig_obj, dict) or sig_obj.get("alg") != "EdDSA":
+        return False
+    sig_b64 = sig_obj.get("sig")
+    if not isinstance(sig_b64, str):
         return False
 
-    # Taasta koormus, mis tegelikult allkirjastati (kõik peale allkirja).
-    payload = {k: v for k, v in receipt.items() if k != "signature"}
-
-    canonical_bytes = canonicalize(payload)
-
     try:
-        verify_key = signing.VerifyKey(b64url_decode(sig_obj["public_key"]))
-        verify_key.verify(canonical_bytes, b64url_decode(sig_obj["sig"]))
+        # Reconstruct the payload that was actually signed (everything except signature).
+        payload = {k: v for k, v in receipt.items() if k != "signature"}
+        canonical_bytes = canonicalize(payload)
+        verify_key = signing.VerifyKey(b64url_decode(trusted_public_key))
+        verify_key.verify(canonical_bytes, b64url_decode(sig_b64))
         return True
-    except BadSignatureError:
+    except (CryptoError, TypeError, ValueError, KeyError, OverflowError):
+        return False
+    except Exception:
+        # An undecodable key or signature, or a payload that cannot be
+        # canonicalized: fail closed rather than raise.
         return False
 ```
 
-See funktsioon võtab kviitungi ja tagastab `True`, kui allkiri on kehtiv, muidu `False`. Ei mingit võrguiga, ei teenuse sõltuvust ega usaldust kolmandatesse osapooltesse.
+See funktsioon võtab sisendiks tõendi ja väljastaja avaliku võtme ning tagastab `True` kui allkiri on kehtiv, ja `False` vastasel juhul, sealhulgas vigase sisendi korral. Ei võrgupäringuid ega kontrolliteenust: kui sul on väljastaja võti, toimub kontrollimine täielikult kohapeal ja võrguühenduseta. Endiselt on vaja võtit, mis on hangitud mujalt kui tõendist endast.
 
-Manipuleerimise avastamist näitab märkmes:
+Muutmise tuvastamise näitamiseks tehakse märkmikus järgmist:
 
-1. Toota kehtiv kviitung ja kinnitada selle õigsus.
-2. Muuta ühte baiti välja `tool_args_hash` sees.
-3. Kontrollida uuesti ja näha, et kontroll ebaõnnestub.
+1. Luuakse kehtiv tõend ja kinnitatakse, et see läbib kontrolli.
+2. Muudetakse välja `tool_args_hash` ühte baiti.
+3. Käivitatakse kontroll uuesti ja nähakse, et see nurjub.
+4. Muudetakse tõendit uuesti, kuid seekord allkirjastatakse see ründaja loodud võtmega ja lisatakse see võti tõendisse.
 
-See on praktiline demonstratsioon, et kviitungid on manipuleerimise suhtes haavatavad: iga muudatus, isegi väga väike, katkestab allkirja.
+Neljandale sammule tasub tähelepanu pöörata. See tõend on sisemiselt kooskõlaline: selle allkiri kehtib sisu ja selles oleva võtme suhtes, seega läbib see tõendis oleva võtmega kontrolli. Kontroll nurjub ainult väljastaja tegeliku võtmega. Teine ja kolmas samm tabavad ründaja, kes ei vaevunud uuesti allkirjastama; neljas samm tabab selle, kes seda tegi.
 
-## Kviitungite kettide moodustamine mitmeastmelistele agentidele
+See on praktiline näide sellest, et tõendite muutmine on tuvastatav: allkirjastatud välja mis tahes muudatus rikub allkirja, tingimusel et kontrollid võtmega, mida ründaja ei ole andnud. Objekt `signature` jääb ise allkirjastatud baitidest välja, mistõttu peab kontrollimiseks kasutatav võti pärinema mujalt kui tõendist.
 
-Üksik allkirjastatud kviitung kaitseb üht tegevust. Kviitungite jada kaitseb järjestust.
+## Mitmeetapiliste agentide tõendite aheldamine
+
+Üks allkirjastatud tõend kaitseb üht tegevust. Tõendite ahel kaitseb tegevuste jada.
 
 ```mermaid
 flowchart LR
-    R0[Kviitung 0<br/>algus] --> R1[Kviitung 1]
-    R1 --> R2[Kviitung 2]
-    R2 --> R3[Kviitung 3]
+    R0[Receipt 0<br/>genesis] --> R1[Receipt 1]
+    R1 --> R2[Receipt 2]
+    R2 --> R3[Receipt 3]
     R1 -. previous_receipt_hash .-> R0
     R2 -. previous_receipt_hash .-> R1
     R3 -. previous_receipt_hash .-> R2
 ```
 
-Iga kviitung salvestab eelmise kviitungi räsi. Kviitungi 2 vaikselt eemaldamiseks peaks ründaja:
+Iga tõend salvestab sellele eelneva tõendi räsi. Teise tõendi märkamatuks eemaldamiseks peaks ründaja kas:
 
-- Muutma kviitungi 3 välja `previous_receipt_hash` (katkestab kviitungi 3 allkirja), VÕI
-- Võltsima uut allkirja muudetud kviitungile 3 (nõuab agendi privaatvõtit).
+- Muutma kolmanda tõendi välja `previous_receipt_hash` väärtust (rikub kolmanda tõendi allkirja), VÕI
+- Võltsima muudetud kolmandale tõendile uue allkirja (nõuab agendi privaatvõtit).
 
-Kui privaatvõti on riistvaras ja avalikku võtit publitseeritakse iga kviitungiga, ei ole kumbki rünnak avastamata võimalik.
+Kui privaatvõti asub riistvaralises võtmehoidlas ja kontrollijad kontrollivad iga tõendit sõltumatult hangitud väljastaja avaliku võtmega (avaldatud JWK Set või fikseeritud konfiguratsiooniväärtus), ei saa kumbagi rünnet avastamata ellu viia. Võtme avaldamisest igas tõendis ei piisa: ründaja saab tõendi oma võtmega uuesti allkirjastada ja selle võtme asemele lisada; see on testjuht `04_resigned_receipt.json`.
 
-Märkmik selgitab:
+Märkmikus tehakse läbi järgmine:
 
-1. Kolme kviitungi keti loomine.
-2. Kontrollida, et iga kviitungi välja `previous_receipt_hash` vastab eelmise kviitungi räsidele.
-3. Ühe kviitungi keskel manipuleerimine ja keti purunemine täpselt sama koha peal.
+1. Kolmest tõendist koosneva ahela koostamine.
+2. Kontrollimine, kas iga tõendi `previous_receipt_hash` vastab eelneva tõendi tegelikule räsile.
+3. Keskel asuva tõendi muutmine ja nägemine, et ahel katkeb täpselt selles kohas.
 
-Nii toodad auditeerimisjälje, mida väline audiitor saab kontrollida ilma sind usaldamata.
+Nii saad luua auditijälje, mida väline audiitor saab kontrollida oma
+fikseeritud väljastajavõtmete ja ahela kontrollpunktide abil, usaldamata sinu muudetavat logihoidlat.
 
-## Mida kviitungid tõestavad (ja mida mitte)
+## Mida tõendid tõestavad (ja mida need ei tõesta)
 
-See on selle õppetunni kõige olulisem osa. Kviitungid on võimsad, kuid nende võim on piiratud.
+See on õppetunni kõige olulisem osa. Tõendid on võimsad, kuid nende võimalused on piiratud.
 
-**Kviitungid tõestavad kolme asja:**
+**Tõendid tõestavad kolme asja:**
 
-1. **Attribuut**: konkreetne võti allkirjastas konkreetse andmepaketi.
-2. **Terviklikkus**: andmepakett ei ole pärast allkirjastamist muutunud.
-3. **Järjestus**: see kviitung tuli pärast seda kviitungit räsiketis.
+1. **Võtmega seostamine**: konkreetne võti allkirjastas konkreetse andmesisu.
+2. **Terviklus**: andmesisu ei ole pärast allkirjastamist muutunud.
+3. **Järjestus esitatud ja kontrollitud jadas**: see tõend on seotud nimetatud eelkäijaga.
 
-**Kviitungid EI TÕESTA:**
+**Tõendid EI tõesta järgmist:**
 
-1. **Õigsust**: et agendi tegevus oli õige tegevus. Kviitung võib olla allkirjastatud nii vale kui õige vastuse puhul.
-2. **Poliitika järgimist**: et `policy_id`-s viidatud poliitika oli tegelikult hinnatud või et see oleks selle tegevuse lubanud. Kviitung salvestab, mida väideti, mitte mida rakendati.
-3. **Identiteeti väljaspool võtit**: kviitung ütleb "see võti allkirjastas selle sisu." See ei ütle "seda inimest volitati." Võtme sidumine isiku või organisatsiooniga nõuab eraldi identiteeditaristut (kataloog, avaliku võtme register jms).
-4. **Sisendite tõesust**: kui agent saab manipuleeritud käsu ja tegutseb selle põhjal, salvestab kviitung tegevuse täpselt. Kviitungid sõltuvad sisendi valideerimisest, nad ei asenda seda.
+1. **Õigsus**: et agendi tegevus oli õige. Vale vastuse tõendit saab allkirjastada sama edukalt kui õige vastuse oma.
+2. **Poliitikale vastavus**: et väljas `policy_id` viidatud poliitikat tegelikult hinnati või et see oleks kontrollimisel seda tegevust lubanud. Tõend salvestab väidetu, mitte selle, mida jõustati.
+3. **Võtmeülene identiteet**: tõend ütleb: „see võti allkirjastas selle sisu”. See ei ütle: „see inimene andis selleks loa”. Võtme seostamiseks inimese või organisatsiooniga on vaja eraldi identiteeditaristut (kataloog, avalike võtmete register jne).
+4. **Sisendite tõepärasus**: kui agent saab manipuleeritud viiba ja tegutseb selle põhjal, salvestab tõend tegevuse täpselt. Tõendid järgnevad sisendi valideerimisele ega asenda seda.
+5. **Täitmine või mõju tegelikus maailmas**: kutsejärgne tõend salvestab selle, mis väljastaja väitel juhtus. Vastuvõtmise tõendamine või välise mõju ühitamine nõuab tõendeid tegelikult täitjalt või teenusepakkuja piirilt.
+6. **Täielikkus**: puuduv tõend võib tähendada, et tegevus blokeeriti, jäeti välja, läks kaduma või jäi tõendamisega hõlmamata. Puudumine muutub tõendiks ainult autentitud suletud kogumis.
+7. **Usaldusväärne aeg**: allkirjastatud ajatempel tõestab, et allkirjastaja kasutas seda väärtust, mitte et väärtus oli õige. Usaldusväärne aeg nõuab eraldi ajaautorit või tunnistatud kontrollpunkti.
 
-See piirastus on oluline kahe põhjusel:
+**Tõendis olev võti ei ole kontrollimiseks kasutatav võti.** See järeldub kolmandast punktist ja on koht, kus see erinevus peab muutma sinu koodi, mitte ainult arusaama. Ülaltoodud näites olev `public_key` on seal selleks, et näide oleks iseseisvalt toimiv. Kontrollija ei tohi seda kunagi usaldada. Igaüks võib võtta tõendi, seda muuta, oma loodud võtmega allkirjastada ja selle võtme tõendisse lisada; tulemus läbib suurepäraselt kontrolli iseenda võtmega. See on testjuht `04_resigned_receipt.json` failis `sample_receipts/`ja seepärast võtab `verify_receipt` ülal võtme argumendina, selle asemel et seda tõendist lugeda. Hangi väljastaja võti sõltumatult, allpool oleva tootmiskeskkonna kontrollnimekirja JWK Set-ist või muust eelnevalt fikseeritud usaldusankrust, ja kontrolli sellega. Samas ümbrises saabunud võtmega kontrollitud allkiri tõestab ainult seda, et ümbris on sisemiselt kooskõlaline.
 
-- See ütleb, milleks kviitungid kasulikud on: muuta agendi käitumine auditeeritavaks ja manipuleerimiskindlaks, isegi organisatsioonidevaheliselt.
-- See ütleb, milliseid täiendavaid kihte on vaja: sisendi valideerimine (õppetund 6), poliitika rakendamine (veenvaid lühidalt allpool), ja identiteeditaristu (see õppetund ei hõlma).
+See piir on oluline kahel põhjusel:
 
-Levinud viga on arvata, et "meil on kviitungid" tähendab "meil on regulatsioon." See ei kehti. Kviitungid on alus. Regulatsioon on süsteem, mida sellele rajad.
+- See näitab, milleks tõendid kasulikud on: agendi käitumise auditeeritavaks ja selle muutmise tuvastatavaks tegemiseks ka üle organisatsioonipiiride.
+- See näitab, milliseid lisakihte veel vajad: sisendi valideerimine (6. õppetund), poliitika jõustamine (lühidalt käsitletud allpool)ja identiteeditaristu (ei kuulu selle õppetunni teemasse).
 
-## Kuidas tõestada inimese heakskiitu täpsele tegevusele
+Levinud viga on eeldada, et „meil on tõendid” tähendab „meie tegevus on ohjatud”. Nii see ei ole. Tõendid on vundament. Ohje on süsteem, mille sellele ehitad.
 
-Punkt 3 on omaette teema: tegevuse kviitung ütleb "see võti allkirjastas selle sisu," mitte kunagi "see inimene volitas seda." Kõrge riski tegevustele (tagasimaksed, kustutused, ülekanded) nõuavad regulatsiooniraamistikud üha enam seda täpselt puuduvat avaldust, mis on saavutatav siin koolitatud primitiividega.
+## Kinnitaja allkirja sidumine täpse tegevusega
 
-Järgnev märkmete komplekt `code_samples/human-authorization-receipts.ipynb` lisab teise liigi kviitungid, `human.approval.v1`, samas ümbrikus nagu selle õppetunni kviitungid (tüüpidatud andmepakett, millele on Ed25519 allkiri kanonilisel JCS kujul, kus `signature` objekt on allkirjastatud baitidest väljaspool). Nimetatud heakskiitja allkirjastab **täieliku kanonilise tegevuse ja selle räsi** enne täideviimist; agendi tegevuse kviitung kannab sama tegevuse räsi ja `parent_approval_ref`, heakskiidu `receipt_hash`, see on sama tava, mis `previous_receipt_hash` keti puhul eespool. Üks `verify_chain` kontrollib mõlemat objekti **erinevates kinnitatud võtme registrites** (volitaja võtmed vs agendi võtmed), nii et koodi tee on ühine, ent volitused ei ole kunagi.
+Ülaltoodud kolmas punkt väärib eraldi jaotist: tegevustõend ütleb „see võti allkirjastas selle sisu”, mitte kunagi „inimene andis selleks loa”. Suure riskiga tegevuste puhul (tagasimaksed, kustutamised, pangaülekanded)saab eraldi kinnitaja allkirja siduda täpse tegevusega. Selle võtme seostamine inimesega ja inimese kohaloleku kontrollimine jäävad eraldi ülesanneteks.
 
-Selle omandamise mõiste kõlab nii: *inimene heaks kiitis selle täpse tegevuse ja agent sooritas täpselt selle heakskiidetud tegevuse.* Märkmiku keeldumisjuhtumid teevad omaduse reaalseks, mitte ainult väljaütlemiseks:
+Järgmine märkmik `code_samples/human-authorization-receipts.ipynb` lisab teist liiki tõendi, `human.approval.v1`, mis kasutab õppetunni tõenditega sama ümbrise vormi (tüübiga andmesisu, mille kanoonilised JCS-baidid on Ed25519-ga allkirjastatud ja mille `signature` objekt asub allkirjastatud baitidest väljaspool). Kinnitaja võti allkirjastab **täieliku kanoonilise tegevuse ja selle räsi**; agendi võti allkirjastab väite, mis sisaldab **sama tegevuse räsi** ja välja `parent_approval_ref`, mis on kinnituse `receipt_hash` ning järgib sama tava nagu `previous_receipt_hash` ülal koostatud ahelas. Üks `verify_chain` kontrollib mõlemat artefakti, kasutades **eraldi fikseeritud võtmeplatvorme** (kinnitaja võtmed ja agendi võtmed), nii et kooditee on ühine, kuid autoriteedid jäävad alati eraldi.
 
-- klassikalised komplektid: manipuleerimine, segadusse ajav esindaja, kordus, võltsitud võtmed mõlemal poolel, vigane sisend;
-- **aegunud volitus**: allkiri kehtib endiselt, kuid keeldutakse sellegipoolest, kuna poliitika versioon muutus, volitaja võti eemaldati kinnitatud registrist või heakskiit aegus enne täideviimist;
-- **räsi asendus**: kehtivalt allkirjastatud tegevuse kviitung viitab *tõelisele* heakskiidule, mis seob *erineva* kanonilise tegevusega.
+Selle abil saavutatav omadus täpselt sõnastatuna: *fikseeritud kinnitaja võti allkirjastas täpselt selle
+tegevuse ja agendi võti allkirjastas hiljem väite, mis sisaldas sama tegevuse räsi.*
+See on kasulik tõendusmaterjal, kuid ei tõesta iseenesest tegevuse täitmist.
+Täitmise kontrollimiseks tuleb täpne kinnitus reserveerida ja üks kord ära kasutada
+tegeliku täitja piiril; teenusepakkuja teadmata tulemused peavadki jääma teadmata,
+mitte käivitama pimesi uut katset. Märkmiku keeldumise testjuhud kontrollivad tõendiahela kihti:
 
-Iga viga keelab teatud põhjusel, nii et audiitor saab lugeda, kas volitus aegus või tegevus muutus. Märkmik õpetab: allkirjastatud heakskiit ei ole volitus iseenesest. Volitus eksisteerib ainult, kui mõlemad kviitungid seovad endiselt sama kanonilise tegevusega selle täideviimise ajal. Inimese heakskiidu kviitung on hariduslik kompositsioon, mille määrab see õppetund, mitte tüüpiline kviitung `draft-farley-acta-signed-receipts`.
+- muutmine, volituste ärakasutamine, võltsitud võtmed kummalgi poolel ja vigane sisend;
+- **aegunud volitus**: endiselt kehtiv allkiri lükatakse siiski tagasi, sest poliitika versioon on muutunud, kinnitaja võti on fikseeritud registrist välja roteeritud või kinnitus aegus enne antud kontrolliaega;
+- **räsi asendamine**: kehtivalt allkirjastatud tegevustõend viitab *tegelikule* kinnitusele, mis on seotud *teistsuguse* kanoonilise tegevusega.
 
-## Tootmise viited
+Iga nurjumine annab erineva keeldumispõhjuse, nii et audiitor saab keeldumist lugedes aru, kas volitus aegus või väidetav tegevus muutus. Kontrollimine on kirjutuskaitstud ja korratav: see ei kasuta kinnitust ära ega kutsu teenusepakkujat välja. Eraldi täitja vajab püsivat atomaarset korduskasutuskaitset ning selgelt määratletud edu, nurjumise ja teadmata tulemusi. Inimese kinnituse tõend on selle õppetunni jaoks loodud õppeotstarbeline konstruktsioon, mitte tõenditüüp, mille määratleb `draft-farley-acta-signed-receipts`.
 
-Selle õppetunni Pythoni kood on tahtlikult minimaalne, et sa saaksid iga rea läbi lugeda ja mõista, mis toimub. Tootmises on sul kaks võimalust:
+## Tootmiskeskkonna viited
 
-1. **Ehita otse krüptograafiliste primitiivide peale.** Eespool nähtud 50 rida katavad paljud kasutusjuhtumid. PyNaCl (Ed25519) ja `jcs` pakett (kanoniline JSON) on hästi hooldatud ja auditeeritud teegid.
+Selle õppetunni Pythoni kood on tahtlikult minimaalne, et saaksite lugeda iga rida ja mõista täpselt, mis toimub. Tootmiskeskkonnas on teil kaks võimalust:
 
-2. **Kasuta tootmislikku kviitungite teeki.** Mitmed avatud lähtekoodiga projektid rakendavad sama mustrit lisafunktsioonidega (võtme pööramine, kihiline kontroll, JWK kogumite levitamine, poliitika mootorite integreerimine):
-   - Allkirjastamistoru kasutab JCS ja allkirja ulatuse konventsioone sõltumatult IETF Internet-Draft'is ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), revisjon 02). Selle õppetunni tasane hariduslik kviitung erineb drafti `{payload, signature}` ümbrikust ega ole esitatud kui nõuetele vastav teostus. Draft avaldab ühise vastavuskomplekti ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) neile, kes sihivad tema juurdepääsuformaati.
-   - Microsoft Agent Governance Toolkit kombineerib kviitungid Cedar-põhiste poliitika otsustega; näide lõpp-lõpuni on juhendis nr 33.
-   - Pakid `protect-mcp` (npm) ja `@veritasacta/verify` (npm) pakuvad Node-põhist teostust kviitungite allkirjastamiseks ja võrguühenduseta kontrolliks, mõeldud MCP serveri ümber mässimiseks manipuleerimiskindla auditeerimisjäljega, kaasa arvatud ootel oleku kooskõlastusvool, kus pausitud tegevus väljastab heakskiidu kviitungi, mis on seotud tegevuse räsidega (WebAuthn tugi töölaua voos), sama heakskiit-kviitungi mustriga nagu eelnevalt mainitud inimese volituse märkmete komplekt.
-   - **[nobulex](https://github.com/arian-gogani/nobulex)** Python SDK (`pip install nobulex`) pakub sama Ed25519 + JCS allkirjastamise mustrit Pythonis koos LangChain ja CrewAI integratsioonidega, sisaldades avaldatud ristkontrolli testvektoreid ja vastavuskaardi panust OWASP PR #2210 kaudu.
+1. **Ehitage otse krüptograafiliste algprimitiivide peale.** Ülal näidatud 50 reast piisab paljudeks kasutusjuhtudeks. PyNaCl (Ed25519) ja `jcs` pakett (kanoniline JSON) on hästi hooldatud ja auditeeritud teegid.
 
-Rohelise teegi ja oma teegi valiku otsus on sama, mis JWT teegi enda kirjutamise ja testitud kolmanda osapoole kasutamise vahe. Mõlemad on põhjendatud; teek säästab aega ja vähendab auditeerimise pindala; algne lähenemine sunnib sind mõistma iga primitiivi. See õppetund õpetab algusest algust, et sul oleks alus mõlemaks valikuks.
+2. **Kasutage tootmiskõlblikku tõenditeeki.** Mitmed avatud lähtekoodiga projektid rakendavad sama mustrit lisafunktsioonidega (võtmete vahetamine, paketiverifitseerimine, JWK Seti levitamine, integreerimine poliitikamootoritega):
+   - Allkirjastamisprotsess kasutab JCS-i ja allkirja ulatuse kokkuleppeid sõltumatus IETF-i Interneti mustandis ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), redaktsioon 02). Selle õppetunni lihtne õpetlik tõend erineb mustandi `{payload, signature}` ümbrisest ning seda ei esitata mustandile vastava rakendusena. Mustand avaldab selle traadivormingut kasutavate rakenduste jaoks ühise vastavustestide komplekti ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)).
+   - Microsoft Agent Governance Toolkit seob tõendid Cedari-põhiste poliitikaotsustega; täielikku näidet vaadake selle hoidla õpetusest 33.
+   - Paketid `protect-mcp` (npm) ja `@veritasacta/verify` (npm) pakuvad Node’il põhinevat tõendite allkirjastamise ja võrguühenduseta verifitseerimise rakendust, mis on mõeldud mis tahes MCP-serveri varustamiseks võltsimiskindla auditijäljega. See hõlmab kaasallkirjastamist ootavat voogu, kus peatatud toiming väljastab toimingu kokkuvõttega seotud heakskiidutõendi (töölauavoo puhul WebAuthni toel) — sama heakskiidutõendi mustrit nagu ülaltoodud inimese autoriseerimise märkmikus.
+   - Pythoni SDK **[nobulex](https://github.com/arian-gogani/nobulex)** (`pip install nobulex`) pakub Pythonis sama Ed25519 + JCS allkirjastamismustrit LangChaini ja CrewAI integratsioonidega. See sisaldab avaldatud rakendusteüleseid valideerimistestide vektoreid ning vastavuskaardistust, mille panus tehti [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210) kaudu.
+   - **[EMILIA Protocol](https://github.com/emiliaprotocol/emilia-protocol)** pakub täiendavat täpse toimingu jõustamise kihti: võrguühenduseta verifitseeritavad heakskiidutõendid, fikseeritud WebAuthni või kvoorumi volitused, ühekordne kasutamine täituri piiril ning selgesõnaline määramatu tulemuse käsitlus. Selle raamistikuliidesed käsitlevad tõendit vajaliku tõendusmaterjalina, mitte tõendina selle kohta, et väline mõju tegelikult ilmnes.
+
+Otsus, kas kirjutada enda lahendus või kasutada teeki, sarnaneb otsusele, kas kirjutada ise JWT teek või kasutada testitud teeki: mõlemad on mõistlikud; teek säästab aega ja vähendab auditeeritavat pinda; nullist kirjutamine sunnib mõistma iga algprimitiivi. See õppetund õpetab nullist alustamise viisi, et teil oleks mõlema valiku jaoks vajalik alus.
 
 ## Teadmiste kontroll
 
-Testi oma arusaama enne praktilist harjutust.
+Kontrollige oma arusaamist enne praktilise harjutuse juurde asumist.
 
-**1. Kviitung on allkirjastatud agendi privaatse Ed25519 võtmega. Audiitoril on ainult avalik võti. Kas audiitor saab kviitungit võrguühenduseta kontrollida?**
-
-<details>
-<summary>Vastus</summary>
-
-Jah. Ed25519 kontrollimiseks on vaja ainult avalikku võtit ja allkirjastatud baite. Ei mingit võrguiga, teenuse sõltuvust. See omadus teeb kviitungid kasulikuks võrgust välja lõigatud, mitme organisatsiooni või madala usaldustasemega auditeerimiskeskkondades.
-</details>
-
-**2. Ründaja muudab kviitungi välja `policy_id`, et väita, et seda valitses lubavam poliitika. Allkiri oli algse andmepaketi peal. Mis juhtub kontrolli käigus?**
+**1. Tõend on allkirjastatud agendi privaatse Ed25519 võtmega. Audiitoril on ainult avalik võti. Kas audiitor saab tõendit võrguühenduseta verifitseerida?**
 
 <details>
 <summary>Vastus</summary>
 
-
-Kontroll ebaõnnestub. Allkiri arvutati algse kande kanoniliste baitide üle; mis tahes välja muutmine muudab need baitid, mis teeb allkirja kehtetuks. Ründajal oleks värske kehtiva allkirja loomise jaoks vaja privaatvõtit, mida tal ei ole.
+Jah, krüptograafiliseks verifitseerimiseks on vaja ainult avalikku võtit ja allkirjastatud baite. Audiitor
+peab siiski hankima aktsepteeritud avaliku võtme tõendist sõltumatult ja selle fikseerima.
+Pärast sellise usalduskonfiguratsiooni loomist pole võrgupäringut vaja.
 </details>
 
-**3. Miks sisaldab kviitung `tool_args_hash` ja `result_hash` asemel toorargumente ja -tulemust?**
+**2. Ründaja muudab tõendi välja `policy_id`, et väita, nagu oleks selle suhtes rakendatud leebemat poliitikat. Allkiri on antud algse kasuliku sisu kohta. Mis juhtub verifitseerimise käigus?**
 
 <details>
 <summary>Vastus</summary>
 
-Kahel põhjusel. Esiteks võib kviitungit vaja olla arhiveerida või edasi saata keskkondades, kus tooraine sisu lekkimine (PII, ärilised andmed) on probleem. Räsimine hoiab kviitungi väikse ja sisu privaatse; audiitor kontrollib, et räsi vastab eraldi salvestatud tegeliku sisuga. Teiseks on räsidel fikseeritud suurus; kviitung räsidega on suuruselt piiratud sõltumata sellest, kui suured olid sisendid ja väljundid.
+Verifitseerimine nurjub. Allkiri arvutati algse kasuliku sisu kanooniliste baitide põhjal; mis tahes kasuliku sisu välja muutmine muudab neid baite, mis muudab allkirja kehtetuks. Värske kehtiva allkirja loomiseks vajaks ründaja privaatvõtit, mida tal pole.
 </details>
 
-**4. Välja `previous_receipt_hash` kaudu lingib iga kviitung oma eelkäijaga. Kui ründaja kustutab ahelast vaikselt ühe kviitungi keskel, mis muutub kehtetuks?**
+**3. Miks sisaldab tõend toorargumentide ja tulemuse asemel välju `tool_args_hash` ja `result_hash`?**
 
 <details>
 <summary>Vastus</summary>
 
-Iga kviitung, mis tuli kustutatu järel. Nende `previous_receipt_hash` väljad ei vasta enam tegelikule ahelale (sest kviitung, millele nad viitasid, ei eksisteeri enam või ahel viitab nüüd teisele eelkäijale). Kustutamise varjamiseks peaks ründaja uuesti allkirjastama iga hilisema kviitungi, mis vajab privaatvõtit.
+Sellel on kaks põhjust. Esiteks võib tõendit olla vaja arhiveerida või edastada keskkondades, kus toorsisu (isikuandmete või äriandmete) lekitamine on probleem. Räsimine hoiab tõendi väiksena ja sisu privaatsena; audiitor kontrollib, kas räsi vastab tegeliku sisu eraldi talletatud koopiale. Teiseks on räsid fikseeritud suurusega; räsisid sisaldava tõendi suurus on piiratud olenemata sisendite ja väljundite suurusest.
 </details>
 
-**5. Kviitung kontrollitakse õigeks. Kas see tõestab, et agendi tegevus oli õige, korrektselt tehtud või vastavuses poliitikaga?**
+**4. Väli `previous_receipt_hash` seob iga tõendi eelkäijaga. Kui ründaja kustutab ahela keskelt vaikselt ühe tõendi, mis muutub kehtetuks?**
 
 <details>
 <summary>Vastus</summary>
 
-Ei. Kehtiv kviitung tõestab kolme asja: omistamist (see võti allkirjastas selle sisu), terviklikkust (sisu ei ole muutunud) ja järjekorda (see kviitung tuli pärast seda kviitungit). See EI tõesta, et tegevus oli õige, et `policy_id` nimega poliitikat hinnati või et agent järgnes kõigile reeglitele. Kviitungid teevad agendi käitumise auditeeritavaks, mitte tingimata õigeks. See on kõige olulisem piirihaare selles õppetükis.
+Kõik kustutatud tõendile järgnevad tõendid. Nende väljad `previous_receipt_hash` ei vasta enam tegelikule ahelale (sest viidatud tõendit enam pole või osutab ahel nüüd teisele eelkäijale). Kustutamise varjamiseks peaks ründaja kõik hilisemad tõendid uuesti allkirjastama, milleks on vaja väljaandja privaatvõtit. Mis tahes muu võtmega antud kordusallkiri ei läbi kontrolli väljaandja võtme vastu.
 </details>
 
-## Praktikaülesanne
+**5. Tõendi verifitseerimine õnnestub. Kas see tõestab, et agendi toiming oli õige, põhjendatud või poliitikaga kooskõlas?**
 
-Ava `code_samples/18-signed-receipts.ipynb` ja täida kõik neli osa:
+<details>
+<summary>Vastus</summary>
 
-1. **1. osa**: Allkirjasta oma esimene kviitung ja kontrolli seda.
-2. **2. osa**: Muuda kviitungit ja märka kontrolli ebaõnnestumist.
-3. **3. osa**: Koo kolmekohaline kviitungite ahel ja kontrolli ahela terviklikkust.
-4. **4. osa**: Rakenda mustrit Microsoft Agent Frameworkiga loodud agendi peale: paki tööriistakõne kviitungi allkirjastamisse ja siis kontrolli kviitungit iseseisvalt.
+Ei. Fikseeritud võtme ja ahela konteksti korral tõendab kehtiv tõend allkirja omistamist,
+sisu terviklust ja seost esitatud eelkäijaga. See EI tõenda, et
+toiming oli õige või teostati, et poliitikat hinnati, et ajatempel on
+usaldusväärne või et kirjete kogum on täielik. See on selle õppetunni kõige olulisem piirang.
+</details>
 
-**Lisaväljakutse 1:** pikenda kviitungiskeemi ühe lisaväljaga, mille valid ise (näiteks taotlus-ID jälgimiseks), uuenda kanonilist allkirjastamiste loogikat, et see seda sisaldaks, ja kinnita, et kviitung läbib endiselt kontrolli. Muuda välja pärast allkirjastamist ja kinnita kontrolli ebaõnnestumist. See sunnib sind mõistma, kuidas iga bait kanonilises kodeerimises allkirja panustab.
+## Praktiline harjutus
 
-**Lisaväljakutse 2:** SHA-256 hash'i kaks sinu kviitungit kokku (ühenda nende kanonilised baitid deterministlikus järjekorras) ja pane tulemuslik digest kolmanda kviitungi uue väljaga enne allkirjastamist. Kontrolli, et kõik kolm kviitungit läbivad endiselt kontrolli. Sa oled just loonud ühe-käigulise kaasatatuse tõendi: kellel on kolmas kviitung, saab tõestada, et esimesed kaks olid olemas allkirjastamisajal, ilma et peaks nende sisu avaldama. See on mustrit, mida selektiivse avalikustamise kviitungid suures mahus kasutavad (Merkle kohustused, RFC 6962).
+Avage `code_samples/18-signed-receipts.ipynb` ja läbige kõik neli jaotist:
+
+1. **Jaotis 1**: allkirjastage oma esimene tõend ja verifitseerige see.
+2. **Jaotis 2**: muutke tõendit ja jälgige, kuidas verifitseerimine nurjub.
+3. **Jaotis 3**: looge kolmest tõendist koosnev ahel ja verifitseerige ahela terviklus.
+4. **Jaotis 4**: rakendage mustrit Microsoft Agent Frameworkiga loodud agendile: mähkige tööriistakutse tõendi allkirjastamisse ja verifitseerige seejärel tõend sõltumatult.
+
+**Lisaväljakutse 1:** laiendage tõendi skeemi enda valitud lisaväljaga (näiteks jälituseks mõeldud päringu ID-ga), uuendage kanoonilist allkirjastamisloogikat nii, et see väli kaasataks, ja veenduge, et tõendit saab endiselt verifitseerimise kaudu edasi-tagasi teisendada. Seejärel muutke välja pärast allkirjastamist ja veenduge, et verifitseerimine nurjub. See sunnib teid mõistma, kuidas kanoonilise kodeeringu iga bait allkirja mõjutab.
+
+**Lisaväljakutse 2:** arvutage kahe oma tõendi SHA-256 räsid (ühendage nende kanoonilised baidid deterministlikus järjekorras) ja põimige saadud kokkuvõte enne allkirjastamist kolmanda tõendi uue väljana sisse. Veenduge, et kõiki kolme tõendit saab endiselt verifitseerimise kaudu edasi-tagasi teisendada. Olete just loonud üheastmelise kaasamise tõestuse: igaüks, kellel on kolmas tõend, saab tõestada, et kaks esimest olid selle allkirjastamise ajal olemas, ilma et nende sisu oleks vaja avaldada. See on muster, mida valikulise avalikustamisega tõendid suures mahus kasutavad (Merkle’i sidendid, RFC 6962).
 
 ## Kokkuvõte
 
-Krüptograafilised kviitungid annavad tehisintellekti agentidele auditeerimisjälje, mis on:
+Krüptograafilised tõendid annavad tehisintellekti agentidele auditijälje, mis on:
 
-- **Iseseisvalt kontrollitav**: iga osapool, kellel on avalik võti, saab kontrollida, ilma teenuse sõltuvuseta.
-- **Muutmisele vastupidav**: mis tahes muudatus tühistab allkirja.
-- **Ülekantav**: kviitung on väike JSON-fail; seda saab arhiveerida, edastada ja kontrollida kõikjal.
-- **Standarditele vastav**: ehitatud Ed25519 (RFC 8032), JCS (RFC 8785) ja SHA-256 peal, kõik laialdaselt kasutatavad primitiivid.
+- **Fikseeritud usalduse korral sõltumatult verifitseeritav**: aktsepteeritud avalike võtmete ja allkirjastatud baitidega osapool saab tõendi verifitseerida teenusest sõltumata.
+- **Võltsimise tuvastamist võimaldav**: iga muudatus muudab allkirja kehtetuks.
+- **Teisaldatav**: tõend on väike JSON-fail; seda saab arhiveerida, edastada ja kõikjal verifitseerida.
+- **Standarditega kooskõlas**: põhineb Ed25519-l (RFC 8032), JCS-il (RFC 8785) ja SHA-256-l, mis kõik on laialt kasutatavad algprimitiivid.
 
-Need ei asenda sisendite valideerimist, poliitikate rakendamist ega identiteeditaristut. Nad on nende kihtide alus. Kui saadad agente reguleeritud töökoormatesse, mitmeorganisatsioonilistesse töövoogudesse või ükskõik millisesse olukorda, kus tulevast audiitorit ei saa eeldada usaldavat sind, siis kviitungid on see, kuidas sa teed auditeerimisjälje ausaks.
+Need ei asenda sisendi valideerimist, poliitika jõustamist, täituri vastuvõttu,
+tulemuse tõendusmaterjali, täielikkuse kontrolle ega identiteeditaristut. Need on nende kihtide
+alus. Reguleeritud või mitut organisatsiooni hõlmavates töövoogudes võimaldavad tõendid audiitoril
+väljaandja konkreetseid väiteid audiitori enda usalduskonfiguratsiooni alusel sõltumatult kontrollida.
 
-Kõige olulisem õppetund: kviitungid tõestavad, kes ütles mida, millal. Nad ei tõesta, et öeldu oli tõene või õige. Hoia seda vahet rangelt. See on vahe ausa päritolusüsteemi ja eksitava vahel.
+Kõige olulisem järeldus: tõendid näitavad, et konkreetne võti allkirjastas konkreetse
+sisu. Kaasas olev ajatempel on allkirjastaja väide, välja arvatud juhul, kui see on eraldi ajatempliga tõestatud. Tõend
+ei tõesta, et selle sisu oli tõene, et toiming teostati või et
+kirjete kogum on täielik. Pidage neid eristusi alati selgelt meeles.
 
-## Tootmisse mineku kontrollnimekiri
+## Tootmise kontroll-loend
 
-Kui oled valmis sellest õppetükist edasi liikuma ning kasutama allkirjastatud kviitungitega agente tõelises keskkonnas:
+Kui olete valmis sellelt õppetunnilt edasi liikuma ja juurutama päriskeskkonnas tõenditega allkirjastatud agente:
 
-- [ ] **Liiguta allkirjastamisvõti arendaja sülearvutist ära.** Kasuta Azure Key Vaulti, AWS KMS-i või riistvaralist turvemoodulit. Privaatvõti, millega allkirjastad kviitungid, ei tohi kunagi elada lähtekoodihalduses ega selges tekstis rakenduse masinatel.
-- [ ] **Avalda kontrolli avalik võti.** Audiitoritel on vaja seda võrguühenduseta kontrollimiseks. Standardne muster on JWK komplekt hästi tuntud URL-is (RFC 7517), nt `https://your-org.example.com/.well-known/agent-keys.json`.
-- [ ] **Ankurda ahel välistesse allikatesse.** Kirjuta perioodiliselt viimase ahelapea räsi läbipaistvuse logisse (Sigstore Rekor, RFC 3161 ajatempli autoriteet või teine sise-eiustooria süsteem), et väline osapool saaks kinnitada „see ahel eksisteeris sel ajal“.
-- [ ] **Säilita kviitungid muutumatult.** Lisa-ainult blob-salvestus (Azure Storage koos muutumatuse poliitikatega, AWS S3 objekt lukustamine) takistab sisemist isikut ajaloo ümberkirjutamisel salvestustasemel.
-- [ ] **Otsusta säilitamise üle.** Paljud nõuetele vastavuse režiimid nõuavad mitmeaastast säilitust. Planeeri kviitungite kasvu (iga kviitung on ~500 baiti; agent, kes teeb 10K kõnet päevas, toodab ~1,8 GB aastas).
-- [ ] **Dokumenteeri, mida kviitungid ei hõlma.** Kviitungid tõestavad omistamist, terviklikkust ja järjekorda. Sinu tööjuhendis peaks olema selgelt loetletud, millised täiendavad kontrollid (sisendite valideerimine, poliitikate rakendamine, kiirusepiirangud, identiteeditaristu) asuvad kviitungitega kõrvuti sinu valitsemispoliitikas.
+- [ ] **Viige allkirjastamisvõti arendaja sülearvutist ära.** Kasutage Azure Key Vaulti, AWS KMS-i või riistvaralist turvamoodulit. Tõendeid allkirjastav privaatvõti ei tohi kunagi olla lähtekoodihoidlas ega rakendusmasinates lihttekstina.
+- [ ] **Seadistage verifitseerija võtmete usaldus.** Avaldage võtmed JWK Seti või registri kaudu, seejärel fikseerige osapoolte süsteemides vastuvõetav väljaandja identiteet, võtmekomplekt ja rotatsioonipoliitika üksikutest tõenditest sõltumatult. Üksnes tõendisse lisatud võti ei ole usaldusankur.
+- [ ] **Ankurdage ahel väliselt.** Kirjutage uusima ahela tipu räsi regulaarselt läbipaistvuslogisse (Sigstore Rekor, RFC 3161 ajatempliteenistus või teine sisemine süsteem), et väline osapool saaks kinnitada: „see ahel oli sel ajal olemas“.
+- [ ] **Talletage tõendid muutmatult.** Ainult lisamist võimaldav objektisalvestus (muutmatuseeskirjadega Azure Storage, AWS S3 Object Lock) takistab siseringi isikul salvestuskihis ajalugu ümber kirjutamast.
+- [ ] **Otsustage säilitustähtaeg.** Paljud vastavusraamistikud nõuavad mitmeaastast säilitamist. Kavandage tõendite hulga kasvu (iga tõend on umbes 500 baiti; 10 000 kutset päevas tegev agent tekitab umbes 1,8 GB aastas).
+- [ ] **Dokumenteerige, mida tõendid ei hõlma.** Tõendid näitavad omistatavust, terviklust ja järjestust. Teie käitusjuhendis tuleks selgesõnaliselt loetleda, millised lisakontrollid (sisendi valideerimine, poliitika jõustamine, kiiruse piiramine, identiteeditaristu) teie juhtimisraamistikus tõendite kõrval rakenduvad.
 
-### Rohkem küsimusi AI agentide turvamise kohta?
+### Kas teil on tehisintellekti agentide turvalisuse kohta veel küsimusi?
 
-Liitu [Microsoft Foundry Discordi](https://aka.ms/ai-agents/discord) kanaliga, et kohtuda teiste õppijatega, osaleda kontorite tundides ja saada vastuseid oma AI agentide küsimustele.
+Liituge [Microsoft Foundry Discordiga](https://aka.ms/ai-agents/discord), et kohtuda teiste õppijatega, osaleda konsultatsioonitundides ja saada vastused oma tehisintellekti agentide küsimustele.
 
-## Selle õppetüki järg
+## Sellest õppetunnist edasi
 
-See õppetükk hõlmab ühe kviitungi allkirjastamist ja räsi ahelates järjestamist. Samad primitiivid moodustavad veel mitmeid edasijõudnute mustreid, millega võid kokku puutuda oma valitsemispoliitika küpsemisel:
+See õppetund käsitleb üksikute tõendite allkirjastamist ja räsiahelaid. Samadest algprimitiividest saab kokku panna mitu keerukamat mustrit, millega võite oma juhtimisraamistiku arenedes kokku puutuda:
 
-- **Selektiivne avalikustamine.** Kui kviitungi väljad on iseseisvalt kohustatud (RFC 6962 stiilis Merkle puu), saad avalikustada konkreetseid välju spetsiifilistele audiitoritele ja tõestada, et ülejäänud pole muutunud, ilma et neid paljastaksid. Kasulik, kui sama kviitung peab rahuldama nii põhjaliku auditi (mis tahab täielikkust) kui andmekaitse regulatsioonide nagu GDPR nõudeid (mis tahavad, et audiitor näeks minimaalselt vajalikku).
-- **Kviitungi tühistamine.** Kui allkirjastamisvõti kompromiteerub, vajad viisi kõikide selle võtmega allkirjastatud kviitungite usaldamatuks märkimiseks edaspidi. Standardmustrid: lühiajalised allkirjastamisvõtmed koos avaldatud tühistamisnimekirjaga või läbipaistvuse logi tühistamississetulekutega.
-- **Kahepoolsed / jaotatud allkirjaga kviitungid.** Mõned rakendused jagavad allkirjastatud kande kahte ossa: eel-käivitus (`authorization_*`) ja järel-käivitus (`result_*`) poolteks iseseisvate allkirjadega, kasulik siis, kui autoriseerimisotsuse ja vaadeldud tulemuse toodavad erinevad osapooled või erinevatel aegadel. See moodustab liitmise lisaks selles õppetükis õpetatud kviitungivormingule.
-- **Andmekande kompositsioon.** Kviitung kinnitab kõiki baitisid, mis paned `result_hash`-i. Reaalsed andmekanded on sageli rikkalikumad kui üks tööriistakõne tulemus: otsuse-eelne põhjendus (mõtlemine, mudeli prognoos, arvestatud valikud, tõendusmaterjal ja selle täielikkus, riskipositsioon, vastutusahel, väravtulemus) võib kõik elada andmekandes, mida kinnitab üks kviitung. See hoiab kviitungi formaadi minimaalsena, võimaldades andmeskeemidel areneda domeenipõhiselt.
-- **Ristrakenduste vastavus.** Mitmed iseseisvad rakendused samale kviitungiformaadile (Python, TypeScript, Rust, Go) kontrollivad omavahel vastavust jagatud testvektorite vastu. Kui ehitad enda rakenduse, kinnitab avaldatud vektorite vastu valideerimine juhtmestiku ühilduvust.
-- **Kvantarvutitejärgne migratsioon.** Ed25519 on tänapäeval laialdaselt kasutusel, kuid ei ole kvantarvutite vastu vastupidav. Kviitungi formaat on algoritmiliselt paindlik: `signature.alg` väli võib kanda `ML-DSA-65` (NIST-i kvantarvutijärgne allkirjastamisstandard), kui vajad migreerumist. Plaani üleminekuperiood, mil kviitungid on kahekordselt allkirjastatud.
+- **Valikuline avalikustamine.** Kui tõendi väljadele on eraldi sidendid loodud (RFC 6962 stiilis Merkle’i puu), saate avaldada konkreetseid välju konkreetsetele audiitoritele ja tõestada, et ülejäänud väljad pole muutunud, ilma neid avaldamata. Kasulik siis, kui sama tõend peab vastama nii põhjalikule auditile (mis nõuab täielikkust) kui ka andmete minimeerimist nõudvatele eeskirjadele, näiteks GDPR-ile (mille kohaselt peaks audiitor nägema vaid vajalikku).
+- **Tõendi tühistamine.** Kui allkirjastamisvõti satub ohtu, vajate viisi, kuidas alates kindlast ajahetkest märkida kõik selle võtmega allkirjastatud tõendid mitteusaldusväärseks. Levinud mustrid: lühikese kehtivusajaga allkirjastamisvõtmed koos avaldatud tühistamisloendiga või tühistamiskannetega läbipaistvuslogi.
+- **Kahepoolne / osaliselt allkirjastatud tõend.** Mõned rakendused jagavad allkirjastatud kasuliku sisu täitmiseelseks (`authorization_*`) ja täitmisjärgseks (`result_*`) pooleks, millel on eraldi allkirjad. See on kasulik, kui autoriseerimisotsuse ja vaadeldud tulemuse koostavad eri osalised või need tekivad eri aegadel. See täiendab käesolevas õppetunnis õpetatud tõendivormingut.
+- **Kasuliku sisu koostamine.** Tõend sulgeb mis tahes baidid, mille sisestate väljale `result_hash`. Päriselus kasutatavad kasulikud sisud on sageli rikkalikumad kui ühe tööriistakutse tulemus: otsuse-eelne arutluskäik (mudeli ennustus, kaalutud valikud, tõendid ja nende täielikkus, riskiseisukoht, vastutusahel, kontrollpunkti tulemus) võib kõik paikneda ühes tõendiga suletud kasulikus sisus. Nii jääb tõendivorming minimaalseks, samal ajal kui kasuliku sisu skeemid saavad valdkondade kaupa areneda.
+- **Rakendustevaheline vastavus.** Sama tõendivormingu mitu sõltumatut rakendust (Python, TypeScript, Rust, Go) kontrollivad üksteist ühiste testvektorite põhjal. Kui loote enda rakenduse, kinnitab selle valideerimine avaldatud vektorite põhjal ühilduvust traadivorminguga.
+- **Üleminek kvantijärgsele krüptograafiale.** Ed25519 on tänapäeval laialt kasutusel, kuid pole kvantkindel. Ainuüksi silt `alg` ei tähenda üleminekut: profiil peab määratlema ML-DSA võtme kodeeringu, allkirjastatud baitide kanoonilise vormi, verifitseerimise, usaldavate osapoolte poliitika, allapoole versiooni alandamise vastased kaitsemeetmed ja ülemineku semantika. Enne ühilduvusväidete esitamist kavandage ja testige kahe allkirjaga üleminekut ühiste testvektorite põhjal.
 
-## Täiendavad ressursid
+## Lisamaterjalid
 
-- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">IETF Internet-Draft: Masinatevahelise juurdepääsu kontrolli allkirjastatud otsuse kviitungid</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Vastutustundliku AI ülevaade (Azure AI)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Edwards kõvera digitaalse allkirja algoritm (EdDSA)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: JSON-i kanonilise vormindamise skeem (JCS)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Sertifikaadi läbipaistvus</a> (Merkle-puu konstruktsioon selektiivse avalikustamise kviitungite jaoks)
-- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, juhend 33: võrguühenduseta kontrollitavad otsuse kviitungid</a>
-- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Ristrakenduste vastavuse testvektorid</a> selle õppetüki kviitungivormingule (Apache-2.0)
-- <a href="https://pynacl.readthedocs.io/" target="_blank">PyNaCl dokumentatsioon</a> (Ed25519 Pythoni jaoks)
+- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">IETF-i Interneti mustand: masinatevahelise juurdepääsukontrolli allkirjastatud otsusetõendid</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Vastutustundlik tehisintellekt Microsoft Foundrys</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Edwardsi kõvera digitaalallkirja algoritm (EdDSA)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: JSON-i kanoonimise skeem (JCS)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: sertifikaatide läbipaistvus</a> (valikulise avalikustamisega tõendites kasutatav Merkle’i puu ehitus)
+- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, õpetus 33: võrguühenduseta verifitseeritavad otsusetõendid</a>
+- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Rakendustevahelise vastavuse testvektorid</a> selles õppetunnis kasutatava tõendivormingu jaoks (Apache-2.0)
+- <a href="https://pynacl.readthedocs.io/" target="_blank">PyNaCli dokumentatsioon</a> (Ed25519 Pythonis)
 
-## Eelmine õppetükk
+## Eelmine õppetund
 
-[Kohalikud AI agendid](../17-creating-local-ai-agents/README.md)
+[Kohalike tehisintellekti agentide loomine](../17-creating-local-ai-agents/README.md)
 
 ---
 

@@ -1,185 +1,185 @@
-## 活動名稱：使用 Microsoft Foundry 代理服務構建你的代碼優先應用程式（EMEA/美國提供）
+## 活動名稱：使用 Microsoft Foundry Agent Service 建置以程式碼為先的應用程式（EMEA/US 方案）
 
-## 活動描述
+## 描述
 
-Microsoft Foundry 代理服務結合了服務與 SDK，簡化了構建強大 AI 驅動解決方案的過程。在本環節中，你將學習如何使用 Azure 構建你自己的代碼優先 AI 代理，該代理能回答問題、執行資料分析並整合外部資料來源。你還將探索更複雜的架構，包括多個代理共同協作。
+Microsoft Foundry Agent Service 將服務與 SDK 無縫結合，簡化強大的 AI 驅動方案的開發。在本節中，你將了解如何使用 Azure 建置自己的以程式碼為先的 AI 代理程式，讓它能夠回答問題、執行資料分析，以及整合外部資料來源。你亦會探索更複雜的架構，包括多個代理程式協同工作。
 
-## 連結
+## URL
 <https://developer.microsoft.com/en-us/reactor/events/25325/>
 
 ---
 
-## 活動名稱：使用語義核心（Semantic Kernel）以多代理 AI 轉型業務流程
+## 活動名稱：使用 Semantic Kernel 透過多代理程式 AI 轉型業務流程
 
-## 活動描述
+## 描述
 
-通過實時示範和動手學習，探索多代理 AI 系統的強大功能，涵蓋群聊、反思、選擇器及群體模式。利用語義核心流程框架，以 Python 自動化並擴展從客戶支援到專案管理的關鍵業務流程。
+透過即場示範和實踐學習，探索多代理程式 AI 系統的強大功能，了解群組聊天、反思、選擇器和蜂群等模式。運用 Semantic Kernel Process Framework 自動化並擴展重要業務流程，從客戶支援到使用 Python 進行專案管理。
 
-## 連結
+## URL
 <https://developer.microsoft.com/en-us/reactor/events/25313/>
 
 ---
 
-## 活動名稱：使用 AutoGen v0.4 構建代理應用
+## 活動名稱：使用 AutoGen v0.4 建置代理式應用程式
 
-## 活動描述
+## 描述
 
-從入門開始使用 AutoGen v0.4 構建代理及多代理團隊。我們將介紹全新 AutoGen v0.4 架構概覽，並示範如何建立具有網頁介面的多代理團隊。
+開始使用 AutoGen v0.4 建置代理程式和多代理程式團隊。我們將概述全新的 AutoGen v0.4 架構，並帶你了解如何透過網頁介面建置多代理程式團隊。
 
-## 連結
+## URL
 <https://developer.microsoft.com/en-us/reactor/events/25327/>
 
 ---
 
-## 活動名稱：使用 GitHub Models 原型設計 AI 代理
+## 活動名稱：使用 GitHub Models 製作 AI 代理程式原型
 
-## 活動描述
+## 描述
 
-多虧了 GitHub Models，你只需要一個 GitHub 帳戶即可構建第一個 AI 代理！GitHub Models 包含強大的模型如 OpenAI gpt-4.1、DeepSeek-R1、Llama-3.1 以及更多，隨時可在遊樂場或程式碼中嘗試。
-本節將演示如何從 Python 連接到 GitHub Models，並利用受歡迎的 Python 套件如 PydanticAI、AutoGen 和 Semantic Kernel 建立代理。
-你可以在 GitHub Codespaces 實時跟進，也可在會後隨時嘗試範例。
+有了 GitHub Models，你只需一個 GitHub 帳戶就能建置你的第一個 AI 代理程式！GitHub Models 提供多款強大的模型，例如 OpenAI gpt-4.1、DeepSeek-R1、Llama-3.1 等，隨時可在遊樂場或程式碼中試用。
+在本節中，我們會示範如何從 Python 連接至 GitHub Models，然後使用 PydanticAI、AutoGen 和 Semantic Kernel 等熱門 Python 套件建置代理程式。
+你可以在 GitHub Codespaces 中即時跟著操作，或在本節結束後隨時自行嘗試範例。
 
-> **注意：** GitHub Models 將於 2026 年 7 月退役。新專案請勿使用 GitHub Models，請改用 **Microsoft Foundry** 模型。
+> **已封存錄影的注意事項：**GitHub Models 已於 2026 年 7 月停用。本活動介紹的是歷史整合；目前的專案請使用 **Microsoft Foundry** 模型。
 
-## 連結
+## URL
 <https://developer.microsoft.com/en-us/reactor/events/25481/>
 
 ---
 
-## 活動名稱：使用 Azure AI 模型目錄中的模型軍團建立代理
+## 活動名稱：使用 Azure AI 模型目錄中的模型大軍建置代理程式
 
-## 活動描述
+## 描述
 
-Azure AI 模型目錄提供各式各樣不同技能及能力的模型。雖然一開始可使用現成模型啟動，但隨著開發人員使用更進階的工作流程，可以利用專門模型來完成自己偏好的框架工作。在本場演講中，我們將介紹模型目錄提供的服務，以及如何在成本不高的情況下，建立以眾多模型為基礎的代理。
+Azure AI 模型目錄提供各式各樣的模型，各具不同技能和功能。你可以先使用現成模型入門；隨着開發人員採用更複雜的工作流程，便可運用專門模型，在自己選擇的框架中完成工作。本簡報會介紹模型目錄所提供的內容，以及如何建置以模型大軍為基礎的代理程式，同時不會令你花費巨額。
 
-## 連結
+## URL
 <https://developer.microsoft.com/en-us/reactor/events/25328/>
 
 ---
 
-## 活動名稱：使用 LangGraph 與 Azure Cosmos DB 的多代理 API
+## 活動名稱：使用 LangGraph 和 Azure Cosmos DB 建置多代理程式 API
 
-## 活動描述
+## 描述
 
-多代理 AI 應用的崛起正在變革智慧系統構建方式——但是如何架構以達成實際的可擴展性與效能？本節將深入探討一個使用 LangGraph 進行代理編排，FastAPI 作為 API 層，以及 Azure Cosmos DB 作為狀態管理、向量存儲與交易資料骨幹的生產等級多代理應用。
+多代理程式 AI 應用程式的興起，正改變我們建置智能系統的方式——但你該如何設計架構，才能在實際環境中實現擴展能力和效能？在本節中，我們會深入剖析一個可投入生產的多代理程式應用程式，當中使用 LangGraph 編排代理程式、使用 FastAPI 建立 API 層，並以 Azure Cosmos DB 作為狀態管理、向量儲存和交易資料的基礎。
 
-透過詳細程式碼導覽，你將了解如何設計並實作一個代理驅動的工作流程，無縫整合檢索增強生成（RAG）、記憶持久化與動態狀態轉換。我們將涵蓋：
+透過詳細的程式碼講解，你會了解如何設計和實作代理程式驅動的工作流程，無縫整合檢索增強生成 (RAG)、記憶體持久化和動態狀態轉換。我們會探討：
 
-LangGraph 引導的代理合作實現結構化推理
-使用 Azure Cosmos DB 即時存儲聊天歷史——同為 ChatGPT 聊天歷史數據庫，該應用是史上增長最快的 AI 代理應用
-利用 Cosmos DB 原生嵌入支持的向量搜尋以取得知識
-FastAPI 的非同步能力保持互動的響應性與可擴展性
-本節結束時，你將獲得構建與部署自身可擴展雲端原生多代理應用的清晰藍圖，充分利用現代 AI 與雲端基礎架構的力量。無論你是 AI 工程師、雲架構師或 Python 開發者，此講座都將提供實用見解和經過實戰檢驗的模式，助你打造下一代 AI 功能應用。
+使用 LangGraph 進行代理程式協作，以實現結構化推理
+使用 Azure Cosmos DB 儲存即時聊天記錄——這亦是為 ChatGPT 提供聊天記錄功能的同一資料庫，而 ChatGPT 是史上增長最快的 AI 代理程式應用程式
+利用 Cosmos DB 原生嵌入支援進行向量搜尋，以檢索知識
+運用 FastAPI 的非同步功能，確保互動反應靈敏並具備擴展能力
+完成本節後，你將掌握清晰的藍圖，了解如何建置和部署自己的可擴展雲端原生多代理程式應用程式，善用現代 AI 和雲端基礎架構的力量。無論你是 AI 工程師、雲端架構師還是 Python 開發人員，本講座都會提供實用見解和經過實戰驗證的模式，助你建置新一代 AI 驅動應用程式
 
-## 連結
+## URL
 <https://developer.microsoft.com/en-us/reactor/events/25314/>
 
 ---
 
-## 活動名稱：使用 Microsoft Foundry 代理服務的第一個 JavaScript AI 代理
+## 活動名稱：使用 Microsoft Foundry Agent Service，以 JS 建置你的第一個 AI 代理程式
 
-## 活動描述
+## 描述
 
-學習如何使用 Microsoft Foundry 代理服務的 JavaScript SDK 建立你的第一個 AI 代理，這是一個完全管理的平台，讓開發變得簡單。你將看到如何設定、連接 Azure AI Search 等工具，並部署簡單的問答代理。透過實時演示，你會發現自動工具調用與管理狀態如何簡化流程。非常適合初學者，本節提供你實用步驟與提示，讓你自信展開 AI 代理之旅。
+了解如何使用 Microsoft Foundry Agent Service 的 JavaScript SDK 建置你的第一個 AI 代理程式。這是一個完全受管理的平台，讓開發變得輕鬆。你將了解如何設定平台、連接 Azure AI Search 等工具，以及部署簡單的問答代理程式。透過即場示範，你會發現自動工具呼叫和受管理狀態如何簡化整個流程。本節非常適合初學者，會提供實用步驟和貼士，助你滿懷信心地展開 AI 代理程式之旅。
 
-## 連結
+## URL
 <https://developer.microsoft.com/en-us/reactor/events/25381/>
 
 ---
 
-## 活動名稱：提示就是新的腳本：認識 GenAIScript
+## 活動名稱：提示詞就是新的指令碼：認識 GenAIScript
 
-## 活動描述
+## 描述
 
-jQuery 曾透過抽象化繁複性，讓網頁開發變得更簡單，使開發者能專注於構建而非對抗瀏覽器差異。如今，AI 開發面臨類似挑戰。新模式層出不窮，跟進不易，且 AI 工具（尤其是代理工具）越來越強大與複雜。若你能利用尖端 AI 能力，使用簡單熟悉的 JavaScript 抽象自動化任務怎麼辦？介紹 GenAIScript——一種將 AI 無縫整合入工作流程的方法，將提示視為可重用的程式碼片段。在本次講座中，我們將探討 GenAIScript 如何讓 AI 自動化代理猶如撰寫 JavaScript 一般直觀，幫你簡化重複工作，而無需深入 AI 專業知識。
+jQuery 曾透過抽象化複雜功能，讓網頁開發變得更簡單，使開發人員能專注於建置，而不必處理瀏覽器的種種問題。如今，AI 開發也面對類似的挑戰。新模式不斷湧現，要跟上步伐可能令人不知所措，尤其是 AI 工具——特別是代理式工具——變得愈來愈強大和複雜。如果你能運用尖端 AI 功能，透過簡單而熟悉的 JavaScript 抽象化方式自動執行工作，會怎樣？GenAIScript 正是答案——它能輕鬆將 AI 整合至你的工作流程，並將提示詞視為可重用的程式碼片段。在本講座中，我們會探討 GenAIScript 如何讓 AI 自動化代理程式變得像編寫 JavaScript 一樣直觀，協助你簡化重複工作，而無須深入掌握 AI 專業知識。
 
-## 連結
+## URL
 <https://developer.microsoft.com/en-us/reactor/events/25441/>
 
 ---
 
-## 活動名稱：使用 LlamaIndex.TS 進行知識增強型代理
+## 活動名稱：使用 LlamaIndex.TS 建置知識增強代理程式
 
-## 活動描述
+## 描述
 
-LlamaIndex 以輕鬆構建檢索增強生成（RAG）聞名，但我們的框架同時也方便構建代理與多代理系統！本節將介紹 Workflows——建立代理系統的基本構建模組，並構建一個使用 RAG 及其他工具的代理。
+LlamaIndex 以輕鬆建置檢索增強生成 (RAG) 而聞名，但我們的框架同樣能讓你輕鬆建置代理程式和多代理程式系統！在本節中，我們會介紹 Workflows——建置代理式系統的基本構件，並建置一個運用 RAG 和其他工具的代理程式。
 
-## 連結
+## URL
 <https://developer.microsoft.com/en-us/reactor/events/25440/>
 
 ---
 
-## 活動名稱：使用 Microsoft Foundry 和 GitHub Copilot 為 Java 構建 AI 代理
+## 活動名稱：使用 Microsoft Foundry 和 GitHub Copilot 建置 Java AI 代理程式
 
-## 活動描述
+## 描述
 
-本節將展示如何在 Java 應用中嵌入先進的 AI 代理功能，使用 Microsoft Foundry 包括設定專案目標、模型實驗及安全部署生產級解決方案。過程中你將學習 GitHub Copilot（於 IntelliJ、VS Code 和 Eclipse）如何簡化編碼與提示創建，並了解模型選擇、微調及代理工作流程的最佳實踐，確保負責且高效開發。不論你是 AI 代理新手或尋求進階構建技術，本節將裝備你以熟悉工具交付頂尖體驗。
+在本節中，我們會示範如何使用 Microsoft Foundry，將進階 AI 代理程式功能嵌入 Java 應用程式，包括設定專案目標、試用模型，以及安全地大規模部署可投入生產的方案。過程中，你會了解 GitHub Copilot（在 IntelliJ、VS Code 和 Eclipse 中）如何簡化編碼和提示詞建立，而模型選擇、微調和代理式工作流程的最佳做法，則能確保開發負責任且有效率。無論你是 AI 代理程式新手，還是希望掌握進階代理程式建置技巧，本節都會助你運用熟悉的工具，打造更上一層樓的體驗。
 
-## 連結
+## URL
 <https://developer.microsoft.com/en-us/reactor/events/25336/>
 
 ---
 
-## 活動名稱：使用 LangChain4j 與動態會話構建 Java AI 代理
+## 活動名稱：使用 LangChain4j 和 Dynamic Sessions 建置 Java AI 代理程式
 
-## 活動描述
+## 描述
 
-發掘結合 LangChain4j 與連接 Azure AI 服務的 Azure Container Apps (ACA) 動態會話，在 Java 應用中釋放 AI 代理潛力。本節展示一個可與遠程環境（包含檔案管理）互動的代理實例。學習如何定義自訂工具、將它們整合入代理工作流程，以及利用 Azure 可擴展基礎架構部署智慧且動態的解決方案。
+將 LangChain4j 與連接至 Azure AI 服務的 Azure Container Apps (ACA) 動態工作階段結合，釋放 Java 應用程式中 AI 代理程式的潛力。本節會展示一個實用範例，說明如何建置能與遠端環境互動（包括檔案管理）的代理程式。了解如何定義自訂工具、將其整合至代理程式工作流程，並運用 Azure 的可擴展基礎架構部署智能動態方案。
 
-## 連結
+## URL
 <https://developer.microsoft.com/en-us/reactor/events/25337/>
 
 ---
 
-## 活動名稱：不負責任的 AI 代理
+## 活動名稱：不負責任的 AI 代理程式
 
-## 活動描述
+## 描述
 
-一同探討 AI 代理潛在風險，並面對將可信 AI 溶入對話式 AI 平台的挑戰！本節深入展示不負責任 AI 代理例子——呈現令人震驚的模型失誤、對抗性越獄及其他損害信任與合規性的風險。
+加入我們，一起探索 AI 代理程式的潛在風險，並應對如何在對話式 AI 平台中融入可信 AI 實踐的挑戰！本節會深入探討不負責任的 AI 代理程式案例，展示令人瞠目結舌的模型失誤、對抗式越獄及其他侵蝕信任和合規性的風險。
 
-我們將探索微軟前沿的可信 AI 工具，包括內容過濾、紅隊策略及評估，並進行實時示範，展示 AI 代理如何既負責任又不負責任地行為，讓你難以置信。
+我們會探索 Microsoft 的尖端可信 AI 工具，包括內容篩選器、紅隊測試策略和評估，並即場示範 AI 代理程式如何以令人難以置信的方式負責任或不負責任地行事。
 
-🔥 你將帶走：
-✅ 如何在 AI 風險被利用前識別與緩解
-✅ 如何部署 Azure AI 內容安全檢測及緩解危險行為
-✅ 讓 AI 代理值得信賴的秘訣
+🔥 你將學到：
+✅ 如何在 AI 風險遭到利用前識別並降低風險
+✅ 如何部署 Azure AI Content Safety 以偵測並降低高風險行為
+✅ 令 AI 代理程式值得信賴的秘訣
 
-準備好迎接這場充滿熱度和高風險 AI 劇情的場次，學習必備策略，讓你的 AI 站在歷史正確一方。不要只是構建 AI——而是構建有影響力的 AI！
+準備好參加這場精彩紛呈的活動，當中充滿話題、緊張刺激的 AI 劇情，以及確保你的 AI 走在正確歷史道路上的必備策略。不要只建置 AI——要建置真正有意義的 AI！
 
-## 連結
+## URL
 <https://developer.microsoft.com/en-us/reactor/events/25388/>
 
 ---
 
-## 活動名稱：使用 Microsoft Foundry 代理服務 (.NET) 構建代碼優先應用程式
+## 活動名稱：使用 Microsoft Foundry Agent Service 建置以程式碼為先的應用程式（.NET）
 
-## 活動描述
+## 描述
 
-Microsoft Foundry 代理服務融合服務與 SDK，簡化開發強大 AI 解決方案的過程。在本節中，你將學習如何使用 Azure 及 C# 建立你自己的代碼優先 AI 代理，可回答問題、執行資料分析並整合外部資料來源。你還將探索更複雜的架構，包括多代理協同工作。
+Microsoft Foundry Agent Service 將服務與 SDK 無縫結合，簡化強大的 AI 驅動方案的開發。在本節中，你將了解如何使用 Azure 和 C# 建置自己的以程式碼為先的 AI 代理程式，讓它能夠回答問題、執行資料分析，以及整合外部資料來源。你亦會探索更複雜的架構，包括多個代理程式協同工作。
 
-## 連結
+## URL
 <https://developer.microsoft.com/en-us/reactor/events/25370/>
 
 ---
 
-## 活動名稱：AI 代理 + .NET Aspire
+## 活動名稱：AI 代理程式 + Aspire
 
-## 活動描述
+## 描述
 
-在本節中，我們將分享 .NET 平台上關於代理的最新且最激動人心的發展。了解 .NET 的現況，包括其新功能與增強功能。探索強大的 AI 代理能力。我們也將實作一些代理及 .NET Aspire 的現場編碼示範。
+在本節中，我們會分享 .NET 平台上與代理程式相關的部分最新發展。了解 .NET 的現況，包括其新功能和改進。探索強大的 AI 代理程式功能。我們亦會即場示範如何使用代理程式和 Aspire 編寫程式碼。
 
-## 連結
+## URL
 <https://developer.microsoft.com/en-us/reactor/events/25332/>
 
 ---
 
-## 活動名稱：使用 C# 和語義核心構建由 Azure Cosmos 支援的多代理 AI 應用
+## 活動名稱：使用 C# 和 Semantic Kernel 建置由 Azure Cosmos 驅動的多代理程式 AI 應用程式
 
-## 活動描述
+## 描述
 
-我們將引領您了解基於語義核心框架構建的 C# 多代理應用。您將理解代理應用背後的概念、實作細節與細微差別，並學會如何將 Azure Cosmos DB 集成作為多種使用案例的資料庫。
+我們會帶你了解一個以 Semantic Kernel 框架為基礎建置的 C# 多代理程式應用程式。你將了解代理式應用程式背後的概念、實作細節和各種細微之處，並學習如何將 Azure Cosmos DB 整合為各種用途的資料庫。
 
-## 連結
+## URL
 <https://developer.microsoft.com/en-us/reactor/events/25455/>
 
 ---

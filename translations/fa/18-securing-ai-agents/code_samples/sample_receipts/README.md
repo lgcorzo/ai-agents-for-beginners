@@ -1,63 +1,107 @@
 # نمونه فایل‌های رسید
 
-سه فایل رسید از پیش تولید شده برای بازبینی بدون اجرای دفترچه یادداشت.
+چهار فایل رسید از پیش تولید شده برای بررسی بدون اجرای نوت‌بوک.
 
-| فایل | توضیح |
+| فایل | محتوا |
 |---|---|
-| `01_valid_receipt.json` | یک رسید معتبر امضا شده برای فراخوانی ابزار `lookup_flights`. تأیید صحت آن مقدار True برمی‌گرداند. |
-| `02_tampered_receipt.json` | همان رسید با یک فیلد تغییر یافته پس از امضا. تأیید صحت آن مقدار False برمی‌گرداند. |
-| `03_chain_three_receipts.json` | زنجیره‌ای از سه رسید معتبر (جستجو، نگه‌داشت، رزرو) که با `previous_receipt_hash` هر کدام به قبلی وصل شده‌اند. |
+| `01_valid_receipt.json` | یک رسید معتبر امضا شده برای فراخوانی ابزار `lookup_flights`. تأیید صحت مقدار True بازمی‌گرداند. |
+| `02_tampered_receipt.json` | همان رسید با یک فیلد تغییر یافته پس از امضا. تأیید صحت مقدار False بازمی‌گرداند. |
+| `03_chain_three_receipts.json` | زنجیره‌ای از سه رسید معتبر (جستجو، نگه‌داشت، رزرو) با `previous_receipt_hash` که هر کدام را به قبلی پیوند می‌دهد. |
+| `04_resigned_receipt.json` | همان رسید دستکاری شده و سپس توسط مهاجم دوباره امضا شده، با کلید عمومی خود مهاجم جاسازی شده. نسبت به کلید داخل آن تأیید می‌شود. نسبت به کلید صادرکننده رد می‌شود. |
 
-فایل‌های نمونه به طور مستقیم بایت‌های JCS استاندارد بارگذاری را با Ed25519 امضا می‌کنند.
-SHA-256 برای چک کردن محتوا و لینک‌های زنجیره رسید به کار می‌رود، نه به عنوان
-پیش‌هش اضافه قبل از امضا.
+این فایل‌ها، بایت‌های استاندارد JCS محتوای اصلی را مستقیماً با Ed25519 امضا می‌کنند.
+SHA-256 همچنان برای خلاصه‌های محتوا و پیوندهای زنجیره رسید استفاده می‌شود، نه به عنوان
+پیش‌تکمیلی پیش از امضا.
 
-## تأیید اعتبار نمونه‌ها
+## تأیید نمونه‌ها
 
-دفترچه یادداشت تأیید را در چهار بخش بررسی می‌کند. برای تأیید مستقیم این نمونه‌ها
-بدون اجرای متن دفترچه:
+در `18-signed-receipts.ipynb`، ابتدا Setup و بخش‌های 1 تا 3 را اجرا کنید.
+بخش 3 تعریف می‌کند `verify_chain`؛ فقط بخش‌های 1 و 2 کافی نیستند.
+سپس بلوک زیر را در یک سل جدید اجرا کنید، با دایرکتوری کاری نوت‌بوک
+تنظیم شده به `18-securing-ai-agents/code_samples`. مسیرهای فایل‌ها در پایین به این دایرکتوری نسبت داده شده‌اند.
+
 
 ```python
 import json
 from pathlib import Path
 
-# فرض می‌کند که واردات و توابع کمکی را تکمیل کرده‌اید
-# از بخش‌های ۱ و ۲ فایل 18-signed-receipts.ipynb.
+fixture_dir = Path("sample_receipts")
 
-valid = json.loads(Path("01_valid_receipt.json").read_text())
-print(f"Valid receipt: {verify_receipt(valid)}")        # درست
+# The issuer's key, pinned here rather than read from any receipt. In a real
+# deployment it comes from the issuer's JWK Set or a pinned config value.
+# This is the public half of the fixed signing key in generate_fixtures.py.
+ISSUER_KEY = "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
 
-tampered = json.loads(Path("02_tampered_receipt.json").read_text())
-print(f"Tampered receipt: {verify_receipt(tampered)}")  # نادرست
+valid = json.loads((fixture_dir / "01_valid_receipt.json").read_text(encoding="utf-8"))
+print(f"Valid receipt: {verify_receipt(valid, ISSUER_KEY)}")        # True
 
-chain = json.loads(Path("03_chain_three_receipts.json").read_text())
-for r in verify_chain(chain):
+tampered = json.loads((fixture_dir / "02_tampered_receipt.json").read_text(encoding="utf-8"))
+print(f"Tampered receipt: {verify_receipt(tampered, ISSUER_KEY)}")  # False
+
+chain = json.loads((fixture_dir / "03_chain_three_receipts.json").read_text(encoding="utf-8"))
+for r in verify_chain(chain, ISSUER_KEY):
     print(f"  Receipt {r['index']} ({r['tool']}): {'VALID' if r['overall_valid'] else 'INVALID'}")
+
+# The forgery. Verified against the key it carries, it passes. Against the
+# issuer's key, it fails. Only the second question is worth asking.
+forged = json.loads((fixture_dir / "04_resigned_receipt.json").read_text(encoding="utf-8"))
+print(f"Forged, checked against its own key: "
+      f"{verify_receipt(forged, forged['signature']['public_key'])}")  # True
+print(f"Forged, checked against issuer key:  "
+      f"{verify_receipt(forged, ISSUER_KEY)}")                        # False
 ```
 
-## چگونه این‌ها تولید شده‌اند
+### بررسی مثال بدون Jupyter
 
-این نمونه‌ها از همان مسیر کد دفترچه استفاده می‌کنند، با یک کلید امضای ثابت
-و زمان‌های مشخص برای تولید بایت تکرارپذیر. برای بازتولید:
+از ریشه مخزن، وابستگی‌های درس را نصب کرده و اجرا کنید:
+
+```bash
+python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
+python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
+```
+
+این تست‌ها نمونه‌های پایتونی نوت‌بوک و بلوک دقیق README را اجرا می‌کنند
+بالا. آنها همچنین بررسی می‌کنند که دستکاری‌ها و کلیدهای غیرسنجاق‌خورده توسط 
+تاییدکنندگان رد می‌شوند. تست‌ها سلول راه‌اندازی `%pip` دفترچه یادداشت را رد می‌کنند زیرا وابستگی‌ها 
+جداگانه نصب شده‌اند. آنها دفترچه یا ابزارهای آزمایشی را تغییر نمی‌دهند.
+
+## چگونه اینها تولید شدند
+
+ابزارهای آزمایشی از همان مسیر کد دفترچه استفاده می‌کنند، با یک کلید امضای ثابت 
+و زمان‌های ثابت برای بازتولید بایت. برای تولید مجدد:
 
 ```bash
 python3 generate_fixtures.py
 ```
 
-(اسکریپت در این دایرکتوری و با نام `generate_fixtures.py` قرار دارد.)
+(اسکریپت در `generate_fixtures.py` در این دایرکتوری قرار دارد.)
 
-## چیزی که دانش‌آموزان با بررسی JSON خام می‌آموزند
+`../test_signed_receipts.py` به‌صورت خودکار همه این‌ها را بررسی می‌کند: این اجرا می‌کند
+کد دفترچه یادداشت، این چهار ابزار آزمایشی را با دفترچه یادداشت
+`verify_receipt` و `verify_chain` بررسی می‌کند و تأیید می‌کند که تولید مجدد
+ابزار آزمایشی، بایت‌های یکسانی را به‌دست می‌دهد. از `code_samples`:
 
-خواندن قالب خام رسید شهودی را ایجاد می‌کند که سلول‌های دفترچه همیشه ارائه نمی‌دهند.
-دانش‌آموزانی که JSON را سریع می‌خوانند معمولاً متوجه می‌شوند:
+```bash
+python -m unittest test_signed_receipts
+```
 
-1. امضا یک رشته کدگذاری شده به صورت base64url است، اما همه فیلدهای دیگر JSON خوانا و ساده هستند.
-   امضا محتوای رسید را رمزنگاری نمی‌کند، بلکه صحت آن را تأیید می‌کند.
-۲. کلید عمومی در خود رسید جاسازی شده است. یک بازرس به چیز دیگری نیاز ندارد
-   تا صحت آن را تأیید کند (با فرض اینکه کلید واقعا متعلق به صادرکننده ادعا شده باشد؛
-   به راهنمای هویت زیرساختی درس مراجعه کنید).
-۳. تغییر حتی یک کاراکتر از هر فیلد، سپس مقایسه دوباره این فایل با `02_tampered_receipt.json`
-   مکانیزم روی سطح بایت را ملموس می‌کند.
+## آنچه دانش‌آموزان از بررسی JSON خام یاد می‌گیرند
+
+خواندن فرمت خام رسید شهودی را ایجاد می‌کند که سلول‌های دفترچه
+همیشه فراهم نمی‌کنند. دانش‌آموزانی که JSON را به‌سرعت نگاه می‌کنند اغلب متوجه می‌شوند:
+
+1. امضا رشته‌ای رمزگذاری شده‌ی base64url غیرشفاف است، اما هر فیلد دیگر به صورت JSON قابل خواندن ساده است.
+   امضا محتوا را رمزنگاری نمی‌کند؛ بلکه بر آن صحه می‌گذارد.
+2. `public_key` در رسید جای‌گذاری شده است که باعث می‌شود فایل
+   خودکفا است اما چیزی نیست که یک حسابرس بر اساس آن تأیید کند. مقایسه کنید
+   `02_tampered_receipt.json` با `04_resigned_receipt.json`: هر دو پس از امضا تغییر کرده‌اند،
+   اما دومی با کلید خود حمل‌کننده که به‌دست مهاجم است دوباره امضا شده،
+   بنابراین در مقابل کلیدی که دارد تأیید می‌شود. کلید جاسازی‌شده
+   به شما می‌گوید فایل از درون سازگار است. تنها کلیدی که از جای دیگری به‌دست آمده
+   به شما می‌گوید که چه کسی آن را صادر کرده است.
+3. تغییر یک کاراکتر واحد در هر فیلدی خارج از `signature`، سپس
+   دوباره مقایسه این فایل با `02_tampered_receipt.json`، مکانیزم سطح بایت را عینی می‌کند.
+ 
 
 ---
 

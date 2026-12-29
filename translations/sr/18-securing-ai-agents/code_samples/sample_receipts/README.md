@@ -1,63 +1,107 @@
-# Примери фактура
+# Пример фајлова рачуна
 
-Три унапред генерисане фактуре за преглед без покретања свеске.
+Четири унапред генерисана фајла рачуна за преглед без покретања свеске.
 
-| Датотека | О чему се ради |
+| Фајл | Шта је то |
 |---|---|
-| `01_valid_receipt.json` | Валуидирана потписана фактура за позив алата `lookup_flights`. Верификација враћа True. |
-| `02_tampered_receipt.json` | Иста фактура са једним пољем изменјеним након потписа. Верификација враћа False. |
-| `03_chain_three_receipts.json` | Низ од три валидне фактуре (претрага, резервација, књига) са `previous_receipt_hash` који сваки повезује са претходним. |
+| `01_valid_receipt.json` | Важећи потписани рачун за позив алата `lookup_flights`. Верификација враћа True. |
+| `02_tampered_receipt.json` | Исти рачун са једним изменљивим пољем након потписивања. Верификација враћа False. |
+| `03_chain_three_receipts.json` | Ланац од три важећа рачуна (претрага, чување, резервација) где `previous_receipt_hash` повезује сваки са претходним. |
+| `04_resigned_receipt.json` | Исти рачун је нарушен, а затим поново потписан од стране нападача, са уграђеним јавним кључем нападача. Верификује се према кључу унутар рачуна. Не успева према кључу издаваоца. |
 
-Примери потписују канонске JCS бајтове оптерећења директно Ed25519.
-SHA-256 се и даље користи за дигест садржаја и линкове ланца фактура, не као
-додатни претходни хеш пре потписа.
+Фајлови директно потписују канонске JCS бајтове оптерећења са Ed25519.
+SHA-256 се и даље користи за садржајне дигесте и линкове у ланцу рачуна, али не као
+додатна претходна хеш функција пре потписивања.
 
-## Верификација примера
+## Верификовање примера
 
-Свеска пролази кроз верификацију у четири дела. Да бисте директно проверили ове примере
-без покретања наратива свеске:
+У `18-signed-receipts.ipynb` прво покрените Setup и одељке 1 до 3.
+Одељак 3 дефинише `verify_chain`; сами одељци 1 и 2 нису довољни.
+Затим покрените следећи блок у новој ћелији, са радним директоријумом свеске
+постављеним на `18-securing-ai-agents/code_samples`. Путеви до фајлова испод су релативни
+у односу на тај директоријум.
 
 ```python
 import json
 from pathlib import Path
 
-# Подразумева се да сте завршили увозе и помоћне функције
-# из секција 1 и 2 фајла 18-signed-receipts.ipynb.
+fixture_dir = Path("sample_receipts")
 
-valid = json.loads(Path("01_valid_receipt.json").read_text())
-print(f"Valid receipt: {verify_receipt(valid)}")        # Тачно
+# The issuer's key, pinned here rather than read from any receipt. In a real
+# deployment it comes from the issuer's JWK Set or a pinned config value.
+# This is the public half of the fixed signing key in generate_fixtures.py.
+ISSUER_KEY = "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
 
-tampered = json.loads(Path("02_tampered_receipt.json").read_text())
-print(f"Tampered receipt: {verify_receipt(tampered)}")  # Нетачно
+valid = json.loads((fixture_dir / "01_valid_receipt.json").read_text(encoding="utf-8"))
+print(f"Valid receipt: {verify_receipt(valid, ISSUER_KEY)}")        # True
 
-chain = json.loads(Path("03_chain_three_receipts.json").read_text())
-for r in verify_chain(chain):
+tampered = json.loads((fixture_dir / "02_tampered_receipt.json").read_text(encoding="utf-8"))
+print(f"Tampered receipt: {verify_receipt(tampered, ISSUER_KEY)}")  # False
+
+chain = json.loads((fixture_dir / "03_chain_three_receipts.json").read_text(encoding="utf-8"))
+for r in verify_chain(chain, ISSUER_KEY):
     print(f"  Receipt {r['index']} ({r['tool']}): {'VALID' if r['overall_valid'] else 'INVALID'}")
+
+# The forgery. Verified against the key it carries, it passes. Against the
+# issuer's key, it fails. Only the second question is worth asking.
+forged = json.loads((fixture_dir / "04_resigned_receipt.json").read_text(encoding="utf-8"))
+print(f"Forged, checked against its own key: "
+      f"{verify_receipt(forged, forged['signature']['public_key'])}")  # True
+print(f"Forged, checked against issuer key:  "
+      f"{verify_receipt(forged, ISSUER_KEY)}")                        # False
 ```
 
-## Како су ово генерисане
+### Проверa примера без Јупитера
 
-Примери користе исти код као и свеска, са једним фиксним кључем за потписивање
-и фиксним временским ознакама ради репродуктивности бајтова. За регенерисање:
+Из корена репозиторијума, инсталирајте зависности лекције и покрените:
+
+```bash
+python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
+python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
+```
+
+Ови тестови извршавају Python примере из свеске и тачан блок README горе.
+Такође проверавају да су нарушавања и непиновани кључеви одбијени од стране
+верификатора. Тестови прескачу `%pip` ћелију за подешавање из свеске јер се зависности
+инсталирају посебно. Не мењају свеску или фајлове.
+
+## Како су ово генерисани
+
+Фајлови користе исти пут кода као свеска, са једним фиксним кључем за потписивање
+и фиксним временским жиговима ради репродуцирања бајтова. За поновну генерисање:
 
 ```bash
 python3 generate_fixtures.py
 ```
 
-(Скрипта се налази у `generate_fixtures.py` у овом директоријуму.)
+(Скрипта се налази у `generate_fixtures.py` овог директоријума.)
 
-## Шта студенти уче прегледом сировог JSON-а
+`../test_signed_receipts.py` аутоматски проверава све ово: извршава
+код свеске, верификује ова четири фајла са свескиним
+`verify_receipt` и `verify_chain`, и потврђује да поновна генерација
+фајлова даје идентичне бајтове. Из `code_samples`:
 
-Читање сировог формата фактуре гради интуицију коју ћелије у свесци понекад
-не пруже. Студенти који прегледају JSON често примећују:
+```bash
+python -m unittest test_signed_receipts
+```
 
-1. Потпис је нејасан base64url низ, али сва остала поља су обичан
+## Шта студенти уче из прегледа сировог JSON-а
+
+Читање сировог формата рачуна гради интуицију коју ћелије у свесци
+не дају увек. Студенти који само прегледају JSON често примете:
+
+1. Потпис је непрозирни base64url низ, али свако друго поље је обичан
    читљив JSON. Потпис не шифрује садржај; он га потврђује.
-2. `public_key` је уграђен у фактуру. Рачуноводавац не треба ништа друго
-   за верификацију (под условом да верује да кључ заиста припада наведеном
-   издаваоцу; видети README лекције о инфраструктури идентитета).
-3. Измена једног знака у било ком пољу и поновно поређење са
-   `02_tampered_receipt.json` конкретно осликава механизм на нивоу бајтова.
+2. `public_key` је уграђен у рачун, што чини фајл
+   самоодрживим али није оно што ревизор верификује. Упоредите
+   `02_tampered_receipt.json` са `04_resigned_receipt.json`: оба су била
+   измењена након потписивања, али други је поново потписан својим
+   кључем нападача, па се верификује према кључу који носи. Уграђени кључ
+   показује да је фајл унутрашње конзистентан. Само кључ добијен
+   са другог места говори ко га је издао.
+3. Измена само једног карактера у пољу ван `signature`, а затим
+   поређење овог фајла са `02_tampered_receipt.json`, чини
+   механизам на нивоу бајтова конкретним.
 
 ---
 

@@ -1,79 +1,79 @@
-[![Kuinka suunnitella hyviä tekoälyagentteja](../../../translated_images/fi/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
+[![Hyvien tekoälyagenttien suunnittelu](../../../translated_images/fi/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
-> _(Napsauta yllä olevaa kuvaa nähdäksesi tämän oppitunnin videon)_
+> _(Katso tämän oppitunnin video napsauttamalla yllä olevaa kuvaa)_
 
-# Työkalun käyttö -suunnittelumalli
+# Työkalujen käytön suunnittelumalli
 
-Työkalut ovat kiinnostavia, koska niiden avulla tekoälyagentit voivat saada laajemman valikoiman kykyjä. Sen sijaan, että agentilla olisi rajattu joukko toimintoja, joita se voi suorittaa, työkalun lisäämisen avulla agentti voi nyt suorittaa monenlaisia toimintoja. Tässä luvussa tarkastelemme työkalun käyttö -suunnittelumallia, joka kuvaa, miten tekoälyagentit voivat käyttää tiettyjä työkaluja saavuttaakseen tavoitteensa.
+Työkalut ovat kiinnostavia, koska niiden avulla tekoälyagentit voivat tehdä paljon monipuolisempia asioita. Ilman työkaluja agentin käytettävissä olisi vain rajallinen joukko toimintoja, mutta työkalun lisääminen antaa sille mahdollisuuden suorittaa monenlaisia toimintoja. Tässä luvussa tutustumme työkalujen käytön suunnittelumalliin, joka kuvaa, miten tekoälyagentit voivat käyttää tiettyjä työkaluja tavoitteidensa saavuttamiseen.
 
 ## Johdanto
 
-Tässä oppitunnissa pyrimme vastaamaan seuraaviin kysymyksiin:
+Tässä oppitunnissa etsimme vastauksia seuraaviin kysymyksiin:
 
-- Mikä on työkalun käyttö -suunnittelumalli?
-- Mihin käyttötapauksiin sitä voidaan soveltaa?
-- Mitkä ovat tarvittavat elementit/rakennuspalikat suunnittelumallin toteuttamiseen?
-- Mitkä ovat erityiset seikat, joita on otettava huomioon käytettäessä työkalun käyttö -suunnittelumallia luotettavien tekoälyagenttien rakentamisessa?
+- Mikä on työkalujen käytön suunnittelumalli?
+- Millaisiin käyttötapauksiin sitä voidaan soveltaa?
+- Mitkä ovat/suunnittelumallin toteuttamiseen tarvittavat osat?
+- Mitä erityisiä seikkoja on otettava huomioon, kun työkalujen käytön suunnittelumallilla rakennetaan luotettavia tekoälyagentteja?
 
 ## Oppimistavoitteet
 
-Oppitunnin suorittamisen jälkeen osaat:
+Tämän oppitunnin suoritettuasi osaat:
 
-- Määritellä työkalun käyttö -suunnittelumalli ja sen tarkoitus.
-- Tunnistaa käyttötapaukset, joissa työkalun käyttö -suunnittelumalli on sovellettavissa.
-- Ymmärtää suunnittelumallin toteuttamiseen tarvittavat keskeiset elementit.
-- Tunnistaa tekijät, jotka varmistavat tekoälyagenttien luotettavuuden käytettäessä tätä suunnittelumallia.
+- Määritellä työkalujen käytön suunnittelumallin ja sen tarkoituksen.
+- Tunnistaa käyttötapaukset, joihin työkalujen käytön suunnittelumalli soveltuu.
+- Ymmärtää suunnittelumallin toteuttamiseen tarvittavat keskeiset osat.
+- Tunnistaa, mitä on otettava huomioon tämän suunnittelumallin avulla toteutettujen tekoälyagenttien luotettavuuden varmistamiseksi.
 
-## Mikä on työkalun käyttö -suunnittelumalli?
+## Mikä on työkalujen käytön suunnittelumalli?
 
-**Työkalun käyttö -suunnittelumalli** keskittyy antamaan suurille kielimalleille (LLM) kyvyn olla vuorovaikutuksessa ulkoisten työkalujen kanssa tiettyjen tavoitteiden saavuttamiseksi. Työkalut ovat koodia, jota agentti voi suorittaa suorittaakseen toimintoja. Työkalu voi olla yksinkertainen funktio, kuten laskin, tai kolmannen osapuolen palveluun tehtävä API-kutsu, kuten osakekurssin haku tai sääennuste. Tekoälyagenttien kontekstissa työkalut on suunniteltu suoritettaviksi agenttien toimesta mallin generoimien toimintokutsujen perusteella.
+Työkalujen käytön **suunnittelumalli** keskittyy siihen, että LLM-mallit voivat käyttää ulkoisia työkaluja tiettyjen tavoitteiden saavuttamiseen. Työkalut ovat koodia, jonka agentti voi suorittaa toimintojen tekemiseksi. Työkalu voi olla yksinkertainen funktio, kuten laskin, tai kolmannen osapuolen palvelun API-kutsu, esimerkiksi osakekurssin hakeminen tai sääennusteen pyytäminen. Tekoälyagenttien yhteydessä työkalut on suunniteltu agenttien suoritettaviksi vastauksena **mallin luomiin funktiokutsuihin**.
 
-## Mihin käyttötapauksiin sitä voidaan soveltaa?
+## Millaisiin käyttötapauksiin sitä voidaan soveltaa?
 
-Tekoälyagentit voivat hyödyntää työkaluja monimutkaisten tehtävien suorittamiseen, tiedon hakemiseen tai päätösten tekemiseen. Työkalun käyttö -suunnittelumallia käytetään usein tilanteissa, joissa tarvitaan dynaamista vuorovaikutusta ulkoisten järjestelmien, kuten tietokantojen, verkkopalveluiden tai koodin tulkintaohjelmien, kanssa. Tämä kyky hyödyttää monenlaisissa käyttötapauksissa, kuten:
+Tekoälyagentit voivat hyödyntää työkaluja monimutkaisten tehtävien suorittamiseen, tiedon hakemiseen tai päätösten tekemiseen. Työkalujen käytön suunnittelumallia käytetään usein tilanteissa, joissa tarvitaan dynaamista vuorovaikutusta ulkoisten järjestelmien, kuten tietokantojen, verkkopalvelujen tai kooditulkkien, kanssa. Tästä on hyötyä monissa käyttötapauksissa, kuten seuraavissa:
 
-- **Dynaaminen tiedonhaku:** Agentit voivat kysellä ulkoisia API-rajapintoja tai tietokantoja päivitetyn tiedon hakemiseksi (esim. SQLite-tietokannan kysely tietojen analysointiin, osakekurssien tai säätilan haku).
-- **Koodin suoritus ja tulkinta:** Agentit voivat suorittaa koodia tai skriptejä ratkaistakseen matemaattisia ongelmia, laatia raportteja tai tehdä simulaatioita.
-- **Työnkulun automatisointi:** Toistuvien tai monivaiheisten työnkulkujen automatisointi integroimalla työkaluja, kuten tehtäväajastimia, sähköpostipalveluita tai dataputkia.
-- **Asiakastuki:** Agentit voivat olla vuorovaikutuksessa CRM-järjestelmien, tikettialustojen tai tietopohjien kanssa käyttäjäkyselyjen ratkaisemiseksi.
-- **Sisällön luonti ja muokkaus:** Agentit voivat hyödyntää työkaluja, kuten kielioppitarkistimia, tekstin tiivistäjiä tai sisällön turvallisuuden arvioijia, avustaakseen sisällöntuotantotehtävissä.
+- **Dynaaminen tiedonhaku:** Agentit voivat hakea ajantasaisia tietoja ulkoisista API-rajapinnoista tai tietokannoista (esim. tietojen hakeminen SQLite-tietokannasta analysointia varten sekä osakekurssien tai säätietojen noutaminen).
+- **Koodin suoritus ja tulkinta:** Agentit voivat suorittaa koodia tai skriptejä matemaattisten ongelmien ratkaisemiseen, raporttien luomiseen tai simulaatioiden tekemiseen.
+- **Työnkulkujen automatisointi:** Toistuvien tai monivaiheisten työnkulkujen automatisointi integroimalla työkaluja, kuten tehtävien ajoittimia, sähköpostipalveluja tai tietoputkia.
+- **Asiakastuki:** Agentit voivat ratkaista käyttäjien kysymyksiä käyttämällä CRM-järjestelmiä, tukipyyntöalustoja tai tietämyskantoja.
+- **Sisällön luominen ja muokkaaminen:** Agentit voivat hyödyntää kieliopin tarkistimia, tekstin tiivistäjiä tai sisällön turvallisuuden arviointityökaluja sisällön luomisen tukena.
 
-## Mitkä ovat tarvittavat elementit/rakennuspalikat työkalun käyttö -suunnittelumallin toteuttamiseen?
+## Mitkä ovat/työkalujen käytön suunnittelumallin toteuttamiseen tarvittavat osat?
 
-Nämä rakennuspalikat mahdollistavat tekoälyagentin suorittaa monenlaisia tehtäviä. Tarkastellaan keskeisiä elementtejä työkalun käyttö -suunnittelumallin toteuttamiseksi:
+Näiden osien avulla tekoälyagentti voi suorittaa monenlaisia tehtäviä. Tutustutaan työkalujen käytön suunnittelumallin toteuttamisen keskeisiin osiin:
 
-- **Funktio-/työkalu-kaaviot:** Yksityiskohtaiset määritelmät saatavilla olevista työkaluista, mukaan lukien funktion nimi, tarkoitus, vaaditut parametrit ja odotetut tulokset. Nämä kaaviot auttavat LLM:ää ymmärtämään, mitä työkaluja on saatavilla ja miten muodostaa kelvollisia pyyntöjä.
+- **Funktioiden/ja työkalujen skeemat**: Käytettävissä olevien työkalujen yksityiskohtaiset määritelmät, kuten funktion nimi, tarkoitus, vaaditut parametrit ja odotetut tulokset. Skeemojen avulla LLM ymmärtää, mitä työkaluja on käytettävissä ja miten kelvollisia pyyntöjä muodostetaan.
 
-- **Funktion suorituslogiikka:** Määrittää, miten ja milloin työkaluja kutsutaan käyttäjän aikomuksen ja keskustelukontekstin perusteella. Tämä voi sisältää suunnittelumoduuleita, reititysmekanismeja tai ehdollisia virtauksia, jotka määrittävät työkalujen käytön dynaamisesti.
+- **Funktioiden suorituslogiikka**: Määrittää, miten ja milloin työkaluja kutsutaan käyttäjän tarkoituksen ja keskustelun kontekstin perusteella. Tähän voi sisältyä suunnittelijamoduuleja, reititysmekanismeja tai ehdollisia työnkulkuja, joiden avulla työkalujen käyttö määräytyy dynaamisesti.
 
-- **Viestinkäsittelyjärjestelmä:** Komponentit, jotka hallinnoivat keskustelun kulkua käyttäjän syötteiden, LLM:n vastausten, työkalukutsujen ja työkalujen vastausten välillä.
+- **Viestien käsittelyjärjestelmä**: Komponentit, jotka hallitsevat keskustelun kulkua käyttäjän syötteiden, LLM-vastausten, työkalukutsujen ja työkalujen tulosteiden välillä.
 
-- **Työkalujen integraatiokehys:** Infrastruktuuri, joka yhdistää agentin erilaisiin työkaluihin, olivatpa ne sitten yksinkertaisia funktioita tai monimutkaisia ulkoisia palveluita.
+- **Työkalujen integrointikehys**: Infrastruktuuri, joka yhdistää agentin erilaisiin työkaluihin, olivatpa ne yksinkertaisia funktioita tai monimutkaisia ulkoisia palveluja.
 
-- **Virheenkäsittely ja validointi:** Mekanismit virheiden käsittelemiseksi työkalujen suorituksessa, parametrien validoimiseksi ja odottamattomien vastausten hallitsemiseksi.
+- **Virheiden käsittely ja validointi**: Mekanismit, joilla käsitellään työkalujen suoritusvirheitä, validoidaan parametreja ja hallitaan odottamattomia vastauksia.
 
-- **Tilan hallinta:** Seuraa keskustelukontekstia, aiempia työkalujen vuorovaikutuksia ja pysyvää dataa varmistamaan johdonmukaisuuden usean vuoron aikana.
+- **Tilanhallinta**: Seuraa keskustelun kontekstia, aiempia työkalujen käyttökertoja ja pysyviä tietoja, jotta vuorovaikutus pysyy johdonmukaisena useiden keskusteluvuorojen aikana.
 
-Seuraavaksi tarkastellaan funktioiden/työkalujen kutsumista tarkemmin.
+Seuraavaksi tarkastellaan funktioiden/ja työkalujen kutsumista tarkemmin.
  
-### Funktion/työkalun kutsuminen
+### Funktioiden/ja työkalujen kutsuminen
 
-Funktion kutsuminen on ensisijainen tapa, jolla suurten kielimallien (LLM) annetaan olla vuorovaikutuksessa työkalujen kanssa. Usein termit 'funktio' ja 'työkalu' käytetään synonyymeinä, koska 'funktiot' (uudelleenkäytettävän koodin lohkot) ovat ne 'työkalut', joita agentit käyttävät tehtävien suorittamiseen. Jotta funktion koodi voidaan kutsua, LLM:n täytyy vertailla käyttäjän pyyntöä funktion kuvaukseen. Tätä varten LLM:lle lähetetään kaavio, joka sisältää kaikkien käytettävissä olevien funktioiden kuvaukset. LLM valitsee sitten tehtävään parhaiten sopivan funktion ja palauttaa sen nimen ja argumentit. Valittu funktio suoritetaan, sen vastaus lähetetään takaisin LLM:lle, joka käyttää tietoja vastatakseen käyttäjän pyyntöön.
+Funktiokutsut ovat ensisijainen tapa antaa suurille kielimalleille (LLM-malleille) mahdollisuus käyttää työkaluja. Näet usein sanoja ”funktio” ja ”työkalu” käytettävän toistensa synonyymeina, koska ”funktiot” (uudelleenkäytettävän koodin lohkot) ovat työkaluja, joita agentit käyttävät tehtävien suorittamiseen. Jotta funktion koodi voidaan suorittaa, LLM:n on verrattava käyttäjän pyyntöä funktion kuvaukseen. Tätä varten LLM:lle lähetetään skeema, joka sisältää kaikkien käytettävissä olevien funktioiden kuvaukset. LLM valitsee sitten tehtävään sopivimman funktion ja palauttaa sen nimen ja argumentit. Valittu funktio suoritetaan, ja sen vastaus lähetetään takaisin LLM:lle, joka käyttää tietoja vastatakseen käyttäjän pyyntöön.
 
-Kehittäjien, jotka haluavat toteuttaa funktiokutsun agenteille, tulee hankkia:
+Kehittäjä tarvitsee agenttien funktiokutsujen toteuttamiseen seuraavat asiat:
 
-1. LLM-malli, joka tukee funktiokutsua
-2. Kaavio sisältäen funktioiden kuvaukset
-3. Koodi kustakin kuvatusta funktiosta
+1. funktiokutsuja tukevan LLM-mallin
+2. skeeman, joka sisältää funktioiden kuvaukset
+3. kunkin kuvatun funktion koodin
 
-Käytetään esimerkkinä ajan hakemista tietystä kaupungista:
+Havainnollistetaan tätä esimerkillä, jossa haetaan kaupungin tämänhetkinen aika:
 
-1. **Alusta LLM, joka tukee funktiokutsua:**
+1. **Alusta funktiokutsuja tukeva LLM:**
 
-    Kaikki mallit eivät tue funktiokutsua, joten on tärkeää varmistaa, että käyttämäsi LLM tukee sitä.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> tukee funktiokutsua. Voimme aloittaa käynnistämällä OpenAI-asiakkaan Azure OpenAI **Responses API**a vastaan (vakaa `/openai/v1/` päätepiste — `api_version` ei tarvita).
+    Kaikki mallit eivät tue funktiokutsuja, joten on tärkeää varmistaa, että käyttämäsi LLM tukee niitä.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> tukee funktiokutsuja. Voimme aloittaa alustamalla OpenAI-asiakasohjelman Azure OpenAI -palvelua varten **Responses API** (vakaa `/openai/v1/` päätepiste — mitään `api_version` ei tarvita). 
 
     ```python
-    # Alusta OpenAI-asiakas Azure OpenAI:ta varten (Responses API, v1-päätepiste)
+    # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
     client = OpenAI(
         base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
         api_key=os.environ["AZURE_OPENAI_API_KEY"],
@@ -81,13 +81,13 @@ Käytetään esimerkkinä ajan hakemista tietystä kaupungista:
     deployment_name = os.environ["AZURE_OPENAI_DEPLOYMENT"]
     ```
 
-1. **Luo funktiokaavio:**
+1. **Luo funktion skeema**:
 
-    Määrittelemme seuraavaksi JSON-kaavion, joka sisältää funktion nimen, kuvauksen siitä, mitä funktio tekee, sekä funktioparametrien nimet ja kuvaukset.
-    Lähetämme tämän kaavion aiemmin luodulle asiakkaalle yhdessä käyttäjän pyynnön kanssa San Franciscon ajankohdan löytämiseksi. On tärkeää huomata, että **työkalukutsu** on se, mitä palautetaan, **ei** lopullinen vastaus kysymykseen. Kuten aiemmin mainittiin, LLM palauttaa valitun funktion nimen ja sille välitettävät argumentit.
+    Määritämme seuraavaksi JSON-skeeman, joka sisältää funktion nimen, kuvauksen funktion toiminnasta sekä funktion parametrien nimet ja kuvaukset.
+    Välitämme tämän skeeman aiemmin luodulle asiakasohjelmalle yhdessä käyttäjän San Franciscon kellonaikaa koskevan pyynnön kanssa. On tärkeää huomata, että tuloksena palautuu **työkalukutsu** eikä **lopullinen** vastaus kysymykseen. Kuten aiemmin mainittiin, LLM palauttaa tehtävään valitsemansa funktion nimen ja sille välitettävät argumentit.
 
     ```python
-    # Mallin luettavaksi tarkoitettu funktiokuvailu (Responses API:n litteä työkalumuoto)
+    # Function description for the model to read (Responses API flat tool format)
     tools = [
         {
             "type": "function",
@@ -109,10 +109,10 @@ Käytetään esimerkkinä ajan hakemista tietystä kaupungista:
    
     ```python
   
-    # Alkuperäinen käyttäjän viesti
+    # Initial user message
     messages = [{"role": "user", "content": "What's the current time in San Francisco"}]
 
-    # Ensimmäinen API-kutsu: Pyydä mallia käyttämään toimintoa
+    # First API call: Ask the model to use the function
     response = client.responses.create(
         model=deployment_name,
         input=messages,
@@ -121,8 +121,8 @@ Käytetään esimerkkinä ajan hakemista tietystä kaupungista:
         store=False,
     )
 
-    # Responses API palauttaa työkalukutsut function_call-kohteina response.outputissa.
-    # Lisää ne keskusteluun, jotta mallilla on täydellinen konteksti seuraavassa vuorossa.
+    # The Responses API returns tool calls as function_call items in response.output.
+    # Append them to the conversation so the model has full context on the next turn.
     messages += response.output
 
     print("Model's response:")
@@ -137,8 +137,8 @@ Käytetään esimerkkinä ajan hakemista tietystä kaupungista:
   
 1. **Tehtävän suorittamiseen tarvittava funktion koodi:**
 
-    Nyt kun LLM on valinnut suoritettavan funktion, tehtävän suorittava koodi tulee toteuttaa ja suorittaa.
-    Voimme toteuttaa ajan hakemiseen tarvittavan koodin Pythonilla. Meidän tulee myös kirjoittaa koodi, joka purkaa nimen ja argumentit response_message-viestistä saadaksemme lopputuloksen.
+    Kun LLM on valinnut suoritettavan funktion, tehtävän suorittava koodi on toteutettava ja suoritettava.
+    Voimme toteuttaa koodin tämänhetkisen kellonajan hakemiseen Pythonilla. Meidän on myös kirjoitettava koodi, jolla poimitaan nimi ja argumentit response_message lopullisen tuloksen saamiseksi.
 
     ```python
       def get_current_time(location):
@@ -160,7 +160,7 @@ Käytetään esimerkkinä ajan hakemista tietystä kaupungista:
     ```
 
      ```python
-    # Käsittele funktiokutsut
+    # Handle function calls
     tool_calls = [item for item in response.output if item.type == "function_call"]
     if tool_calls:
         for tool_call in tool_calls:
@@ -172,7 +172,7 @@ Käytetään esimerkkinä ajan hakemista tietystä kaupungista:
                     location=function_args.get("location")
                 )
 
-                # Palauta työkalun tulos function_call_output-kohteena
+                # Return the tool result as a function_call_output item
                 messages.append({
                     "type": "function_call_output",
                     "call_id": tool_call.call_id,
@@ -181,7 +181,7 @@ Käytetään esimerkkinä ajan hakemista tietystä kaupungista:
     else:
         print("No tool calls were made by the model.")
 
-    # Toinen API-kutsu: Hae lopullinen vastaus mallilta
+    # Second API call: Get the final response from the model
     final_response = client.responses.create(
         model=deployment_name,
         input=messages,
@@ -198,22 +198,22 @@ Käytetään esimerkkinä ajan hakemista tietystä kaupungista:
       The current time in San Francisco is 09:24 AM.
      ```
 
-Funktiokutsut ovat monien, elleivät kaikkien, agenttien työkalukäytön suunnittelun ytimessä, mutta niiden toteutus alusta alkaen voi joskus olla haastavaa.
-Kuten opimme [Oppitunti 2:ssa](../../../02-explore-agentic-frameworks), agenttikehykset tarjoavat meille valmiita rakennuspalikoita työkalun käyttöön.
+Funktiokutsut ovat useimpien, elleivät kaikkien, agenttien työkalujen käyttöä koskevien suunnitteluratkaisujen ytimessä. Niiden toteuttaminen alusta alkaen voi kuitenkin joskus olla haastavaa.
+Kuten opimme [oppitunnilla 2](../../../02-explore-agentic-frameworks) agenttikehykset tarjoavat valmiita osia työkalujen käytön toteuttamiseen.
  
-## Työkalun käyttö -esimerkkejä agenttikehyksillä
+## Esimerkkejä työkalujen käytöstä agenttikehyksissä
 
-Tässä muutamia esimerkkejä siitä, kuinka voit toteuttaa työkalun käyttö -suunnittelumallin käyttämällä erilaisia agenttikehyksiä:
+Seuraavassa on esimerkkejä siitä, miten työkalujen käytön suunnittelumalli voidaan toteuttaa eri agenttikehyksillä:
 
 ### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework</a> on avoimen lähdekoodin tekoälykehys tekoälyagenttien rakentamiseen. Se yksinkertaistaa funktiokutsujen käyttöä antamalla sinun määritellä työkalut Python-funktioina `@tool`-koristelijan avulla. Kehys hoitaa mallin ja koodisi välisen vuorovaikutuksen. Se tarjoaa myös pääsyn valmiiksi rakennettuihin työkaluihin, kuten Tiedoston haku ja Koodin tulkitseminen, `FoundryChatClient`in kautta.
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> on avoimen lähdekoodin tekoälykehys tekoälyagenttien rakentamiseen. Se yksinkertaistaa funktiokutsujen käyttöä antamalla sinun määritellä työkalut Python-funktioina, joissa käytetään `@tool` dekoraattoria. Kehys huolehtii mallin ja koodisi välisestä edestakaisesta viestinnästä. Se tarjoaa myös käyttöön valmiita työkaluja, kuten File Search ja Code Interpreter, seuraavien kautta: `FoundryChatClient`.
 
-Seuraava kaavio havainnollistaa funktiokutsujen prosessia Microsoft Agent Frameworkissa:
+Seuraava kaavio havainnollistaa funktiokutsujen toimintaa Microsoft Agent Frameworkissa:
 
-![function calling](../../../translated_images/fi/functioncalling-diagram.a84006fc287f6014.webp)
+![funktiokutsut](../../../translated_images/fi/functioncalling-diagram.a84006fc287f6014.webp)
 
-Microsoft Agent Frameworkissa työkalut määritellään korotettuina funktioina. Voimme muuntaa aiemmin näkemämme `get_current_time`-funktion työkaluksi käyttämällä `@tool`-koristelijaa. Kehys serialisoi automaattisesti funktion ja sen parametrit luodakseen kaavion, joka lähetetään LLM:lle.
+Microsoft Agent Frameworkissa työkalut määritellään dekoraattorilla varustetuiksi funktioiksi. Voimme muuntaa aiemmin näkemämme `get_current_time` funktion työkaluksi käyttämällä `@tool` dekoraattoria. Kehys sarjallistaa funktion ja sen parametrit automaattisesti ja luo LLM:lle lähetettävän skeeman.
 
 ```python
 import os
@@ -226,112 +226,108 @@ def get_current_time(location: str) -> str:
     """Get the current time for a given location"""
     ...
 
-# Luo asiakas
+# Create the client
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
     model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
     credential=AzureCliCredential(),
 )
 
-# Luo agentti ja suorita työkalulla
+# Create an agent and run with the tool
 agent = provider.as_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
 response = await agent.run("What time is it?")
 ```
+
+#### MCP-palvelimen työkalut
+
+Työkalujen ei tarvitse olla omassa koodissasi määriteltyjä funktioita. Model Context Protocolia ((MCP), jota käsiteltiin [oppitunnilla 11](../11-agentic-protocols/README.md)) käyttävä palvelin julkaisee työkalunsa yhdessä skeemojensa kanssa, ja kehys voi ladata ne samalla tavalla kuin se sarjallistaa dekoraattorilla varustetun funktion. `MCPStreamableHTTPTool` muodostaa yhteyden tällaiseen palvelimeen HTTP:n kautta, lukee työkalujen skeemat ja tarjoaa ne mallille paikallisten työkalujen rinnalla.
+
+Alla olevassa esimerkissä käytetään seuraavan ylläpitämää verkkohakupalvelinta: <a href="https://keenable.ai" target="_blank">Keenable</a>. Palvelun käyttö on maksutonta eikä siihen tarvita tiliä tai API-avainta (pyyntöjen määrää rajoitetaan IP-osoitteen mukaan), joten tarvitset tunnistetiedot vain malliasi varten. Kuten kaikkien etätyökalujen kohdalla, mallin muodostamat haut lähetetään kyseiselle palvelimelle.
+
+```python
+from agent_framework import MCPStreamableHTTPTool
+
+web_search = MCPStreamableHTTPTool(
+    name="Keenable web search",
+    url="https://api.keenable.ai/mcp",
+)
+
+# Connecting loads the server's tool schemas; the agent decides when to call them
+async with web_search:
+    agent = provider.as_agent(
+        name="ResearchAgent",
+        instructions="Use available tools to answer questions.",
+        tools=[web_search],
+    )
+    response = await agent.run("What is new in the latest Python release?")
+    print(response.text)
+```
+
+Palvelin tarjoaa kaksi työkalua, `search_web_pages` ja `fetch_page_content`. Kun kysymys edellyttää ajantasaista tietoa, malli kutsuu `search_web_pages`, saa vastaukseksi otsikoita, URL-osoitteita ja tekstikatkelmia ja muodostaa niistä vastauksensa samalla tavalla kuin `get_current_time` yllä olevassa esimerkissä.
   
 ### Microsoft Foundry Agent Service
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> on uudempi agenttikehys, joka on suunniteltu auttamaan kehittäjiä rakentamaan, käyttöönottoa ja skaalaamaan korkealaatuisia ja laajennettavia tekoälyagentteja turvallisesti ilman, että heidän tarvitsee hallita taustalla olevaa laskenta- ja tallennusresursseja. Se on erityisen hyödyllinen yrityssovelluksissa, koska se on täysin hallinnoitu palvelu, jossa on yritystason tietoturva.
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) on hallittu palvelu, ei toinen agenttikehys. Työkalun suorituspaikalla on merkitystä: Foundry suorittaa isännöityjä työkaluja, kuten Code Interpreteriä, kun taas sovelluksesi on suoritettava mukautettu funktiokutsu ja palautettava sen tulos. Keskustelun historia voidaan tallentaa useiden keskusteluvuorojen ajaksi; perinteistä thread/run-rajapintaa ei tarvita.
 
-Verrattuna suoraan LLM-rajapinnan käyttöön Microsoft Foundry Agent Service tarjoaa joitakin etuja, mukaan lukien:
+Kuvitellaan Contoson myyntianalyytikko. Paikallinen funktio voisi hakea valtuutetut myyntiluvut. Isännöity työkalu voisi sitten analysoida näitä lukuja suorittamatta mallin luomaa koodia analyytikon työasemalla.
 
-- Automaattinen työkalukutsu – sinun ei tarvitse jäsentää työkalukutsua, suorittaa työkalua ja käsitellä vastausta; kaikki tämä tapahtuu nyt palvelinpuolella
-- Turvallisesti hallinnoidut tiedot – keskustelutilan hallinnan sijaan voit luottaa threadien (keskusteluketjujen) tallentavan kaiken tarvitsemasi tiedon
-- Valmiit työkalut – Työkaluja, joilla voit olla vuorovaikutuksessa tietolähteidesi kanssa, kuten Bing, Azure AI Search ja Azure Functions.
+![Agenttipalvelu käytännössä](../../../translated_images/fi/agent-service-in-action.34fb465c9a84659e.webp)
 
-Microsoft Foundry Agent Servicen työkalut voidaan jakaa kahteen kategoriaan:
+Seuraavassa esimerkissä analyysivaihe eristetään synteettisten lukujen avulla. Esimerkki kutsuu suoraan projektin Responses APIa luomatta pysyvää agenttia. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) edellyttää tuettua mallia ja aluetta, ja siitä voidaan periä erillinen konttimaksu. Se **ei ole** oppitunnin muistikirjan edellytys.
 
-1. Tietotyökalut:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">Perustaminen Bing-haun avulla</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">Tiedoston haku</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=overview-azure-ai-search" target="_blank">Azure AI Search</a>
-
-2. Toimintotyökalut:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/function-calling?tabs=python&pivots=overview" target="_blank">Funktiokutsut</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">Koodin tulkitsin</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">OpenAPI-määritellyt työkalut</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-functions?pivots=overview" target="_blank">Azure Functions</a>
-
-Agent Service mahdollistaa näiden työkalujen käytön yhdessä työkalusetin (`toolset`) muodossa. Se käyttää myös `threads`-ketjuja, jotka seuraavat tietyn keskustelun viestihistoriaa.
-
-Kuvittele, että olet myyntiedustaja yrityksessä nimeltä Contoso. Haluat kehittää keskustelurobotin, joka pystyy vastaamaan myyntitietoihisi liittyviin kysymyksiin.
-
-Seuraava kuva havainnollistaa, miten voisit käyttää Microsoft Foundry Agent Serviceä myyntitietojen analysointiin:
-
-![Agenttinen palvelu käytössä](../../../translated_images/fi/agent-service-in-action.34fb465c9a84659e.webp)
-
-Käyttääksesi mitä tahansa näistä työkaluista palvelun kanssa, voimme luoda asiakkaan ja määritellä työkalun tai työkalusetin. Toteuttaaksemme tämän käytännössä voimme käyttää seuraavaa Python-koodia. LLM pystyy tarkastelemaan työkalusettiä ja päättämään, käytetäänkö käyttäjän luomaa funktiota `fetch_sales_data_using_sqlite_query` vai valmista Koodin tulkitseminä, käyttäjän pyynnön mukaan.
-
-```python 
+```python
 import os
+
 from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
-from fetch_sales_data_functions import fetch_sales_data_using_sqlite_query # fetch_sales_data_using_sqlite_query -funktio, joka löytyy fetch_sales_data_functions.py-tiedostosta.
-from azure.ai.projects.models import ToolSet, FunctionTool, CodeInterpreterTool
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
 
-project_client = AIProjectClient.from_connection_string(
-    credential=DefaultAzureCredential(),
-    conn_str=os.environ["PROJECT_CONNECTION_STRING"],
-)
-
-# Työkalupaketin alustus
-toolset = ToolSet()
-
-# Funktiokutsujen agentin alustus fetch_sales_data_using_sqlite_query-funktiolla ja sen lisääminen työkalupakettiin
-fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
-toolset.add(fetch_data_function)
-
-# Kooditulkki-työkalun alustus ja lisääminen työkalupakettiin.
-code_interpreter = CodeInterpreterTool()toolset.add(code_interpreter)
-
-agent = project_client.agents.create_agent(
-    model="gpt-5-mini", name="my-agent", instructions="You are helpful agent", 
-    toolset=toolset
-)
+load_dotenv()
+credential = AzureCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID") or "")
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    with project.get_openai_client() as client:
+        response = client.responses.create(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            tools=[{"type": "code_interpreter", "container": {"type": "auto"}}],
+            input="Use Python to calculate the mean of these quarterly sales figures: 120, 135, 128, 157.",
+        )
+        print(response.output_text)
 ```
 
-## Mitkä ovat erityiset seikat, joita on otettava huomioon käytettäessä työkalun käyttö -suunnittelumallia luotettavien tekoälyagenttien rakentamisessa?
+## Mitä erityisiä seikkoja on otettava huomioon, kun työkalujen käytön suunnittelumallilla rakennetaan luotettavia tekoälyagentteja?
 
-Yleinen huoli LLM:ien dynaamisesti generoiman SQL:n kanssa on tietoturva, erityisesti SQL-injektio tai haitalliset toimet, kuten tietokannan poistaminen tai manipulointi. Vaikka nämä huolet ovat perusteltuja, ne voidaan tehokkaasti estää konfiguroimalla tietokantakäyttöoikeudet oikein. Useimmissa tietokannoissa tämä tarkoittaa tietokannan asettamista vain luku -tilaan. PostgreSQL:n tai Azure SQL:n kaltaisissa tietokantapalveluissa sovellukselle tulisi antaa vain lukuoikeus (SELECT-rooli).
+LLM-mallien dynaamisesti luoma SQL herättää usein tietoturvahuolia, erityisesti SQL-injektion tai haitallisten toimintojen, kuten tietokannan poistamisen tai tietojen peukaloinnin, riskin vuoksi. Nämä huolet ovat perusteltuja, mutta niitä voidaan tehokkaasti lieventää määrittämällä tietokannan käyttöoikeudet asianmukaisesti. Useimpien tietokantojen kohdalla tämä tarkoittaa tietokannan määrittämistä vain luku -tilaan. PostgreSQL:n tai Azure SQL:n kaltaisissa tietokantapalveluissa sovellukselle tulisi määrittää vain luku - (SELECT) rooli.
 
-Sovelluksen suorittaminen turvallisessa ympäristössä lisää suojautumista entisestään. Yritysskenaarioissa data yleensä haetaan ja muunnetaan operatiivisista järjestelmistä vain luku -tietokantaan tai tietovarastoon, jossa on käyttäjäystävällinen kaavio. Tämä varmistaa, että data on turvallista, optimoitu suorituskyvyn ja saatavuuden kannalta, ja sovelluksella on rajoitettu, vain luku -pääsy.
+Sovelluksen suorittaminen suojatussa ympäristössä parantaa suojausta entisestään. Yritysympäristöissä tiedot yleensä poimitaan operatiivisista järjestelmistä ja muunnetaan vain luku -tietokantaan tai tietovarastoon, jonka skeema on käyttäjäystävällinen. Näin varmistetaan, että tiedot ovat suojattuja ja suorituskykyä sekä käytettävyyttä varten optimoituja ja että sovelluksella on niihin rajoitetut, vain luku -oikeudet.
 
 ## Esimerkkikoodit
+
+Suorita ensin [Foundry-muistikirjan määritys](../00-course-setup/README.md#verify-your-setup). Python-muistikirja käyttää paikallisia työkalufunktioita; et tarvitse etätyökalupalvelinta tai mallin API-avainta.
 
 - Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
-## Onko sinulla lisää kysymyksiä työkalun käyttö -suunnittelumalleista?
+## Onko sinulla lisää kysymyksiä työkalujen käytön suunnittelumalleista?
 
-Liity [Microsoft Foundry Discordiin](https://discord.com/invite/ATgtXmAS5D) tavata muita oppijoita, osallistua toimistoaikoihin ja saada vastauksia tekoälyagentteihin liittyviin kysymyksiisi.
+Liity [Microsoft Foundry Discordiin](https://discord.com/invite/ATgtXmAS5D) tapaamaan muita oppijoita, osallistumaan neuvontatunteihin ja saamaan vastauksia tekoälyagentteja koskeviin kysymyksiisi.
 
 ## Lisäresurssit
 
-- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service - Työpaja</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writer Multi-Agent -työpaja</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework - Yleiskatsaus</a>
+- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service -työpaja</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writer -moniagenttityöpaja</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Frameworkin yleiskatsaus</a>
 
+## Agentin savutestaus (Valinnainen)
 
-## Tämän agentin pikakoe (valinnainen)
+Kun olet oppinut ottamaan agentteja käyttöön [oppitunnilla 16](../16-deploying-scalable-agents/README.md), voit savutestata tämän oppitunnin agentin ja tarkistaa, `TravelToolAgent` (kutsuuko se yhä työkalujaan ja vastaako se?) komennolla [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Katso [`tests/README.md`](../tests/README.md) ohjeet sen suorittamiseen.
 
-Kun olet oppinut ottamaan agenteja käyttöön [Luvussa 16](../16-deploying-scalable-agents/README.md), voit pikakokeilla tämän luvun `TravelToolAgent`-agenttia (kutsutaanko se edelleen työkalunsa ja vastaatko?) tiedostolla [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Katso ohjeet suoritukseen tiedostosta [`tests/README.md`](../tests/README.md).
+## Edellinen oppitunti
 
-## Edellinen luku
+[Tutustuminen agenttipohjaisiin suunnittelumalleihin](../03-agentic-design-patterns/README.md)
 
-[Agenttimaisten suunnittelumallien ymmärtäminen](../03-agentic-design-patterns/README.md)
+## Seuraava oppitunti
 
-## Seuraava luku
-
-[Agenttinen RAG](../05-agentic-rag/README.md)
+[Agenttipohjainen RAG](../05-agentic-rag/README.md)
 
 ---
 

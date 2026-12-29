@@ -1,63 +1,107 @@
-# Приклади квитанцій
+# Зразки квитанцій (Fixtures)
 
-Три попередньо згенеровані файли квитанцій для ознайомлення без запуску блокнота.
+Чотири заздалегідь створені файли квитанцій для огляду без запуску ноутбука.
 
 | Файл | Що це таке |
 |---|---|
 | `01_valid_receipt.json` | Дійсна підписана квитанція для виклику інструменту `lookup_flights`. Перевірка повертає True. |
 | `02_tampered_receipt.json` | Та сама квитанція з одним полем, зміненим після підписання. Перевірка повертає False. |
-| `03_chain_three_receipts.json` | Ланцюг із трьох дійсних квитанцій (пошук, резервування, бронювання) з `previous_receipt_hash`, що пов'язує кожну з попередньою. |
+| `03_chain_three_receipts.json` | Ланцюжок із трьох дійсних квитанцій (пошук, утримання, бронювання) з `previous_receipt_hash`, що посилює кожну попередню. |
+| `04_resigned_receipt.json` | Та сама квитанція, змінена, а потім повторно підписана зловмисником із вбудованим власним відкритим ключем зловмисника. Перевіряється за ключем, що в ній міститься. Не проходить перевірку за ключем видавця. |
 
-Приклади підписують канонічні байти JCS корисного навантаження безпосередньо за допомогою Ed25519.
-SHA-256 залишається у використанні для дайджестів вмісту та посилань у ланцюжку квитанцій, а не як
-додатковий передхеш перед підписанням.
+Fixtures підписують байти canonical JCS навантаження безпосередньо за допомогою Ed25519.
+SHA-256 залишається для дайджестів вмісту та посилань у ланцюжку квитанцій, а не як
+додаткова передхеш-функція перед підписанням.
 
-## Перевірка прикладів
+## Перевірка зразків
 
-У блокноті описано перевірку у чотирьох розділах. Щоб перевірити ці приклади
-безпосередньо, не проходячи оповідь блокнота:
+У `18-signed-receipts.ipynb` спочатку запустіть Setup та розділи 1 до 3.
+Розділ 3 визначає `verify_chain`; лише розділи 1 та 2 недостатньо.
+Потім запустіть наступний блок у новій клітинці, з робочою директорією ноутбука,
+встановленою у `18-securing-ai-agents/code_samples`. Шляхи до fixture файлів нижче відносні
+до цієї директорії.
 
 ```python
 import json
 from pathlib import Path
 
-# Припускається, що ви завершили імпорти та допоміжні функції
-# з розділів 1 та 2 файлу 18-signed-receipts.ipynb.
+fixture_dir = Path("sample_receipts")
 
-valid = json.loads(Path("01_valid_receipt.json").read_text())
-print(f"Valid receipt: {verify_receipt(valid)}")        # Правда
+# The issuer's key, pinned here rather than read from any receipt. In a real
+# deployment it comes from the issuer's JWK Set or a pinned config value.
+# This is the public half of the fixed signing key in generate_fixtures.py.
+ISSUER_KEY = "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
 
-tampered = json.loads(Path("02_tampered_receipt.json").read_text())
-print(f"Tampered receipt: {verify_receipt(tampered)}")  # Хибно
+valid = json.loads((fixture_dir / "01_valid_receipt.json").read_text(encoding="utf-8"))
+print(f"Valid receipt: {verify_receipt(valid, ISSUER_KEY)}")        # True
 
-chain = json.loads(Path("03_chain_three_receipts.json").read_text())
-for r in verify_chain(chain):
+tampered = json.loads((fixture_dir / "02_tampered_receipt.json").read_text(encoding="utf-8"))
+print(f"Tampered receipt: {verify_receipt(tampered, ISSUER_KEY)}")  # False
+
+chain = json.loads((fixture_dir / "03_chain_three_receipts.json").read_text(encoding="utf-8"))
+for r in verify_chain(chain, ISSUER_KEY):
     print(f"  Receipt {r['index']} ({r['tool']}): {'VALID' if r['overall_valid'] else 'INVALID'}")
+
+# The forgery. Verified against the key it carries, it passes. Against the
+# issuer's key, it fails. Only the second question is worth asking.
+forged = json.loads((fixture_dir / "04_resigned_receipt.json").read_text(encoding="utf-8"))
+print(f"Forged, checked against its own key: "
+      f"{verify_receipt(forged, forged['signature']['public_key'])}")  # True
+print(f"Forged, checked against issuer key:  "
+      f"{verify_receipt(forged, ISSUER_KEY)}")                        # False
 ```
+
+### Перевірка прикладу без Jupyter
+
+З кореня репозиторію встановіть залежності уроку і запустіть:
+
+```bash
+python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
+python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
+```
+
+Ці тести виконують приклади Python у ноутбуці та точний блок README
+вище. Вони також перевіряють, що маніпуляції та непіннені ключі відхиляються
+перевіряльниками. Тести пропускають клітинку налаштування `%pip` ноутбука, бо залежності
+встановлюються окремо. Вони не змінюють ноутбук або fixtures.
 
 ## Як їх було згенеровано
 
-Приклади використовують той самий код, що і блокнот, з одним фіксованим ключем підпису
-та фіксованими часовими мітками для відтворюваності байтів. Щоб згенерувати повторно:
+Fixtures використовують той самий кодовий шлях, що і ноутбук, із фіксованим ключем підпису
+і фіксованими відмітками часу для відтворюваності байтів. Щоб згенерувати знову:
 
 ```bash
 python3 generate_fixtures.py
 ```
 
-(Сценарій знаходиться у `generate_fixtures.py` у цій директорії.)
+(Скрипт знаходиться у `generate_fixtures.py` в цій папці.)
 
-## Що студенти дізнаються, переглядаючи сирий JSON
+`../test_signed_receipts.py` автоматично перевіряє все це: він запускає
+код ноутбука, перевіряє ці чотири fixtures за допомогою
+`verify_receipt` і `verify_chain` ноутбука та підтверджує, що повторна генерація
+fixtures дає ідентичні байти. З `code_samples`:
 
-Ознайомлення з сирим форматом квитанції допомагає інтуїції, якої іноді не вистачає у клітинках блокнота.
+```bash
+python -m unittest test_signed_receipts
+```
+
+## Чому студенти вчаться, аналізуючи необроблений JSON
+
+Читання необробленого формату квитанції формує інтуїцію, якої іноді бракує у клітинках ноутбука.
 Студенти, які швидко переглядають JSON, часто помічають:
 
-1. Підпис — це непрозорий рядок у форматі base64url, але всі інші поля — звичайний читаємий JSON.
-   Підпис не шифрує вміст; він лише підтверджує його.
-2. `public_key` вбудовано у квитанцію. Аудитору нічого іншого не треба
-   щоб перевірити (за умови довіри, що ключ дійсно належить заявленому
-   видавцю; див. README уроку про інфраструктуру ідентичності).
-3. Зміна одного символу в будь-якому полі, а потім порівняння цього файлу з
-   `02_tampered_receipt.json`, робить механізм на рівні байтів більш наочним.
+1. Підпис — це непрозорий рядок base64url, але кожне інше поле — це звичайний
+   читабельний JSON. Підпис не шифрує вміст; він підтверджує його.
+2. `public_key` вбудовано в квитанцію, що робить файл
+   автономним, але це не те, що перевіряє аудитор. Порівняйте
+   `02_tampered_receipt.json` з `04_resigned_receipt.json`: обидва
+   були змінені після підписання, але другий був повторно підписаний власним
+   ключем зловмисника, тому він перевіряється за ключем, який міститься у файлі.
+   Вбудований ключ показує, що файл внутрішньо узгоджений. Лише ключ,
+   отриманий зовні, вказує, хто його видавець.
+3. Зміна одного символу будь-якого поля поза `signature`, а потім
+   повторне порівняння цього файлу з `02_tampered_receipt.json`
+   конкретизує механізм на байтовому рівні.
 
 ---
 

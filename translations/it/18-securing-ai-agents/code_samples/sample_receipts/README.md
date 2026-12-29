@@ -1,44 +1,74 @@
 # Esempi di Ricevute
 
-Tre file di ricevute pre-generate per l'ispezione senza eseguire il notebook.
+Quattro file di ricevute pre-generati per l'ispezione senza eseguire il notebook.
 
-| File | Cosa è |
+| File | Cos'è |
 |---|---|
-| `01_valid_receipt.json` | Una ricevuta firmata valida per una chiamata allo strumento `lookup_flights`. La verifica restituisce True. |
+| `01_valid_receipt.json` | Una ricevuta valida firmata per una chiamata allo strumento `lookup_flights`. La verifica restituisce True. |
 | `02_tampered_receipt.json` | La stessa ricevuta con un campo modificato dopo la firma. La verifica restituisce False. |
-| `03_chain_three_receipts.json` | Una catena di tre ricevute valide (ricerca, prenotazione in attesa, prenotazione) con `previous_receipt_hash` che collega ciascuna alla precedente. |
+| `03_chain_three_receipts.json` | Una catena di tre ricevute valide (search, hold, book) con `previous_receipt_hash` che collega ciascuna alla precedente. |
+| `04_resigned_receipt.json` | La stessa ricevuta manomessa e poi rifirmata da un attaccante, con la chiave pubblica dell'attaccante incorporata. Verifica con la chiave interna. Fallisce con la chiave dell'emittente. |
 
-Gli esempi firmano direttamente i byte canonici JCS del payload con Ed25519.
-SHA-256 rimane in uso per i digest dei contenuti e i collegamenti della catena di ricevute, non come un
+Le fixture firmano direttamente i byte canonici JCS del payload con Ed25519.
+SHA-256 rimane in uso per i digest del contenuto e i collegamenti della catena di ricevute, non come un
 pre-hash extra prima della firma.
 
 ## Verifica degli esempi
 
-Il notebook guida attraverso la verifica in quattro sezioni. Per verificare questi esempi
-direttamente senza seguire la narrazione del notebook:
+In `18-signed-receipts.ipynb`, esegui prima Setup e le Sezioni da 1 a 3.
+La Sezione 3 definisce `verify_chain`; solo le Sezioni 1 e 2 non sono sufficienti.
+Quindi esegui il blocco seguente in una nuova cella, con la directory di lavoro del notebook
+impostata su `18-securing-ai-agents/code_samples`. I percorsi delle fixture sottostanti sono relativi
+a quella directory.
 
 ```python
 import json
 from pathlib import Path
 
-# Presuppone che tu abbia completato le importazioni e le funzioni di supporto
-# dalle sezioni 1 e 2 di 18-signed-receipts.ipynb.
+fixture_dir = Path("sample_receipts")
 
-valid = json.loads(Path("01_valid_receipt.json").read_text())
-print(f"Valid receipt: {verify_receipt(valid)}")        # Vero
+# The issuer's key, pinned here rather than read from any receipt. In a real
+# deployment it comes from the issuer's JWK Set or a pinned config value.
+# This is the public half of the fixed signing key in generate_fixtures.py.
+ISSUER_KEY = "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
 
-tampered = json.loads(Path("02_tampered_receipt.json").read_text())
-print(f"Tampered receipt: {verify_receipt(tampered)}")  # Falso
+valid = json.loads((fixture_dir / "01_valid_receipt.json").read_text(encoding="utf-8"))
+print(f"Valid receipt: {verify_receipt(valid, ISSUER_KEY)}")        # True
 
-chain = json.loads(Path("03_chain_three_receipts.json").read_text())
-for r in verify_chain(chain):
+tampered = json.loads((fixture_dir / "02_tampered_receipt.json").read_text(encoding="utf-8"))
+print(f"Tampered receipt: {verify_receipt(tampered, ISSUER_KEY)}")  # False
+
+chain = json.loads((fixture_dir / "03_chain_three_receipts.json").read_text(encoding="utf-8"))
+for r in verify_chain(chain, ISSUER_KEY):
     print(f"  Receipt {r['index']} ({r['tool']}): {'VALID' if r['overall_valid'] else 'INVALID'}")
+
+# The forgery. Verified against the key it carries, it passes. Against the
+# issuer's key, it fails. Only the second question is worth asking.
+forged = json.loads((fixture_dir / "04_resigned_receipt.json").read_text(encoding="utf-8"))
+print(f"Forged, checked against its own key: "
+      f"{verify_receipt(forged, forged['signature']['public_key'])}")  # True
+print(f"Forged, checked against issuer key:  "
+      f"{verify_receipt(forged, ISSUER_KEY)}")                        # False
 ```
+
+### Controllo dell'esempio senza Jupyter
+
+Dalla radice del repository, installa le dipendenze della lezione ed esegui:
+
+```bash
+python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
+python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
+```
+
+Questi test eseguono gli esempi Python del notebook e lo stesso blocco README
+sopra. Controllano anche che la manomissione e le chiavi non fissate vengano respinte dai
+verificatori. I test saltano la cella di setup `%pip` del notebook perché le dipendenze
+sono installate separatamente. Non modificano il notebook o le fixture.
 
 ## Come sono stati generati
 
-Gli esempi usano lo stesso percorso di codice del notebook, con una chiave di firma fissa
-e timestamp fissi per la riproducibilità dei byte. Per rigenerarli:
+Le fixture utilizzano lo stesso percorso di codice del notebook, con una chiave di firma fissa
+e timestamp fissi per la riproducibilità dei byte. Per rigenerare:
 
 ```bash
 python3 generate_fixtures.py
@@ -46,18 +76,32 @@ python3 generate_fixtures.py
 
 (Lo script si trova in `generate_fixtures.py` in questa directory.)
 
+`../test_signed_receipts.py` controlla tutto questo automaticamente: esegue il
+codice del notebook, verifica queste quattro fixture con il
+`verify_receipt` e `verify_chain` del notebook, e conferma che rigenerare le
+fixture produce byte identici. Da `code_samples`:
+
+```bash
+python -m unittest test_signed_receipts
+```
+
 ## Cosa imparano gli studenti ispezionando il JSON grezzo
 
-Leggere il formato grezzo della ricevuta costruisce un'intuizione che le celle nel notebook
-non sempre forniscono. Gli studenti che sfogliano il JSON notano spesso:
+La lettura del formato grezzo della ricevuta costruisce un'intuizione che le celle nel notebook
+a volte non forniscono. Gli studenti che scorrono il JSON spesso notano:
 
 1. La firma è una stringa opaca base64url, ma ogni altro campo è JSON leggibile
-   in chiaro. La firma non cripta il contenuto; lo attesta.
-2. La `public_key` è incorporata nella ricevuta. Un revisore non ha bisogno di altro
-   per verificare (soggetto alla fiducia che la chiave appartenga effettivamente
-   all'emittente dichiarato; vedere il README della lezione sull'infrastruttura d'identità).
-3. Modificare un solo carattere di qualsiasi campo, poi confrontare di nuovo questo file con
-   `02_tampered_receipt.json`, rende concreto il meccanismo a livello di byte.
+   normale. La firma non cifra il contenuto; lo attesta.
+2. `public_key` è incorporato nella ricevuta, il che rende il file
+   autonomo ma non è ciò contro cui un revisore verifica. Confronta
+   `02_tampered_receipt.json` con `04_resigned_receipt.json`: entrambi sono stati
+   alterati dopo la firma, ma il secondo è stato rifirmato con la chiave
+   dell'attaccante, quindi verifica contro la chiave che porta. La chiave incorporata
+   indica che il file è internamente coerente. Solo una chiave ottenuta
+   altrove indica chi lo ha emesso.
+3. Modificare un singolo carattere di qualsiasi campo fuori da `signature`, quindi
+   ricontrollare questo file con `02_tampered_receipt.json`, rende il
+   meccanismo a livello di byte concreto.
 
 ---
 

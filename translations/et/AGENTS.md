@@ -2,106 +2,107 @@
 
 ## Projekti ülevaade
 
-See hoidla sisaldab "Tehisintellekti agendid algajatele" - põhjalikku õppeprogrammi, mis õpetab kõike, mida on vaja tehisintellekti agentide loomiseks. Kursus koosneb 18 õppetükist (nummerdatud 00–18), mis hõlmavad põhialuseid, disainimustreid, raamistikke, tootmispaigaldust, kohalikku/seadmesiseset agenti ja tehisintellekti agentide turvalisust.
+See hoidla sisaldab kursust „AI-agendid algajatele” – põhjalikku õppekursust, kus õpetatakse kõike AI-agentide loomiseks vajalikku. Kursus koosneb 18 õppetunnist (numbritega 00–18), mis käsitlevad põhialuseid, disainimustreid, raamistikke, tootmiskeskkonda juurutamist, kohalikke/seadmes töötavaid agente ja AI-agentide turvalisust.
 
-**Peamised tehnoloogiad:**
+**Põhitehnoloogiad:**
 - Python 3.12+
-- Interaktiivseks õppimiseks Jupyter märkmed
-- Tehisintellekti raamistikud: Microsoft Agent Framework (MAF)
-- Azure'i tehisintellekti teenused: Microsoft Foundry, Microsoft Foundry Agent Service V2
+- Jupyteri märkmikud interaktiivseks õppimiseks
+- AI-raamistikud: Microsoft Agent Framework (MAF)
+- Pilveplatvorm: Microsoft Foundry ja Microsoft Foundry Agent Service
 
 **Arhitektuur:**
-- Õppetükkide põhine struktuur (00-15+ kataloogid)
-- Igas õppetükis on: README dokumentatsioon, koodi näited (Jupyter märkmed) ja pildid
-- Mitmekeelne tugi automatiseeritud tõlketehnoloogia kaudu
-- Üks Python märkme iga õppetüki kohta, kasutades Microsoft Agent Frameworki
+- Õppetundidel põhinev struktuur (kataloogid 00–18)
+- Iga õppetund sisaldab: README-dokumentatsiooni, koodinäiteid (Jupyteri märkmikke) ja pilte
+- Mitme keele tugi automatiseeritud tõlkesüsteemi kaudu
+- Pythoni märkmikud õppetundide kaupa, kus pilvenäidetes kasutatakse peamiselt Microsoft Agent Frameworki, välja arvatud teenusepakkujapõhised ja kohaliku käituskeskkonnaga seotud erandid
 
-## Paigaldus käsud
+## Seadistuskäsud
 
 ### Eeltingimused
-- Python 3.12 või uuem versioon
-- Azure'i tellimus (Microsoft Foundry jaoks)
-- Azure CLI installitud ja autentitud (`az login`)
+- Python 3.12 või uuem
+- Azure’i tellimus (Microsoft Foundry jaoks)
+- Azure CLI installitud ja autenditud (`az login`)
 
-### Esmane seadistus
+### Esialgne seadistus
 
-1. **Klooni või loo hoidla fork:**
+1. **Klooni või hargi hoidla:**
    ```bash
    gh repo fork microsoft/ai-agents-for-beginners --clone
-   # VÕI
+   # OR
    git clone https://github.com/microsoft/ai-agents-for-beginners.git
    cd ai-agents-for-beginners
    ```
 
-2. **Loo ja aktiveeri Python virtuaalkeskkond:**
+2. **Loo ja aktiveeri Pythoni virtuaalkeskkond:**
    ```bash
    python3 -m venv venv
-   source venv/bin/activate  # Windowsis: venv\Scripts\activate
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
-3. **Paigalda sõltuvused:**
+3. **Installi sõltuvused:**
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **Määra keskkonnamuutujad:**
+4. **Seadista keskkonnamuutujad:**
    ```bash
    cp .env.example .env
-   # Muuda .env oma API võtmete ja lõpp-punktidega
+   # Add the endpoints and deployment names needed by the sample you are running.
+   # Add API keys only for samples that explicitly use key-based authentication.
    ```
 
 ### Nõutavad keskkonnamuutujad
 
-**Microsoft Foundry** jaoks (nõutud):
-- `AZURE_AI_PROJECT_ENDPOINT` - Microsoft Foundry projekti lõpp-punkt
-- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - Mudeli paigalduse nimi (nt gpt-5-mini)
+**Microsoft Foundry** jaoks (nõutav):
+- `AZURE_AI_PROJECT_ENDPOINT` – Microsoft Foundry projekti lõpp-punkt
+- `AZURE_AI_MODEL_DEPLOYMENT_NAME` – mudeli juurutuse nimi (nt gpt-5-mini)
 
-**Azure AI Search** jaoks (õppetükk 05 - RAG):
-- `AZURE_SEARCH_SERVICE_ENDPOINT` - Azure AI Search lõpp-punkt
-- `AZURE_SEARCH_API_KEY` - Azure AI Search API võti
+**Õppetunni 16 valikulise otsinguintegratsiooni** jaoks:
+- `AZURE_SEARCH_SERVICE_ENDPOINT` – Foundry IQ (Azure AI Searchi) teenuse lõpp-punkt
+- `AZURE_SEARCH_API_KEY` – olemasoleva indeksi päringuvõti. Õppetunni 05 Pythoni märkmik kasutab mälus olevaid andmeid.
 
-Autentimine: Käivita enne märkmike käivitamist `az login` (kasutab `AzureCliCredential`).
+Autentimine: käivita `az login` enne märkmike käivitamist (kasutab `AzureCliCredential`).
 
 ## Arendustöövoog
 
-### Jupyter märkmike käivitamine
+### Jupyteri märkmike käivitamine
 
-Igas õppetükis on mitmeid Jupyter märkmeid erinevate raamistike jaoks:
+Iga õppetund sisaldab mitut Jupyteri märkmikku eri raamistike jaoks:
 
 1. **Käivita Jupyter:**
    ```bash
    jupyter notebook
    ```
 
-2. **Liigu õppetüki kataloogi** (nt `01-intro-to-ai-agents/code_samples/`)
+2. **Liigu õppetunni kataloogi** (nt `01-intro-to-ai-agents/code_samples/`)
 
-3. **Ava ja käivita märkmed:**
-   - `*-python-agent-framework.ipynb` - Kasutades Microsoft Agent Frameworki (Python)
-   - `*-dotnet-agent-framework.ipynb` - Kasutades Microsoft Agent Frameworki (.NET)
+3. **Ava ja käivita märkmikud:**
+   - `*-python-agent-framework.ipynb` – Microsoft Agent Frameworki kasutamine (Python)
+   - `*-dotnet-agent-framework.ipynb` – Microsoft Agent Frameworki kasutamine (.NET)
 
-### Töötamine Microsoft Agent Frameworkiga
+### Microsoft Agent Frameworkiga töötamine
 
 **Microsoft Agent Framework + Microsoft Foundry:**
-- Nõuab Azure'i tellimust
-- Kasutab `FoundryChatClient` Agent Service V2 jaoks (agentid nähtavad Foundry portaalis)
-- Tootmisvalmis koos sisseehitatud jälgitavusega
-- Failimall: `*-python-agent-framework.ipynb`
+- Nõuab Azure’i tellimust
+- Kasutab projekti Responses API jaoks `FoundryChatClient`; `as_agent()` loob protsessisisese agendi, mitte portaaliressursi.
+- Tootmiskasutuseks valmis, sisseehitatud jälgitavusega
+- Failimuster: `*-python-agent-framework.ipynb`
 
-## Testimise juhised
+## Testimisjuhised
 
-See on õppehoidla koos näidiskoodiga, mitte tootmiskood automatiseeritud testidega. Oma seadistuse ja muudatuste kinnitamiseks:
+See on õppeotstarbeline hoidla, mis sisaldab näidiskoodi, mitte automatiseeritud testidega tootmiskoodi. Seadistuse ja muudatuste kontrollimiseks:
 
 ### Käsitsi testimine
 
-1. **Testi Python keskkond:**
+1. **Testi Pythoni keskkonda:**
    ```bash
-   python --version  # Peaks olema 3.12 või uuem
+   python --version  # Should be 3.12+
    pip list | grep -E "(agent-framework|azure-ai|azure-identity)"
    ```
 
-2. **Testi märkmiku täitmist:**
+2. **Testi märkmiku käivitamist:**
    ```bash
-   # Muuda märkmik skriptiks ja käivita (testib importimisi)
+   # Convert notebook to script and run (tests imports)
    jupyter nbconvert --to script <lesson-folder>/code_samples/<notebook>.ipynb --stdout | python
    ```
 
@@ -110,35 +111,35 @@ See on õppehoidla koos näidiskoodiga, mitte tootmiskood automatiseeritud testi
    python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ AZURE_AI_PROJECT_ENDPOINT' if os.getenv('AZURE_AI_PROJECT_ENDPOINT') else '✗ AZURE_AI_PROJECT_ENDPOINT missing')"
    ```
 
-### Üksikute märkmete käivitamine
+### Üksikute märkmike käivitamine
 
-Ava märkmed Jupyteris ja täida lahtrid järjestikku. Iga märkmik on iseseisev ja sisaldab:
-- Impordilaused
+Ava märkmikud Jupyteris ja käivita lahtrid järjest. Iga märkmik on iseseisev ning sisaldab järgmist:
+- Import-laused
 - Konfiguratsiooni laadimine
-- Näidis agentide rakendused
-- Oodatavad väljundid markdown-lahtrites
+- Agentide näidisrakendused
+- Eeldatavad väljundid Markdowni lahtrites
 
-### Paigaldatud agentide suitsutestimine
+### Juurutatud agentide suitsutestimine
 
-Õppetükkides, kus agent on paigaldatud Microsoft Foundry majutatud agendina (01, 04, 05, 16), kaasatakse hoidlas suitsutesti kataloogid kataloogis `tests/`, mida käitab `.github/workflows/smoke-test.yml` töövoog kaudu [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) tegevust. Need on kerged järelturbeväravad (kas agent on kättesaadav ja järgib põhilisi päringut ootusi), mis täiendavad hindamistoru õppetükkides 10 ja 16. Vaata [tests/README.md](./tests/README.md) kataloogi-õppetüki-agendi kaardistust. Õppetükk 17 töötab lokaalselt Foundry Localiga ja ei oma majutatud lõpp-punkti, seega valideeritakse seda tema märkmike otse jooksutamisega.
+Nendes õppetundides, kus agent juurutatakse Microsoft Foundry majutatud agendina (01, 04, 05, 16), on hoidlas suitsutestide kataloogid asukohas `tests/`, mida käivitab töövoog `.github/workflows/smoke-test.yml` toimingu [AI suitsutest](https://github.com/marketplace/actions/ai-smoke-test) kaudu. Need on kergekaaluline juurutamisjärgne kontroll (kas agent on kättesaadav ja järgib põhilisi viipade ootusi?) ning täiendavad õppetundide 10 ja 16 hindamistoru. Kataloogide, õppetundide ja agentide vastenduse kohta vaata faili [tests/README.md](./tests/README.md). Õppetund 17 töötab kohapeal Foundry Localiga ja sellel pole majutatud lõpp-punkti, seega valideeritakse see märkmiku otse käivitamisega.
 
-## Koodi stiil
+## Koodistiil
 
-### Pythoni soovitused
+### Pythoni tavad
 
-- **Python versioon**: 3.12+
-- **Koodi stiil**: Järgi standardseid Python PEP 8 soovitusi
-- **Märkmikud**: Kasuta selgeid markdown lahtrid kontseptsioonide selgitamiseks
-- **Impordid**: Grupeeri tava-raamatukogu, kolmandate osapoolte ja kohalikud impordid eraldi
+- **Pythoni versioon**: 3.12+
+- **Koodistiil**: järgi Pythoni standardseid PEP 8 tavasid
+- **Märkmikud**: kasuta mõistete selgitamiseks selgeid Markdowni lahtreid
+- **Import-laused**: rühmita standardteegi, kolmandate osapoolte ja kohalike importide järgi
 
-### Jupyteri märkmike soovitused
+### Jupyteri märkmike tavad
 
-- Sisalda kirjeldavad markdown lahtrid enne koodilahtrite järel
-- Lisa märkmikesse väljundite näited viitamiseks
-- Kasuta selgeid muutujate nimesid, mis vastavad õppetüki kontseptsioonidele
-- Hoia märkmike täitmiskord lineaarne (lahter 1 → 2 → 3...)
+- Lisa koodilahtrite ette kirjeldavad Markdowni lahtrid
+- Lisa märkmikesse näidisväljundid
+- Kasuta selgeid muutujanimesid, mis vastavad õppetunni mõistetele
+- Hoia märkmiku käivitamise järjekord lineaarne (lahter 1 → 2 → 3...)
 
-### Failide organiseerimine
+### Failide korraldus
 
 ```
 <lesson-number>-<lesson-name>/
@@ -150,165 +151,167 @@ Ava märkmed Jupyteris ja täida lahtrid järjestikku. Iga märkmik on iseseisev
     └── *.png
 ```
 
-## Koostamine ja kasutuselevõtt
+## Järk ja juurutamine
 
 ### Dokumentatsiooni koostamine
 
 See hoidla kasutab dokumentatsiooniks Markdowni:
-- Iga õppetüki kaustas README.md failid
-- Peamine README.md hoiuala juures
-- Automaatne tõlketehnoloogia GitHub Actions'i kaudu
+- README.md-failid igas õppetunni kaustas
+- Peamine README.md hoidla juurkaustas
+- Automatiseeritud tõlkesüsteem GitHub Actionsi kaudu
 
-### CI/CD torujuhe
+### CI/CD-torustik
 
-Asub kataloogis `.github/workflows/`:
+Asub asukohas `.github/workflows/`:
 
-1. **co-op-translator.yml** - Automaatne tõlge üle 50 keelde
-2. **welcome-issue.yml** - Uute probleemide looja tervitamine
-3. **welcome-pr.yml** - Uute pull requesti panustajate tervitamine
+1. **co-op-translator.yml** – automaatne tõlkimine enam kui 50 keelde
+2. **welcome-issue.yml** – tervitab uusi probleemiteate loojaid
+3. **welcome-pr.yml** – tervitab uute tõmbetaotluste tegijaid
 
-### Kasutuselevõtt
+### Juurutamine
 
-See on õppehoidla – ei ole kasutuselevõtu protsessi. Kasutajad:
-1. Loovad hoidla fork’i või kloonivad selle
-2. Käivitavad märkmed kohapeal või GitHub Codespaces’is
-3. Õpivad, muutes ja proovides näiteid
+See on õppeotstarbeline hoidla – juurutusprotsessi pole. Kasutajad:
+1. Hargivad või kloonivad hoidla
+2. Käivitavad märkmikke kohapeal või GitHub Codespacesis
+3. Õpivad näiteid muutes ja katsetades
 
-## Pull Requesti juhised
+## Tõmbetaotluste juhised
 
 ### Enne esitamist
 
 1. **Testi oma muudatusi:**
-   - Käivita täielikult mõjutatud märkmed
-   - Kontrolli, et kõik lahtrid täidetakse ilma vigadeta
-   - Veendu, et väljundid on sobivad
+   - Käivita mõjutatud märkmikud täielikult
+   - Kontrolli, et kõik lahtrid käivituvad vigadeta
+   - Veendu, et väljundid on asjakohased
 
 2. **Dokumentatsiooni uuendused:**
-   - Uuenda README.md, kui lisad uusi kontseptsioone
-   - Lisa märkmetesse kommentaarid keeruka koodi jaoks
-   - Veendu, et markdown lahtrid selgitavad eesmärki
+   - Uute mõistete lisamisel uuenda faili README.md
+   - Lisa märkmikesse keeruka koodi kohta kommentaare
+   - Veendu, et Markdowni lahtrid selgitavad eesmärki
 
 3. **Failimuudatused:**
-   - Väldi `.env` failide commitimist (kasuta `.env.example`)
-   - Ära commiti `venv/` või `__pycache__/` katalooge
-   - Hoia märkmike väljundid, kui need demonstreerivad kontseptsioone
-   - Eemalda ajutised failid ja varukoopiad märkmetest (`*-backup.ipynb`)
+   - Väldi failide `.env` lisamist versioonihaldusse (kasuta `.env.example`)
+   - Ära lisa katalooge `venv/` ega `__pycache__/` versioonihaldusse
+   - Säilita märkmike väljundid, kui need aitavad mõisteid näitlikustada
+   - Eemalda ajutised failid ja märkmike varukoopiad (`*-backup.ipynb`)
 
-### PR pealkirja formaat
+### Tõmbetaotluse pealkirja vorming
 
 Kasuta kirjeldavaid pealkirju:
-- `[Lesson-XX] Lisa uus näide teemal <kontseptsioon>`
-- `[Fix] Paranda kirjaviga lesson-XX README-s`
-- `[Update] Paranda koodi näidet lesson-XX`
-- `[Docs] Uuenda paigaldusjuhiseid`
+- `[Lesson-XX] Add new example for <concept>`
+- `[Fix] Correct typo in lesson-XX README`
+- `[Update] Improve code sample in lesson-XX`
+- `[Docs] Update setup instructions`
 
 ### Nõutavad kontrollid
 
-- Märkmikud peavad käivituma ilma vigadeta
-- README failid peavad olema selged ja täpsed
-- Järgi olemasolevaid koodimustreid hoidlas
-- Säilita ühtsus teiste õppetükkidega
+- Märkmikud peaksid käivituma vigadeta
+- README-failid peaksid olema selged ja täpsed
+- Järgi hoidlas kasutatud olemasolevaid koodimustreid
+- Säilita kooskõla teiste õppetundidega
 
-## Täiendavad märkused
+## Lisamärkused
 
-### Tavalised lõksud
+### Levinud komistuskohad
 
-1. **Python versiooni mittevastavus:**
-   - Veendu, et kasutatakse Python 3.12 või uuemat
-   - Mõned paketid ei pruugi töötada vanemates versioonides
-   - Kasuta `python3 -m venv`, et täpsustada Python versioon eksplitsiitselt
+1. **Pythoni versioonide lahknevus:**
+   - Veendu, et kasutusel on Python 3.12+
+   - Mõned paketid ei pruugi vanemate versioonidega töötada
+   - Kasuta Pythoni versiooni selgesõnaliseks määramiseks `python3 -m venv`
 
 2. **Keskkonnamuutujad:**
-   - Loo alati `.env` fail `.env.example` põhjal
-   - Ära commiti `.env` faili (see on `.gitignore`-s)
-   - Logi sisse `az login` abil võtmepõhise Entra ID asemel
+   - Loo alati `.env` failist `.env.example`
+   - Ära lisa faili `.env` versioonihaldusse (see on loendis `.gitignore`)
+   - Võtmeta Entra ID autentimiseks logi sisse käsuga `az login`
 
-3. **Pakettide konfliktid:**
+3. **Paketikonfliktid:**
    - Kasuta värsket virtuaalkeskkonda
-   - Paigalda sõltuvused `requirements.txt`-st, mitte üksikpakkidena
-   - Mõned märkmed võivad vajada lisa pakette, mis on mainitud nende markdown lahtrites
+   - Installi paketid failist `requirements.txt`, mitte ükshaaval
+   - Mõned märkmikud võivad vajada lisapakette, mida on mainitud nende Markdowni lahtrites
 
-4. **Azure teenused:**
+4. **Azure’i teenused:**
    - Azure AI teenused nõuavad aktiivset tellimust
-   - Mõned funktsioonid on regioonipõhised
-   - Veendu, et sinu Azure OpenAI mudeli paigaldus toetab Responses API-d
+   - Mõned funktsioonid on piirkonnapõhised
+   - Veendu, et Azure OpenAI mudeli juurutus toetab Responses API-t
 
-### Õppimisrada
+### Õpitee
 
-Soovitatav õppetükkide järjekord:
-1. **00-course-setup** - Alusta siit keskkonna seadistamiseks
-2. **01-intro-to-ai-agents** - Mõista AI agendi põhialuseid
-3. **02-explore-agentic-frameworks** - Õpi erinevate raamistike kohta
-4. **03-agentic-design-patterns** - Põhjalikud disainimustrid
-5. Jätka järgnevate nummerdatud õppetükkidega järjest
+Õppetundide soovitatav läbimise järjekord:
+1. **00-course-setup** – alusta siit keskkonna seadistamiseks
+2. **01-intro-to-ai-agents** – tutvu AI-agentide põhialustega
+3. **02-explore-agentic-frameworks** – õpi tundma erinevaid raamistikke
+4. **03-agentic-design-patterns** – peamised disainimustrid
+5. Jätka järjest järgmiste numbritega õppetundidega
 
-### Raamistiku valik
+### Raamistiku valimine
 
-Vali raamistik vastavalt oma eesmärkidele:
-- **Kõik õppetükid**: Microsoft Agent Framework (MAF) koos `FoundryChatClient`-iga
-- **Agentid registreeritakse serveripoolsel Microsoft Foundry Agent Service V2-s ning on nähtavad Foundry portaalis**
+Vali raamistik ja käituskeskkond vastavalt oma eesmärkidele:
+- **Enamik pilve-Pythoni näiteid**: Microsoft Agent Framework (MAF) koos valikuga `FoundryChatClient`; `as_agent()` loob protsessisisese agendi.
+- **Erandid**: mõned näited kutsuvad Azure OpenAI-t otse ja õppetund 17 kasutab Foundry Localit. Eeltingimuste kohta vaata õppetunni README-faili.
+- **Serveripoolsed viibaagendid** nõuavad agendiversiooni loomiseks selgesõnalist kutset. Raamistiku koodi majutamine on eraldi juurutusetapp; vaata õppetunde 02 ja 16.
 
 ### Abi saamine
 
-- Liitu [Microsoft Foundry kogukonna Discordiga](https://aka.ms/ai-agents/discord)
-- Tutvu õppetükkide README failidega spetsiifilise juhendamise jaoks
-- Vaata peamist [README.md](./README.md) kursuse ülevaate saamiseks
-- Tutvu [Course Setup](./00-course-setup/README.md) üksikasjalike seadistusjuhistega
+- Liitu [Microsoft Foundry kogukonna Discordi serveriga](https://aka.ms/ai-agents/discord)
+- Konkreetsete juhiste saamiseks vaata õppetundide README-faile
+- Kursuse ülevaate saamiseks vaata peamist faili [README.md](./README.md)
+- Üksikasjalike seadistusjuhiste saamiseks vaata lehte [Kursuse seadistamine](./00-course-setup/README.md)
 
-### Panustamine
+### Kaastöö
 
-See on avatud haridusprojekt. Panustused on teretulnud:
-- Paranda koodi näiteid
-- Paranda kirjavead või vead
-- Lisa täpsustavaid kommentaare
-- Paku uusi õppetükkide teemasid
+See on avatud õppeprojekt. Ootame kaastöid:
+- Täienda koodinäiteid
+- Paranda trükivigu või vigu
+- Lisa selgitavaid kommentaare
+- Paku uusi õppetundide teemasid
 - Tõlgi täiendavatesse keeltesse
 
-Vaata [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) praeguste vajaduste kohta.
+Vt praeguseid vajadusi lehelt [GitHubi probleemiteated](https://github.com/microsoft/ai-agents-for-beginners/issues).
 
-## Projekti spetsiifiline kontekst
+## Projektipõhine kontekst
 
-### Mitmekeelne tugi
+### Mitme keele tugi
 
-See hoidla kasutab automatiseeritud tõlketehnoloogiat:
-- Toetab üle 50 keele
-- Tõlked asuvad kaustades `/translations/<lang-code>/`
-- GitHub Actions töövoog haldab tõlketeisendusi
-- Allika failid on inglise keeles hoidla juures
+See hoidla kasutab automatiseeritud tõlkesüsteemi:
+- Toetatud on enam kui 50 keelt
+- Tõlked kataloogides `/translations/<lang-code>/`
+- GitHub Actionsi töövoog haldab tõlkeuuendusi
+- Lähtefailid on inglise keeles hoidla juurkaustas
 
-### Õppetükkide struktuur
+### Õppetunni struktuur
 
-Iga õppetükk järgib järjekindlat mustrit:
+Iga õppetund järgib ühtset ülesehitust:
 1. Video pisipilt koos lingiga
-2. Kirjalik õppetüki sisu (README.md)
-3. Koodi näited mitmes raamistikus
+2. Õppetunni kirjalik sisu (README.md)
+3. Koodinäited mitmes raamistikus
 4. Õpieesmärgid ja eeltingimused
-5. Lisamaterjalide lingid
+5. Lingid täiendavatele õppematerjalidele
 
-### Koodi näidiste nimed
+### Koodinäidete nimetamine
 
-Formaat: `<lesson-number>-python-agent-framework.ipynb`
-- `01-python-agent-framework.ipynb` - Õppetükk 1, MAF Python
-- `14-sequential.ipynb` - Õppetükk 14, MAF keerulisemad mustrid
-- `16-python-agent-framework.ipynb` - Õppetükk 16, tootmisvalmis klienditoe agent
-- `17-local-agent-foundry-local.ipynb` - Õppetükk 17, kohalik agent kasutades Foundry Local + Qwen
+Vorming: `<lesson-number>-python-agent-framework.ipynb`
+- `01-python-agent-framework.ipynb` – õppetund 1, MAF Python
+- `14-sequential.ipynb` – õppetund 14, MAF-i täiustatud mustrid
+- `16-python-agent-framework.ipynb` – õppetund 16, tootmiskeskkonna klienditoe agent
+- `17-local-agent-foundry-local.ipynb` – õppetund 17, kohalik agent, mis kasutab Foundry Localit ja Qweni
 
-### Erikataloogid
+### Erilised kataloogid
 
-- `translated_images/` - Lokaliseeritud pildid tõlgete jaoks
-- `images/` - Originaalpildid ingliskeelse sisu jaoks
-- `.devcontainer/` - VS Code arenduskonteineri konfiguratsioon
-- `.github/` - GitHub Actions töövood ja mallid
+- `translated_images/` – lokaliseeritud pildid tõlgete jaoks
+- `images/` – ingliskeelse sisu originaalpildid
+- `.devcontainer/` – VS Code’i arenduskonteineri konfiguratsioon
+- `.github/` – GitHub Actionsi töövood ja mallid
 
 ### Sõltuvused
 
-Peamised paketid `requirements.txt`-s:
-- `agent-framework` - Microsoft Agent Framework
-- `a2a-sdk` - Agent-agent protokolli tugi
-- `azure-ai-inference`, `azure-ai-projects` - Azure AI teenused
-- `azure-identity` - Azure autentimine (AzureCliCredential)
-- `azure-search-documents` - Azure AI Search integratsioon
-- `mcp[cli]` - Model Context Protocol tugi
+Olulised paketid failist `requirements.txt`:
+- `agent-framework-core`, `agent-framework-foundry`, `agent-framework-openai`, `agent-framework-orchestrations` – Microsoft Agent Framework ja kursuseintegratsioonid
+- `azure-ai-projects` – Microsoft Foundry projektid ja agendiversioonid
+- `azure-identity` – Azure’i autentimine (AzureCliCredential)
+- `azure-search-documents` – Azure AI Searchi integratsioon
+- `mcp[cli]` – Model Context Protocoli tugi
+
+Valikulised kaugühendusega A2A-kliendid kasutavad pakette `agent-framework-a2a` ja `a2a-sdk`, mille versioonid on eraldi fikseeritud failis `11-agentic-protocols/code_samples/requirements-a2a.txt`.
 
 ---
 

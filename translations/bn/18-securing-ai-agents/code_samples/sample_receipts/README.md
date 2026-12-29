@@ -1,54 +1,107 @@
-# নমুনা রসিদ ফিক্সচারগুলি
+# নমুনা রসিদ ফিক্সচার
 
-বিনা নোটবুক চালানোর জন্য তিনটি পূর্ব-তৈরি রসিদ ফাইল পরিদর্শনের জন্য।
+নোটবুক চালানো ছাড়াই পরিদর্শনের জন্য চারটি পূর্ব-তৈরি রসিদ ফাইল।
 
-| ফাইল | এটি কি |
+| ফাইল | এটি কী |
 |---|---|
-| `01_valid_receipt.json` | `lookup_flights` টুল কলের জন্য একটি বৈধ স্বাক্ষরিত রসিদ। যাচাইকরণ সত্য (True) রিটার্ন করে। |
-| `02_tampered_receipt.json` | স্বাক্ষরের পর একটি ক্ষেত্র পরিবর্তিত একই রসিদ। যাচাইকরণ মিথ্যা (False) রিটার্ন করে। |
-| `03_chain_three_receipts.json` | তিনটি বৈধ রসিদের (search, hold, book) একটি চেইন যেখানে `previous_receipt_hash` প্রতিটির পূর্ববর্তী রসিদের সাথে সংযুক্ত করে। |
+| `01_valid_receipt.json` | একটি বৈধ স্বাক্ষরিত রসিদ একটি `lookup_flights` টুল কলের জন্য। যাচাইকরণ সত্য ফিরিয়ে দেয়। |
+| `02_tampered_receipt.json` | স্বাক্ষরের পরে একটি ক্ষেত্র পরিবর্তিত একই রসিদ। যাচাইকরণ মিথ্যা ফিরিয়ে দেয়। |
+| `03_chain_three_receipts.json` | তিনটি বৈধ রসিদের শৃঙ্খল (search, hold, book) যেখানে `previous_receipt_hash` প্রতিটি পূর্ববর্তীটির সাথে যুক্ত করে। |
+| `04_resigned_receipt.json` | একই রসিদে আক্রমণকারী দ্বারা টেম্পার করা হয়েছে এবং পুনরায় স্বাক্ষর করা হয়েছে, আক্রমণকারীর নিজস্ব পাবলিক কী এম্বেড করা হয়েছে। এর ভেতরের কী বিরুদ্ধে যাচাই করে। ইস্যুকারীর কী বিরুদ্ধে ব্যর্থ হয়। |
 
-## নমুনাগুলি যাচাই করা
+ফিক্সচারগুলি সরাসরি Ed25519 দিয়ে পে'লডের ক্যানোনিক্যাল JCS বাইটগুলো স্বাক্ষর করে।
+SHA-256 কন্টেন্ট ডাইজেস্ট এবং রসিদ-শৃঙ্খল লিঙ্কের জন্য ব্যবহৃত হয়, স্বাক্ষরের আগে অতিরিক্ত প্রি-হ্যাশ হিসাবে নয়।
 
-নোটবুক চারটি বিভাগে যাচাই আলোচনা করে। নোটবুক বর্ণনা চালানো ছাড়াই সরাসরি এই ফিক্সচারের যাচাই করতে:
+
+## নমুনাগুলো যাচাই
+
+`18-signed-receipts.ipynb`, এ প্রথমে Setup এবং সেকশন 1 থেকে 3 চালান।
+সেকশন 3 এ `verify_chain` সংজ্ঞায়িত; সেকশন 1 এবং 2 একলা যথেষ্ট নয়।
+তারপর নিম্নলিখিত ব্লকটি একটি নতুন সেলে চালান, নোটবুকের কাজের ডিরেক্টরি
+`18-securing-ai-agents/code_samples` হিসাবে সেট করা হয়েছে। নিচের ফিক্সচার পাথগুলো সেই ডিরেক্টরির আপেক্ষিক।
+
 
 ```python
 import json
 from pathlib import Path
 
-# ধরে নিচ্ছে আপনি ইম্পোর্ট এবং সাহায্যকারী ফাংশনগুলি সম্পন্ন করেছেন
-# 18-signed-receipts.ipynb এর ১ এবং ২ নম্বর সেকশন থেকে।
+fixture_dir = Path("sample_receipts")
 
-valid = json.loads(Path("01_valid_receipt.json").read_text())
-print(f"Valid receipt: {verify_receipt(valid)}")        # সত্য
+# The issuer's key, pinned here rather than read from any receipt. In a real
+# deployment it comes from the issuer's JWK Set or a pinned config value.
+# This is the public half of the fixed signing key in generate_fixtures.py.
+ISSUER_KEY = "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
 
-tampered = json.loads(Path("02_tampered_receipt.json").read_text())
-print(f"Tampered receipt: {verify_receipt(tampered)}")  # মিথ্যা
+valid = json.loads((fixture_dir / "01_valid_receipt.json").read_text(encoding="utf-8"))
+print(f"Valid receipt: {verify_receipt(valid, ISSUER_KEY)}")        # True
 
-chain = json.loads(Path("03_chain_three_receipts.json").read_text())
-for r in verify_chain(chain):
+tampered = json.loads((fixture_dir / "02_tampered_receipt.json").read_text(encoding="utf-8"))
+print(f"Tampered receipt: {verify_receipt(tampered, ISSUER_KEY)}")  # False
+
+chain = json.loads((fixture_dir / "03_chain_three_receipts.json").read_text(encoding="utf-8"))
+for r in verify_chain(chain, ISSUER_KEY):
     print(f"  Receipt {r['index']} ({r['tool']}): {'VALID' if r['overall_valid'] else 'INVALID'}")
+
+# The forgery. Verified against the key it carries, it passes. Against the
+# issuer's key, it fails. Only the second question is worth asking.
+forged = json.loads((fixture_dir / "04_resigned_receipt.json").read_text(encoding="utf-8"))
+print(f"Forged, checked against its own key: "
+      f"{verify_receipt(forged, forged['signature']['public_key'])}")  # True
+print(f"Forged, checked against issuer key:  "
+      f"{verify_receipt(forged, ISSUER_KEY)}")                        # False
 ```
+
+### জুপিটার ছাড়া উদাহরণ যাচাই
+
+রিপোজিটরির মূল থেকে, পাঠের নির্ভরশীলতা ইনস্টল করুন এবং চালান:
+
+```bash
+python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
+python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
+```
+
+এই পরীক্ষা গুলো নোটবুকের পাইথন উদাহরণ এবং সঠিক README ব্লক চালায়
+উপরে। এগুলো যাচাই করে যে ছিনতাইকৃত এবং আনপিন করা কী গুলো যাচাইকারীগণের দ্বারা প্রত্যাখ্যাত হয়েছে কি না।
+পরীক্ষা গুলো নোটবুকের `%pip` সেটআপ সেলটি এড়িয়ে চলে কারণ নির্ভরশীলতা আলাদাভাবে ইনস্টল করা হয়।
+এগুলো নোটবুক বা ফিক্সচার গুলো পরিবর্তন করে না।
 
 ## এগুলো কীভাবে তৈরি হয়েছে
 
-ফিক্সচারগুলি নোটবুকের একই কোড পথ ব্যবহার করে, একটি স্থির স্বাক্ষর চাবি এবং
-বাইট পুনঃউৎপাদনের জন্য স্থির সময়মুদ্রা সহ। পুনঃতৈরির জন্য:
+ফিক্সচার গুলো একই কোড পথ ব্যবহার করে যেমন নোটবুক, একটি ফিক্সড সাইনিং কী সহ
+এবং বিট-প্রজননযোগ্যতার জন্য স্থির টাইমস্ট্যাম্প সহ। পুনরায় তৈরি করতে:
 
 ```bash
 python3 generate_fixtures.py
 ```
 
-(স্ক্রিপ্টটি এই ডিরেক্টরির `generate_fixtures.py` তে আছে।)
+(স্ক্রিপ্টটি এই ডিরেক্টরির `generate_fixtures.py` এ রয়েছে।)
 
-## কাঁচা JSON পরিদর্শন থেকে শিক্ষার্থীরা কী শেখে
+`../test_signed_receipts.py` স্বয়ংক্রিয়ভাবে এটি সব পরীক্ষা করে: এটি চালায়
+নোটবুকের কোড, এই চারটি ফিক্সচার নোটবুকের
+`verify_receipt` এবং `verify_chain` দিয়ে যাচাই করে, এবং নিশ্চিত করে যে পুনরায় তৈরি করা
+ফিক্সচারগুলি অভিন্ন বাইট দেয়। `code_samples` থেকে:
 
-কাঁচা রসিদ ফরম্যাট পড়া একটি অন্তর্দৃষ্টি গড়ে তুলে যা নোটবুকের সেলগুলো সবসময় দেয় না। JSON দ্রুত দেখা শিক্ষার্থীরা প্রায়শই লক্ষ্য করে:
+```bash
+python -m unittest test_signed_receipts
+```
 
-1. স্বাক্ষর একটি অস্পষ্ট base64url স্ট্রিং, কিন্তু প্রতিটি অন্য ক্ষেত্র সোজা পাঠযোগ্য JSON। স্বাক্ষর বিষয়বস্তু এনক্রিপ্ট করে না; এটি বিষয়বস্তু নিশ্চিত করে।
-2. `public_key` রসিদে এম্বেড করা আছে। একজন নিরীক্ষক যাচাইয়ের জন্য অন্য কিছুই প্রয়োজন না
-   (বিশ্বাস করার শর্তে যে চাবিটি সত্যিই দাবিকৃত ইস্যুকর্তার; পরিচয় অবকাঠামো পাঠের README দেখুন)।
-3. কোনো ক্ষেত্রের একটি অক্ষর পরিবর্তন করা, তারপর এই ফাইলটি `02_tampered_receipt.json` এর সাথে পুনরায় তুলনা করা হলে, বাইট-স্তরের প্রক্রিয়া স্পষ্ট হয়।
+## শিক্ষার্থীরা কি শেখে কাঁচা JSON পরীক্ষা করে
+
+কাঁচা রসিদ ফরম্যাট পড়া সেই অন্তর্দৃষ্টি গড়ে তোলে যা নোটবুকের
+কোষগুলি সবসময় প্রদান করে না। JSON দ্রুত লক্ষ করা শিক্ষার্থীরা প্রায়ই লক্ষ্য করে:
+
+1. স্বাক্ষর একটি অস্পষ্ট base64url স্ট্রিং, কিন্তু প্রতিটি অন্য ক্ষেত্র সাধারণ
+   পাঠযোগ্য JSON। স্বাক্ষর সামগ্রীটি এনক্রিপ্ট করে না; এটি তার প্রতি সনদ দেয়।
+2. `public_key` রসিদে এম্বেড করা আছে, যা ফাইলটিকে
+   স্ব-সম্পূর্ণ করে তোলে কিন্তু এটি নয় যা নিরীক্ষক যাচাই করে। তুলনা করুন
+   `02_tampered_receipt.json` এর সাথে `04_resigned_receipt.json`: উভয়ই
+   সই করার পরে পরিবর্তিত হয়েছিল, কিন্তু দ্বিতীয়টি আক্রমণকারীর
+   নিজস্ব কী দিয়ে পুনঃসই করা হয়েছিল, সুতরাং এটি তার বহনকৃত কী এর বিরুদ্ধে যাচাই করে। এম্বেড করা কীটি
+   বলে দেয় যে ফাইলটি অভ্যন্তরীণভাবে সামঞ্জস্যপূর্ণ। শুধুমাত্র বাহ্যিক উৎস থেকে প্রাপ্ত কী
+   বলে দেয় এটি কে ইস্যু করেছে।
+3. `signature` এর বাইরে যেকোনো ক্ষেত্রের একটি মাত্র অক্ষর পরিবর্তন করা, তারপরে
+   এই ফাইলটি `02_tampered_receipt.json` এর সাথে পুনরায় তুলনা করা,
+   বাইট-স্তরের ব্যবস্থাটি স্পষ্ট করে তোলে।
 
 ---
 

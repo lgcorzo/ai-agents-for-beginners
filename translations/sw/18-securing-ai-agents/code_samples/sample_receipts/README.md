@@ -1,63 +1,107 @@
-# Sampuli za Risiti
+# Sampuli za Tiketi
 
-Faili tatu za risiti zilizotengenezwa awali kwa ukaguzi bila kuendesha daftari.
+Faili nne za tiketi zilizotengenezwa awali kwa ajili ya ukaguzi bila kuendesha daftari ya kumbukumbu.
 
-| Faili | Kitu kilicho ndani |
+| Faili | Ni Nini |
 |---|---|
-| `01_valid_receipt.json` | Risiti halali yenye saini kwa wito wa zana ya `lookup_flights`. Uhakiki unarudisha True. |
-| `02_tampered_receipt.json` | Risiti ile ile iliyo na urekebishaji moja baada ya kusainiwa. Uhakiki unarudisha False. |
-| `03_chain_three_receipts.json` | Mnyororo wa risiti tatu halali (tafuta, hifadhi, kitabu) yenye `previous_receipt_hash` inayounganisha kila moja kwenye ile ya awali. |
+| `01_valid_receipt.json` | Tiketi halali iliyosainiwa kwa wito wa zana ya `lookup_flights`. Uhakiki unarudisha Kweli. |
+| `02_tampered_receipt.json` | Tiketi ile ile yenye mabadiliko moja kwenye fani baada ya kusaini. Uhakiki unarudisha Sio Kweli. |
+| `03_chain_three_receipts.json` | Mnyororo wa tiketi tatu halali (tafuta, shikilia, kitaabu) zenye `previous_receipt_hash` zinazoziunganisha kwa ile ya awali. |
+| `04_resigned_receipt.json` | Tiketi ile ile iliyoharibika kisha kusainiwa tena na mwovu, akiwa na ufunguo wa umma wa mwovu huyo aliowekwa ndani. Inathibitishwa dhidi ya ufunguo uliomo ndani yake. Inashindwa dhidi ya ufunguo wa mtengeneza tiketi. |
 
-Sampuli hizi husaini moja kwa moja bait ya JCS ya mzigo kwa kutumia Ed25519.
-SHA-256 bado inatumika kwa mfumuko wa maudhui na viungo vya mnyororo wa risiti, si kama
+Sampuli husaini moja kwa moja baiti za JCS za mzigo wa data kwa kutumia Ed25519.
+SHA-256 bado inatumika kwa michakato ya maudhui na viungo vya mnyororo wa tiketi, si kama
 pre-hash ya ziada kabla ya kusaini.
 
-## Kukagua sampuli
+## Kuhakikisha sampuli
 
-Daftari huenda hatua kwa hatua kupitia ukaguzi katika sehemu nne. Ili kuthibitisha sampuli hizi
-moja kwa moja bila kuandika hadithi ya daftari:
+Katika `18-signed-receipts.ipynb`, endesha Setup na Sehemu 1 hadi 3 kwanza.
+Sehemu ya 3 hufafanua `verify_chain`; Sehemu 1 na 2 pekee hazitoshi.
+Kisha endesha kipande kinachofuata katika seli mpya, na saraka ya kazi ya daftari
+iwe imesetwa kwa `18-securing-ai-agents/code_samples`. Njia za sampuli ziko
+katika saraka hiyo.
 
 ```python
 import json
 from pathlib import Path
 
-# Inadhani umeamaliza kuingiza na kazi za msaada
-# kutoka sehemu 1 na 2 za 18-signed-receipts.ipynb.
+fixture_dir = Path("sample_receipts")
 
-valid = json.loads(Path("01_valid_receipt.json").read_text())
-print(f"Valid receipt: {verify_receipt(valid)}")        # Kweli
+# The issuer's key, pinned here rather than read from any receipt. In a real
+# deployment it comes from the issuer's JWK Set or a pinned config value.
+# This is the public half of the fixed signing key in generate_fixtures.py.
+ISSUER_KEY = "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
 
-tampered = json.loads(Path("02_tampered_receipt.json").read_text())
-print(f"Tampered receipt: {verify_receipt(tampered)}")  # Si kweli
+valid = json.loads((fixture_dir / "01_valid_receipt.json").read_text(encoding="utf-8"))
+print(f"Valid receipt: {verify_receipt(valid, ISSUER_KEY)}")        # True
 
-chain = json.loads(Path("03_chain_three_receipts.json").read_text())
-for r in verify_chain(chain):
+tampered = json.loads((fixture_dir / "02_tampered_receipt.json").read_text(encoding="utf-8"))
+print(f"Tampered receipt: {verify_receipt(tampered, ISSUER_KEY)}")  # False
+
+chain = json.loads((fixture_dir / "03_chain_three_receipts.json").read_text(encoding="utf-8"))
+for r in verify_chain(chain, ISSUER_KEY):
     print(f"  Receipt {r['index']} ({r['tool']}): {'VALID' if r['overall_valid'] else 'INVALID'}")
+
+# The forgery. Verified against the key it carries, it passes. Against the
+# issuer's key, it fails. Only the second question is worth asking.
+forged = json.loads((fixture_dir / "04_resigned_receipt.json").read_text(encoding="utf-8"))
+print(f"Forged, checked against its own key: "
+      f"{verify_receipt(forged, forged['signature']['public_key'])}")  # True
+print(f"Forged, checked against issuer key:  "
+      f"{verify_receipt(forged, ISSUER_KEY)}")                        # False
 ```
 
-## Jinsi hizi zilivyotengenezwa
+### Kukagua mfano bila Jupyter
 
-Sampuli hizi hutumia njia ile ile ya msimbo kama daftari, na funguo moja ya kusaini iliyowekwa
-na muda ulio thibitishwa kwa ajili ya urekebishaji wa bait. Ili kuzalisha tena:
+Kutoka kwenye mzizi wa hifadhidata, install utegemezi wa somo na endesha:
+
+```bash
+python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
+python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
+```
+
+Vipimo hivi hufanya mfano wa Python kwenye daftari na kipande cha README
+kilichotajwa hapo juu. Pia hubaini kuwa maneno yaliyoharibiwa na funguo zisizofungamanishwa hukubaliwa na
+wachunguzi. Vipimo hukosa seli ya setup ya daftari ya `%pip` kwa sababu utegemezi
+huwekwa kando. Havibadilishi daftari wala sampuli.
+
+## Jinsi hizi zilivyosababishwa
+
+Sampuli hutumia njia hiyo hiyo ya msimbo wa daftari, kwa kutumia ufunguo wa kudumu wa kusaini
+na muda wa kudumu kwa urekebishaji kinasauri. Ili kuizalisha tena:
 
 ```bash
 python3 generate_fixtures.py
 ```
 
-(Skripti iko `generate_fixtures.py` katika saraka hii.)
+(Skripti iko kwenye `generate_fixtures.py` katika saraka hii.)
 
-## Kile wanafunzi hujifunza kwa kukagua JSON ghafi
+`../test_signed_receipts.py` huchunguza yote haya moja kwa moja: inaendesha
+msimbo wa daftari, huhakiki sampuli hizi nne kwa kutumia daftari
+ya `verify_receipt` na `verify_chain`, na kuthibitisha kuwa kuzalisha tena
+sampuli hutoa baiti sawa. Kutoka kwa `code_samples`:
 
-Kusoma muundo wa risiti ghafi hujenga hisia isiyopatikana kila wakati katika seli za daftari.
-Wanafunzi wanaochambua JSON mara nyingi hugundua:
+```bash
+python -m unittest test_signed_receipts
+```
 
-1. Saini ni kamba ya base64url isiyoonekana, lakini kila shamba lingine ni JSON ya kusomeka wazi.
-   Saini haisimbui maudhui; inathibitisha tu.
-2. `public_key` imejumuishwa kwenye risiti. Mkaguzi hahitaji chochote zaidi
-   kuthibitisha (kwa kuzingatia kuamini kwamba funguo kweli ni mali ya
-   mtumaji aliyejitaja; angalia README ya somo juu ya miundombinu ya utambulisho).
-3. Kubadilisha herufi moja kati ya shamba lolote, kisha kulinganisha tena faili hii na
-   `02_tampered_receipt.json`, huweka wazi utaratibu wa ngazi ya bait.
+## Kile wanafunzi wanachojifunza kwa kuchunguza JSON ghafi
+
+Kusoma muundo wa tiketi ghafi huunda ufahamu ambao seli za daftari
+mara nyingi hazizitoi. Wanafunzi wanaokagua JSON mara nyingi hugundua:
+
+1. Sahihi ni mfuatano usio wazi wa base64url, lakini kila fani nyingine ni wazi
+   JSON inayosomika. Saini haitafsiri yaliyomo; inathibitisha tu.
+2. `public_key` imejumuishwa katika risiti, ambayo huifanya faili
+   kuwa huru lakini si hiyo ambayo mkaguzi anathibitisha dhidi yake. Linganisha
+   `02_tampered_receipt.json` na `04_resigned_receipt.json`: zote mbili ziliharibishwa baada ya kusainiwa,
+   lakini ya pili ilisainiwa tena kwa ufunguo wa mwadaji,
+   hivyo inathibitishwa dhidi ya ufunguo unaobeba. Ufunguo uliomo ndani
+   unakuambia faili hilo lina muafaka wa ndani. Funguo inayopatikana
+   mahali pengine tu ndiyo inakuambia nani alilitolea.
+3. Kubadilisha herufi moja ya shamba lolote nje ya `signature`, kisha
+   kulinganisha tena faili hili na `02_tampered_receipt.json`, kunafanya
+   mbinu ya kiwango cha byte kuwa halisi.
 
 ---
 

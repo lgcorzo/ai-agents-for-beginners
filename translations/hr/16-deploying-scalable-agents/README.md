@@ -1,61 +1,63 @@
-# Implementacija skalabilnih agenata s Microsoft Foundry
+# Implementacija skalabilnih agenata uz Microsoft Foundry
 
 ![Implementacija skalabilnih agenata](../../../translated_images/hr/lesson-16-thumbnail.d78cace536bc5d50.webp)
 
-Do sada u tečaju ste izgradili agente koji se izvršavaju na vašem laptopu, unutar bilježnice, pokretani `az login` i nekoliko varijabli okoline. To je točno pravi način za učenje. Nije to pravi način za pokretanje agenta o kojem tisuće korisnika ovise u 3 sata ujutro.
+Dosad ste u ovom tečaju izradili agente koji se izvode na vašem prijenosnom računalu, unutar bilježnice, a njima upravlja `az login` i nekoliko varijabli okruženja. To je upravo pravi način za učenje. No nije pravi način za pokretanje agenta o kojem tisuće korisnika ovise u 3 ujutro.
 
-Ova lekcija govori o jazu između "radi na mom računalu" i "radi pouzdano i pristupačno u produkciji." Taj jaz zatvaramo koristeći **Microsoft Foundry** i **Microsoft Foundry Agent Service**, i činimo to izradom pravog agenta za korisničku podršku koji ima alate, dohvat, memoriju, evaluaciju i nadzor.
+Ova je lekcija posvećena razlici između „radi na mom računalu” i „radi pouzdano i povoljno u produkciji”. Tu razliku premošćujemo pomoću **Microsoft Foundry** i **Microsoft Foundry Agent Service**, i to tako što izrađujemo pravog agenta za korisničku podršku s alatima, dohvatom podataka, memorijom, evaluacijom i nadzorom.
 
 ## Uvod
 
-Ova lekcija će obuhvatiti:
+U ovoj ćete lekciji naučiti:
 
-- Razliku između **prototipnog agenta** i **implementiranog agenta**, te zašto prijelaz uglavnom ovisi o svemu *oko* modela.
-- **Obrasce implementacije** za agente: klijentski-hostirani, servis-hostirani (Hosted Agents) i orkestrirani tijekovi rada.
-- **Životni ciklus agenta** na Microsoft Foundry — izrada, verzioniranje, implementacija, evaluacija, nadzor, povlačenje.
-- **Strategije skaliranja**: usmjeravanje modela, keširanje, konkurencija i bezdržavni dizajn.
-- **Promatranje** s OpenTelemetry i Foundry praćenjem.
-- **Optimizacija troškova** kroz izbor modela, usmjeravanje i evaluacijske kapije.
-- **Razmatranja za poduzeća**: upravljanje, ljudsko odobrenje i sigurno pokretanje MCP servera u produkciji.
+- Razliku između **agenta prototipa** i **implementiranog agenta**, te zašto se prijelaz uglavnom odnosi na sve što je *oko* modela.
+- **Obrasce implementacije** agenata: u klijentu, u usluzi (hostane agente), i orkestraciju tijeka rada.
+- Životni ciklus **agenta** u okruženju Microsoft Foundry — izrada, verzioniranje, implementacija, evaluacija, nadzor i povlačenje.
+- **Strategije skaliranja**: usmjeravanje modela, predmemoriranje, konkurentnost i dizajn bez stanja.
+- **Uočljivost** uz OpenTelemetry i praćenje u Foundryju.
+- **Optimizacija troškova** odabirom modela, usmjeravanjem i evaluacijskim pragovima.
+- **Razmatranja za poduzeća**: upravljanje, ljudsko odobrenje i sigurno pokretanje MCP poslužitelja u produkciji.
 
 ## Ciljevi učenja
 
-Nakon dovršetka ove lekcije znat ćete kako:
+Po završetku ove lekcije znat ćete kako:
 
-- Odabrati pravi obrazac implementacije za zadani radni opterećenje agenta.
-- Implementirati agenta na Microsoft Foundry Agent Service tako da je verzioniran, upravljan i promatran.
-- Instrumentirati agenta za praćenje i povezati evaluacijski tok koji se izvršava prije svakog izdanja.
-- Primijeniti usmjeravanje i keširanje modela za održavanje latencije i troškova pod kontrolom na skali.
-- Dodati kapiju ljudskog odobrenja za rizične radnje i integrirati MCP server na siguran način za produkciju.
+- Odabrati odgovarajući obrazac implementacije za određeno opterećenje agenta.
+- Implementirati agenta u Microsoft Foundry Agent Service tako da bude verzioniran, pod upravljanjem i pod nadzorom.
+- Instrumentirati agenta za praćenje i postaviti evaluacijski cjevovod koji se pokreće prije svakog izdanja.
+- Primijeniti usmjeravanje modela i predmemoriranje kako bi se latencija i troškovi držali pod kontrolom pri velikom opterećenju.
+- Dodati ljudski prag odobrenja za visokorizične radnje i na siguran način integrirati MCP poslužitelj u produkciju.
 
 ## Preduvjeti
 
-Ova lekcija pretpostavlja da ste završili ranije lekcije i da ste upoznati s:
+Ova lekcija pretpostavlja da ste završili prethodne lekcije i da se snalazite u sljedećem:
 
-- Izradom agenata s [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Lekcija 14).
-- [Upotreba alata](../04-tool-use/README.md) (Lekcija 4) i [Agentički RAG](../05-agentic-rag/README.md) (Lekcija 5).
-- [Memorija agenta](../13-agent-memory/README.md) (Lekcija 13) i [Agentički protokoli / MCP](../11-agentic-protocols/README.md) (Lekcija 11).
-- [Promatranje i evaluacija](../10-ai-agents-production/README.md) (Lekcija 10) — ova lekcija se direktno nadovezuje na nju.
+- Izrada agenata pomoću [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Lekcija 14).
+- [Upotreba alata](../04-tool-use/README.md) (Lekcija 4) i [Agentic RAG](../05-agentic-rag/README.md) (Lekcija 5).
+- [Memorija agenata](../13-agent-memory/README.md) (Lekcija 13) i [Agentski protokoli / MCP](../11-agentic-protocols/README.md) (Lekcija 11).
+- [Uočljivost i evaluacija](../10-ai-agents-production/README.md) (Lekcija 10) — ova se lekcija izravno nadovezuje na nju.
 
-Također ćete trebati:
+Trebat će vam i:
 
-- **Azure pretplatu** i **Microsoft Foundry projekt** s barem jednim implementiranim chat modelom.
-- Autentificirani **Azure CLI** (`az login`).
-- Python 3.12+ i pakete navedene u repozitoriju [`requirements.txt`](../../../requirements.txt).
+- Pretplata na **Azure** i projekt **Microsoft Foundry** s najmanje jednim implementiranim modelom za razgovor.
+- Azure CLI **Azure CLI** prijavljen u direktorij projekta, s ulogom **Foundry User** u projektu. Slijedite upute za [postavljanje tečaja i provjere prijave](../00-course-setup/README.md#verify-your-setup).
+- Python 3.12+ i paketi iz repozitorija [`requirements.txt`](../../../requirements.txt).
+
+Za cijelu bilježnicu dovoljni su jedna implementacija i podaci pravilnika u memoriji. Da biste isprobali dvije razine usmjeravanja, postavite `AZURE_AI_SMALL_MODEL` i `AZURE_AI_LARGE_MODEL` na stvarne nazive implementacija u istom projektu. Za neobaveznu upotrebu Azure AI Searcha navedite oboje: `AZURE_SEARCH_SERVICE_ENDPOINT` i ključ upita samo za čitanje u `AZURE_SEARCH_API_KEY`. Postojeći indeks (`contoso-policies`, ili `AZURE_SEARCH_INDEX_NAME`) mora sadržavati tekst pravilnika koji se može pretraživati te ga vratiti u polju `content` . Bilježnica šalje upite indeksu; ne stvara ga niti popunjava.
 
 ## Od prototipa do produkcije: što se zapravo mijenja
 
-Prototipni agent i produkcijski agent dijele istu osnovnu petlju — razmišljanje, pozivanje alata, odgovor. Ono što se mijenja jest sve što je omotano oko te petlje. Model je možda 20% produkcijskog agenta; ostalih 80% je operativni kostur.
+Prototip agenta i produkcijski agent dijele istu osnovnu petlju — zaključivanje, pozivanje alata, odgovor. Mijenja se sve što tu petlju okružuje. Model čini možda 20 % produkcijskog agenta; preostalih 80 % čini operativni kostur.
 
-| Pitanje | Prototip | Produkcija |
+| Aspekt | Prototip | Produkcija |
 | --- | --- | --- |
-| **Hostiranje** | Radi u vašoj bilježnici | Radi kao hostirana usluga, verzionirana i rasprostranjena |
-| **Identitet** | Vaš `az login` token | Upravljani identitet s ograničenim RBAC pristupom |
-| **Stanje** | U memoriji, gubi se pri ponovnom pokretanju | Eksternalizirano (spremište niti, memorijska usluga) |
-| **Kvar** | Vidite trag pogreške | Pokušaji ponovo, rezervne opcije, dead-letter, upozorenja |
-| **Trošak** | "To je nekoliko centi" | Praćeno po zahtjevu, usmjereno, keširano, u proračunu |
-| **Kvaliteta** | Okom kontrolirate izlaz | Automatski evaluirano prije svakog izdanja |
-| **Povjerenje** | Odobravate svaku radnju | Pravila + ljudski nadzor za rizične radnje |
+| **Hosting** | Izvodi se u vašoj bilježnici | Izvodi se kao hostana usluga, s verzijama i postupnim uvođenjem |
+| **Identitet** | Vaš `az login` token | Upravljani identitet s ograničenim RBAC ovlastima |
+| **Stanje** | U memoriji, gubi se pri ponovnom pokretanju | Pohranjeno izvan procesa (pohrana dretvi, usluga memorije) |
+| **Pogreška** | Vidite ispis stoga poziva | Ponovni pokušaji, rezervne mogućnosti, red neuspjelih poruka, upozorenja |
+| **Trošak** | „To je tek nekoliko centi” | Prati se po zahtjevu, usmjerava, predmemorira i ograničava proračunom |
+| **Kvaliteta** | Procjenjujete izlaz od oka | Automatski se evaluira prije svakog izdanja |
+| **Povjerenje** | Odobravate svaku radnju | Pravilnik + ljudska provjera za rizične radnje |
 
 Imajte ovu tablicu na umu. Svaki odjeljak u nastavku odgovara jednom od ovih redaka.
 
@@ -63,93 +65,95 @@ Imajte ovu tablicu na umu. Svaki odjeljak u nastavku odgovara jednom od ovih red
 
 Postoje tri obrasca koja ćete koristiti, često u kombinaciji.
 
-### 1. Klijentski-hostirani agenti
+Prije odabira produkcijskog okruženja za izvođenje usporedite [vrste agenata u Microsoftu na prvi pogled u 2. lekciji](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Odaberite prompt-agenta u Foundryju kada su dovoljni model, upute i alati, a hostanog agenta kada su vam potrebni vlastiti okvir, stanje, međuprogramska oprema ili orkestracija više agenata. Prompt-agent s okvirom Microsoft Copilot (pretpregled) omogućuje upravljani rad s datotekama, alatima i vještinama u više koraka, no Microsoft ne preporučuje ovaj pretpregled za produkcijska opterećenja. Okvir je izbor okruženja za izvođenje prompt-agenta, a ne zasebna vrsta agenta.
 
-Objekt agenta živi unutar *vašeg* procesa aplikacije. Vaš kod izravno poziva pružatelja modela; petlja razmišljanja izvršava se u vašoj usluzi. Ovo je ono što je prethodna lekcija radila.
+### 1. Agenti smješteni u klijentu
 
-- **Koristite kada** trebate punu kontrolu nad petljom, prilagođeni middleware ili ugrađujete agenta u postojeći backend.
-- **Nedostatak**: sami nosite odgovornost za skaliranje, stanje i otpornost.
+Objekt agenta nalazi se unutar procesa *vaše* aplikacije. Vaš kod izravno poziva pružatelja modela; petlja zaključivanja izvodi se u vašoj usluzi. Tako su funkcionirale sve prethodne lekcije.
 
-### 2. Hostirani agenti (Foundry Agent Service)
+- **Koristite ga kada** vam je potrebna potpuna kontrola nad petljom, prilagođena međuprogramska oprema ili ugrađujete agenta u postojeću pozadinsku uslugu.
+- **Nedostatak**: sami upravljate skaliranjem, stanjem i otpornosti na pogreške.
 
-Agent je *registriran kao resurs* u Microsoft Foundry. Foundry hostira petlju razmišljanja, pohranjuje niti, provodi sigurnost sadržaja i RBAC, te čini agenta vidljivim u Foundry portalu. Vaša aplikacija postaje tanka klijentska aplikacija koja stvara niti i čita odgovore.
+### 2. Hostani agenti (Foundry Agent Service)
 
-- **Koristite kada** želite trajnost, ugrađeni nadzor, upravljanje i manji operativni opseg.
-- **Nedostatak**: manje niskorazinske kontrole u zamjenu za upravljani runtime.
+Zapakirajte vlastiti kod agenta i okvir u spremnik. Vaš kod upravlja petljom zaključivanja i orkestracijom; Foundry pokreće spremnik i pruža krajnju točku, identitet, skaliranje i uočljivost. To se razlikuje od prompt-agenta, kod kojeg Foundry upravlja i orkestracijom.
+
+- **Koristite ga kada** su vam potrebni vlastiti okvir, stanje, međuprogramska oprema ili orkestracija više agenata uz hosting kojim upravlja Foundry.
+- **Nedostatak**: i dalje održavate logiku agenta i ovisnosti, iako Foundry upravlja hostingom.
 
 ### 3. Tijekovi rada agenata
 
-Više agenata (i alata) sastavljeno je u graf s eksplicitnim tijekovima kontrole — sekvencijalni koraci, grananje, čvorovi ljudskog odobrenja i trajne kontrolne točke koje se mogu pauzirati i nastaviti. Ovo je Microsoft Agent Framework **Workflows** funkcionalnost primijenjena na razinu implementacije.
+Više agenata (i alata) sastavlja se u graf s eksplicitnim tijekom upravljanja — uzastopnim koracima, grananjem, čvorovima za ljudsko odobrenje i trajnim kontrolnim točkama koje mogu pauzirati i nastaviti izvođenje. To je mogućnost Microsoft Agent Frameworka pod nazivom **Workflows** primijenjena na implementaciju u velikom opsegu.
 
-- **Koristite kada** jedna zadaća obuhvaća nekoliko specijaliziranih agenata ili zahtijeva korak odobrenja usred procesa.
-- **Nedostatak**: više pokretnih dijelova; potrebna je nadzorna razina orkestracije.
+- **Koristite ga kada** se jedan zadatak proteže kroz nekoliko specijaliziranih agenata ili zahtijeva korak odobrenja usred postupka.
+- **Nedostatak**: više komponenti; potrebna je uočljivost na razini orkestracije.
 
 ```mermaid
 flowchart TB
-    subgraph P1[Klijent u Hostingu]
-        A1[Proces Vaše Aplikacije] --> M1[Dobavljač Modela]
+    subgraph P1[Client-Hosted]
+        A1[Your App Process] --> M1[Model Provider]
     end
-    subgraph P2[Hostirani Agent]
-        A2[Tanki Klijent] --> F2[Usluga Foundry Agenta]
-        F2 --> M2[Model + Alati + Pohrana Threada]
+    subgraph P2[Hosted Agent]
+        A2[Thin Client] --> F2[Foundry Agent Service]
+        F2 --> M2[Your Container: Agent Loop + Model and Tool Calls]
     end
-    subgraph P3[Radni Tijek Agenta]
-        A3[Orkestrator] --> S1[Agent za Triage]
-        S1 --> S2[Agent za Rješavanje]
-        S2 --> H[Čvor za Lidsko Odobrenje]
-        H --> S3[Agent za Akcije]
+    subgraph P3[Agent Workflow]
+        A3[Orchestrator] --> S1[Triage Agent]
+        S1 --> S2[Resolver Agent]
+        S2 --> H[Human Approval Node]
+        H --> S3[Action Agent]
     end
 ```
 
-## Životni ciklus agenta na Microsoft Foundry
+## Životni ciklus agenta u okruženju Microsoft Foundry
 
-Implementacija agenta nije jednokratno `push` slanje. To je petlja, koja izgleda poput ciklusa izdanja softvera jer je upravo to.
+Implementacija agenta nije jednokratan `push`. To je ciklus koji nalikuje ciklusu izdanja softvera jer upravo to i jest.
 
 ```mermaid
 flowchart LR
-    Create[Stvori / Autor] --> Version[Verzija]
-    Version --> Evaluate[Procijeni offline]
-    Evaluate -->|prolazi vrata| Deploy[Postavi na host]
-    Evaluate -->|ne prolazi vrata| Create
-    Deploy --> Observe[Promatraj online]
-    Observe --> Improve[Prikupi neuspjehe]
+    Create[Create / Author] --> Version[Version]
+    Version --> Evaluate[Evaluate offline]
+    Evaluate -->|passes gate| Deploy[Deploy hosted]
+    Evaluate -->|fails gate| Create
+    Deploy --> Observe[Observe online]
+    Observe --> Improve[Collect failures]
     Improve --> Create
-    Deploy --> Retire[Povuci staru verziju]
+    Deploy --> Retire[Retire old version]
 ```
 
-Ključna ideja, prenesena iz [Lekcije 10](../10-ai-agents-production/README.md): **offline evaluacija je kapija, ne sporedna misao.** Nova verzija agenta se ne objavljuje osim ako ne prođe vaše evaluacijske pragove. Online nadzor zatim vraća stvarne pogreške natrag u vaš offline testni skup. To je cijela petlja.
+Ključna ideja, preuzeta iz [10. lekcije](../10-ai-agents-production/README.md): **izvanmrežna evaluacija služi kao uvjet za prolaz, a ne kao naknadna misao.** Nova verzija agenta ne objavljuje se dok ne zadovolji vaše evaluacijske pragove. Uočljivost na mreži zatim vraća stvarne pogreške iz uporabe u vaš skup izvanmrežnih testova. To je cijeli ciklus.
 
 ## Strategije skaliranja
 
-Skaliranje agenta razlikuje se od skaliranja bezdržavnog web API-ja, jer svaki zahtjev može pokrenuti višestruke skupe pozive modela i alata. Četiri tehnike nose najveći teret.
+Skaliranje agenta razlikuje se od skaliranja bezstanjskog web API-ja jer svaki zahtjev može pokrenuti više skupih poziva modela i alata. Većinu opterećenja mogu podnijeti četiri tehnike.
 
-**Bezdržavna obrada zahtjeva.** Nemojte držati niti jedno korisničko stanje u memoriji vašeg procesa. Pohranite niti razgovora u Foundry thread store ili memorijsku uslugu tako da svaki primjerak može obraditi bilo koji zahtjev. Ovo vam omogućuje horizontalno skaliranje — dodajte primjerke, bez lijepljenja sesija.
+**Obrada zahtjeva bez stanja.** U memoriji procesa ne pohranjujte stanje pojedinačnog korisnika. Pohranite dretve razgovora u pohranu dretvi u Foundryju ili uslugu memorije kako bi svaki primjerak mogao obraditi bilo koji zahtjev. Tako omogućujete horizontalno skaliranje — dodajte primjerke bez vezanih sesija.
 
-**Usmjeravanje modela.** Ne treba svaki zahtjev vaš najsposobniji (i najskuplji) model. Usmjerite jednostavne zahtjeve — klasifikaciju namjere, kratke činjenične odgovore — na mali, brzi model i rezervirajte veliki model za pravi razlog. Foundry **Model Router** može to napraviti za vas, ili možete sami implementirati lagani klasifikator. Izgradit ćete verziju "uradi sam" u laboratoriju.
+**Usmjeravanje modela.** Nije svakom zahtjevu potreban vaš najsposobniji (i najskuplji) model. Jednostavne zahtjeve — klasifikaciju namjere, kratke činjenične odgovore — usmjerite na mali, brzi model, a veliki model sačuvajte za zahtjeve koji doista traže zaključivanje. Foundryjev **Model Router** može obaviti taj posao umjesto vas, a možete i sami implementirati jednostavan klasifikator. U laboratorijskoj vježbi izradit ćete vlastitu verziju.
 
-**Keširanje odgovora.** Mnogi upiti za podršku su gotovo-duplicirani ("kako resetiram lozinku?"). Keširajte odgovore na često postavljana pitanja i pružajte ih bez poziva modela uopće. Čak i umjerena stopa uspješnog keširanja značajno smanjuje troškove i latenciju.
+**Predmemoriranje odgovora.** Mnogi upiti korisničke podrške gotovo su jednaki („kako mogu ponovno postaviti lozinku?”). Predmemorirajte odgovore na česta pitanja i poslužite ih bez ikakvog pozivanja modela. Čak i umjerena stopa pogodaka u predmemoriji znatno smanjuje trošak i latenciju.
 
-**Konkurencija i povratni tlak.** Pružatelji modela imaju ograničenja stope. Ograničite konkurenciju, koristite pokušaje s eksponencijalnim odmakom i propustite graciozno (odgovor u redu "radimo na tome" u redu je bolje od 500 pogreške).
+**Konkurentnost i upravljanje povratnim pritiskom.** Pružatelji modela nameću ograničenja broja zahtjeva. Ograničite konkurentnost, koristite ponovne pokušaje s eksponencijalnim odmakom i pristojno obradite neuspjehe (odgovor „radimo na tome” u redu čekanja bolji je od pogreške 500).
 
 ```mermaid
 flowchart LR
-    Q[Upit korisnika] --> C{Pogodak u predmemoriji?}
-    C -->|da| R[Vrati spremljeni odgovor]
-    C -->|ne| Router{Složenost?}
-    Router -->|jednostavno| SLM[Mali model]
-    Router -->|složeno| LLM[Veliki model]
-    SLM --> Out[Odgovor]
+    Q[User query] --> C{Cache hit?}
+    C -->|yes| R[Return cached answer]
+    C -->|no| Router{Complexity?}
+    Router -->|simple| SLM[Small model]
+    Router -->|complex| LLM[Large model]
+    SLM --> Out[Response]
     LLM --> Out
-    Out --> Store[Predmemorija + trag]
+    Out --> Store[Cache + trace]
 ```
 
-## Promatranje u produkciji
+## Uočljivost u produkciji
 
-Ne možete upravljati onim što ne možete vidjeti. Kao što je opisano u Lekciji 10, Microsoft Agent Framework izvorno emitira **OpenTelemetry** tragove — svaki poziv modela, poziv alata i korak orkestracije postaju spanovi. U produkciji izvozite te spanove u Microsoft Foundry (ili bilo koju OTel-kompatibilnu pozadinu) tako da možete:
+Ne možete upravljati onime što ne možete vidjeti. Kao što je obrađeno u 10. lekciji, Microsoft Agent Framework izvorno emitira **OpenTelemetry** tragove — svaki poziv modela, pozivanje alata i korak orkestracije postaje raspon. U produkciji te raspone izvozite u Microsoft Foundry (ili bilo koju pozadinsku uslugu kompatibilnu s OTelom) kako biste mogli:
 
-- Pratiti jedan prigovor korisnika od početka do kraja kroz svaki poziv modela i alata.
-- Promatrati latenciju p50/p95 i troškove po zahtjevu kroz vrijeme.
-- Upozoriti na nagle poraste stope pogrešaka i anomalije u troškovima prije nego što ih primijete vaši korisnici (ili vaše financijsko odjeljenje).
+- Pratiti pojedinačnu pritužbu korisnika od početka do kraja, kroz svaki poziv modela i alata.
+- Pratiti latenciju p50/latenciju p95 i trošak po zahtjevu tijekom vremena.
+- Upozoriti na nagli porast stope pogrešaka i neuobičajene troškove prije nego što to primijete (vaši korisnici) ili vaš financijski tim.
 
 ```python
 from agent_framework.observability import get_tracer
@@ -159,93 +163,93 @@ tracer = get_tracer()
 with tracer.start_as_current_span("support_request") as span:
     span.set_attribute("customer.tier", "enterprise")
     span.set_attribute("routed.model", "gpt-5-nano")
-    # izvršenje agenta se automatski prati unutar ovog raspona
+    # agent execution is traced automatically inside this span
 ```
 
-Atributi poput `customer.tier` i `routed.model` pretvaraju masu tragova u pitanja na koja se može odgovoriti ("daju li se poduzećnim korisnicima prečesto male modele?").
+Atributi kao što su `customer.tier` i `routed.model` pretvaraju zid tragova u pitanja na koja se može odgovoriti („usmjeravaju li se poslovni korisnici prečesto na mali model?”).
 
 ## Optimizacija troškova
 
-Troškovi u produkcijskim agentima dominiraju tokenima. Tri poluge, po utjecaju:
+Troškovima produkcijskih agenata uglavnom upravljaju tokeni. Tri poluge, redom prema učinku:
 
-1. **Pravilno veličina modela.** Mali model koji prođe vašu evaluacijsku kapiju gotovo je uvijek jeftiniji od velikog koji također prolazi. Koristite evaluaciju kako biste *dokazali* da je mali model dovoljno dobar umjesto da iz opreza birate najveći model.
-2. **Usmjeravanje prema složenosti.** Kao gore — plaćajte cijenu velikog modela samo za zahtjeve koji trebaju razmišljanje velikog modela.
-3. **Agresivno keširajte.** Najjeftiniji poziv modela je onaj kojeg nikad ne napravite.
+1. **Odaberite model odgovarajuće veličine.** Mali model koji prolazi vaš evaluacijski prag gotovo je uvijek jeftiniji od velikog koji također prolazi. Evaluacijom *dokažite* da je mali model dovoljno dobar umjesto da iz opreza uvijek odabirete najveći model.
+2. **Usmjeravajte prema složenosti.** Kao što je prethodno navedeno — cijenu velikog modela plaćajte samo za zahtjeve kojima je potrebno zaključivanje velikog modela.
+3. **Intenzivno predmemorirajte.** Najjeftiniji je poziv modela onaj koji uopće ne uputite.
 
-Evaluacijske kapije i kontrola troškova su ista disciplina gledana iz dva kuta: evaluacija vam kaže *donju granicu kvalitete*, usmjeravanje i keširanje vas drže što bliže *trošku* te granice.
+Evaluacijski pragovi i kontrola troškova ista su disciplina promatrana iz dva kuta: evaluacija vam govori koji je *minimalni prag kvalitete*, a usmjeravanje i predmemoriranje pomažu da se što više približite tom pragu uz što niži *trošak* .
 
-## Razmatranja implementacije u poduzećima
+## Razmatranja za implementaciju u poduzećima
 
-**Upravljanje.** Hostirani agenti nasljeđuju Foundryjev RBAC, sigurnost sadržaja i zapisnik revizije. Svakom agentu dajte upravljani identitet s najmanjim potrebnim privilegijama — pristup samo za čitanje bazi znanja, ograničen pristup API-ju za ticketing, ništa više.
+**Upravljanje.** Hostani agenti nasljeđuju Foundryjev RBAC, sigurnost sadržaja i zapisivanje revizijskih tragova. Svakom agentu dodijelite upravljani identitet s najmanjim potrebnim ovlastima — pristup bazi znanja samo za čitanje, ograničen pristup API-ju za upravljanje zahtjevima i ništa više.
 
-**Ljudski nadzor (human-in-the-loop).** Neke radnje su suviše važne da bi se automatizirale izravno — izdavanje povrata, brisanje računa, eskalacija pravnom timu. Microsoft Agent Framework podržava alate koji zahtijevaju **odobrenje**: agent predlaže radnju, izvršenje se pauzira, čovjek odobrava ili odbija, i tijek rada se nastavlja. Vidjeli ste primitiv u [Lekciji 6](../06-building-trustworthy-agents/README.md); ovdje ga implementirate.
+**Ljudska provjera.** Neke su radnje previše važne da bi se u potpunosti automatizirale — izdavanje povrata novca, brisanje računa, prosljeđivanje pravnom timu. Microsoft Agent Framework podržava alate koji **zahtijevaju odobrenje** : agent predlaže radnju, izvršavanje se zaustavlja, čovjek je odobrava ili odbija, a tijek rada se nastavlja. Osnovni ste mehanizam vidjeli u [6. lekciji](../06-building-trustworthy-agents/README.md); ovdje ga implementirate.
 
-**MCP u produkciji.** [MCP](../11-agentic-protocols/README.md) omogućuje vašem agentu da koristi vanjske alate kroz standardni sučelje. U produkciji tretirajte svaki MCP server kao nepouzdanu granicu: učvrstite verziju servera, pokrećite ga s ograničenim identitetom, validirajte njegove izlaze i nikad mu ne otkrivajte tajne. MCP server je ovisnost, i ovisnosti se zakrpljuju, pregledavaju i ograničavaju.
+**MCP u produkciji.** [MCP](../11-agentic-protocols/README.md) omogućuje agentu da koristi vanjske alate putem standardnog sučelja. U produkciji svaki MCP poslužitelj smatrajte nepouzdanom granicom: fiksirajte verziju poslužitelja, pokrećite ga s ograničenim identitetom, provjeravajte njegove izlaze i nikad mu ne izlažite tajne. MCP poslužitelj je ovisnost, a ovisnosti se ažuriraju zakrpama, revidiraju i ograničavaju im se zahtjevi.
 
 ```mermaid
 flowchart TB
-    subgraph Dev[Arhitektura razvoja]
-        D1[Bilježnica] --> D2[Okvir za agente]
-        D2 --> D3[Pružatelj modela]
-        D2 --> D4[Lokalni alati]
+    subgraph Dev[Development Architecture]
+        D1[Notebook] --> D2[Agent Framework]
+        D2 --> D3[Model Provider]
+        D2 --> D4[Local tools]
     end
-    subgraph Deploy[Arhitektura implementacije]
-        E1[CI pipeline] --> E2[Ocjenjivačka kapija]
-        E2 -->|prođi| E3[Foundry usluga za agente]
-        E3 --> E4[Verzijsko hostani agent]
+    subgraph Deploy[Deployment Architecture]
+        E1[CI pipeline] --> E2[Evaluation gate]
+        E2 -->|pass| E3[Foundry Agent Service]
+        E3 --> E4[Versioned hosted agent]
     end
-    subgraph Run[Arhitektura izvršnog okruženja]
-        F1[Klijentska aplikacija] --> F2[Hostani agent]
-        F2 --> F3[Usmjerivač modela]
+    subgraph Run[Runtime Architecture]
+        F1[Client app] --> F2[Hosted agent]
+        F2 --> F3[Model Router]
         F2 --> F4[Azure AI Search RAG]
-        F2 --> F5[Usluga memorije]
-        F2 --> F6[MCP alati]
-        F2 --> F7[OTel -> Foundry praćenje]
-        F2 --> F8[Ljudsko odobrenje]
+        F2 --> F5[Memory service]
+        F2 --> F6[MCP tools]
+        F2 --> F7[OTel -> Foundry tracing]
+        F2 --> F8[Human approval]
     end
 ```
 
-Ta tri dijagrama — razvoj, implementacija, runtime — predstavljaju istog agenta u tri faze njegova života. Sljedeća laboratorijska vježba vodi vas kroz njegovo izgradnju.
+Ta tri dijagrama — razvoj, implementacija i izvođenje — prikazuju istog agenta u trima životnim fazama. Laboratorijska vježba koja slijedi vodi vas kroz njegovu izradu.
 
-## Praktična vježba: Agent korisničke podrške spreman za produkciju
+## Praktična vježba: agent za korisničku podršku spreman za produkciju
 
-Otvorite [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) i prođite ga od početka do kraja. Sastavit ćete **Contoso agenta korisničke podrške** sa svim proizvodnim zahtjevima:
+Otvorite [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) i prođite kroz sve korake. Sastavit ćete **agenta Contoso za korisničku podršku** s uključenim rješenjima za sve produkcijske aspekte:
 
-1. **Pozivanje alata** — provjera statusa narudžbe i otvaranje zahtjeva za podršku.
-2. **RAG** — odgovaranje na pitanja o pravilima iz baze znanja (Azure AI Search, s rezervom u memoriji tako da bilježnica radi bez Search resursa).
-3. **Memorija** — pamćenje korisnika kroz okretaje razgovora.
+1. **Pozivanje alata** — dohvat statusa narudžbe i otvaranje zahtjeva za podršku.
+2. **RAG** — odgovaranje na pitanja o pravilnicima iz baze znanja (Azure AI Search, uz zamjensko rješenje u memoriji kako bi se bilježnica mogla pokrenuti bez resursa Search).
+3. **Memorija** — pamćenje korisnika tijekom više poruka u razgovoru.
 4. **Usmjeravanje modela** — klasifikator složenosti usmjerava svaki zahtjev na mali ili veliki model.
-5. **Keširanje odgovora** — ponovljena pitanja služe se iz keša.
-6. **Ljudsko odobrenje** — povrati iznad određenog praga čekaju ljudsko odobrenje.
-7. **Evaluacijski tok** — mali offline testni skup ocjenjuje agenta i djeluje kao kapija izdavanja.
-8. **Promatranje** — OpenTelemetry praćenje oko svakog zahtjeva.
+5. **Predmemoriranje odgovora** — ponovljeni upiti poslužuju se iz predmemorije.
+6. **Ljudsko odobrenje** — povrati novca iznad određenog praga pauziraju se do ljudskog odobrenja.
+7. **Evaluacijski cjevovod** — mali skup izvanmrežnih testova ocjenjuje agenta i služi kao uvjet za izdanje.
+8. **Uočljivost** — praćenje OpenTelemetryjem oko svakog zahtjeva.
 
-### Vodič kroz laboratorij
+### Vodič kroz postupak
 
-Bilježnica je organizirana tako da je svaki proizvodni zahtjev samostalni, izvršivi odjeljak. Srž je rukovatelj zahtjeva s usmjeravanjem i keširanjem:
+Bilježnica je organizirana tako da je svako produkcijsko pitanje obuhvaćeno zasebnim, samostalnim odjeljkom koji se može pokrenuti. Srž čini rukovatelj zahtjevima s usmjeravanjem i predmemoriranjem:
 
 ```python
 async def handle_support_request(query: str, customer_id: str) -> str:
-    # 1. Poslužiti iz predmemorije kad god možemo.
+    # 1. Serve from cache when we can.
     cached = response_cache.get(normalize(query))
     if cached:
         return cached
 
-    # 2. Usmjeravati prema složenosti radi kontrole troškova.
+    # 2. Route by complexity to control cost.
     model = "gpt-5-nano" if is_simple(query) else "gpt-5-mini"
 
-    # 3. Pokrenuti agenta unutar traga radi promatranja.
+    # 3. Run the agent inside a trace span for observability.
     with tracer.start_as_current_span("support_request") as span:
         span.set_attribute("routed.model", model)
         span.set_attribute("customer.id", customer_id)
         response = await support_agent.run(query, model=model)
 
-    # 4. Predmemorirati i vratiti.
+    # 4. Cache and return.
     response_cache.set(normalize(query), response.text)
     return response.text
 ```
 
-Evaluacijska kapija koja čuva izdanje izgleda ovako:
+Evaluacijski prag koji štiti izdanje izgleda ovako:
 
 ```python
 async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
@@ -256,21 +260,21 @@ async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
             passed += 1
     pass_rate = passed / len(test_cases)
     print(f"Evaluation pass rate: {pass_rate:.0%} (gate: {threshold:.0%})")
-    return pass_rate >= threshold  # implementiraj samo ako prolaz vrata uspije
+    return pass_rate >= threshold  # only deploy if the gate passes
 ```
 
-Pročitajte svaki redak — bilježnica održava primitivce namjerno malima kako ništa ne bi bilo skriveno iza poziva okvira.
+Pročitajte svaki redak — u bilježnici su osnovni mehanizmi namjerno jednostavni kako se ništa ne bi skrivalo iza poziva okvira.
 
-## Validacija implementiranog agenta s Smoke testovima
+## Provjera implementiranog agenta testovima ispravnosti
 
-Evaluacijska kapija gore se pokreće *offline* prema vašem agent objektu. Kada se agent implementira kao Hostirani agent, potrebna vam je još jedna, još jeftinija provjera: **odgovara li implementirana krajnja točka stvarno?**
+Gornji evaluacijski prag provodi se *izvanmrežno* nad objektom agenta. Nakon što agenta implementirate kao hostanog agenta, potreban vam je još jedan, još jeftiniji test: **odgovara li implementirana krajnja točka doista??**
 
-Implementacija "uspješno" dokazuje samo da je kontrolna ravnina prihvatila definiciju — ne dokazuje da agent odgovara. Nedostajuća ovisnost, pogrešno usmjeravanje modela ili istekla veza mogu ostaviti zelenu implementaciju koja ne vraća ništa. **Smoke test** to hvata u sekundama, pri svakoj implementaciji, bez troškova pune evaluacije.
+Uspješno postavljanje samo dokazuje da je upravljačka ravnina prihvatila definiciju — ne dokazuje da agent odgovara. Nedostajuća ovisnost, pogrešno usmjeravanje modela ili istekla veza mogu ostaviti zeleno postavljanje koje ne vraća ništa. **brzi test** to otkriva u nekoliko sekundi, pri svakom postavljanju, bez troška cjelovite evaluacije.
 
-Ovaj repozitorij nudi spreman za uporabu smoke-test pipeline izgrađen na GitHub akciji [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test):
+Ovo spremište sadrži spreman cjevovod za brze testove izgrađen na [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub Actionu:
 
-- **Katalog** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) sadrži upite i tvrdnje za Contoso agenta podrške (odgovori temeljeni na pravilima, provjera narudžbe, ostanak na temi i kontinuitet niti na više okretaja). Kataloge za agente drugih lekcija nalaze se uz njega — vidi [`tests/README.md`](../tests/README.md).
-- **Tijek rada** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) prijavljuje se s Azure OIDC te šalje svaki upit na agentovu krajnju točku Odgovori, i prekida posao na svaku promašenu tvrdnju.
+- **Katalog** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) sadrži upite i tvrdnje za agenta za podršku Contoso (utemeljene odgovore o pravilima, dohvat narudžbe, zadržavanje teme i kontinuitet razgovora u više poruka). Katalozi za agente iz drugih lekcija nalaze se uz njega — pogledajte [`tests/README.md`](../tests/README.md).
+- **Tijek rada** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) prijavljuje se pomoću Azure OIDC-a i šalje POST zahtjev za svaki upit na krajnju točku Responses agenta, pri čemu neuspjeh bilo koje tvrdnje uzrokuje neuspjeh zadatka.
 
 ```yaml
 - name: Smoke-test hosted agent
@@ -281,35 +285,34 @@ Ovaj repozitorij nudi spreman za uporabu smoke-test pipeline izgrađen na GitHub
     tests_file: tests/lesson-16-smoke-tests.json
 ```
 
+Pokrenite ga na kartici **Akcije** nakon što implementirate agenta, uz navođenje krajnje točke projekta Foundry i naziva agenta. Udruženi identitet poziva krajnju točku bez izmjene agenta: dodijelite mu ulogu **Foundry Agent Consumer** za agenta ili za projekt ako želite testirati više agenata. Zamislite slojeve kao piramidu: brzi testovi provjeravaju (je li agent dostupan i odgovara li?) izvode se pri svakom postavljanju, izvanmrežna evaluacija provjerava (je li dovoljno dobar za isporuku?) izvodi se prije promaknuća, a mrežna evaluacija prati (kako se ponaša u stvarnim uvjetima?) izvodi se neprekidno.
 
-Pokrenite ga s kartice **Actions** nakon što je vaš agent postavljen, unoseći vašu Foundry točku kraja projekta i naziv agenta. Federirana identitet treba imati ulogu **Azure AI User** na opsegu Foundry projekta. Zamislite slojeve kao piramidu: testovi dima (dostupno i odgovara?) pokreću se pri svakoj implementaciji, offline evaluacija (dovoljno dobra za isporuku?) izvršava se prije promocije, a online evaluacija (kako se ponaša u stvarnom okruženju?) radi kontinuirano.
+## Provjera znanja
 
-## Provjera Znanja
+Provjerite svoje razumijevanje prije prelaska na zadatak.
 
-Testirajte svoje razumijevanje prije nego što prijeđete na zadatak.
-
-**1. Otprilike koliko proizvodnog agenta čini "model," i što je ostatak?**
+**1. Otprilike koliki dio produkcijskog agenta čini „model”, a što čini ostatak?**
 
 <details>
 <summary>Odgovor</summary>
 
-Model je manjina sustava — često se navodi oko 20%. Ostatak je operativni kostur: hosting i verzioniranje, identitet i RBAC, eksternalizirano stanje, rukovanje neuspjesima, praćenje troškova, evaluacija i kontrole s uključenim čovjekom. Prijelaz u produkciju uglavnom se odnosi na izgradnju svega *oko* petlje rezoniranja.
+Model je manjinski dio sustava — često se navodi da čini oko 20 %. Ostatak je operativni kostur: hosting i upravljanje verzijama, identitet i RBAC, vanjski pohranjeno stanje, obrada pogrešaka, praćenje troškova, evaluacija i kontrole s uključenim čovjekom. Prelazak u produkciju uglavnom se svodi na izgradnju svega što okružuje *petlju* zaključivanja.
 </details>
 
-**2. Kada biste odabrali Hosted Agent umjesto agenta hostanog preko klijenta?**
+**2. Kada biste odabrali Hosted Agent umjesto agenta koji hostira klijent?**
 
 <details>
 <summary>Odgovor</summary>
 
-Kada želite upravljano vrijeme izvođenja s ugrađenom trajnošću (niti koje traju i mogu se nastaviti), promatranjem, sigurnošću sadržaja i RBAC-om, i spremni ste žrtvovati nešto niskorazinske kontrole petlje rezoniranja za manje operativnog opsega. Hostanje preko klijenta je poželjno kada trebate potpunu kontrolu petlje ili ugrađujete agenta u postojeći backend.
+Odaberite Hosted Agent kada želite zadržati vlastiti okvir i petlju zaključivanja, a prepustiti Foundryju upravljanje hostingom spremnika, krajnjom točkom, skaliranjem, identitetom i observabilnošću. I dalje održavate vlastiti kod i ovisnosti. Odaberite hosting na strani klijenta kada taj kod treba ostati u procesu vaše aplikacije; odaberite agenta s upitima kada želite da Foundry upravlja i orkestracijom.
 </details>
 
-**3. Zašto skalabilni agent mora biti bezstanja u svojoj vlastitoj memoriji procesa?**
+**3. Zašto agent koji se može skalirati mora biti bez stanja u vlastitoj memoriji procesa?**
 
 <details>
 <summary>Odgovor</summary>
 
-Kako bi svaka instanca mogla obraditi bilo koji zahtjev, što omogućava horizontalno skaliranje bez vezanih sesija. Stanje po korisničkom razgovoru eksternalizira se na pohranu niti ili uslugu memorije. Da je stanje u memoriji procesa, gubili biste ga pri ponovno pokretanju i ne biste mogli slobodno raspodijeliti opterećenje.
+Kako bi svaka instanca mogla obraditi bilo koji zahtjev, što omogućuje horizontalno skaliranje bez ljepljivih sesija. Stanje razgovora po korisniku pohranjuje se izvan procesa, u spremištu niti razgovora ili usluzi memorije. Kada bi stanje bilo u memoriji procesa, izgubili biste ga pri ponovnom pokretanju i ne biste mogli slobodno raspodjeljivati opterećenje.
 </details>
 
 **4. Koji problem rješava usmjeravanje modela i kako je povezano s evaluacijom?**
@@ -317,15 +320,15 @@ Kako bi svaka instanca mogla obraditi bilo koji zahtjev, što omogućava horizon
 <details>
 <summary>Odgovor</summary>
 
-Usmjeravanje šalje jednostavne zahtjeve malom, jeftinom i brzom modelu i rezervira veliki model za stvarno rezoniranje, kontrolirajući latenciju i troškove. Povezano je s evaluacijom jer evaluacija dokazuje da je mali model dovoljan za određenu klasu zahtjeva — usmjeravanje bez evaluacije je nagađanje.
+Usmjeravanje šalje jednostavne zahtjeve malom, jeftinom i brzom modelu, a veliki model čuva za zahtjeve koji doista zahtijevaju zaključivanje, čime se kontroliraju i latencija i troškovi. Povezano je s evaluacijom zato što evaluacija *dokazuje* da je mali model dovoljno dobar za određenu skupinu zahtjeva — usmjeravanje bez evaluacije svodi se na nagađanje.
 </details>
 
-**5. Što je "evaluacijska brava" i gdje se nalazi u životnom ciklusu?**
+**5. Što je „evaluacijski prag” i gdje se nalazi u životnom ciklusu?**
 
 <details>
 <summary>Odgovor</summary>
 
-Evaluacijska brava provodi offline testni set nad novom verzijom agenta i blokira implementaciju ako postotak prolaznosti ne prijeđe prag. Nalazi se između "verzije" i "implementacije" u životnom ciklusu, čineći kvalitetu preduvjetom za izdanje, a ne nečim što se provjerava nakon isporuke.
+Evaluacijski prag pokreće izvanmrežni skup testova na novoj verziji agenta i blokira implementaciju ako stopa prolaznosti ne prijeđe zadani prag. Nalazi se između „verzije” i „implementacije” u životnom ciklusu, pa kvaliteta postaje preduvjet za izdanje, umjesto nečega što provjeravate nakon isporuke.
 </details>
 
 **6. Zašto MCP poslužitelj u produkciji treba tretirati kao nepouzdanu granicu?**
@@ -333,69 +336,81 @@ Evaluacijska brava provodi offline testni set nad novom verzijom agenta i blokir
 <details>
 <summary>Odgovor</summary>
 
-Zato što je vanjska ovisnost u koju vaš agent upućuje pozive. Trebate fiksirati njegovu verziju, pokretati ga s ograničenim identitetom, potvrđivati njegove izlaze, ograničavati stopu zahtjeva i nikada mu ne otkrivati tajne — ista disciplina kao i kod bilo koje treće strane ovisnosti. Njegovi izlazi ulaze u rezoniranje vašeg agenta, pa nepodržano povjerenje predstavlja sigurnosni rizik.
+Zato što je riječ o vanjskoj ovisnosti koju vaš agent poziva. Trebali biste fiksirati njezinu verziju, pokretati je s ograničenim identitetom, provjeravati njezine izlaze, ograničiti broj zahtjeva i nikad joj ne izlagati tajne — primjenjujući istu disciplinu kao i na svaku ovisnost treće strane. Njezini izlazi ulaze u zaključivanje vašeg agenta, pa je povjerenje bez provjere sigurnosni rizik.
 </details>
 
-**7. Koja pojedinačna promjena obično ima najveći utjecaj na troškove proizvodnog agenta i zašto?**
+**7. Koja pojedinačna promjena obično najviše utječe na troškove agenta u produkciji i zašto?**
 
 <details>
 <summary>Odgovor</summary>
 
-Pravilno dimenzioniranje modela — korištenje najmanjeg modela koji prolazi vašu evaluacijsku bravu. Troškove dominantno uzrokuju tokeni, a manji model koji zadovoljava kriterije kvalitete gotovo je uvijek jeftiniji od većeg. Keširanje i usmjeravanje dodatno smanjuju troškove, ali izbor pravog osnovnog modela ima najveći primarni učinak.
+Odabir modela odgovarajuće veličine — upotreba najmanjeg modela koji i dalje prolazi vaš evaluacijski prag. Troškovima uglavnom upravlja broj tokena, a manji model koji zadovoljava kriterij kvalitete gotovo je uvijek jeftiniji od većeg. Predmemoriranje i usmjeravanje dodatno smanjuju troškove, ali odabir odgovarajućeg osnovnog modela ima najveći neposredni učinak.
 </details>
 
-**8. Koju ulogu atributi spreza poput `customer.tier` i `routed.model` igraju u promatranju?**
+**8. Kakvu ulogu imaju atributi raspona, kao što su `customer.tier` i `routed.model` u observabilnosti?**
 
 <details>
 <summary>Odgovor</summary>
 
-Oni pretvaraju sirove tragove u odgovarajuća poslovna pitanja. Bez atributa imate zid spreza; s njima možete pitati "jesu li enterprise korisnici prečesto usmjereni na mali model?" ili "koji model obrađuje naše najsporije zahtjeve?" Atributi su kako režete telemetriju po dimenzijama koje su važne za vaše poslovanje.
+Oni pretvaraju sirove tragove u pitanja o poslovanju na koja je moguće odgovoriti. Bez atributa imate zid raspona; uz njih možete pitati „usmjeravaju li se poslovni korisnici prečesto na mali model?” ili „koji model obrađuje naše najsporije zahtjeve?” Atributi omogućuju razvrstavanje telemetrije prema dimenzijama važnima za vaš rad.
 </details>
 
 ## Zadatak
 
-Uzmite agenta za korisničku podršku iz laboratorija i učvrstite ga za specifični scenarij: **agent za podršku naplati pretplate za SaaS tvrtku.**
+Prilagodite agenta za korisničku podršku iz praktične vježbe određenom scenariju: **agent za podršku pri naplati pretplate za SaaS tvrtku.**
 
-Vaša predaja treba:
+Vaš rad treba obuhvaćati:
 
-1. **Zamijeniti alate** alatima relevantnim za naplatu: `get_subscription_status`, `get_invoice`, i `issue_credit` (krediti iznad $50 zahtijevaju ljudsko odobrenje).
-2. **Dodati tri RAG dokumenta** koja pokrivaju politiku povrata novca tvrtke, ciklus naplate i politiku otkazivanja.
-3. **Proširiti evaluacijski skup** na najmanje osam slučajeva, uključujući barem dva koja *trebaju* aktivirati put ljudskog odobrenja i potvrditi da vaša evaluacijska brava ispravno prolazi ili ne.
-4. **Dodati jedan izvještaj o troškovima**: nakon pokretanja deset miješanih upita kroz agenta, ispišite koliko je bilo upućeno malom modelu, koliko velikom modelu, i koliko je posluženo iz keša.
+1. **Zamijenite alate** alatima relevantnima za naplatu: `get_subscription_status`, `get_invoice`, i `issue_credit` (krediti iznad $50 zahtijevaju ljudsko odobrenje).
+2. **Dodajte tri RAG dokumenta** koji obuhvaćaju pravila tvrtke o povratu novca, ciklus naplate i pravila otkazivanja.
+3. **Proširite skup evaluacije** na najmanje osam slučajeva, uključujući najmanje dva koja *trebaju* pokrenuti postupak ljudskog odobrenja, pa potvrdite da vaš evaluacijski prag ispravno prolazi ili pada.
+4. **Dodajte jedno izvješće o troškovima**: nakon što kroz agenta pokrenete deset raznolikih upita; ispišite koliko ih je poslano malom modelu, koliko velikom, a koliko ih je posluženo iz predmemorije.
 
-Napišite kratak odlomak (u markdown ćeliji) koji objašnjava koju ste pravilo model-usmjeravanja odabrali i kako biste ga validirali s pravim prometom. Nema jedinstvenog ispravnog odgovora — ocjenjuje se jeste li povezali produkcijske aspekte koherentno.
+Napišite kratak odlomak (u ćeliji Markdowna) u kojem objašnjavate koje ste pravilo usmjeravanja modela odabrali i kako biste ga provjerili na stvarnom prometu. Ne postoji samo jedan točan odgovor — procjenjuje se jeste li na smislen način povezali produkcijske aspekte.
 
 ## Sažetak
 
-U ovoj lekciji ste premjestili agenta iz prototipa u produkciju s Microsoft Foundry:
+U ovoj ste lekciji uz Microsoft Foundry prešli od prototipa do produkcijskog agenta:
 
-- Skok u produkciju uglavnom je o **operativnom kosturu** oko modela — hosting, identitet, stanje, rukovanje neuspjesima, troškovi, kvaliteta i povjerenje.
-- Naučili ste tri **obračunska obrasca** — hostanje preko klijenta, Hosted Agente i tokove rada agenta — i kada koji odgovara.
-- Prošli ste kroz **životni ciklus agenta**, gdje offline **evaluacija djeluje kao izlazna brava** i online promatranje vraća neuspjehe u testni skup.
-- Primijenili ste **strategije skaliranja** — dizajn bez stanja, usmjeravanje modela, keširanje i ograničenu konkurentnost — i povezali ih s **optimizacijom troškova**.
-- Uključili ste **poslovne kontrole**: RBAC, ljudsko odobrenje u petlji i produkcijski sigurno MCP integraciju.
-- Izgradili ste **produkcijski spremnog agenta za korisničku podršku** koji povezuje sve te aspekte u izvršivi kod.
+- Prijelaz u produkciju uglavnom se svodi na izgradnju **operativnog kostura** oko modela — hostinga, identiteta, stanja, obrade pogrešaka, troškova, kvalitete i povjerenja.
+- Naučili ste tri **obrasca implementacije** — hosting na strani klijenta, Hosted Agents i Agent Workflows — te kada je koji prikladan.
+- Prošli ste **životni ciklus agenta**, u kojem izvanmrežna **evaluacija služi kao prag za izdanje** a mrežna observabilnost vraća podatke o pogreškama u skup testova.
+- Primijenili ste **strategije skaliranja** — dizajn bez stanja, usmjeravanje modela, predmemoriranje i ograničeni paralelizam — te ih povezali s **optimizacijom troškova**.
+- Uveli ste **kontrole za poduzeća**: RBAC, odobrenje s uključenim čovjekom i integraciju MCP-a sigurnu za produkciju.
+- Izradili ste **agenta za korisničku podršku spremnog za produkciju** koji povezuje sve te aspekte u kodu koji se može pokrenuti.
 
-Sljedeća lekcija vodi suprotnim putem: umjesto skaliranja agenata u oblak, spustit ćete ih *dolje* na jedan razvojni stroj i pokretati ih u potpunosti lokalno.
+Sljedeća lekcija vodi vas u suprotnom smjeru: umjesto skaliranja agenata u oblaku, vratit ćete ih *natrag* na jedno razvojno računalo i pokretati ih u potpunosti lokalno.
 
 ## Dodatni resursi
 
-- <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Dokumentacija Microsoft Foundry</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/agents/overview" target="_blank">Pregled Microsoft Foundry Agent Service</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Dokumentacija za Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/agents/overview" target="_blank">Pregled usluge Microsoft Foundry Agent Service</a>
 - <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/concepts/model-router" target="_blank">Model Router u Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router" target="_blank">Model Router u Microsoft Foundryju</a>
 - <a href="https://learn.microsoft.com/azure/search/search-what-is-azure-search" target="_blank">Azure AI Search</a>
 - <a href="https://opentelemetry.io/" target="_blank">OpenTelemetry</a>
-- <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">GitHub akcija AI Smoke Test</a>
+- <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">AI Smoke Test GitHub Action</a>
 - <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>
 
-## Prethodna Lekcija
+## Spremni za isporuku?
 
-[Izgradnja agenata za korištenje računala (CUA)](../15-browser-use/README.md)
+Upoznali ste operativni kostur produkcijskog agenta: obrasce implementacije, evaluacijske pragove, observabilnost, kontrole troškova i zaštitne mjere za poduzeća. Lekcije 17 i 18 nastavljaju tečaj lokalnim agentima i sigurnošću agenata. Ako želite zaseban, cjelovit put do produkcije koji objedinjuje ove prakse na jednom agentu, pogledajte:
 
-## Sljedeća Lekcija
+**[Izrada agenata umjetne inteligencije: od nule do produkcije](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production)** osmišljen je tako da ga prolazite redom, uz jedan primjer: agenta za **uvođenje razvojnih inženjera**. Taj agent prolazi kroz cijeli životni ciklus:
 
-[Izrada lokalnih AI agenata](../17-creating-local-ai-agents/README.md)
+- **Dizajnirajte**, pa zatim **izradite** ga uz Microsoft Agent Framework.
+- **Evaluirajte ga** u Microsoft Foundryju primjenjujući istu zamisao evaluacije kao praga za izdanje koju ste koristili u ovoj lekciji.
+- **Implementirajte ga** kao hostani agent i pripremite za produkciju: upravljanje, memoriju, skup alata putem MCP-a i A2A.
+
+Tečaj povezuje produkcijske aspekte obrađene ovdje kroz cijeli životni ciklus jednog agenta.
+
+## Prethodna lekcija
+
+[Izrada agenata za upravljanje računalom (CUA)](../15-browser-use/README.md)
+
+## Sljedeća lekcija
+
+[Izrada lokalnih agenata umjetne inteligencije](../17-creating-local-ai-agents/README.md)
 
 ---
 

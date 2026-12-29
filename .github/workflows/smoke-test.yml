@@ -13,7 +13,8 @@ name: Smoke-test hosted agents
 # Foundry project endpoint and hosted agent name. Configure these repository
 # secrets first (Settings -> Secrets and variables -> Actions):
 #   AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID
-# The federated identity needs the "Azure AI User" role at Foundry project scope.
+# Invocation only: grant the federated identity Foundry Agent Consumer on the agent
+# (or the project for multiple agents). It does not create or deploy agents.
 
 on:
   workflow_dispatch:
@@ -50,14 +51,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Azure login (OIDC)
-        uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c # v3.0.2
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
       - name: Smoke-test hosted agent
-        uses: JFolberth/ai-smoketest@v1
+        uses: JFolberth/ai-smoketest@47c223a7eb2721569ca04c85aafc8bd331b6511a # v1.1.1
         with:
           project_endpoint: ${{ inputs.project_endpoint }}
           agent_name: ${{ inputs.agent_name }}

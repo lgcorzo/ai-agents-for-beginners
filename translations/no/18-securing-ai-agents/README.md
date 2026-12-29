@@ -1,48 +1,51 @@
 [Se leksjonsvideoen: Sikring av AI-agenter med kryptografiske kvitteringer](https://youtu.be/PLACEHOLDER_VIDEO_ID)
 
-> _(Leksjonsvideo og miniatyrbilde vil bli lagt til av Microsoft-innholdsteamet etter sammenslåing, i samsvar med mønsteret for leksjon 14 / 15.)_
+> _(Leksjonsvideo og miniatyrbilde legges til av Microsofts innholdsteam etter sammenslåing, i tråd med mønsteret for leksjon 14 / 15.)_
 
 # Sikring av AI-agenter med kryptografiske kvitteringer
 
 ## Introduksjon
 
-Denne leksjonen vil dekke:
+Denne leksjonen dekker:
 
-- Hvorfor revisjonsspor for AI-agenter er viktig for samsvar, feilsøking og tillit.
-- Hva en kryptografisk kvittering er og hvordan den skiller seg fra en usignert logglinje.
-- Hvordan produsere en signert kvittering for et verktøys kall fra en agent i vanlig Python.
-- Hvordan verifisere en kvittering offline og oppdage manipulering.
-- Hvordan lenke kvitteringer slik at fjerning eller omrokering av én bryter kjeden.
-- Hva kvitteringer beviser og hva de eksplisitt ikke beviser.
+- Hvorfor revisjonsspor for AI-agenter er viktige for samsvar, feilsøking og tillit.
+- Hva en kryptografisk kvittering er, og hvordan den skiller seg fra en usignert logglinje.
+- Hvordan du lager en signert kvittering for et verktøykall fra en agent i vanlig Python.
+- Hvordan du verifiserer en kvittering frakoblet og oppdager manipulering.
+- Hvordan du lenker sammen kvitteringer, slik at det å fjerne eller omorganisere én bryter lenken.
+- Hva kvitteringer beviser, og hva de uttrykkelig ikke beviser.
 
 ## Læringsmål
 
-Etter å ha fullført denne leksjonen vil du vite hvordan du:
+Når du har fullført denne leksjonen, vet du hvordan du:
 
-- Identifiserer feilsituasjoner som motiverer kryptografisk proveniens for agenthandlinger.
-- Produserer en Ed25519-signert kvittering over en kanonisk JSON-payload.
-- Verifiserer en kvittering uavhengig ved å bruke kun underskrevne nøkkelens offentlige nøkkel.
-- Oppdager manipulering ved å kjøre verifisering på nytt på en endret kvittering.
-- Bygger en hash-kjedet sekvens av kvitteringer og forklarer hvorfor kjeden er viktig.
-- Gjenkjenner grensen mellom hva kvitteringer beviser (attribusjon, integritet, rekkefølge) og hva de ikke beviser (riktigheten av handlingen, gyldigheten av policyen).
+- Identifiserer feilmodiene som gjør kryptografisk proveniens for agenthandlinger nødvendig.
+- Lager en Ed25519-signert kvittering over en kanonisk JSON-nyttelast.
+- Verifiserer en kvittering uavhengig, kun ved hjelp av signererens offentlige nøkkel.
+- Oppdager manipulering ved å kjøre verifiseringen på nytt med en endret kvittering.
+- Bygger en hash-lenket sekvens av kvitteringer og forklarer hvorfor lenken er viktig.
+- Skiller mellom hva kvitteringer beviser (tilskrivning, integritet, rekkefølge), og hva de ikke beviser (handlingens riktighet, policyens forsvarlighet).
 
 ## Problemet: Agentens revisjonsspor
 
-Forestill deg at du har satt i drift en AI-agent for Contoso Travel. Agenten leser kunders forespørsler, kaller en fly-API for å finne alternativer, og bestiller seter på vegne av kunden. Forrige kvartal behandlet agenten 50 000 bestillinger.
+Tenk deg at du har distribuert en AI-agent for Contoso Travel. Agenten leser kundeforespørsler, kaller et fly-API for å slå opp alternativer og bestiller seter på vegne av kunden. I forrige kvartal behandlet agenten 50 000 bestillinger.
 
-I dag kommer en revisor. De stiller et enkelt spørsmål: "Vis meg hva agenten din gjorde."
+I dag kommer det en revisor. De stiller et enkelt spørsmål: «Vis meg hva agenten din gjorde.»
 
-Du leverer loggfilene dine. Revisoren ser på dem og stiller det vanskeligere spørsmålet: "Hvordan vet jeg at disse loggene ikke er redigert?"
+Du gir dem loggfilene dine. Revisoren ser på dem og stiller det vanskeligere spørsmålet: «Hvordan vet jeg at disse loggene ikke er redigert?»
 
-Dette er problemet med revisjonsspor. De fleste agentinstallasjoner i dag stoler på:
+Dette er problemet med revisjonsspor. De fleste agentdistribusjoner baserer seg i dag på:
 
-- **Applikasjonslogger**: skrevet av agenten selv, redigerbar av alle med tilgang til filsystemet.
-- **Skyloggtjenester**: manipuleringssikre på plattformnivå, men bare hvis revisoren stoler på plattformoperatøren.
-- **Database-transaksjonslogger**: godt egnet for databaseendringer, men ikke for vilkårlige verktøyskall.
+- **Applikasjonslogger**: skrives av agenten selv og kan redigeres av alle med tilgang til filsystemet.
+- **Skytjenester for logging**: manipuleringssikre på plattformnivå, men bare hvis revisoren stoler på plattformoperatøren.
+- **Transaksjonslogger for databaser**: godt egnet for databaseendringer, men ikke for vilkårlige verktøykall.
 
-Ingen av disse kan besvare revisors spørsmål uten at revisor må stole på noen (deg, skyløsningstilbyderen eller databaseleverandøren). For intern bruk er denne tilliten ofte akseptabel. For regulerte arbeidsmengder (finans, helsetjenester, alt som omfattes av EU AI-loven) er den det ikke.
+Ingen av disse kan besvare revisorens spørsmål uten at revisoren må stole på noen (deg, skyleverandøren din eller databaseleverandøren din). For intern bruk er denne tilliten ofte akseptabel. For regulerte arbeidsbelastninger (finans, helsevesen og alt som omfattes av EUs AI-forordning) er den ikke det.
 
-Kryptografiske kvitteringer løser dette ved å gjøre hver agenthandling uavhengig verifiserbar. Revisor trenger ikke å stole på deg. De trenger bare din offentlige nøkkel og selve kvitteringen.
+Kryptografiske kvitteringer avgrenser dette problemet ved å gjøre en signert uttalelse uavhengig
+verifiserbar. Revisoren trenger fortsatt en grunn, utenfor selve uttalelsen, til å stole på signeringsnøkkelen og
+komponenten som produserte uttalelsen. En innebygd nøkkel beviser intern konsistens,
+ikke utstederens identitet eller hvor håndhevingen ble plassert.
 
 ## Hva er en kryptografisk kvittering?
 
@@ -50,14 +53,14 @@ En kvittering er et JSON-objekt som registrerer hva en agent gjorde, signert med
 
 ```mermaid
 flowchart LR
-    A[Agenten aktiverer et verktøy] --> B[Bygg kvitteringspayload]
-    B --> C[Kanoniser JSON RFC 8785]
-    C --> E[Ed25519 signer kanoniske bytes]
-    E --> F[Kvittering med signatur]
-    F --> G[Revisor verifiserer offline]
-    G --> H{Signatur gyldig?}
-    H -- yes --> I[Manipulasjons-sikker bevis]
-    H -- no --> J[Kvittering avvist]
+    A[Agent invokes a tool] --> B[Build receipt payload]
+    B --> C[Canonicalize JSON RFC 8785]
+    C --> E[Ed25519 sign canonical bytes]
+    E --> F[Receipt with signature]
+    F --> G[Auditor verifies offline]
+    G --> H{Signature valid?}
+    H -- yes --> I[Signed statement is intact]
+    H -- no --> J[Receipt rejected]
 ```
 
 En minimal kvittering ser slik ut:
@@ -83,30 +86,30 @@ En minimal kvittering ser slik ut:
 
 Tre egenskaper gjør jobben:
 
-1. **Signaturen**. Kvitteringen signeres av agentens gateway ved bruk av en Ed25519 privatnøkkel. Alle med den tilhørende offentlige nøkkelen kan verifisere signaturen offline. Manipulering av et hvilket som helst felt ugyldiggjør signaturen.
+1. **Signaturen**. Kvitteringen signeres av agentens gateway med en privat Ed25519-nøkkel. Alle som har den tilhørende offentlige nøkkelen, kan verifisere signaturen frakoblet. En part som baserer seg på nøkkelen, må feste den eller hente den fra et klarert register utenfor kvitteringen. Manipulering av et hvilket som helst signert felt gjør signaturen ugyldig.
 
-2. **Kanonisk koding**. Før signering serialiseres kvitteringen ved bruk av JSON Canonicalization Scheme (JCS, RFC 8785). Dette sikrer at to implementeringer som produserer samme logiske kvittering også produserer byte-identisk output. Uten kanonisering ville ulike JSON-serialisatorer produsere forskjellige signaturer for samme innhold.
+2. **Kanonisk koding**. Før signering serialiseres kvitteringen ved hjelp av JSON Canonicalization Scheme (JCS, RFC 8785). Dette sikrer at to implementasjoner som produserer den samme logiske kvitteringen, gir identisk utdata på bytenivå. Uten kanonisering ville ulike JSON-serialiserere produsert forskjellige signaturer for det samme innholdet.
 
-3. **Hash-kjedning**. Feltet `previous_receipt_hash` lenker hver kvittering til den forrige. Å fjerne eller omrokere en kvittering bryter alle kvitteringer som kom etter den. Manipulering blir synlig på kjedenivå, selv om enkelte signaturer omgås.
+3. **Hash-lenking**. Feltet `previous_receipt_hash` lenker hver kvittering til den foregående. Det å fjerne eller omorganisere en kvittering bryter den presenterte sekvensen. Å oppdage avkorting eller en omskriving kontrollert av signeren krever også et festet nåværende kjedehode, et uavhengig bevitnet kontrollpunkt eller en autentisert forpliktelse til et lukket utvalg.
 
-Sammen gir disse egenskapene tre garantier:
+Samlet gir disse egenskapene tre garantier:
 
-- **Attribusjon**: denne nøkkelen signerte dette innholdet.
-- **Integritet**: innholdet har ikke endret seg siden signering.
-- **Rekkefølge**: denne kvitteringen kom etter den andre i kjeden.
+- **Tilskrivning til en nøkkel**: denne nøkkelen signerte dette innholdet. Organisatorisk identitet eller menneskelig identitet krever en klarert nøkkeltilknytning.
+- **Integritet**: innholdet er ikke endret siden signeringen.
+- **Rekkefølge i den verifiserte sekvensen**: denne kvitteringen lenker til den foregående.
 
-## Å produsere en kvittering i Python
+## Lage en kvittering i Python
 
-Du trenger ikke et spesielt bibliotek for å produsere en kvittering. De kryptografiske primitivene er allment tilgjengelige og logikken er noen titalls linjer Python.
+Du trenger ikke et spesielt bibliotek for å lage en kvittering. De kryptografiske primitiver er allment tilgjengelige, og logikken består av noen titalls linjer med Python.
 
-De praktiske øvelsene i `code_samples/18-signed-receipts.ipynb` går grundig gjennom hele flyten. Sammendragsversjonen:
+De praktiske øvelsene i `code_samples/18-signed-receipts.ipynb` går gjennom hele flyten. Den kildekodekontrollerte `code_samples/18-signed-receipts.execution-receipt.json` registrerer den nøyaktige hashverdien for notatblokken, Python-miljøet, celleantallet og kontrollene fra den siste rene kjøringen, uten å endre de lagrede resultatene i leksjonen. En oppsummeringsversjon:
 
 ```python
 import json
 import hashlib
 import base64
 from nacl import signing
-from jcs import canonicalize  # RFC 8785 kanonisk JSON
+from jcs import canonicalize  # RFC 8785 canonical JSON
 
 def b64url_nopad(data: bytes) -> str:
     return base64.urlsafe_b64encode(data).decode("ascii").rstrip("=")
@@ -115,11 +118,12 @@ def sha256_canonical(obj) -> str:
     """SHA-256 of a Python object's JCS-canonical JSON form."""
     return f"sha256:{hashlib.sha256(canonicalize(obj)).hexdigest()}"
 
-# Generer eller last inn en signeringsnøkkel (i produksjon, lagre i en nøkkellager)
+# Generate or load a signing key (in production, store in a key vault)
 signing_key = signing.SigningKey.generate()
 verify_key = signing_key.verify_key
+TRUSTED_PUBLIC_KEYS = {b64url_nopad(bytes(verify_key))}  # pinned out of band by the verifier
 
-# Bygg kvitteringsinnholdet (ingen signatur ennå)
+# Build the receipt payload (no signature yet)
 tool_args = {"origin": "SYD", "destination": "LAX"}
 tool_result = [{"flight": "QF11", "price": 1850, "stops": 0}]
 
@@ -135,11 +139,11 @@ payload = {
     "previous_receipt_hash": None,
 }
 
-# Kanoniser og signer JCS-bytene direkte. PureEdDSA hasher internt.
+# Canonicalize and sign the JCS bytes directly. PureEdDSA hashes internally.
 canonical_bytes = canonicalize(payload)
 signature_bytes = signing_key.sign(canonical_bytes).signature
 
-# Legg ved et strukturert signaturobjekt.
+# Attach a structured signature object.
 receipt = {
     **payload,
     "signature": {
@@ -150,240 +154,281 @@ receipt = {
 }
 ```
 
-Det er hele signeringspipen. Øvelsene i notatboken forklarer hvert trinn.
+Det er hele signeringsforløpet. Øvelsene i notatblokken går gjennom hvert trinn.
 
 ## Verifisere en kvittering og oppdage manipulering
 
-Verifisering er motsatt operasjon:
+Verifisering er den omvendte operasjonen:
 
 ```python
 import base64
 import hashlib
 from nacl import signing
-from nacl.exceptions import BadSignatureError
+from nacl.exceptions import CryptoError
 from jcs import canonicalize
 
 def b64url_decode(s: str) -> bytes:
+    # Strict: Python's decoder skips characters outside the alphabet and also
+    # accepts padding, the standard +/ alphabet and non-zero spare bits.
+    # Re-encoding and comparing accepts only the one unpadded base64url form.
     padding = "=" * ((4 - len(s) % 4) % 4)
-    return base64.urlsafe_b64decode(s + padding)
+    data = base64.urlsafe_b64decode(s + padding)
+    if base64.urlsafe_b64encode(data).decode("ascii").rstrip("=") != s:
+        raise ValueError("not canonical unpadded base64url")
+    return data
 
-def verify_receipt(receipt: dict) -> bool:
-    # Signaturen er et strukturert objekt: {"alg", "sig", "public_key"}.
+def verify_receipt(receipt: dict, trusted_public_key: str) -> bool:
+    # trusted_public_key is the issuer's key, obtained from somewhere other
+    # than this receipt. Never use receipt["signature"]["public_key"] here:
+    # see "What Receipts Prove (and What They Do Not)" below.
+    # Fails closed: anything malformed returns False instead of raising.
+    if not isinstance(receipt, dict) or not isinstance(trusted_public_key, str):
+        return False
     sig_obj = receipt.get("signature")
-    if not sig_obj or sig_obj.get("alg") != "EdDSA":
+    if not isinstance(sig_obj, dict) or sig_obj.get("alg") != "EdDSA":
+        return False
+    sig_b64 = sig_obj.get("sig")
+    if not isinstance(sig_b64, str):
         return False
 
-    # Gjenoppbygg nyttelasten som faktisk ble signert (alt unntatt signaturen).
-    payload = {k: v for k, v in receipt.items() if k != "signature"}
-
-    canonical_bytes = canonicalize(payload)
-
     try:
-        verify_key = signing.VerifyKey(b64url_decode(sig_obj["public_key"]))
-        verify_key.verify(canonical_bytes, b64url_decode(sig_obj["sig"]))
+        # Reconstruct the payload that was actually signed (everything except signature).
+        payload = {k: v for k, v in receipt.items() if k != "signature"}
+        canonical_bytes = canonicalize(payload)
+        verify_key = signing.VerifyKey(b64url_decode(trusted_public_key))
+        verify_key.verify(canonical_bytes, b64url_decode(sig_b64))
         return True
-    except BadSignatureError:
+    except (CryptoError, TypeError, ValueError, KeyError, OverflowError):
+        return False
+    except Exception:
+        # An undecodable key or signature, or a payload that cannot be
+        # canonicalized: fail closed rather than raise.
         return False
 ```
 
-Denne funksjonen tar en kvittering og returnerer `True` hvis signaturen er gyldig, `False` ellers. Ingen nettverkskall, ingen tjenesteavhengigheter, ingen tillit kreves til tredjepart.
+Denne funksjonen tar en kvittering og utstederens offentlige nøkkel, og returnerer `True` hvis signaturen er gyldig og `False` ellers, også når inndataene er feilformet. Ingen nettverkskall og ingen verifiseringstjeneste: Når du har utstederens nøkkel, foregår verifiseringen fullstendig lokalt og frakoblet. Det krever imidlertid fortsatt at du har nøkkelen, hentet fra et annet sted enn selve kvitteringen.
 
-For å se manipulering oppdages i praksis, går notatboken gjennom:
+For å se hvordan manipulering oppdages, går notatblokken gjennom følgende:
 
-1. Å produsere en gyldig kvittering og bekrefte at den verifiserer.
-2. Å endre én byte i feltet `tool_args_hash`.
-3. Å kjøre verifiseringen på nytt og se at den feiler.
+1. Lage en gyldig kvittering og bekrefte at den verifiseres.
+2. Endre én byte i feltet `tool_args_hash`.
+3. Kjøre verifiseringen på nytt og se at den mislykkes.
+4. Manipulere på nytt, men denne gangen signere på nytt med en nøkkel angriperen har generert, og bygge inn nøkkelen i kvitteringen.
 
-Dette er en praktisk demonstrasjon av at kvitteringer er manipulasjonssikre: enhver modifikasjon, uansett hvor liten, bryter signaturen.
+Trinn 4 er verdt å dvele ved. Den kvitteringen er internt konsistent: Signaturen er ekte for innholdet og nøkkelen den inneholder, så den verifiseres mot nøkkelen i kvitteringen. Den feiler bare når den kontrolleres mot utstederens virkelige nøkkel. Trinn 2 og 3 fanger opp en angriper som ikke tok seg bryet med å signere på nytt; trinn 4 fanger opp den som gjorde det.
 
-## Kjedeoppbygging av kvitteringer for flertrinnsagenter
+Dette er den praktiske demonstrasjonen på at kvitteringer er manipuleringssikre: enhver endring av et signert felt bryter signaturen, forutsatt at du verifiserer mot en nøkkel angriperen ikke har oppgitt. Selve `signature`-objektet ligger utenfor de signerte bytene. Derfor må nøkkelen du verifiserer mot, komme fra et annet sted enn kvitteringen.
 
-En enkelt signert kvittering beskytter én handling. En kjede av kvitteringer beskytter en sekvens.
+## Lenke sammen kvitteringer for agenter med flere trinn
+
+Én signert kvittering beskytter én handling. En kjede av kvitteringer beskytter en sekvens.
 
 ```mermaid
 flowchart LR
-    R0[Kvitto 0<br/>opprinnelse] --> R1[Kvitto 1]
-    R1 --> R2[Kvitto 2]
-    R2 --> R3[Kvitto 3]
+    R0[Receipt 0<br/>genesis] --> R1[Receipt 1]
+    R1 --> R2[Receipt 2]
+    R2 --> R3[Receipt 3]
     R1 -. previous_receipt_hash .-> R0
     R2 -. previous_receipt_hash .-> R1
     R3 -. previous_receipt_hash .-> R2
 ```
 
-Hver kvittering registrerer hashverdien til kvitteringen før den. For å fjerne kvittering 2 uten å etterlate spor, må en angriper enten:
+Hver kvittering registrerer hashen til den foregående kvitteringen. For å fjerne kvittering 2 uten at det oppdages, måtte en angriper enten:
 
-- Endre feltet `previous_receipt_hash` i kvittering 3 (bryter signaturen for kvittering 3), ELLER
-- Falske en ny signatur på en endret kvittering 3 (krever agentens private nøkkel).
+- Endre feltet `previous_receipt_hash` i kvittering 3 (noe som bryter signaturen til kvittering 3), ELLER
+- Forfalske en ny signatur på en endret kvittering 3 (krever agentens private nøkkel).
 
-Hvis den private nøkkelen er lagret i en hardware key vault og du publiserer den offentlige nøkkelen med hver kvittering, er ingen av angrepene mulig uten at det oppdages.
+Hvis den private nøkkelen ligger i et maskinvarebasert nøkkelhvelv, og verifikatorer kontrollerer hver kvittering mot utstederens offentlige nøkkel, hentet uavhengig (fra et publisert JWK-sett eller en festet konfigurasjonsverdi), kan ingen av angrepene gjennomføres uten å bli oppdaget. Det er ikke nok å publisere nøkkelen i hver kvittering: En angriper kan signere på nytt med sin egen nøkkel og bygge inn den i stedet, noe som er eksempel `04_resigned_receipt.json`.
 
-Notatboken går gjennom:
+Notatblokken går gjennom følgende:
 
-1. Å bygge en kjede med tre kvitteringer.
-2. Å verifisere at hver kvitterings `previous_receipt_hash` samsvarer med den faktiske hashen til forrige kvittering.
-3. Å manipulere en kvittering midt i kjeden og se at kjeden brytes akkurat der.
+1. Bygge en kjede med tre kvitteringer.
+2. Verifisere at `previous_receipt_hash` i hver kvittering samsvarer med den faktiske hashen til den foregående kvitteringen.
+3. Manipulere en kvittering midt i kjeden og se at kjeden brytes akkurat der.
 
-Slik lager du et revisjonsspor som en ekstern revisor kan verifisere uten å stole på deg.
+Slik lager du et revisjonsspor som en ekstern revisor kan verifisere med sine
+egne festede utstedernøkler og kjedekontrollpunkter, uten å stole på det endringsbare logglageret ditt.
 
-## Hva kvitteringer beviser (og hva de ikke gjør)
+## Hva kvitteringer beviser (og ikke beviser)
 
-Dette er den viktigste delen av denne leksjonen. Kvitteringer er kraftige, men deres kraft har grenser.
+Dette er den viktigste delen av denne leksjonen. Kvitteringer er kraftige, men bruksområdet deres er avgrenset.
 
 **Kvitteringer beviser tre ting:**
 
-1. **Attribusjon**: en bestemt nøkkel signerte en bestemt payload.
-2. **Integritet**: payloaden har ikke endret seg siden signering.
-3. **Rekkefølge**: denne kvitteringen kom etter den andre i hash-kjeden.
+1. **Tilskrivning**: en bestemt nøkkel signerte en bestemt nyttelast.
+2. **Integritet**: nyttelasten er ikke endret siden signeringen.
+3. **Rekkefølge i en presentert, verifisert sekvens**: denne kvitteringen lenker til den foregående.
 
-**Kvitteringer BEVISER IKKE:**
+**Kvitteringer beviser IKKE:**
 
-1. **Riktighet**: at agentens handling var korrekt. En kvittering kan signeres for et feil svar like rent som for et riktig svar.
-2. **Policysamsvar**: at policyen referert til i `policy_id` faktisk ble evaluert, eller at den ville ha tillatt denne handlingen hvis den ble sjekket. Kvitteringen registrerer hva som ble påstått, ikke hva som ble håndhevet.
-3. **Identitet utover nøkkelen**: kvitteringen sier "denne nøkkelen signerte dette innholdet." Den sier ikke "et menneske godkjente dette." Å knytte en nøkkel til en person eller organisasjon krever separat identitetsinfrastruktur (en katalog, et offentlig nøkkelregister, osv.).
-4. **Sannferdighet av input**: hvis agenten mottar et manipulert prompt og handler deretter, registrerer kvitteringen handlingen nøyaktig. Kvitteringer er etter inputvalidering, ikke en erstatning for det.
+1. **Riktighet**: at agentens handling var den riktige. En kvittering kan signeres for et feil svar like enkelt som for et riktig svar.
+2. **Samsvar med policy**: at policyen det vises til i `policy_id` faktisk ble evaluert, eller at den ville ha tillatt denne handlingen hvis den var blitt kontrollert. Kvitteringen registrerer det som ble hevdet, ikke det som ble håndhevet.
+3. **Identitet utover nøkkelen**: kvitteringen sier «denne nøkkelen signerte dette innholdet». Den sier ikke «dette mennesket godkjente dette». Å knytte en nøkkel til en person eller organisasjon krever separat identitetsinfrastruktur (en katalog, et register over offentlige nøkler osv.).
+4. **At inndataene er sannferdige**: Hvis agenten mottar en manipulert forespørsel og handler på grunnlag av den, registrerer kvitteringen handlingen på en korrekt måte. Kvitteringer kommer etter validering av inndata; de erstatter den ikke.
+5. **Utførelse eller virkning i den virkelige verden**: En kvittering etter et kall registrerer hva utstederen hevder har skjedd. For å bevise at handlingen ble tatt imot eller avstemme en ekstern virkning kreves det bevis fra selve utføreren eller leverandørgrensen.
+6. **Fullstendighet**: En manglende kvittering kan bety at handlingen ble blokkert, utelatt, mistet eller ikke instrumentert. Fravær blir først bevis innenfor et autentisert lukket utvalg.
+7. **Klarert tid**: Et signert tidsstempel beviser at signeren oppga denne verdien, ikke at verdien var korrekt. Klarert tid krever en separat tidsmyndighet eller et bevitnet kontrollpunkt.
 
-Denne grensen er viktig av to grunner:
+**Nøkkelen i kvitteringen er ikke nøkkelen du verifiserer med.** Dette følger av punkt 3, og det er det ene stedet der dette skillet må endre koden din, ikke bare forståelsen din. `public_key` i eksemplet ovenfor er der for at eksemplet skal være selvstendig. En verifikator må aldri stole på den. Hvem som helst kan ta en kvittering, endre den, signere den med en nøkkel de har generert, og bygge inn den nøkkelen; resultatet verifiseres perfekt mot seg selv. Det er eksempel `04_resigned_receipt.json` i `sample_receipts/`, og derfor tar `verify_receipt` ovenfor nøkkelen som et argument i stedet for å lese den fra kvitteringen. Hent utstederens nøkkel uavhengig, fra JWK-settet i sjekklisten for produksjon nedenfor eller et annet anker du festet på forhånd, og verifiser mot den. En signatur som kontrolleres med en nøkkel som kom i samme konvolutt, beviser bare at konvolutten er internt konsistent.
 
-- Den forteller deg hva kvitteringer er nyttige for: å gjøre agentatferd reviderbar og manipulasjonssikker, selv på tvers av organisatoriske grenser.
-- Den forteller deg hvilke ytterligere lag du fortsatt trenger: inputvalidering (Leksjon 6), policyhåndhevelse (dekket kort nedenfor), og identitetsinfrastruktur (utenfor denne leksjonens omfang).
+Dette skillet er viktig av to grunner:
 
-En vanlig feil er å anta at "vi har kvitteringer" betyr "vi er styrt." Det gjør det ikke. Kvitteringer er et fundament. Styring er systemet du bygger oppå.
+- Det viser hva kvitteringer er nyttige til: å gjøre agentatferd reviderbar og manipuleringssikker, også på tvers av organisatoriske grenser.
+- Det viser hvilke ekstra lag du fortsatt trenger: validering av inndata (leksjon 6), håndheving av policy (kort omtalt nedenfor) og identitetsinfrastruktur (utenfor omfanget av denne leksjonen).
 
-## Bevise at et menneske godkjente den eksakte handlingen
+En vanlig feil er å anta at «vi har kvitteringer» betyr «vi har styring». Det stemmer ikke. Kvitteringer er et fundament. Styring er systemet du bygger oppå det.
 
-Punkt 3 ovenfor fortjener sin egen seksjon: en handlingskvittering sier "denne nøkkelen signerte dette innholdet," aldri "et menneske godkjente dette." For høyrisiko-handlinger (refusjoner, slettinger, penger overføring), krever styringsrammeverk i økende grad nettopp denne manglende uttalelsen, og den kan produseres med de samme primitivene du allerede har bygd i denne leksjonen.
+## Knytte en godkjenneres signatur til den nøyaktige handlingen
 
-Den påfølgende notatboken `code_samples/human-authorization-receipts.ipynb` legger til en sekundær kvitteringstype, `human.approval.v1`, i samme konvoluttform som leksjonens kvitteringer (en typet payload signert med Ed25519 over sine kanoniske JCS-bytes, med `signature`-objektet utenfor de signerte bytes). En navngitt godkjenner signerer **hele den kanoniske handlingen og dens digest** før utførelse; agentens handlingskvittering bærer **samme handlingsdigest** og en `parent_approval_ref`, `receipt_hash` for godkjenningen, samme konvensjon som `previous_receipt_hash` i kjeden du bygde ovenfor. En `verify_chain` kjører gjennom begge elementene under **separate fastpinned nøkkelregistre** (godkjentnøkler vs agentnøkler), slik at kodebanen deles, men myndighetene aldri gjør det.
+Punkt 3 ovenfor fortjener en egen del: En handlingskvittering sier «denne nøkkelen signerte dette innholdet», aldri «et menneske godkjente dette». For handlinger med høy risiko (refusjoner, slettinger, bankoverføringer) kan en separat godkjenner-signatur knyttes til den nøyaktige handlingen. Å knytte nøkkelen til et menneske og kontrollere at et menneske var til stede, er fortsatt separate ansvarsområder.
 
-Egenskapen dette gir, formulert nøye: *mennesket godkjente denne eksakte handlingen, og agenten utførte nøyaktig denne godkjente handlingen.* Notatbokens avvisningsscenarier er det som gjør egenskapen reell i stedet for bare påstått:
+Oppfølgingsnotatblokken `code_samples/human-authorization-receipts.ipynb` legger til en ny kvitteringstype, `human.approval.v1`, med samme konvoluttstruktur som kvitteringene i leksjonen (en typet nyttelast signert med Ed25519 over de kanoniske JCS-bytene, med `signature`-objektet utenfor de signerte bytene). En godkjennernøkkel signerer **hele den kanoniske handlingen og dens digest**; en agentnøkkel signerer en påstand som inneholder **den samme handlings-digesten** og en `parent_approval_ref`, `receipt_hash` for godkjenningen, samme konvensjon som `previous_receipt_hash` i kjeden du bygde ovenfor. Én `verify_chain` går gjennom begge artefaktene ved hjelp av **separate festede nøkkelregistre** (godkjennernøkler kontra agentnøkler), så kodebanen er felles, men myndighetene blandes aldri sammen.
 
-- den klassiske samlingen: manipulering, forvirret stedfortreder, gjentakelse, forfalskede nøkler på begge sider, malformed input;
-- **utgått myndighet**: en signatur som fortsatt verifiserer, men likevel avvises fordi policy-versjonen endret seg, godkjentnøkkelen ble rotert ut av det fastpinnede registeret, eller godkjenningen utløp før utførelse;
-- **digest-substitusjon**: en gyldig signert handlingskvittering som peker på en *ekte* godkjenning som binder en *annen* kanonisk handling.
+Egenskapen dette gir, formulert nøye: *den festede godkjennernøkkelen signerte denne nøyaktige
+handlingen, og agentnøkkelen signerte senere en erklæring som inneholder den samme handlings-digesten.*
+Dette er nyttige bevis, men det beviser ikke i seg selv at handlingen ble utført. For å
+kontrollere utførelsen må den nøyaktige godkjenningen også reserveres og brukes én gang ved
+selve utførergrensen; ukjente utfall hos leverandøren må forbli ukjente i stedet for å bli
+forsøkt på nytt ukritisk. Avslags-eksemplene i notatblokken tester kvitteringskjedelaget:
 
-Hver feil gir avslag med en distinkt grunn, slik at en revisor som leser avslaget kan vite om myndigheten gikk ut på dato eller handlingen ble endret. Regelen notatboken lærer bort: en signert godkjenning er ikke myndighet i seg selv. Myndighet finnes bare hvis begge kvitteringer fortsatt binder til samme kanoniske handling ved utførelsestidspunktet. Menneske-godkjenningskvitteringen er en pedagogisk sammensetning definert av denne leksjonen, ikke en kvitteringstype definert av `draft-farley-acta-signed-receipts`.
+- manipulering, forvirret stedfortreder, forfalskede nøkler på begge sider og feilformede inndata;
+- **foreldet autoritet**: en signatur som fortsatt verifiseres, men likevel avvises fordi policyversjonen er endret, godkjennernøkkelen er fjernet fra det festede registeret, eller godkjenningen utløp før det oppgitte verifiseringstidspunktet;
+- **digest-erstatning**: en gyldig signert handlingskvittering som viser til en *ekte* godkjenning knyttet til en *annen* kanonisk handling.
 
-## Produksjonsreferanser
+Hver feil avvises med en egen begrunnelse, slik at en revisor som leser et avslag, kan se om autoriteten ble foreldet eller om den påståtte handlingen ble endret. Verifiseringen er skrivebeskyttet og kan gjentas: Den bruker ikke godkjenningen og kaller ikke en leverandør. En separat utfører trenger varig, atomisk beskyttelse mot gjentakelse og eksplisitte utfall for suksess, feil og ubestemt tilstand. Kvitteringen for menneskelig godkjenning er en pedagogisk komposisjon definert av denne leksjonen, ikke en kvitteringstype definert av `draft-farley-acta-signed-receipts`.
 
-Python-koden i denne leksjonen er med vilje minimal slik at du kan lese hver linje og forstå nøyaktig hva som skjer. I produksjon har du to valg:
+## Referanser for produksjon
 
-1. **Bygg direkte på de kryptografiske primitivene.** De 50 linjene du så ovenfor er tilstrekkelige for mange bruksområder. PyNaCl (Ed25519) og `jcs`-pakken (kanonisk JSON) er godt vedlikeholdte og reviderte biblioteker.
+Python-koden i denne leksjonen er bevisst minimal, slik at du kan lese hver linje og forstå nøyaktig hva som skjer. I produksjon har du to alternativer:
 
-2. **Bruk et produksjonsbibliotek for kvitteringer.** Flere open-source-prosjekter implementerer samme mønster med flere funksjoner (nøkkelrotasjon, batch-verifisering, JWK-sett-distribusjon, integrasjon med policy-motorer):
-   - Signeringspipen bruker JCS og signatur-omfangskonvensjoner i et uavhengig IETF internett-utkast ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), revisjon 02). Denne leksjonens enkle pedagogiske kvittering skiller seg fra utkastets `{payload, signature}` konvolutt og presenteres ikke som en konform implementasjon. Utkastet publiserer en delt konformasjons-suite ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) for implementeringer som målretter dens trådlformat.
-   - Microsoft Agent Governance Toolkit komponerer kvitteringer med Cedar-baserte policybeslutninger; se Tutorial 33 i det depotet for et ende-til-ende eksempel.
-   - `protect-mcp` (npm) og `@veritasacta/verify` (npm) pakkene tilbyr en Node-basert implementasjon av kvitterings-signering og offline verifisering, ment for å pakke enhver MCP-server med et manipulasjonssikkert revisjonsspor, inkludert en holdt-for-samsignering flyt der en pausert handling emitterer en godkjenningskvittering knyttet til handlingsdigesten (WebAuthn-støttet i desktopflyten), samme godkjenningskvitteringsmønster som den menneskelige autorisasjonsnotatboken over.
-   - **[nobulex](https://github.com/arian-gogani/nobulex)** Python SDK (`pip install nobulex`) tilbyr samme Ed25519 + JCS signeringsmønster i Python med LangChain og CrewAI-integrasjoner, inkludert publiserte kryssvalideringstestvektorer og en samsvarskartlegging bidratt via [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
+1. **Bygg direkte på de kryptografiske primitiver.** De 50 linjene du så ovenfor, er tilstrekkelige for mange bruksområder. PyNaCl (Ed25519) og pakken `jcs` (kanonisk JSON) er godt vedlikeholdte og reviderte biblioteker.
 
-Beslutningen om å lage egen løsning eller bruke bibliotek speiler valget mellom å skrive eget JWT-bibliotek og bruke et testet: begge er rimelige; biblioteket sparer tid og reduserer revisjonsområdet; løsningen fra bunnen av tvinger deg til å forstå hver primitiv. Denne leksjonen lærer fra-bunnen-av-tilnærmingen slik at du har grunnlaget for begge valg.
+2. **Bruk et produksjonsklart bibliotek for kvitteringer.** Flere åpen kildekode-prosjekter implementerer det samme mønsteret med flere funksjoner (nøkkelrotasjon, batchverifisering, distribusjon av JWK-sett, integrasjon med policy-motorer):
+   - Signeringspipelinen bruker JCS- og signaturområdekonvensjonene i et uavhengig IETF Internet-Draft ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), revisjon 02). Denne leksjonens flate, pedagogiske kvittering skiller seg fra `{payload, signature}`-konvolutten i utkastet og presenteres ikke som en samsvarende implementering. Utkastet publiserer en felles samsvarstestpakke ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) for implementeringer som bruker utkastets dataformat.
+   - Microsoft Agent Governance Toolkit kombinerer kvitteringer med Cedar-baserte policybeslutninger. Se veiledning 33 i dette repositoriet for et eksempel fra start til slutt.
+   - Pakkene `protect-mcp` (npm) og `@veritasacta/verify` (npm) tilbyr en Node-basert implementering av signering av kvitteringer og frakoblet verifisering, beregnet på å pakke inn enhver MCP-server med et manipulasjonssikkert revisjonsspor, inkludert en ventende samsigneringsflyt der en satt handling sender ut en godkjenningskvittering knyttet til handlingens sammendrag (med WebAuthn-støtte i skrivebordsflyten), det samme mønsteret for godkjenningskvitteringer som i notatblokken om menneskelig autorisasjon ovenfor.
+   - Python-SDK-en **[nobulex](https://github.com/arian-gogani/nobulex)** (`pip install nobulex`) tilbyr det samme Ed25519 + JCS-signeringsmønsteret i Python med LangChain- og CrewAI-integrasjoner, inkludert publiserte testvektorer for kryssvalidering og en samsvarstilordning bidratt via [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
+   - **[EMILIA Protocol](https://github.com/emiliaprotocol/emilia-protocol)** tilbyr et supplerende håndhevingslag for nøyaktige handlinger: godkjenningskvitteringer som kan verifiseres frakoblet, fastlåst WebAuthn- eller kvorumautoritet, engangsbruk ved grensen til utføreren og en eksplisitt bane for uavklart utfall. Rammeverksadapterne behandler en kvittering som nødvendig dokumentasjon, ikke som bevis på at en ekstern effekt inntraff.
 
-## Kunnskapssjekk
+Valget mellom å lage sin egen løsning og å bruke et bibliotek gjenspeiler valget mellom å skrive sitt eget JWT-bibliotek og å bruke et testet et: begge deler er fornuftig; biblioteket sparer tid og reduserer omfanget som må revideres; tilnærmingen fra grunnen av tvinger deg til å forstå hvert enkelt primitiv. Denne leksjonen lærer deg tilnærmingen fra grunnen av, slik at du får grunnlaget for begge valgene.
 
-Test forståelsen din før du går videre til praksisøvelsen.
+## Kunnskapstest
 
-**1. En kvittering er signert med agentens private Ed25519-nøkkel. Revisor har bare den offentlige nøkkelen. Kan revisor verifisere kvitteringen offline?**
+Test forståelsen din før du går videre til øvingsoppgaven.
 
-<details>
-<summary>Svar</summary>
-
-Ja. Ed25519-verifisering krever kun den offentlige nøkkelen og de signerte bytes. Ingen nettverkskall, ingen tjenesteavhengighet. Dette er egenskapen som gjør kvitteringer nyttige i luftgapte, flerorganisatoriske eller lavtillits revisjonsmiljøer.
-</details>
-
-**2. En angriper endrer feltet `policy_id` i en kvittering for å påstå at den var underlagt en mer tillatende policy. Signaturen var over originalpayloaden. Hva skjer under verifisering?**
-
-<details>
-<summary>Svar</summary>
-
-
-Verifiseringen mislykkes. Signaturen ble beregnet over de kanoniske bytene av den opprinnelige nyttelasten; å endre noe felt endrer disse bytene, noe som gjør signaturen ugyldig. Angriperen ville trenge den private nøkkelen for å produsere en ny gyldig signatur, noe de ikke har.
-</details>
-
-**3. Hvorfor inkluderer kvitteringen en `tool_args_hash` og `result_hash` i stedet for de rå argumentene og resultatet?**
+**1. En kvittering er signert med agentens private Ed25519-nøkkel. Revisoren har bare den offentlige nøkkelen. Kan revisoren verifisere kvitteringen frakoblet?**
 
 <details>
 <summary>Svar</summary>
 
-To grunner. For det første kan kvitteringen måtte arkiveres eller sendes i miljøer hvor lekkasje av råinnholdet (personlig identifiserbar informasjon, forretningsdata) er et problem. Hashing holder kvitteringen liten og innholdet privat; revisoren verifiserer at hashen stemmer med en separat lagret kopi av det faktiske innholdet. For det andre har hasher en fast størrelse; en kvittering med hasher har en begrenset størrelse uavhengig av hvor store inndata og utdata var.
+Ja, kryptografisk verifisering krever bare den offentlige nøkkelen og de signerte bytene. Revisoren
+må likevel innhente og fastlåse den godkjente offentlige nøkkelen uavhengig av kvitteringen.
+Ingen nettverkskall er nødvendig etter at denne tillitskonfigurasjonen er etablert.
 </details>
 
-**4. Feltet `previous_receipt_hash` lenker hver kvittering til sin forgjenger. Hvis en angriper stille sletter en kvittering fra midten av en kjede, hva blir ugyldig?**
+**2. En angriper endrer feltet `policy_id` i en kvittering for å påstå at den var underlagt en mer tillatende policy. Signaturen ble laget over den opprinnelige nyttelasten. Hva skjer under verifiseringen?**
 
 <details>
 <summary>Svar</summary>
 
-Hver kvittering som kom etter den slettede. Deres `previous_receipt_hash`-felt samsvarer ikke lenger med den faktiske kjeden (fordi kvitteringen de refererte til ikke lenger finnes, eller kjeden nå peker til en annen forgjenger). For å skjule slettingen måtte angriperen signere på nytt hver senere kvittering, noe som krever den private nøkkelen.
+Verifiseringen mislykkes. Signaturen ble beregnet over de kanoniske bytene i den opprinnelige nyttelasten. Hvis et hvilket som helst felt i nyttelasten endres, endres disse bytene, noe som gjør signaturen ugyldig. Angriperen måtte ha den private nøkkelen for å lage en ny, gyldig signatur, men den har de ikke.
 </details>
 
-**5. En kvittering verifiseres rent. Beviser det at agentens handling var korrekt, gyldig, eller i samsvar med policy?**
+**3. Hvorfor inneholder kvitteringen en `tool_args_hash` og en `result_hash` i stedet for råargumentene og resultatet?**
 
 <details>
 <summary>Svar</summary>
 
-Nei. En gyldig kvittering beviser tre ting: tilordning (denne nøkkelen signerte dette innholdet), integritet (innholdet har ikke endret seg), og rekkefølge (denne kvitteringen kom etter den kvitteringen). Den beviser IKKE at handlingen var korrekt, at policyen angitt i `policy_id` faktisk ble evaluert, eller at agenten fulgte alle regler. Kvitteringer gjør agentens atferd reviderbar, ikke nødvendigvis korrekt. Dette er den viktigste grensen i leksjonen.
+To grunner. For det første kan det hende at kvitteringen må arkiveres eller overføres i miljøer der det er et problem å lekke råinnholdet (personopplysninger, forretningsdata). Hashing holder kvitteringen liten og innholdet privat; revisoren kontrollerer at hashen samsvarer med en separat lagret kopi av det faktiske innholdet. For det andre har hasher en fast størrelse; en kvittering med hasher har derfor en begrenset størrelse, uansett hvor store inndataene og utdataene var.
 </details>
 
-## Øvelsesoppgave
+**4. Feltet `previous_receipt_hash` knytter hver kvittering til forgjengeren. Hvis en angriper i det stille sletter én kvittering midt i en kjede, hva blir ugyldig?**
 
-Åpne `code_samples/18-signed-receipts.ipynb` og fullfør alle fire seksjoner:
+<details>
+<summary>Svar</summary>
 
-1. **Seksjon 1**: Signer din første kvittering og verifiser den.
-2. **Seksjon 2**: Endre kvitteringen og observer at verifiseringen mislykkes.
-3. **Seksjon 3**: Bygg en kjede med tre kvitteringer og verifiser kjedens integritet.
-4. **Seksjon 4**: Bruk mønsteret på en agent bygget med Microsoft Agent Framework: pakk et verktøy-kall i kvitterings-signering, og verifiser deretter kvitteringen uavhengig.
+Alle kvitteringene som kom etter den slettede. Feltene `previous_receipt_hash` samsvarer ikke lenger med den faktiske kjeden (fordi kvitteringen de viste til, ikke lenger finnes, eller fordi kjeden nå peker på en annen forgjenger). For å skjule slettingen måtte angriperen signere alle senere kvitteringer på nytt, noe som krever utstederens private nøkkel. En ny signatur med en annen nøkkel mislykkes når den kontrolleres mot utstederens nøkkel.
+</details>
 
-**Utfordring 1:** utvid kvitteringsskjemaet med et ekstra felt etter eget valg (for eksempel en forespørsels-ID for sporing), oppdater den kanoniske signeringslogikken for å inkludere det, og bekreft at kvitteringen fortsatt kan rundreise gjennom verifisering. Endre deretter feltet etter signering og bekreft at verifiseringen feiler. Dette tvinger deg til å forstå hvordan hver enkelt byte i den kanoniske kodingen bidrar til signaturen.
+**5. En kvittering verifiseres uten problemer. Beviser det at agentens handling var riktig, forsvarlig eller i samsvar med policyen?**
 
-**Utfordring 2:** SHA-256-hash to av kvitteringene dine sammen (settes sammen i en deterministisk rekkefølge) og legg inn den resulterende digesten som et nytt felt i en tredje kvittering før signering. Verifiser at alle tre kvitteringene fortsatt kan rundreise. Du har nettopp bygget et ett-trinns inklusjonsbevis: enhver som har den tredje kvitteringen kan bevise at de to første eksisterte da den ble signert, uten å måtte avsløre innholdet. Dette er mønsteret som selektiv-avsløring-kvitteringer bruker i stor skala (Merkle-forpliktelser, RFC 6962).
+<details>
+<summary>Svar</summary>
+
+Nei. Med en fastlåst nøkkel og kjedekontekst beviser en gyldig kvittering hvem signaturen tilhører,
+at innholdet er intakt, og en kobling til den fremlagte forgjengeren. Den beviser IKKE at
+handlingen var riktig eller ble utført, at policyen ble evaluert, at tidsstempelet er
+pålitelig, eller at postsettet er fullstendig. Dette er den viktigste avgrensningen i leksjonen.
+</details>
+
+## Øvingsoppgave
+
+Åpne `code_samples/18-signed-receipts.ipynb` og fullfør alle fire delene:
+
+1. **Del 1**: Signer din første kvittering og verifiser den.
+2. **Del 2**: Manipuler kvitteringen og se at verifiseringen mislykkes.
+3. **Del 3**: Bygg en kjede med tre kvitteringer og verifiser kjedens integritet.
+4. **Del 4**: Bruk mønsteret på en agent som er bygget med Microsoft Agent Framework: pakk et verktøykall inn i kvitteringssignering, og verifiser deretter kvitteringen uavhengig.
+
+**Ekstra utfordring 1:** Utvid kvitteringsskjemaet med et ekstra felt du selv velger (for eksempel en forespørsels-ID for sporing), oppdater den kanoniske signeringslogikken slik at den inkluderer feltet, og bekreft at kvitteringen fortsatt kan rundturbehandles gjennom verifisering. Endre deretter feltet etter signering og bekreft at verifiseringen mislykkes. Dette tvinger deg til å forstå hvordan hver byte i den kanoniske kodingen bidrar til signaturen.
+
+**Ekstra utfordring 2:** Lag SHA-256-hasher av to av kvitteringene dine sammen (sett sammen de kanoniske bytene i en deterministisk rekkefølge), og bygg inn det resulterende sammendraget som et nytt felt i en tredje kvittering før du signerer den. Verifiser at alle tre kvitteringene fortsatt kan rundturbehandles. Du har nettopp bygget et inklusjonsbevis med ett trinn: Alle som har den tredje kvitteringen, kan bevise at de to første eksisterte da den ble signert, uten å måtte avsløre innholdet. Dette er mønsteret som kvitteringer med selektiv avsløring bruker i stor skala (Merkle-forpliktelser, RFC 6962).
 
 ## Konklusjon
 
-Kryptografiske kvitteringer gir AI-agenter en revisjonsspor som er:
+Kryptografiske kvitteringer gir AI-agenter et revisjonsspor som er:
 
-- **Uavhengig verifiserbar**: enhver part med den offentlige nøkkelen kan verifisere, uten tjenesteavhengighet.
-- **Manipulasjons-synlig**: enhver endring ugyldiggjør signaturen.
-- **Bærbar**: en kvittering er en liten JSON-fil; den kan arkiveres, sendes og verifiseres hvor som helst.
-- **Standardjustert**: bygget på Ed25519 (RFC 8032), JCS (RFC 8785), og SHA-256, alle mye brukte primitive.
+- **Uavhengig verifiserbart med fastlåst tillit**: En part med godkjente offentlige nøkler og signerte byte kan verifisere uten å være avhengig av en tjeneste.
+- **Manipulasjonssikkert**: Enhver endring ugyldiggjør signaturen.
+- **Portabelt**: En kvittering er en liten JSON-fil; den kan arkiveres, overføres og verifiseres hvor som helst.
+- **I tråd med standarder**: Bygger på Ed25519 (RFC 8032), JCS (RFC 8785) og SHA-256, som alle er mye brukte primitiver.
 
-De er ikke en erstatning for inndata-validering, håndhevelse av policy, eller identitetsinfrastruktur. De er et fundament for disse lagene. Når du distribuerer agenter i regulerte arbeidsmengder, flerorganisasjons-arbeidsflyter, eller ethvert miljø hvor en fremtidig revisor ikke kan antas å stole på deg, er kvitteringer hvordan du gjør revisjonssporet ærlig.
+De er ikke en erstatning for inndatavalidering, håndheving av policy, adgangskontroll hos utføreren,
+dokumentasjon av utfall, kontroller for fullstendighet eller identitetsinfrastruktur. De er et grunnlag
+for disse lagene. I regulerte arbeidsflyter eller arbeidsflyter på tvers av organisasjoner gjør kvitteringer
+konkrete uttalelser fra utstedere uavhengig etterprøvbare med revisors egen tillitskonfigurasjon.
 
-Det viktigste å ta med seg: kvitteringer beviser hvem som sa hva, når. De beviser ikke at det som ble sagt var sant eller riktig. Hold dette skillet stramt. Det er forskjellen mellom et ærlig provenienssystem og et villedende.
+Det viktigste å ta med seg: Kvitteringer beviser at en bestemt nøkkel signerte et bestemt
+innhold. Et medfølgende tidsstempel er en påstand fra signatøren, med mindre det attesteres separat. En
+kvittering beviser ikke at innholdet var sant, at en handling ble utført, eller at
+postsettet er fullstendig. Hold disse skillene klart for deg.
 
-## Produksjons-sjekkliste
+## Sjekkliste for produksjon
 
-Når du er klar til å gå videre fra denne leksjonen til å distribuere kvitteringssignerte agenter i et ekte miljø:
+Når du er klar til å gå fra denne leksjonen til å ta i bruk agenter med signerte kvitteringer i et reelt miljø:
 
-- [ ] **Flytt signeringsnøkkelen bort fra utvikler-laptopen.** Bruk Azure Key Vault, AWS KMS eller en maskinvare-sikkerhetsmodul. Den private nøkkelen som signerer kvitteringene dine må aldri ligge i kildekoden eller i klartekst på applikasjonsmaskiner.
-- [ ] **Publiser den offentlige verifiseringsnøkkelen.** Revisorer trenger den for å verifisere offline. Standardmønsteret er et JWK Set på en kjent URL (RFC 7517), f.eks. `https://your-org.example.com/.well-known/agent-keys.json`.
-- [ ] **Ankr kjeden eksternt.** Skriv periodisk den siste kjedehodet-hashen til en transparenslogg (Sigstore Rekor, RFC 3161 tidsstempelmyndighet, eller et annet internt system) slik at en ekstern part kan bekrefte "denne kjeden eksisterte på dette tidspunktet."
-- [ ] **Lagre kvitteringer uforanderlig.** Append-only blob storage (Azure Storage med uforanderlighetspolicyer, AWS S3 Object Lock) forhindrer at en insider kan omskrive historikk på lagringsnivå.
-- [ ] **Avgjør om lagringstid.** Mange samsvarsregimer krever flere års lagring. Planlegg for vekst i kvitteringer (hver kvittering er ~500 byte; en agent som gjør 10 000 kall per dag produserer ~1,8 GB per år).
-- [ ] **Dokumenter hva kvitteringer ikke dekker.** Kvitteringer beviser tilordning, integritet og rekkefølge. Din kjørebok bør eksplisitt liste hvilke tilleggskontroller (inndata-validering, policyhåndhevelse, hastighetsbegrensning, identitetsinfrastruktur) som ligger sammen med kvitteringer i din styringsinnstilling.
+- [ ] **Flytt signeringsnøkkelen bort fra utviklerens bærbare datamaskin.** Bruk Azure Key Vault, AWS KMS eller en maskinvaresikkerhetsmodul. Den private nøkkelen som signerer kvitteringene dine, må aldri ligge i kildekodekontroll eller i klartekst på applikasjonsmaskiner.
+- [ ] **Etabler tillit til verifikatornøklene.** Publiser nøkler gjennom et JWK-sett eller et register, og la deretter avhengige parter fastlåse den godkjente utstederidentiteten, nøkkelsettet og rotasjonspolicyen utenfor individuelle kvitteringer. En nøkkel innebygd i kvitteringen alene er ikke et tillitsanker.
+- [ ] **Forankre kjeden eksternt.** Skriv jevnlig hashen til kjedens nyeste hode til en transparenslogg (Sigstore Rekor, en tidsstempelmyndighet som følger RFC 3161, eller et annet internt system), slik at en ekstern part kan bekrefte «denne kjeden fantes på dette tidspunktet».
+- [ ] **Lagre kvitteringer uforanderlig.** Bloblagring som bare tillater tilføyelser (Azure Storage med uforanderlighetspolicyer, AWS S3 Object Lock) hindrer en innsider i å skrive om historikken på lagringsnivå.
+- [ ] **Bestem oppbevaringstiden.** Mange regelverk krever oppbevaring i flere år. Planlegg for vekst i antall kvitteringer (hver kvittering er omtrent 500 byte; en agent som gjør 10K kall om dagen, produserer omtrent 1,8 GB per år).
+- [ ] **Dokumenter hva kvitteringer ikke dekker.** Kvitteringer beviser hvem noe tilhører, integritet og rekkefølge. Driftsveiledningen din bør eksplisitt liste opp hvilke tilleggskontroller (inndatavalidering, håndheving av policy, hastighetsbegrensning, identitetsinfrastruktur) som inngår i styringsopplegget sammen med kvitteringene.
 
-### Har du flere spørsmål om å sikre AI-agenter?
+### Har du flere spørsmål om sikring av AI-agenter?
 
-Bli med i [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) for å møte andre elever, delta på kontortid, og få svar på dine spørsmål om AI-agenter.
+Bli med i [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) for å møte andre som lærer, delta på åpne kontortimer og få svar på spørsmålene dine om AI-agenter.
 
 ## Utover denne leksjonen
 
-Denne leksjonen dekker enkeltkvitterings-signering og hash-kjedede sekvenser. De samme primitive bygningselementene settes sammen i flere mer avanserte mønstre du kan støte på etter hvert som din styringsinnstilling modnes:
+Denne leksjonen dekker signering av enkeltkvitteringer og hashkjede-sekvenser. De samme primitivene kan settes sammen til flere avanserte mønstre du kan møte etter hvert som styringsopplegget ditt modnes:
 
-- **Selektiv avsløring.** Når feltene i en kvittering er uavhengig forpliktet (RFC 6962-stil Merkle-tre), kan du avsløre bestemte felt til bestemte revisorer og bevise at resten er uendret uten å eksponere dem. Nyttig når samme kvittering skal tilfredsstille både en omfattende revisjon (som ønsker fullstendighet) og regler for dataminimering som GDPR (som vil at revisor skal se så lite som mulig).
-- **Tilbakekalling av kvitteringer.** Hvis en signeringsnøkkel kompromitteres, trenger du en måte å merke alle kvitteringer signert med den nøkkelen som upålitelige fra et tidspunkt fremover. Standardmønstre: kortlivede signeringsnøkler pluss en publisert tilbakekallingsliste, eller en transparenslogg med tilbakekallingsposter.
-- **Bilaterale / delte signatur-kvitteringer.** Noen implementasjoner deler det signerte innholdet i pre-eksekverings- (`authorization_*`) og post-eksekverings- (`result_*`) halvparter med uavhengige signaturer, nyttig når autorisasjonsbeslutningen og det observerte resultatet produseres av forskjellige aktører eller til forskjellige tider. Dette bygger additivt oppå kvitteringsformatet som læres i denne leksjonen.
-- **Sammensetting av nyttelast.** En kvittering forsegler de bytene du legger i `result_hash`. Realistiske nyttelaster er ofte rikere enn et enkelt verktøysresultat: forhåndsbeslutningsresonnement (modellforutsigelse, vurderte alternativer, bevis og dets fullstendighet, risikopostur, ansvarskjede, utfallsport) kan alle ligge inni nyttelasten, forseglet av en enkelt kvittering. Dette holder kvitteringsformatet minimalt samtidig som nyttelastskjemaer får utvikle seg domene-for-domene.
-- **Tverr-implementasjonskonformitet.** Flere uavhengige implementasjoner av samme kvitteringsformat (Python, TypeScript, Rust, Go) kryssverifiserer mot delte testvektorer. Hvis du bygger din egen implementasjon, bekrefter validering mot publiserte vektorer trådloddskompatibilitet.
-- **Post-kvantemigrasjon.** Ed25519 er mye brukt i dag, men ikke kvantesikker. Kvitteringsformatet er algoritme-agilt: feltet `signature.alg` kan bære `ML-DSA-65` (NIST post-kvantum signaturstandard) når du trenger å migrere. Planlegg en overgangsperiode hvor kvitteringer er dobbelt signert.
+- **Selektiv avsløring.** Når feltene i en kvittering er forpliktet separat (Merkle-tre av typen RFC 6962), kan du avsløre bestemte felt for bestemte revisorer og bevise at resten er uendret uten å eksponere dem. Nyttig når den samme kvitteringen må oppfylle både kravene til en omfattende revisjon (som krever fullstendighet) og regler for dataminimering, som GDPR (som krever at revisoren bare ser det som er nødvendig).
+- **Tilbakekalling av kvitteringer.** Hvis en signeringsnøkkel blir kompromittert, trenger du en måte å markere alle kvitteringer som er signert med den nøkkelen, som ikke-betrodd fra et bestemt tidspunkt og fremover. Standardmønstre: kortlivede signeringsnøkler kombinert med en publisert tilbakekallingsliste, eller en transparenslogg med tilbakekallingsoppføringer.
+- **Bilaterale kvitteringer / kvitteringer med delt signatur.** Noen implementeringer deler den signerte nyttelasten i en halvdel før utføring (`authorization_*`) og en halvdel etter utføring (`result_*`), med uavhengige signaturer. Dette er nyttig når autorisasjonsbeslutningen og det observerte resultatet produseres av ulike aktører eller på ulike tidspunkter. Dette bygger videre på kvitteringsformatet som undervises i denne leksjonen.
+- **Sammensetning av nyttelaster.** En kvittering forsegler hvilke som helst byte du legger i `result_hash`. Nyttelaster i den virkelige verden er ofte rikere enn resultatet av ett enkelt verktøykall: resonnering før beslutningen (modellens prediksjon, vurderte alternativer, dokumentasjon og hvor fullstendig den er, risikoprofil, ansvarskjede, resultat av kontrollpunkt) kan alt ligge i nyttelasten og forsegles av én enkelt kvittering. Dette holder kvitteringsformatet minimalt, samtidig som skjemaene for nyttelaster kan utvikles for hvert domene.
+- **Samsvar mellom implementeringer.** Flere uavhengige implementeringer av det samme kvitteringsformatet (Python, TypeScript, Rust, Go) verifiserer hverandre mot felles testvektorer. Hvis du bygger din egen implementering, bekrefter validering mot publiserte vektorer kompatibilitet i dataformatet.
+- **Overgang til postkvantekryptografi.** Ed25519 er mye brukt i dag, men er ikke kvantesikker. En `alg`-etikett alene utgjør ikke en overgang: En profil må definere ML-DSA-nøkkelkoding, kanoniske signerte byte, verifisering, policy for avhengige parter, motstand mot nedgradering og overgangssemantikk. Planlegg og test en overgang med doble signaturer mot felles vektorer før du hevder at løsningen er kompatibel.
 
-## Tilleggsressurser
+## Flere ressurser
 
-- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">IETF Internet-Draft: Signed Decision Receipts for Machine-to-Machine Access Control</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Ansvarlig AI oversikt (Azure AI)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Edwards-Curve Digital Signature Algorithm (EdDSA)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: JSON Canonicalization Scheme (JCS)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Certificate Transparency</a> (Merkle-trekkonstruksjon brukt av selektiv-avsløring-kvitteringer)
-- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, Tutorial 33: Offline-Verifiable Decision Receipts</a>
-- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Konformitetstestvektorer på tvers av implementasjoner</a> for kvitteringsformatet brukt i denne leksjonen (Apache-2.0)
-- <a href="https://pynacl.readthedocs.io/" target="_blank">PyNaCl dokumentasjon</a> (Ed25519 i Python)
+- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">IETF Internet-Draft: Signerte beslutningskvitteringer for tilgangskontroll mellom maskiner</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Ansvarlig KI for Microsoft Foundry</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Digital signaturalgoritme med Edwards-kurver (EdDSA)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: JCS (JSON Canonicalization Scheme)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Sertifikattransparens</a> (Merkle-trekonstruksjon brukt av kvitteringer med selektiv avsløring)
+- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, veiledning 33: Frakoblet verifiserbare beslutningskvitteringer</a>
+- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Testvektorer for samsvar mellom implementeringer</a> for kvitteringsformatet som brukes i denne leksjonen (Apache-2.0)
+- <a href="https://pynacl.readthedocs.io/" target="_blank">Dokumentasjon for PyNaCl</a> (Ed25519 i Python)
 
 ## Forrige leksjon
 

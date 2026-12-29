@@ -2,44 +2,44 @@
 
 ## Projectoverzicht
 
-Deze repository bevat "AI Agents voor Beginners" - een uitgebreide educatieve cursus die alles leert wat nodig is om AI Agents te bouwen. De cursus bestaat uit 18 lessen (genummerd 00-18) die de basisprincipes, ontwerp patronen, frameworks, productiedeployments, lokale/apparaatgebonden agents en beveiliging van AI agents behandelen.
+Deze repository bevat "AI Agents for Beginners" - een uitgebreide educatieve cursus waarin alles wordt behandeld wat nodig is om AI-agents te bouwen. De cursus bestaat uit 18 lessen (genummerd van 00 tot en met 18) over de grondbeginselen, ontwerppatronen, frameworks, implementatie in productie, lokale/agents op het apparaat en beveiliging van AI-agents.
 
 **Belangrijke technologieën:**
 - Python 3.12+
-- Jupyter Notebooks voor interactief leren
-- AI Frameworks: Microsoft Agent Framework (MAF)
-- Azure AI Services: Microsoft Foundry, Microsoft Foundry Agent Service V2
+- Jupyter-notebooks voor interactief leren
+- AI-frameworks: Microsoft Agent Framework (MAF)
+- Cloudplatform: Microsoft Foundry en Microsoft Foundry Agent Service
 
 **Architectuur:**
-- Les-gebaseerde structuur (00-15+ mappen)
-- Elke les bevat: README-documentatie, codevoorbeelden (Jupyter notebooks) en afbeeldingen
-- Meertalige ondersteuning via geautomatiseerd vertaalsysteem
-- Eén Python notebook per les met Microsoft Agent Framework
+- Opbouw per les (mappen 00-18)
+- Elke les bevat: README-documentatie, codevoorbeelden (Jupyter-notebooks)en afbeeldingen
+- Ondersteuning voor meerdere talen via een geautomatiseerd vertaalsysteem
+- Python-notebooks verspreid over de lessen, voornamelijk met Microsoft Agent Framework voor cloudvoorbeelden, met uitzonderingen voor specifieke providers en lokale runtimes
 
-## Installatiecommando's
+## Installatieopdrachten
 
 ### Vereisten
 - Python 3.12 of hoger
-- Azure abonnement (voor Microsoft Foundry)
-- Azure CLI geïnstalleerd en ingelogd (`az login`)
+- Azure-abonnement (voor Microsoft Foundry)
+- Azure CLI geïnstalleerd en aangemeld (`az login`)
 
 ### Eerste installatie
 
-1. **Clone of fork de repository:**
+1. **Kloon of fork de repository:**
    ```bash
    gh repo fork microsoft/ai-agents-for-beginners --clone
-   # OF
+   # OR
    git clone https://github.com/microsoft/ai-agents-for-beginners.git
    cd ai-agents-for-beginners
    ```
 
-2. **Creëer en activeer een Python virtuele omgeving:**
+2. **Maak een virtuele Python-omgeving aan en activeer deze:**
    ```bash
    python3 -m venv venv
-   source venv/bin/activate  # Op Windows: venv\Scripts\activate
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
-3. **Installeer de dependencies:**
+3. **Installeer de afhankelijkheden:**
    ```bash
    pip install -r requirements.txt
    ```
@@ -47,33 +47,34 @@ Deze repository bevat "AI Agents voor Beginners" - een uitgebreide educatieve cu
 4. **Stel omgevingsvariabelen in:**
    ```bash
    cp .env.example .env
-   # Bewerk .env met je API-sleutels en eindpunten
+   # Add the endpoints and deployment names needed by the sample you are running.
+   # Add API keys only for samples that explicitly use key-based authentication.
    ```
 
 ### Vereiste omgevingsvariabelen
 
-Voor **Microsoft Foundry** (vereist):
-- `AZURE_AI_PROJECT_ENDPOINT` - Microsoft Foundry projectendpoint
-- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - Naam van modeldeployment (bijv. gpt-5-mini)
+Voor **Microsoft Foundry** (Vereist):
+- `AZURE_AI_PROJECT_ENDPOINT` - Eindpunt van het Microsoft Foundry-project
+- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - Naam van de modelimplementatie (bijv. gpt-5-mini)
 
-Voor **Azure AI Search** (Les 05 - RAG):
-- `AZURE_SEARCH_SERVICE_ENDPOINT` - Azure AI Search endpoint
-- `AZURE_SEARCH_API_KEY` - Azure AI Search API-sleutel
+Voor de **optionele zoekintegratie in les 16**:
+- `AZURE_SEARCH_SERVICE_ENDPOINT` - Foundry IQ (Azure AI Search) service-eindpunt
+- `AZURE_SEARCH_API_KEY` - Querysleutel voor een bestaande index. De Python-notebook van les 05 gebruikt gegevens in het geheugen.
 
-Authenticatie: Voer `az login` uit voordat je de notebooks draait (gebruikt `AzureCliCredential`).
+Verificatie: voer `az login` uit voordat je de notebooks start (gebruikt `AzureCliCredential`).
 
 ## Ontwikkelworkflow
 
-### Jupyter Notebooks draaien
+### Jupyter-notebooks uitvoeren
 
-Elke les bevat meerdere Jupyter notebooks voor verschillende frameworks:
+Elke les bevat meerdere Jupyter-notebooks voor verschillende frameworks:
 
 1. **Start Jupyter:**
    ```bash
    jupyter notebook
    ```
 
-2. **Navigeer naar een lesmap** (bijv. `01-intro-to-ai-agents/code_samples/`)
+2. **Ga naar een lesmap** (bijv. `01-intro-to-ai-agents/code_samples/`)
 
 3. **Open en voer notebooks uit:**
    - `*-python-agent-framework.ipynb` - Met Microsoft Agent Framework (Python)
@@ -82,63 +83,63 @@ Elke les bevat meerdere Jupyter notebooks voor verschillende frameworks:
 ### Werken met Microsoft Agent Framework
 
 **Microsoft Agent Framework + Microsoft Foundry:**
-- Vereist Azure abonnement
-- Gebruikt `FoundryChatClient` voor Agent Service V2 (agents zichtbaar in Foundry portal)
-- Productierijp met ingebouwde observability
-- Bestands patroon: `*-python-agent-framework.ipynb`
+- Azure-abonnement vereist
+- Gebruikt `FoundryChatClient` voor de Responses API van het project; `as_agent()` maakt een agent binnen het proces aan, geen portalresource.
+- Klaar voor productie, met ingebouwde waarneembaarheid
+- Bestandspatroon: `*-python-agent-framework.ipynb`
 
 ## Testinstructies
 
-Dit is een educatieve repository met voorbeeldcode in plaats van productcode met geautomatiseerde tests. Om je setup en wijzigingen te verifiëren:
+Dit is een educatieve repository met voorbeeldcode, geen productiecode met geautomatiseerde tests. Controleer je installatie en wijzigingen als volgt:
 
 ### Handmatig testen
 
 1. **Test de Python-omgeving:**
    ```bash
-   python --version  # Moet 3.12+ zijn
+   python --version  # Should be 3.12+
    pip list | grep -E "(agent-framework|azure-ai|azure-identity)"
    ```
 
-2. **Test notebookuitvoering:**
+2. **Test de uitvoering van notebooks:**
    ```bash
-   # Converteer notebook naar script en voer uit (test imports)
+   # Convert notebook to script and run (tests imports)
    jupyter nbconvert --to script <lesson-folder>/code_samples/<notebook>.ipynb --stdout | python
    ```
 
-3. **Verifieer omgevingsvariabelen:**
+3. **Controleer de omgevingsvariabelen:**
    ```bash
    python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ AZURE_AI_PROJECT_ENDPOINT' if os.getenv('AZURE_AI_PROJECT_ENDPOINT') else '✗ AZURE_AI_PROJECT_ENDPOINT missing')"
    ```
 
-### Individuele notebooks draaien
+### Afzonderlijke notebooks uitvoeren
 
-Open notebooks in Jupyter en voer cellen opeenvolgend uit. Elke notebook is zelfstandig en bevat:
-- Import statements
+Open notebooks in Jupyter en voer de cellen achtereenvolgens uit. Elke notebook is zelfstandig en bevat:
+- Importinstructies
 - Configuratie laden
 - Voorbeeldimplementaties van agents
-- Verwachte output in markdown cellen
+- Verwachte uitvoer in Markdown-cellen
 
-### Smoke-testen van gedeploide Agents
+### In productie geïmplementeerde agents snel testen
 
-Voor lessen waarin een agent is gedeployed als een door Microsoft Foundry gehoste agent (01, 04, 05, 16), levert de repo smoke-test catalogi onder `tests/` die uitgevoerd worden via de `.github/workflows/smoke-test.yml` workflow met de [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) actie. Dit is een lichte post-deploy controle (is de agent bereikbaar en volgt deze basis prompt verwachtingen?), als aanvulling op de evaluatiepipeline in Lessen 10 en 16. Zie [tests/README.md](./tests/README.md) voor de mapping tussen catalogus, les en agent. Les 17 draait lokaal met Foundry Local en heeft geen gehost endpoint, dus wordt gevalideerd door het direct uitvoeren van de notebook.
+Voor lessen waarin een agent wordt geïmplementeerd als een door Microsoft Foundry gehoste agent (01, 04, 05, 16), bevat de repository catalogi met rooktests onder `tests/` die worden uitgevoerd door de `.github/workflows/smoke-test.yml` workflow via de [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) actie. Dit is een lichte controle na de implementatie (is de agent bereikbaar en volgt deze de basisverwachtingen voor prompts?), als aanvulling op de evaluatiepipeline in les 10 en 16. Zie [tests/README.md](./tests/README.md) voor de koppeling tussen catalogus, les en agent. Les 17 wordt lokaal uitgevoerd met Foundry Local en heeft geen gehost eindpunt; controleer deze daarom door de notebook rechtstreeks uit te voeren.
 
-## Code Stijl
+## Codestijl
 
-### Python conventies
+### Python-conventies
 
-- **Python versie**: 3.12+
-- **Code stijl**: Volg standaard Python PEP 8 conventies
-- **Notebooks**: Gebruik duidelijke markdown cellen om concepten uit te leggen
-- **Imports**: Groepeer op standaardbibliotheek, third-party en lokale imports
+- **Python-versie**: 3.12+
+- **Codestijl**: Volg de standaardconventies van Python PEP 8
+- **Notebooks**: Gebruik duidelijke Markdown-cellen om concepten toe te lichten
+- **Imports**: Groepeer imports uit de standaardbibliotheek, externe pakketten en lokale modules
 
-### Jupyter Notebook conventies
+### Conventies voor Jupyter-notebooks
 
-- Neem beschrijvende markdown cellen op voor codecellen
-- Voeg outputvoorbeelden toe in notebooks ter referentie
-- Gebruik duidelijke variabelenamen die overeenkomen met lesconcepten
-- Houd de uitvoering van de notebook lineair (cel 1 → 2 → 3...)
+- Voeg beschrijvende Markdown-cellen toe vóór codecellen
+- Voeg uitvoervoorbeelden toe aan notebooks ter referentie
+- Gebruik duidelijke variabelenamen die aansluiten bij de lesconcepten
+- Houd de uitvoeringsvolgorde van notebooks lineair (cel 1 → 2 → 3...)
 
-### Bestandsorganisatie
+### Bestandsindeling
 
 ```
 <lesson-number>-<lesson-name>/
@@ -150,165 +151,167 @@ Voor lessen waarin een agent is gedeployed als een door Microsoft Foundry gehost
     └── *.png
 ```
 
-## Build en Deploy
+## Bouwen en implementeren
 
 ### Documentatie bouwen
 
 Deze repository gebruikt Markdown voor documentatie:
-- README.md bestanden in elke lesmap
-- Hoofd README.md in de root van de repository
+- README.md-bestanden in elke lesmap
+- Het hoofd-README.md-bestand in de hoofdmap van de repository
 - Geautomatiseerd vertaalsysteem via GitHub Actions
 
-### CI/CD Pipeline
+### CI/CI/CD-pipeline
 
-Gelegen in `.github/workflows/`:
+Te vinden in `.github/workflows/`:
 
-1. **co-op-translator.yml** - Automatische vertaling naar 50+ talen
-2. **welcome-issue.yml** - Verwelkomt nieuwe issue aanmakers
-3. **welcome-pr.yml** - Verwelkomt nieuwe pull request bijdragers
+1. **co-op-translator.yml** - Automatische vertaling naar meer dan 50 talen
+2. **welcome-issue.yml** - Verwelkomt mensen die een issue openen
+3. **welcome-pr.yml** - Verwelkomt bijdragers die een pull request indienen
 
-### Deploy
+### Implementatie
 
-Dit is een educatieve repository - geen deployproces. Gebruikers:
-1. Forken of clonen de repository
-2. Draaien notebooks lokaal of in GitHub Codespaces
-3. Leren door voorbeelden aan te passen en te experimenteren
+Dit is een educatieve repository - er is geen implementatieproces. Gebruikers kunnen:
+1. De repository forken of klonen
+2. Notebooks lokaal of in GitHub Codespaces uitvoeren
+3. Leren door voorbeelden aan te passen en ermee te experimenteren
 
-## Pull Request Richtlijnen
+## Richtlijnen voor pull requests
 
-### Voor het indienen
+### Voordat je een bijdrage indient
 
 1. **Test je wijzigingen:**
-   - Voer de aangetaste notebooks volledig uit
-   - Controleer dat alle cellen zonder fouten draaien
-   - Controleer of de outputs passend zijn
+   - Voer de betrokken notebooks volledig uit
+   - Controleer of alle cellen zonder fouten worden uitgevoerd
+   - Controleer of de uitvoer geschikt is
 
-2. **Documentatie updates:**
-   - Werk README.md bij bij toevoeging van nieuwe concepten
-   - Voeg commentaar toe in notebooks voor complexe code
-   - Zorg dat markdown cellen het doel uitleggen
+2. **Documentatie bijwerken:**
+   - Werk README.md bij als je nieuwe concepten toevoegt
+   - Voeg opmerkingen toe aan notebooks voor complexe code
+   - Zorg dat Markdown-cellen het doel toelichten
 
 3. **Bestandswijzigingen:**
-   - Vermijd het toevoegen van `.env` bestanden (gebruik `.env.example`)
-   - Voeg geen `venv/` of `__pycache__/` mappen toe
-   - Behoud notebook outputs als ze concepten demonstreren
-   - Verwijder tijdelijke bestanden en backup notebooks (`*-backup.ipynb`)
+   - Voorkom dat je `.env` bestanden (in een commit opneemt; gebruik `.env.example`)
+   - Neem `venv/` of `__pycache__/` mappen niet op in een commit
+   - Behoud notebookuitvoer wanneer die concepten verduidelijkt
+   - Verwijder tijdelijke bestanden en back-upnotebooks (`*-backup.ipynb`)
 
-### PR Titel Formaat
+### Indeling van PR-titels
 
 Gebruik beschrijvende titels:
-- `[Lesson-XX] Voeg nieuw voorbeeld toe voor <concept>`
-- `[Fix] Corrigeer typefout in les-XX README`
-- `[Update] Verbeter codevoorbeeld in les-XX`
-- `[Docs] Werk installatie-instructies bij`
+- `[Lesson-XX] Add new example for <concept>`
+- `[Fix] Correct typo in lesson-XX README`
+- `[Update] Improve code sample in lesson-XX`
+- `[Docs] Update setup instructions`
 
 ### Vereiste controles
 
-- Notebooks moeten zonder fouten uitvoeren
-- README bestanden moeten duidelijk en nauwkeurig zijn
+- Notebooks moeten zonder fouten worden uitgevoerd
+- README-bestanden moeten duidelijk en correct zijn
 - Volg bestaande codepatronen in de repository
-- Handhaaf consistentie met andere lessen
+- Zorg voor consistentie met andere lessen
 
-## Aanvullende notities
+## Aanvullende opmerkingen
 
 ### Veelvoorkomende valkuilen
 
-1. **Mismatch Python versie:**
-   - Zorg dat Python 3.12+ wordt gebruikt
+1. **Verkeerde Python-versie:**
+   - Zorg dat je Python 3.12+ gebruikt
    - Sommige pakketten werken mogelijk niet met oudere versies
-   - Gebruik `python3 -m venv` om expliciet Python versie te specificeren
+   - Gebruik `python3 -m venv` om de Python-versie expliciet op te geven
 
 2. **Omgevingsvariabelen:**
-   - Maak altijd `.env` aan op basis van `.env.example`
-   - Voeg het `.env` bestand niet toe aan git (staat in `.gitignore`)
-   - Log in met `az login` voor sleutelvrije Entra ID authenticatie
+   - Maak altijd `.env` aan vanuit `.env.example`
+   - Commit `.env` bestand niet (het staat in `.gitignore`)
+   - Meld je aan met `az login` voor Entra ID-verificatie zonder sleutel
 
 3. **Pakketconflicten:**
-   - Gebruik een verse virtuele omgeving
-   - Installeer vanuit `requirements.txt` in plaats van individuele pakketten
-   - Sommige notebooks vereisen extra pakketten die in markdown cellen worden vermeld
+   - Gebruik een nieuwe virtuele omgeving
+   - Installeer vanuit `requirements.txt` in plaats van afzonderlijke pakketten
+   - Voor sommige notebooks zijn extra pakketten nodig; deze worden vermeld in de Markdown-cellen
 
-4. **Azure services:**
-   - Azure AI services vereisen een actief abonnement
-   - Sommige functies zijn regio-afhankelijk
-   - Zorg dat je Azure OpenAI model deployment de Responses API ondersteunt
+4. **Azure-services:**
+   - Voor Azure AI-services is een actief abonnement vereist
+   - Sommige functies zijn regiogebonden
+   - Zorg ervoor dat de implementatie van je Azure OpenAI-model de Responses API ondersteunt
 
 ### Leerpad
 
-Aanbevolen volgorde van lessen:
-1. **00-course-setup** - Begin hier voor het instellen van de omgeving
-2. **01-intro-to-ai-agents** - Begrijp de basisprincipes van AI agents
-3. **02-explore-agentic-frameworks** - Leer over verschillende frameworks
-4. **03-agentic-design-patterns** - Kern ontwerppatronen
-5. Ga door met de genummerde lessen in volgorde
+Aanbevolen volgorde van de lessen:
+1. **00-course-setup** - Begin hier om je omgeving in te stellen
+2. **01-intro-to-ai-agents** - Leer de basisprincipes van AI-agents kennen
+3. **02-explore-agentic-frameworks** - Maak kennis met verschillende frameworks
+4. **03-agentic-design-patterns** - De belangrijkste ontwerppatronen
+5. Ga verder met de genummerde lessen in de aangegeven volgorde
 
-### Framework selectie
+### Een framework kiezen
 
-Kies een framework op basis van je doelen:
-- **Alle lessen**: Microsoft Agent Framework (MAF) met `FoundryChatClient`
-- **Agents registreren server-side** in Microsoft Foundry Agent Service V2 en zijn zichtbaar in de Foundry portal
+Kies een framework en runtime op basis van je doelen:
+- **De meeste cloudvoorbeelden in Python**: Microsoft Agent Framework (MAF) met `FoundryChatClient`; `as_agent()` maakt een agent binnen het proces aan.
+- **Uitzonderingen**: Sommige voorbeelden roepen Azure OpenAI rechtstreeks aan en les 17 gebruikt Foundry Local. Raadpleeg de README van de les voor de vereisten.
+- **Agents met prompts aan de serverzijde** vereisen een expliciete aanroep om een agentversie aan te maken. Het hosten van frameworkcode is een afzonderlijke implementatiestap; zie les 02 en 16.
 
 ### Hulp krijgen
 
 - Word lid van de [Microsoft Foundry Community Discord](https://aka.ms/ai-agents/discord)
-- Bekijk de les README bestanden voor specifieke aanwijzingen
-- Check de hoofd [README.md](./README.md) voor cursusoverzicht
+- Raadpleeg de README-bestanden van de lessen voor specifieke richtlijnen
+- Bekijk de hoofd- [README.md](./README.md) voor een overzicht van de cursus
 - Raadpleeg [Course Setup](./00-course-setup/README.md) voor gedetailleerde installatie-instructies
 
 ### Bijdragen
 
 Dit is een open educatief project. Bijdragen zijn welkom:
-- Verbeter codevoorbeelden
-- Corrigeer typefouten of fouten
-- Voeg verduidelijkende opmerkingen toe
-- Stel nieuwe lesonderwerpen voor
-- Vertaal naar extra talen
+- Codevoorbeelden verbeteren
+- Typefouten of fouten corrigeren
+- Verduidelijkende opmerkingen toevoegen
+- Nieuwe lesthema's voorstellen
+- Vertalen naar andere talen
 
-Zie [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) voor huidige behoeften.
+Bekijk [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) voor actuele behoeften.
 
-## Project-specifieke context
+## Projectspecifieke context
 
-### Meertalige ondersteuning
+### Ondersteuning voor meerdere talen
 
 Deze repository gebruikt een geautomatiseerd vertaalsysteem:
-- Ondersteund in 50+ talen
-- Vertalingen in `/translations/<lang-code>/` mappen
-- GitHub Actions workflow beheert vertaalupdates
-- Bronbestanden zijn in het Engels in de root van de repository
+- Ondersteuning voor meer dan 50 talen
+- Vertalingen staan in `/translations/<lang-code>/` mappen
+- De GitHub Actions-workflow verwerkt vertaalupdates
+- De bronbestanden staan in het Engels in de hoofdmap van de repository
 
 ### Lesstructuur
 
-Elke les volgt een consistente opzet:
+Elke les volgt een vaste structuur:
 1. Videominiatuur met link
-2. Geschreven lesinhoud (README.md)
+2. Geschreven lesmateriaal (README.md)
 3. Codevoorbeelden in meerdere frameworks
 4. Leerdoelen en vereisten
-5. Extra leerbronnen gelinkt
+5. Extra leermiddelen met links
 
-### Codevoorbeeldnaamgeving
+### Naamgeving van codevoorbeelden
 
-Formaat: `<lesson-number>-python-agent-framework.ipynb`
+Indeling: `<lesson-number>-python-agent-framework.ipynb`
 - `01-python-agent-framework.ipynb` - Les 1, MAF Python
-- `14-sequential.ipynb` - Les 14, geavanceerde MAF patronen
-- `16-python-agent-framework.ipynb` - Les 16, productie klantondersteuningsagent
+- `14-sequential.ipynb` - Les 14, geavanceerde MAF-patronen
+- `16-python-agent-framework.ipynb` - Les 16, productieklare agent voor klantondersteuning
 - `17-local-agent-foundry-local.ipynb` - Les 17, lokale agent met Foundry Local + Qwen
 
 ### Speciale mappen
 
 - `translated_images/` - Gelokaliseerde afbeeldingen voor vertalingen
-- `images/` - Originele afbeeldingen voor Engelse inhoud
-- `.devcontainer/` - VS Code ontwikkelcontainer configuratie
-- `.github/` - GitHub Actions workflows en sjablonen
+- `images/` - Originele afbeeldingen voor Engelstalige inhoud
+- `.devcontainer/` - Configuratie van de ontwikkelcontainer voor VS Code
+- `.github/` - GitHub Actions-workflows en -sjablonen
 
-### Dependencies
+### Afhankelijkheden
 
 Belangrijke pakketten uit `requirements.txt`:
-- `agent-framework` - Microsoft Agent Framework
-- `a2a-sdk` - Agent-to-Agent protocol ondersteuning
-- `azure-ai-inference`, `azure-ai-projects` - Azure AI services
-- `azure-identity` - Azure authenticatie (AzureCliCredential)
-- `azure-search-documents` - Azure AI Search integratie
-- `mcp[cli]` - Model Context Protocol ondersteuning
+- `agent-framework-core`, `agent-framework-foundry`, `agent-framework-openai`, `agent-framework-orchestrations` - Microsoft Agent Framework en cursusintegraties
+- `azure-ai-projects` - Microsoft Foundry-projecten en agentversies
+- `azure-identity` - Azure-verificatie (AzureCliCredential)
+- `azure-search-documents` - Integratie met Azure AI Search
+- `mcp[cli]` - Ondersteuning voor Model Context Protocol
+
+Optionele externe A2A-clients gebruiken `agent-framework-a2a` en `a2a-sdk`, afzonderlijk vastgepind in `11-agentic-protocols/code_samples/requirements-a2a.txt`.
 
 ---
 

@@ -1,34 +1,34 @@
 # AGENTS.md
 
-## Projekt áttekintése
+## A projekt áttekintése
 
-Ez a tároló az "AI ügynökök kezdőknek" nevű átfogó oktatási tanfolyamot tartalmazza, amely mindent megtanít az AI ügynökök építéséhez. A tanfolyam 18 leckéből áll (számozva 00-18), amelyek lefedik az alapokat, a tervezési mintákat, a keretrendszereket, a gyártási telepítést, a helyi/eszközön futó ügynököket és az AI ügynökök biztonságát.
+Ez a tárház az „AI Agents for Beginners” című átfogó oktatóanyagot tartalmazza, amely mindent megtanít, ami a mesterségesintelligencia-ügynökök létrehozásához szükséges. A tananyag 18 leckéből áll (00–18-as sorszámmal) az alapokat, a tervezési mintákat, a keretrendszereket, az éles környezetben való üzembe helyezést, a helyi/eszközön futó ügynököket és a mesterségesintelligencia-ügynökök biztonságát tárgyalva.
 
-**Fő technológiák:**
+**Főbb technológiák:**
 - Python 3.12+
-- Jupyter Notebookok az interaktív tanuláshoz
-- AI keretrendszerek: Microsoft Agent Framework (MAF)
-- Azure AI szolgáltatások: Microsoft Foundry, Microsoft Foundry Agent Service V2
+- Jupyter-notebookok az interaktív tanuláshoz
+- Mesterségesintelligencia-keretrendszerek: Microsoft Agent Framework (MAF)
+- Felhőplatform: Microsoft Foundry és Microsoft Foundry Agent Service
 
 **Architektúra:**
-- Leckénkénti felépítés (00-15+ könyvtárak)
-- Minden lecke tartalmaz: README dokumentációt, kódmintákat (Jupyter notebookok), és képeket
-- Többnyelvű támogatás automatizált fordítási rendszerrel
-- Egy Python notebook leckénként, a Microsoft Agent Framework használatával
+- Leckékre épülő felépítés (00–18-as könyvtárak)
+- Minden lecke tartalmaz: README-dokumentációt, kódmintákat (Jupyter-notebookokat)és képeket
+- Többnyelvű támogatás automatizált fordítórendszeren keresztül
+- Python-notebookok a leckékben; a felhőpéldák elsősorban a Microsoft Agent Frameworköt használják, kivéve az adott szolgáltatóhoz kötött és a helyi futtatókörnyezetet igénylő eseteket
 
-## Telepítési parancsok
+## Beállítási parancsok
 
 ### Előfeltételek
 - Python 3.12 vagy újabb
-- Azure előfizetés (Microsoft Foundry használatához)
+- Azure-előfizetés (a Microsoft Foundry használatához)
 - Telepített és hitelesített Azure CLI (`az login`)
 
-### Kezdeti telepítés
+### Kezdeti beállítás
 
-1. **Klónozd vagy forkold a tárolót:**
+1. **Klónozd vagy forkoljad a tárházat:**
    ```bash
    gh repo fork microsoft/ai-agents-for-beginners --clone
-   # VAGY
+   # OR
    git clone https://github.com/microsoft/ai-agents-for-beginners.git
    cd ai-agents-for-beginners
    ```
@@ -36,7 +36,7 @@ Ez a tároló az "AI ügynökök kezdőknek" nevű átfogó oktatási tanfolyamo
 2. **Hozz létre és aktiválj egy Python virtuális környezetet:**
    ```bash
    python3 -m venv venv
-   source venv/bin/activate  # Windows rendszeren: venv\Scripts\activate
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
 3. **Telepítsd a függőségeket:**
@@ -47,61 +47,62 @@ Ez a tároló az "AI ügynökök kezdőknek" nevű átfogó oktatási tanfolyamo
 4. **Állítsd be a környezeti változókat:**
    ```bash
    cp .env.example .env
-   # Szerkessze a .env fájlt az API kulcsaival és végpontjaival
+   # Add the endpoints and deployment names needed by the sample you are running.
+   # Add API keys only for samples that explicitly use key-based authentication.
    ```
 
 ### Szükséges környezeti változók
 
-A **Microsoft Foundry-hoz** (kötelező):
-- `AZURE_AI_PROJECT_ENDPOINT` - Microsoft Foundry projekt végpontja
-- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - Modell telepítés neve (pl. gpt-5-mini)
+A következőkhöz: **Microsoft Foundry** (Szükséges):
+- `AZURE_AI_PROJECT_ENDPOINT` – Microsoft Foundry-projektvégpont
+- `AZURE_AI_MODEL_DEPLOYMENT_NAME` – Modelltelepítés neve (például: gpt-5-mini)
 
-Az **Azure AI Search-hoz** (05-ös lecke - RAG):
-- `AZURE_SEARCH_SERVICE_ENDPOINT` - Azure AI Search végpont
-- `AZURE_SEARCH_API_KEY` - Azure AI Search API kulcs
+A **16. leckében szereplő opcionális keresési integrációhoz**:
+- `AZURE_SEARCH_SERVICE_ENDPOINT` – Foundry IQ (Azure AI Search) szolgáltatásvégpontja
+- `AZURE_SEARCH_API_KEY` – Lekérdezési kulcs egy meglévő indexhez. Az 5. lecke Python-notebookja memóriában tárolt adatokat használ.
 
-Hitelesítés: Futtasd az `az login` parancsot a notebookok indítása előtt (az `AzureCliCredential` használatával).
+Hitelesítés: futtasd a `az login` parancsot a notebookok futtatása előtt (használ `AzureCliCredential`).
 
 ## Fejlesztési munkafolyamat
 
-### Jupyter notebookok futtatása
+### Jupyter-notebookok futtatása
 
-Minden lecke több Jupyter notebookot tartalmaz különböző keretrendszerekhez:
+Minden lecke több Jupyter-notebookot tartalmaz a különböző keretrendszerekhez:
 
-1. **Indítsd el a Jupitert:**
+1. **Indítsd el a Jupyttert:**
    ```bash
    jupyter notebook
    ```
 
-2. **Navigálj a lecke könyvtárához** (pl. `01-intro-to-ai-agents/code_samples/`)
+2. **Lépj be egy lecke könyvtárába** (például: `01-intro-to-ai-agents/code_samples/`)
 
 3. **Nyisd meg és futtasd a notebookokat:**
-   - `*-python-agent-framework.ipynb` - Microsoft Agent Framework használata (Python)
-   - `*-dotnet-agent-framework.ipynb` - Microsoft Agent Framework használata (.NET)
+   - `*-python-agent-framework.ipynb` – A Microsoft Agent Framework használatával (Python)
+   - `*-dotnet-agent-framework.ipynb` – A Microsoft Agent Framework használatával (.NET)
 
-### Munkavégzés a Microsoft Agent Frameworkkel
+### Munka a Microsoft Agent Frameworkkel
 
 **Microsoft Agent Framework + Microsoft Foundry:**
-- Szükséges Azure előfizetés
-- Használja a `FoundryChatClient`-et az Agent Service V2-höz (az ügynökök láthatók a Foundry portálon)
-- Gyártásra kész beépített megfigyelhetőséggel
-- Fájlnév minta: `*-python-agent-framework.ipynb`
+- Azure-előfizetés szükséges
+- A következőt használja: `FoundryChatClient` a projekt Responses API-jához; `as_agent()` folyamaton belüli ügynököt hoz létre, nem portálerőforrást.
+- Éles használatra kész, beépített megfigyelhetőséggel
+- Fájlmintázat: `*-python-agent-framework.ipynb`
 
 ## Tesztelési útmutató
 
-Ez egy oktatási tároló példakódokkal, nem pedig gyártási kód automatizált tesztekkel. A beállítás és változtatások ellenőrzéséhez:
+Ez egy oktatási célú tárház példakóddal, nem pedig automatizált tesztekkel rendelkező éles kódbázis. A beállítás és a módosítások ellenőrzéséhez:
 
 ### Manuális tesztelés
 
-1. **Teszteld a Python környezetet:**
+1. **Teszteld a Python-környezetet:**
    ```bash
-   python --version  # Legalább 3.12-es verziónak kell lennie
+   python --version  # Should be 3.12+
    pip list | grep -E "(agent-framework|azure-ai|azure-identity)"
    ```
 
-2. **Teszteld a notebook végrehajtást:**
+2. **Teszteld a notebookok futtatását:**
    ```bash
-   # Jegyzetfüzet átalakítása szkriptté és futtatása (tesztek importálása)
+   # Convert notebook to script and run (tests imports)
    jupyter nbconvert --to script <lesson-folder>/code_samples/<notebook>.ipynb --stdout | python
    ```
 
@@ -110,35 +111,35 @@ Ez egy oktatási tároló példakódokkal, nem pedig gyártási kód automatizá
    python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ AZURE_AI_PROJECT_ENDPOINT' if os.getenv('AZURE_AI_PROJECT_ENDPOINT') else '✗ AZURE_AI_PROJECT_ENDPOINT missing')"
    ```
 
-### Egyedi notebookok futtatása
+### Egyes notebookok futtatása
 
-Nyisd meg a notebookokat Jupyterben és futtasd a cellákat egymás után. Minden notebook önálló és tartalmazza:
-- Importálásokat
-- Konfiguráció betöltést
-- Példa ügynök megvalósításokat
-- Várt kimeneteket markdown cellákban
+Nyisd meg a notebookokat a Jupyterben, és hajtsd végre a cellákat sorban. Minden notebook önálló, és a következőket tartalmazza:
+- Importutasítások
+- Konfiguráció betöltése
+- Példaügynökök megvalósításai
+- Várt kimenetek Markdown-cellákban
 
-### Gyorsellenőrzés a telepített ügynököknél
+### Üzembe helyezett ügynökök gyors tesztelése
 
-Azokban a leckékben, ahol az ügynökök Microsoft Foundry hosztolt ügynökként vannak telepítve (01, 04, 05, 16), a repo tartalmaz gyors teszt katalógusokat a `tests/` könyvtár alatt, amelyeket a `.github/workflows/smoke-test.yml` munkafolyamat futtat a [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) akció segítségével. Ezek egy könnyű poszttelepítési átmeneti kapuként szolgálnak (elérhető-e az ügynök és követi-e az alap prompt elvárásokat?), kiegészítve a kiértékelő folyamatot a 10. és 16. leckékben. Lásd a [tests/README.md](./tests/README.md) fájlt a katalógus-lecke-ügynök megfeleltetésért. A 17. lecke helyileg fut Foundry Local segítségével, nincs hosztolt végpontja, ezért közvetlenül a notebook futtatásával validálható.
+Azoknál a leckéknél, amelyekben az ügynök Microsoft Foundry által üzemeltetett ügynökként van üzembe helyezve (01, 04, 05, 16)a tárház gyors tesztelési katalógusokat tartalmaz a következő helyen: `tests/` ezeket a következő futtatja: `.github/workflows/smoke-test.yml` munkafolyamat a következőn keresztül: [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) művelet. Ezek könnyű ellenőrzőpontot jelentenek az üzembe helyezés után (elérhető-e az ügynök, és megfelel-e az alapvető promptelvárásoknak?), kiegészítve a 10. és 16. leckében szereplő értékelési folyamattal. Lásd: [a/README.md](./tests/README.md) a katalógusok, leckék és ügynökök megfeleltetéséhez. A 17. lecke helyben, Foundry Local használatával fut, nincs üzemeltetett végpontja, ezért közvetlenül a notebook futtatásával ellenőrizhető.
 
 ## Kódstílus
 
-### Python konvenciók
+### Python-konvenciók
 
-- **Python verzió**: 3.12+
-- **Kódstílus**: Kövesd a standard Python PEP 8 konvenciókat
-- **Notebookok**: Használj világos markdown cellákat a fogalmak magyarázatára
-- **Importok**: Csoportosítsd őket standard könyvtár, harmadik fél, helyi importokra
+- **Python-verzió**: 3.12+
+- **Kódstílus**: Kövesd a szokásos Python PEP 8-konvenciókat
+- **Notebookok**: A fogalmak magyarázatához használj világos Markdown-cellákat
+- **Importok**: Csoportosítsd a standard könyvtárból származó, harmadik féltől származó és helyi importokat
 
-### Jupyter Notebook konvenciók
+### Jupyter-notebookokra vonatkozó konvenciók
 
-- Tartalmazzon leíró markdown cellákat a kódcellák előtt
-- Adj példakimeneteket a notebookokban hivatkozásként
-- Használj egyértelmű változóneveket, amelyek illeszkednek a lecke fogalmaihoz
-- Tartsd meg a notebook futtatási sorrendjét lineárisan (1 → 2 → 3. cella...)
+- A kódcellák elé írj leíró Markdown-cellákat
+- Tájékoztatásul adj hozzá kimeneti példákat a notebookokhoz
+- Használj világos, a lecke fogalmaihoz illő változóneveket
+- A notebook végrehajtási sorrendje maradjon lineáris (1. cella → 2. → 3. ...)
 
-### Fájlok szervezése
+### Fájlrendszerezés
 
 ```
 <lesson-number>-<lesson-name>/
@@ -150,165 +151,167 @@ Azokban a leckékben, ahol az ügynökök Microsoft Foundry hosztolt ügynökké
     └── *.png
 ```
 
-## Építés és telepítés
+## Összeállítás és üzembe helyezés
 
-### Dokumentáció építése
+### Dokumentáció összeállítása
 
-Ez a tároló Markdown formátumot használ a dokumentációhoz:
-- README.md fájlok minden lecke mappájában
-- Fő README.md a tároló gyökérkönyvtárában
-- Automatizált fordítási rendszer GitHub Actions segítségével
+A tárház dokumentációja Markdown formátumú:
+- README.md-fájlok minden leckekönyvtárban
+- A tárház gyökérkönyvtárában található fő README.md
+- Automatizált fordítórendszer GitHub Actions segítségével
 
-### CI/CD Folyamat
+### CI/CD-folyamat
 
-A `.github/workflows/` könyvtárban található:
+A következő helyen található: `.github/workflows/`:
 
-1. **co-op-translator.yml** - Automatikus fordítás 50+ nyelvre
-2. **welcome-issue.yml** - Üdvözli az új issue létrehozókat
-3. **welcome-pr.yml** - Üdvözli az új pull request hozzájárulókat
+1. **co-op-translator.yml** – Automatikus fordítás több mint 50 nyelvre
+2. **welcome-issue.yml** – Üdvözli az új hibajegy-létrehozókat
+3. **welcome-pr.yml** – Üdvözli az új pull requestek beküldőit
 
-### Telepítés
+### Üzembe helyezés
 
-Ez egy oktatási tároló - nincs telepítési folyamat. A felhasználók:
-1. Forkolják vagy klónozzák a tárolót
-2. Futtassák a notebookokat helyileg vagy GitHub Codespaces-ben
-3. Tanuljanak módosítással és kísérletezéssel a példákkal
+Ez egy oktatási célú tárház – nincs üzembe helyezési folyamat. A felhasználók:
+1. Forkolják vagy klónozzák a tárházat
+2. Helyben vagy GitHub Codespacesben futtatják a notebookokat
+3. A példák módosításával és kipróbálásával tanulnak
 
-## Pull Request irányelvek
+## Pull requestekre vonatkozó irányelvek
 
-### Küldés előtt
+### Beküldés előtt
 
-1. **Teszteld a változtatásaidat:**
-   - Futtasd végig az érintett notebookokat teljesen
-   - Ellenőrizd, hogy minden cella hiba nélkül fut
-   - Nézd meg, hogy a kimenetek megfelelőek-e
+1. **Teszteld a módosításaidat:**
+   - Futtasd végig az érintett notebookokat
+   - Ellenőrizd, hogy minden cella hiba nélkül lefut-e
+   - Ellenőrizd, hogy a kimenetek megfelelőek-e
 
 2. **Dokumentáció frissítése:**
-   - Frissítsd a README.md-et, ha új fogalmat adsz hozzá
-   - Adj kommenteket a notebookokba a bonyolult kódhoz
-   - Gondoskodj arról, hogy a markdown cellák magyarázzák a célt
+   - Új fogalom hozzáadásakor frissítsd a README.md-t
+   - Bonyolult kód esetén adj megjegyzéseket a notebookokhoz
+   - Gondoskodj róla, hogy a Markdown-cellák ismertessék a céljukat
 
-3. **Fájlváltozások:**
-   - Kerüld a `.env` fájlok commitálását (`.env.example` használata javasolt)
-   - Ne commitáld a `venv/` vagy `__pycache__/` könyvtárakat
-   - Tartsd meg a notebook kimeneteket, ha azok bemutatják a fogalmakat
-   - Távolítsd el az ideiglenes fájlokat és biztonsági mentés notebookokat (`*-backup.ipynb`)
+3. **Fájlmódosítások:**
+   - Ne véglegesítsd a következőket: `.env` fájlok (használd a következőt: `.env.example`)
+   - Ne véglegesítsd a következőt: `venv/` vagy `__pycache__/` könyvtárak
+   - Tartsd meg a notebookkimeneteket, ha fogalmakat szemléltetnek
+   - Távolítsd el az ideiglenes fájlokat és a notebookok biztonsági másolatait (`*-backup.ipynb`)
 
-### PR cím formátuma
+### A PR címének formátuma
 
 Használj leíró címeket:
-- `[Lesson-XX] Új példa hozzáadása <fogalomhoz>`
-- `[Fix] Elírás javítása a lesson-XX README-ben`
-- `[Update] Kódminta javítása a lesson-XX-ben`
-- `[Docs] Telepítési utasítások frissítése`
+- `[Lesson-XX] Add new example for <concept>`
+- `[Fix] Correct typo in lesson-XX README`
+- `[Update] Improve code sample in lesson-XX`
+- `[Docs] Update setup instructions`
 
-### Követelmény ellenőrzések
+### Szükséges ellenőrzések
 
-- A notebookoknak hiba nélkül kell futniuk
-- A README fájloknak világosnak és pontosnak kell lenniük
-- Kövesd a meglévő kódmintákat a tárolóban
-- Tartsd a konzisztenciát a többi leckével
+- A notebookoknak hiba nélkül le kell futniuk
+- A README-fájlok legyenek világosak és pontosak
+- Kövesd a tárházban meglévő kódmintákat
+- Őrizd meg az összhangot a többi leckével
 
 ## További megjegyzések
 
 ### Gyakori buktatók
 
-1. **Python verzió eltérés:**
-   - Győződj meg arról, hogy Python 3.12+ verziót használsz
-   - Néhány csomag nem működhet régebbi verzióval
-   - Használd a `python3 -m venv` parancsot a Python verzió explicite megadásához
+1. **Eltérő Python-verzió:**
+   - Győződj meg róla, hogy Python 3.12+-t használsz
+   - Előfordulhat, hogy egyes csomagok nem működnek régebbi verziókkal
+   - Használd a következőt: `python3 -m venv` a Python-verzió egyértelmű megadásához
 
 2. **Környezeti változók:**
-   - Mindig hozz létre `.env` fájlt a `.env.example` alapján
-   - Ne commitáld a `.env` fájlt (ez `.gitignore`-ban van)
-   - Jelentkezz be `az login`-nal kulcs nélküli Entra ID hitelesítésért
+   - Mindig hozd létre a következőt: `.env` a következőből: `.env.example`
+   - Ne véglegesítsd a következőt: `.env` fájlt (ez itt található: `.gitignore`)
+   - Jelentkezz be a következővel: `az login` a kulcs nélküli Entra ID-hitelesítéshez
 
-3. **Csomag ütközések:**
-   - Használj friss virtuális környezetet
-   - Telepítsd a csomagokat a `requirements.txt`-ből egyenkénti helyett
-   - Néhány notebook plusz csomagokat igényelhet, amik a markdown cellákban szerepelnek
+3. **Csomagütközések:**
+   - Használj egy frissen létrehozott virtuális környezetet
+   - Telepíts a következőből: `requirements.txt` az egyes csomagok külön telepítése helyett
+   - Egyes notebookokhoz további csomagokra lehet szükség, amelyeket a Markdown-celláik említenek
 
-4. **Azure szolgáltatások:**
-   - Az Azure AI szolgáltatások aktív előfizetést igényelnek
-   - Néhány funkció régió-specifikus
-   - Győződj meg arról, hogy az Azure OpenAI modell telepítésed támogatja a Responses API-t
+4. **Azure-szolgáltatások:**
+   - Az Azure AI-szolgáltatások használatához aktív előfizetés szükséges
+   - Egyes funkciók régiófüggők
+   - Győződj meg róla, hogy az Azure OpenAI-modelltelepítésed támogatja a Responses API-t
 
 ### Tanulási útvonal
 
-Ajánlott haladás a leckéken keresztül:
-1. **00-course-setup** - Itt kezd a környezet beállításával
-2. **01-intro-to-ai-agents** - Értsd meg az AI ügynökök alapjait
-3. **02-explore-agentic-frameworks** - Ismerd meg a különböző keretrendszereket
-4. **03-agentic-design-patterns** - Alapvető tervezési minták
-5. Haladj sorban a számozott leckéken át
+A leckék ajánlott sorrendje:
+1. **00-course-setup** – Itt kezdd a környezet beállításával
+2. **01-intro-to-ai-agents** – Ismerd meg a mesterségesintelligencia-ügynökök alapjait
+3. **02-explore-agentic-frameworks** – Ismerd meg a különböző keretrendszereket
+4. **03-agentic-design-patterns** – Alapvető tervezési minták
+5. Folytasd sorban a számozott leckékkel
 
-### Keretrendszer választás
+### Keretrendszer kiválasztása
 
-Válaszd a keretrendszert a céljaid alapján:
-- **Minden lecke**: Microsoft Agent Framework (MAF) a `FoundryChatClient`-tel
-- **Az ügynökök szerver oldalon regisztrálnak** a Microsoft Foundry Agent Service V2-ben és láthatók a Foundry portálon
+Céljaid alapján válassz keretrendszert és futtatókörnyezetet:
+- **A legtöbb felhőalapú Python-példa**: Microsoft Agent Framework (MAF) a következővel: `FoundryChatClient`; `as_agent()` folyamaton belüli ügynököt hoz létre.
+- **Kivételek**: Egyes példák közvetlenül az Azure OpenAI-t hívják meg, a 17. lecke pedig Foundry Local-t használ. Az előfeltételeket a lecke README-fájljában ellenőrizd.
+- **Szerveroldali promptügynökök** létrehozásukhoz kifejezett ügynökverzió-létrehozó hívás szükséges. A keretrendszerkód üzemeltetése külön üzembe helyezési lépés; lásd a 2. és 16. leckét.
 
 ### Segítség kérése
 
-- Csatlakozz a [Microsoft Foundry Community Discord](https://aka.ms/ai-agents/discord) közösséghez
-- Nézd át az egyes leckék README fájljait specifikus útmutatókért
-- Tekintsd meg a fő [README.md](./README.md) fájlt a tanfolyam áttekintéséhez
-- Hivatkozz a [Course Setup](./00-course-setup/README.md) oldalra részletes telepítési utasításokért
+- Csatlakozz a következőhöz: [Microsoft Foundry Community Discord](https://aka.ms/ai-agents/discord)
+- A konkrét útmutatásért tekintsd át a leckék README-fájljait
+- Nézd meg a fő [README.md-t](./README.md) a tananyag áttekintéséhez
+- Lásd a következőt: [Course Setup](./00-course-setup/README.md) a részletes beállítási útmutatóért
 
-### Hozzájárulás
+### Közreműködés
 
-Ez egy nyílt oktatási projekt. Várjuk a hozzájárulásokat:
-- Kódpéldák fejlesztése
-- Elírások vagy hibák javítása
-- Tisztázó kommentek hozzáadása
-- Új lecke témák javaslata
-- Fordítások további nyelvekre
+Ez egy nyílt oktatási projekt. Szívesen fogadjuk a közreműködéseket:
+- Kódpéldák továbbfejlesztése
+- Elgépelések és hibák javítása
+- Magyarázó megjegyzések hozzáadása
+- Új lecketémák javaslata
+- Fordítás további nyelvekre
 
-Nézd meg a [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) feladatlistát a jelenlegi igényekért.
+Lásd a következőt: [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) az aktuális igényekért.
 
-## Projekt-specifikus kontextus
+## A projektre vonatkozó tudnivalók
 
 ### Többnyelvű támogatás
 
-Ez a tároló egy automatizált fordítási rendszert használ:
-- Több mint 50 nyelvet támogat
-- Fordítások a `/translations/<lang-code>/` könyvtárakban
-- GitHub Actions folyamat kezeli a fordítási frissítéseket
-- Forrásfájlok angol nyelven a tároló gyökerében
+Ez a tárház automatizált fordítórendszert használ:
+- Több mint 50 támogatott nyelv
+- A fordítások helye: `/translations/<lang-code>/` könyvtárak
+- A GitHub Actions munkafolyamat kezeli a fordítások frissítését
+- A forrásfájlok angol nyelvűek, és a tárház gyökérkönyvtárában találhatók
 
-### Lecke felépítése
+### A lecke felépítése
 
-Minden lecke következetes mintát követ:
-1. Videó előnézeti képe linkkel
-2. Írott lecke tartalom (README.md)
-3. Kódminták több keretrendszerben
+Minden lecke egységes mintát követ:
+1. Videó-bélyegkép hivatkozással
+2. Írott leckeszöveg (README.md)
+3. Kódminták több keretrendszerhez
 4. Tanulási célok és előfeltételek
-5. Extra tanulási források hivatkozásai
+5. Hivatkozások további tanulási forrásokra
 
-### Kódminta fájlnevek
+### Kódminták elnevezése
 
 Formátum: `<lesson-number>-python-agent-framework.ipynb`
-- `01-python-agent-framework.ipynb` - 1. lecke, MAF Python
-- `14-sequential.ipynb` - 14. lecke, MAF haladó minták
-- `16-python-agent-framework.ipynb` - 16. lecke, gyártásra kész ügyfélszolgálati ügynök
-- `17-local-agent-foundry-local.ipynb` - 17. lecke, helyi ügynök Foundry Local + Qwen használattal
+- `01-python-agent-framework.ipynb` – 1. lecke, MAF Python
+- `14-sequential.ipynb` – 14. lecke, haladó MAF-minták
+- `16-python-agent-framework.ipynb` – 16. lecke, éles környezetben használható ügyfélszolgálati ügynök
+- `17-local-agent-foundry-local.ipynb` – 17. lecke, helyi ügynök Foundry Local + Qwen használatával
 
 ### Speciális könyvtárak
 
-- `translated_images/` - Fordításokhoz lokalizált képek
-- `images/` - Eredeti képek az angol tartalomhoz
-- `.devcontainer/` - VS Code fejlesztői konténer konfiguráció
-- `.github/` - GitHub Actions munkafolyamatok és sablonok
+- `translated_images/` – Lokalizált képek a fordításokhoz
+- `images/` – Eredeti képek az angol tartalomhoz
+- `.devcontainer/` – VS Code fejlesztői konténerének konfigurációja
+- `.github/` – GitHub Actions-munkafolyamatok és -sablonok
 
 ### Függőségek
 
-Fő csomagok a `requirements.txt`-ben:
-- `agent-framework` - Microsoft Agent Framework
-- `a2a-sdk` - Agent-to-Agent protokoll támogatás
-- `azure-ai-inference`, `azure-ai-projects` - Azure AI szolgáltatások
-- `azure-identity` - Azure hitelesítés (AzureCliCredential)
-- `azure-search-documents` - Azure AI Search integráció
-- `mcp[cli]` - Model Context Protocol támogatás
+Főbb csomagok a következőből: `requirements.txt`:
+- `agent-framework-core`, `agent-framework-foundry`, `agent-framework-openai`, `agent-framework-orchestrations` – Microsoft Agent Framework és a tananyag integrációi
+- `azure-ai-projects` – Microsoft Foundry-projektek és ügynökverziók
+- `azure-identity` – Azure-hitelesítés (AzureCliCredential)
+- `azure-search-documents` – Azure AI Search-integráció
+- `mcp[cli]` – Model Context Protocol-támogatás
+
+Az opcionális távoli A2A-kliensek a következőt használják: `agent-framework-a2a` és `a2a-sdk`, külön rögzített verzióval a következőben `11-agentic-protocols/code_samples/requirements-a2a.txt`.
 
 ---
 
