@@ -2,6 +2,10 @@
 
 This tutorial will guide you through understanding and building multi-agent applications using the Microsoft Agent Framework. We will explore the core concepts of multi-agent systems, dive into the architecture of the framework's Workflow component, and walk through practical examples in both Python and .NET for different workflow patterns.
 
+### Microsoft Foundry prerequisites for the conditional workflow
+
+The Lesson 8 conditional workflow requires a Foundry project with a deployment that supports the Responses API, structured output, and the sample's built-in tools. It also requires a paid **Grounding with Bing Search** resource connected to the project. The signed-in identity needs **Foundry User** on the project and permission to use the Bing connection. Ask a project administrator with **Foundry Project Manager** to create or change the connection. Follow [Course Setup](../../../00-course-setup/README.md) for Azure sign-in and connection setup.
+
 ## 1\. Understanding Multi-Agent Systems
 
 An AI Agent is a system that goes beyond the capabilities of a standard Large Language Model (LLM). It can perceive its environment, make decisions, and take actions to achieve specific goals. A multi-agent system involves several of these agents collaborating to solve a problem that would be difficult or impossible for a single agent to handle alone.
@@ -83,12 +87,16 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-Next, the `WorkflowBuilder` is used to construct the graph. The `front_desk_agent` is set as the starting point, and an edge is created to connect its output to the `reviewer_agent`.
+Next, the `WorkflowBuilder` is used to construct the graph. The `front_desk_agent` starts the workflow and passes its response to the `reviewer_agent`. The reviewer's response is the workflow output.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=front_desk_agent, output_from=[reviewer_agent])
+    .add_edge(front_desk_agent, reviewer_agent)
+    .build()
+)
 ```
 
 Finally, the workflow is executed with the initial user prompt.
@@ -115,19 +123,20 @@ const string ReviewerAgentInstructions = @"
     You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...";
 
 const string FrontDeskAgentName = "FrontDesk";
-const string FrontDeskAgentInstructions = @"""
+const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-The agents are created using an `AzureOpenAIClient` (Responses API), and then the `WorkflowBuilder` defines the sequential flow by adding an edge from the `frontDeskAgent` to the `reviewerAgent`.
+The .NET agents share a model-backed Responses client from the Microsoft Foundry project. `WorkflowBuilder` routes the front desk recommendation to the reviewer.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
 
 // Create AIAgent instances
-AIAgent reviewerAgent = azureClient.GetChatClient(deployment).AsAIAgent(
+var chatClient = project.ProjectOpenAIClient.GetProjectResponsesClientForModel(deployment).AsIChatClient(deployment);
+AIAgent reviewerAgent = chatClient.AsAIAgent(
     name:ReviewerAgentName,instructions:ReviewerAgentInstructions);
-AIAgent frontDeskAgent  = azureClient.GetChatClient(deployment).AsAIAgent(
+AIAgent frontDeskAgent = chatClient.AsAIAgent(
     name:FrontDeskAgentName,instructions:FrontDeskAgentInstructions);
 
 // Build the workflow
@@ -144,9 +153,9 @@ This pattern extends the basic sequence to include more agents. It's ideal for p
 
 #### Scenario Background
 
-A user provides an image of a living room and asks for a furniture quote.
+A user asks for a furniture quote based on a description or image of a living room.
 
-1.  **Sales-Agent**: Identifies the furniture items in the image and creates a list.
+1.  **Sales-Agent**: Identifies the furniture items and creates a list.
 2.  **Price-Agent**: Takes the list of items and provides a detailed price breakdown, including budget, mid-range, and premium options.
 3.  **Quote-Agent**: Receives the priced list and formats it into a formal quote document in Markdown.
 
@@ -165,21 +174,25 @@ price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
 # Build the sequential workflow
-workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=sales_agent, output_from=[quote_agent])
+    .add_edge(sales_agent, price_agent)
+    .add_edge(price_agent, quote_agent)
+    .build()
+)
 ```
 
-The input is a `ChatMessage` that includes both text and the image URI. The framework handles passing the output of each agent to the next in the sequence until the final quote is generated.
+The input is a text description of the room. Each agent passes its response to the next agent. The quote agent's response is the workflow output.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# The user message contains both text and an image
-message = ChatMessage(
-        role=Role.USER,
-        contents=[
-            TextContent(text="Please find the relevant furniture..."),
-            DataContent(uri=image_uri, media_type="image/png")
-        ]
+message = (
+    "I am furnishing a modern living room and want pieces that fit a warm, "
+    "inviting style: a comfortable three-seat sofa, two accent armchairs, a "
+    "wooden coffee table, a TV stand, a floor lamp, and a soft area rug. "
+    "Please find appropriate furniture and give the corresponding price for "
+    "each piece, then produce a final purchase quote."
 )
 
 # Run the workflow
@@ -188,20 +201,20 @@ events = await workflow.run(message)
 
 #### .NET (C\#) Implementation Analysis
 
-The .NET example mirrors the Python version. Three agents (`salesagent`, `priceagent`, `quoteagent`) are created. The `WorkflowBuilder` links them sequentially.
+The .NET example mirrors the Python version. Three agents (`salesAgent`, `priceAgent`, `quoteAgent`) are created. The `WorkflowBuilder` links them sequentially.
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
 
 // Create agent instances
-AIAgent salesagent = azureClient.GetChatClient(deployment).AsAIAgent(...);
-AIAgent priceagent  = azureClient.GetChatClient(deployment).AsAIAgent(...);
-AIAgent quoteagent = azureClient.GetChatClient(deployment).AsAIAgent(...);
+AIAgent salesAgent = chatClient.AsAIAgent(name: SalesAgentName, instructions: SalesAgentInstructions);
+AIAgent priceAgent = chatClient.AsAIAgent(name: PriceAgentName, instructions: PriceAgentInstructions);
+AIAgent quoteAgent = chatClient.AsAIAgent(name: QuoteAgentName, instructions: QuoteAgentInstructions);
 
 // Build the workflow by adding edges sequentially
-var workflow = new WorkflowBuilder(salesagent)
-            .AddEdge(salesagent,priceagent)
-            .AddEdge(priceagent, quoteagent)
+var workflow = new WorkflowBuilder(salesAgent)
+            .AddEdge(salesAgent, priceAgent)
+            .AddEdge(priceAgent, quoteAgent)
             .Build();
 ```
 
@@ -224,22 +237,44 @@ A user asks to plan a trip to Seattle.
 
 #### Python Implementation Analysis
 
-The `ConcurrentBuilder` simplifies the creation of this pattern. You simply list the participating agents, and the builder automatically creates the necessary fan-out and fan-in logic.
+The notebook uses an `InputDispatcher` executor to send the same request to both agents. `WorkflowBuilder` then fans that message out and designates both agents as output executors:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
 
-research_agent = chat_client.as_agent(name="Researcher-Agent", ...)
-plan_agent = chat_client.as_agent(name="Plan-Agent", ...)
+class InputDispatcher(Executor):
+    @handler
+    async def forward(self, text: str, ctx: WorkflowContext[str]) -> None:
+        await ctx.send_message(text)
 
-# ConcurrentBuilder handles the fan-out/fan-in logic
-workflow = ConcurrentBuilder().participants([research_agent, plan_agent]).build()
-
-# Run the workflow
-events = await workflow.run("Plan a trip to Seattle in December")
+dispatcher = InputDispatcher(id="dispatcher")
+agents = [research_agent, plan_agent]
+workflow = (
+    WorkflowBuilder(start_executor=dispatcher, output_executors=agents)
+    .add_fan_out_edges(dispatcher, agents)
+    .build()
+)
 ```
 
-The framework ensures that the `research_agent` and `plan_agent` execute in parallel, and their final outputs are collected into a list.
+Both agents receive the original request independently. The planner creates an itinerary from that request; it cannot use the researcher's response in this graph. Stream the workflow's output events to label each answer with its `event.executor_id`; completion order can vary, so don't assign meaning based on response position.
+
+```python
+async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
+    if event.type == "output":
+        print(f"{event.executor_id}: {event.data.text}")
+```
+
+If the planner must use the researcher's findings, use a sequential edge instead of fan-out:
+
+```python
+workflow = (
+    WorkflowBuilder(start_executor=research_agent, output_executors=[plan_agent])
+    .add_edge(research_agent, plan_agent)
+    .build()
+)
+```
+
+The sequential graph passes the researcher's output to the planner before the planner runs. See the [sequential workflow example](#case-2-multi-step-sequential-workflow) for the pattern.
 
 #### .NET (C\#) Implementation Analysis
 
@@ -251,7 +286,7 @@ In .NET, this pattern requires a more explicit definition. Custom executors (`Co
 // Custom executor to broadcast the message to all agents
 public class ConcurrentStartExecutor() : ...
 {
-    public async ValueTask HandleAsync(string message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(string message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         // Send message to all connected agents
         await context.SendMessageAsync(new ChatMessage(ChatRole.User, message));
@@ -264,7 +299,7 @@ public class ConcurrentStartExecutor() : ...
 public class ConcurrentAggregationExecutor() : ...
 {
     private readonly List<ChatMessage> _messages = [];
-    public async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         this._messages.Add(message);
         // Once both agents have responded, yield the final output
@@ -277,14 +312,14 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-The `WorkflowBuilder` then uses `AddFanOutEdge` and `AddFanInEdge` to construct the graph with these custom executors and the agents.
+The `WorkflowBuilder` then uses `AddFanOutEdge` and `AddFanInBarrierEdge` to construct the graph with these custom executors and the agents.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
 
 var workflow = new WorkflowBuilder(startExecutor)
             .AddFanOutEdge(startExecutor, targets: [researcherAgent, plannerAgent])
-            .AddFanInEdge(aggregationExecutor, sources: [researcherAgent, plannerAgent])
+            .AddFanInBarrierEdge(sources: [researcherAgent, plannerAgent], target: aggregationExecutor)
             .WithOutputFrom(aggregationExecutor)
             .Build();
 ```
@@ -323,8 +358,10 @@ def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
 
 # The workflow builder uses the selection function for routing
 workflow = (
-    WorkflowBuilder()
-        .set_start_executor(evangelist_agent)
+    WorkflowBuilder(
+        start_executor=evangelist_agent,
+        output_from=[handle_review, publisher_agent],
+    )
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
         # The multi-selection edge implements the conditional logic
@@ -342,26 +379,23 @@ Custom executors like `to_reviewer_result` are used to parse the JSON output fro
 
 #### .NET (C\#) Implementation Analysis
 
-The .NET version uses a similar approach with a condition function. A `Func<object?, bool>` is defined to check the `Result` property of the `ReviewResult` object.
+In .NET, the drafter uses a project Grounding with Bing Search connection. The reviewer's structured response becomes a `ReviewResult`; typed edge conditions select the Code Interpreter publisher or the revision notice.
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
-
-// This function creates a lambda for the condition check
-public Func<object?, bool> GetCondition(string expectedResult) =>
-        reviewResult => reviewResult is ReviewResult review && review.Result == expectedResult;
 
 // The workflow is built with conditional edges
 var workflow = new WorkflowBuilder(draftExecutor)
             .AddEdge(draftExecutor, contentReviewerExecutor)
             // Add an edge to the publisher only if the review result is "Yes"
-            .AddEdge(contentReviewerExecutor, publishExecutor, condition: GetCondition(expectedResult: "Yes"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, publishExecutor, review => review?.Result == "Yes")
             // Add an edge to the reviewer feedback executor if the result is "No"
-            .AddEdge(contentReviewerExecutor, sendReviewerExecutor, condition: GetCondition(expectedResult: "No"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, sendReviewerExecutor, review => review?.Result == "No")
+            .WithOutputFrom(publishExecutor, sendReviewerExecutor)
             .Build();
 ```
 
-The `AddEdge` method's `condition` parameter allows the `WorkflowBuilder` to create a branching path. The workflow will only follow the edge to `publishExecutor` if the condition `GetCondition(expectedResult: "Yes")` returns true. Otherwise, it follows the path to `sendReviewerExecutor`.
+Only `Yes` reaches `publishExecutor`; `No` sends the reason and draft back for revision. The review executor rejects any other value.
 
 ## Conclusion
 

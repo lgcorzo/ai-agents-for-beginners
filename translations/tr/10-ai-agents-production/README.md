@@ -1,72 +1,72 @@
-# Üretimde AI Ajanları: İzlenebilirlik & Değerlendirme
+# Üretimdeki Yapay Zekâ Ajanları: Gözlemlenebilirlik ve Değerlendirme
 
-[![Üretimde AI Ajanları](../../../translated_images/tr/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
+[![Üretimdeki Yapay Zekâ Ajanları](../../../translated_images/tr/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
 
-AI ajanları deneysel prototiplerden gerçek dünya uygulamalarına geçerken, davranışlarını anlamak, performanslarını izlemek ve çıktıları sistematik olarak değerlendirmek önem kazanmaktadır.
+Yapay zekâ ajanları deneysel prototiplerden gerçek dünya uygulamalarına geçerken davranışlarını anlama, performanslarını izleme ve çıktılarını sistematik olarak değerlendirme becerisi önem kazanır.
 
 ## Öğrenme Hedefleri
 
-Bu dersi tamamladıktan sonra şunları bilecek/anlayacaksınız:
-- Ajan izlenebilirliği ve değerlendirmesinin temel kavramları
-- Ajanların performansını, maliyetlerini ve etkinliğini artırmak için teknikler
-- AI ajanlarınızı sistematik olarak neyi ve nasıl değerlendireceğiniz
-- AI ajanlarını üretime alırken maliyetleri nasıl kontrol edeceğiniz
-- Microsoft Agent Framework ile oluşturulan ajanları nasıl enstrüman edeceğiniz
+Bu dersi tamamladıktan sonra şunları nasıl/anlayacağınızı öğreneceksiniz:
+- Ajan gözlemlenebilirliği ve değerlendirmesinin temel kavramları
+- Ajanların performansını, maliyetlerini ve etkinliğini iyileştirme teknikleri
+- Yapay zekâ ajanlarınızı sistematik olarak neyin ve nasıl değerlendirileceği
+- Yapay zekâ ajanlarını üretime dağıtırken maliyetlerin nasıl kontrol edileceği
+- Microsoft Agent Framework ile oluşturulan ajanların nasıl enstrümante edileceği
 
-Amaç, "kutu karası" ajanlarınızı şeffaf, yönetilebilir ve güvenilir sistemlere dönüştürme bilgisi ile donatmaktır.
+Amaç, "kara kutu" ajanlarınızı şeffaf, yönetilebilir ve güvenilir sistemlere dönüştürmeniz için gereken bilgiyi size kazandırmaktır.
 
-_**Not:** Güvenli ve güvenilir AI ajanları dağıtmak önemlidir. Ayrıca [Güvenilir AI Ajanları Oluşturma](../06-building-trustworthy-agents/README.md) dersine de göz atın._
+_**Not:** Güvenli ve güvenilir Yapay Zekâ Ajanları dağıtmak önemlidir. Ayrıca şu dersi de inceleyin: [Güvenilir Yapay Zekâ Ajanları Oluşturma](../06-building-trustworthy-agents/README.md) dersi._
 
 ## İzler ve Aralıklar
 
-[Langfuse](https://langfuse.com/) veya [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry) gibi izlenebilirlik araçları genellikle ajan çalıştırmalarını izler (trace) ve aralıklar (span) olarak temsil eder.
+Şu tür gözlemlenebilirlik araçları [Langfuse](https://langfuse.com/) veya [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry) genellikle ajan çalıştırmalarını izler ve aralıklar olarak gösterir.
 
-- **İz (Trace):** Başlangıçtan sona bir ajan görevinin tamamını temsil eder (örneğin bir kullanıcı sorgusunu işlemek).
-- **Aralıklar (Spans):** İz içindeki bireysel adımlardır (örneğin bir dil modeli çağrısı yapmak veya veri almak).
+- **İz** bir ajan görevinin başından sonuna kadar tamamını temsil eder (örneğin bir kullanıcı sorgusunu ele alma).
+- **Aralıklar** iz içindeki tekil adımlardır (örneğin bir dil modelini çağırma veya veri alma).
 
-![Langfuse'da İzin Ağacı](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
-<!-- Resim URL'si açıklama amacıyla korunmuştur -->
+![Langfuse'daki iz ağacı](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
+<!-- Image URL retained for illustration purposes -->
 
-İzlenebilirlik olmadan, bir AI ajanı "kara kutu" gibi olabilir - iç durumu ve mantığı opak olup, sorunları teşhis etmek veya performansı optimize etmek zorlaşır. İzlenebilirlikle ajanlar "cam kutular" haline gelir, bu da güven inşa etmek ve istenildiği gibi çalıştıklarından emin olmak için hayati şeffaflık sağlar. 
+Gözlemlenebilirlik olmadığında yapay zekâ ajanı bir "kara kutu" gibi görünebilir; iç durumu ve akıl yürütmesi belirsizdir, bu da sorunları teşhis etmeyi veya performansı optimize etmeyi zorlaştırır. Gözlemlenebilirlikle ajanlar, güven oluşturmak ve amaçlandığı gibi çalıştıklarından emin olmak açısından hayati önem taşıyan şeffaflık sunan "cam kutulara" dönüşür. 
 
-## Üretim Ortamlarında İzlenebilirliğin Önemi
+## Üretim Ortamlarında Gözlemlenebilirlik Neden Önemlidir?
 
-AI ajanlarını üretim ortamlarına geçirmek yeni zorluklar ve gereksinimler getirir. İzlenebilirlik artık "iyi olur" değil, kritik bir yetenektir:
+Yapay zekâ ajanlarını üretim ortamlarına taşımak yeni zorluklar ve gereksinimler doğurur. Gözlemlenebilirlik artık "olsa iyi olur" denebilecek bir özellik değil, kritik bir yetkinliktir:
 
-*   **Hata Ayıklama ve Kök Neden Analizi**: Bir ajan başarısız olduğunda veya beklenmedik çıktı ürettiğinde, izlenebilirlik araçları hata kaynağını belirlemek için gereken izleri sağlar. Bu, birden fazla LLM çağrısı, araç etkileşimleri ve koşullu mantık içeren karmaşık ajanlarda özellikle önemlidir.
-*   **Gecikme ve Maliyet Yönetimi**: AI ajanları sıklıkla token başına veya çağrı başına ücretlendirilen LLM’lere ve diğer dış API'lere dayanır. İzlenebilirlik bu çağrıları hassas takip etmeye olanak tanır; aşırı yavaş veya pahalı operasyonları belirlemeye yardımcı olur. Bu, ekiplerin istemleri optimize etmelerini, daha verimli modeller seçmelerini veya iş akışlarını yeniden tasarlamalarını sağlayarak operasyonel maliyetleri yönetir ve iyi bir kullanıcı deneyimi garanti eder.
-*   **Güven, Güvenlik ve Uyumluluk**: Birçok uygulamada ajanların güvenli ve etik davranması önemlidir. İzlenebilirlik ajanın eylemlerinin ve kararlarının denetim izini sağlar. Bu, istem enjeksiyonu, zararlı içerik üretimi veya kişisel tanımlayıcı bilgilerin (PII) kötü kullanımı gibi sorunları tespit edip azaltmak için kullanılabilir. Örneğin, bir ajan neden belirli bir yanıt verdiğini veya belirli bir aracı kullandığını anlamak için izler incelenebilir.
-*   **Sürekli İyileştirme Döngüleri**: İzlenebilirlik verileri yinelemeli geliştirme sürecinin temelidir. Ekipler gerçek dünyadaki performansı izleyerek geliştirme alanlarını belirler, modelleri ince ayar yapmak için veri toplar ve değişiklik etkisini doğrular. Bu, çevrimiçi değerlendirmeden üretim içgörülerinin çevrimdışı deney ve iyileştirmeyi bilgilendirdiği geri bildirim döngüsü oluşturur, ajan performansını ilerledikçe artırır.
+*   **Hata Ayıklama ve Temel Neden Analizi**: Bir ajan başarısız olduğunda veya beklenmeyen bir çıktı ürettiğinde, gözlemlenebilirlik araçları hatanın kaynağını belirlemeye yarayan izleri sağlar. Bu, birden fazla LLM çağrısı, araç etkileşimi ve koşullu mantık içerebilen karmaşık ajanlar için özellikle önemlidir.
+*   **Gecikme ve Maliyet Yönetimi**: Yapay zekâ ajanları genellikle token veya çağrı başına ücretlendirilen LLM'lere ve diğer harici API'lere dayanır. Gözlemlenebilirlik, bu çağrıların hassas biçimde izlenmesini sağlayarak aşırı yavaş veya pahalı işlemlerin belirlenmesine yardımcı olur. Böylece ekipler istemleri optimize edebilir, daha verimli modeller seçebilir veya iş akışlarını yeniden tasarlayarak operasyonel maliyetleri yönetebilir ve iyi bir kullanıcı deneyimi sağlayabilir.
+*   **Güven, Emniyet ve Uyumluluk**: Birçok uygulamada ajanların güvenli ve etik davranmasını sağlamak önemlidir. Gözlemlenebilirlik, ajan eylemlerinin ve kararlarının denetim izini sağlar. Bu iz, istem enjeksiyonu, zararlı içerik üretimi veya kişisel olarak tanımlanabilir bilgilerin yanlış işlenmesi gibi sorunları tespit edip azaltmak için kullanılabilir (PII). Örneğin, bir ajanın neden belirli bir yanıt verdiğini veya belirli bir aracı kullandığını anlamak için izleri inceleyebilirsiniz.
+*   **Sürekli İyileştirme Döngüleri**: Gözlemlenebilirlik verileri, yinelemeli bir geliştirme sürecinin temelidir. Ekipler, ajanların gerçek dünyadaki performansını izleyerek iyileştirme alanlarını belirleyebilir, modellerde ince ayar yapmak için veri toplayabilir ve değişikliklerin etkisini doğrulayabilir. Böylece çevrimiçi değerlendirmeden elde edilen üretim içgörülerinin çevrimdışı denemeleri ve iyileştirmeleri yönlendirdiği bir geri bildirim döngüsü oluşur ve ajan performansı giderek artar.
 
-## Takip Edilecek Ana Metrixler
+## İzlenecek Temel Metrikler
 
-Ajan davranışını izlemek ve anlamak için çeşitli metrikler ve sinyaller takip edilmelidir. Spesifik metrikler ajanın amacına göre değişebilir, ancak bazıları evrensel olarak önemlidir.
+Ajan davranışını izlemek ve anlamak için çeşitli metrikler ve sinyaller takip edilmelidir. Belirli metrikler ajanın amacına göre değişebilse de bazıları her durumda önemlidir.
 
-İşte izlenebilirlik araçlarının takip ettiği en yaygın metriklerden bazıları:
+Gözlemlenebilirlik araçlarının izlediği en yaygın metriklerden bazıları şunlardır:
 
-**Gecikme (Latency):** Ajan ne kadar hızlı yanıt veriyor? Uzun bekleme süreleri kullanıcı deneyimini olumsuz etkiler. Görevler ve bireysel adımlar için gecikme sürelerini izleyerek ajan çalıştırmalarını takip etmelisiniz. Örneğin, tüm model çağrıları 20 saniye süren bir ajan daha hızlı bir model kullanarak veya model çağrılarını paralel yaparak hızlandırılabilir.
+**Gecikme:** Ajan ne kadar hızlı yanıt veriyor? Uzun bekleme süreleri kullanıcı deneyimini olumsuz etkiler. Ajan çalıştırmalarını izleyerek görevlerin ve tek tek adımların gecikmesini ölçmelisiniz. Örneğin tüm model çağrıları için 20 saniye harcayan bir ajan, daha hızlı bir model kullanılarak veya model çağrıları paralel çalıştırılarak hızlandırılabilir.
 
-**Maliyetler:** Ajan çalıştırması başına ne kadar harcama oluyor? AI ajanları token başına ücretlendirilen LLM çağrılarına veya dış API'lere dayanır. Sık araç kullanımı veya çoklu istemler maliyetleri hızla artırabilir. Örneğin, küçük kalite artışı için bir ajan birkaç kez LLM çağırıyorsa, maliyetin haklı olup olmadığı ve çağrı sayısının azaltılıp azaltılamayacağı değerlendirilmelidir. Gerçek zamanlı izleme beklenmedik artışları (ör. aşırı API döngüleri oluşturan hatalar) tespit etmeye de yardımcı olur.
+**Maliyetler:** Ajan başına çalıştırma maliyeti nedir? Yapay zekâ ajanları, token başına ücretlendirilen LLM çağrılarına veya harici API'lere dayanır. Sık araç kullanımı veya birden fazla istem maliyetleri hızla artırabilir. Örneğin, bir ajan kalitede marjinal bir iyileşme için LLM'yi beş kez çağırıyorsa maliyetin buna değip değmediğini veya çağrı sayısını azaltıp daha ucuz bir model kullanıp kullanamayacağınızı değerlendirmelisiniz. Gerçek zamanlı izleme, beklenmedik artışları da belirlemeye yardımcı olabilir (ör. aşırı API döngülerine neden olan hatalar).
 
-**İstek Hataları:** Ajan kaç istek yaparken başarısız oldu? Bu API hatalarını veya başarısız araç çağrılarını içerebilir. Üretimde ajanınızı bunlara karşı daha dayanıklı yapmak için yedekleme veya deneme mekanizmaları kurabilirsiniz. Örneğin, LLM sağlayıcı A kapalıysa, yedek olarak LLM sağlayıcı B'ye geçersiniz.
+**İstek Hataları:** Ajan kaç istekte başarısız oldu? Buna API hataları veya başarısız araç çağrıları dahil olabilir. Üretimde bu tür sorunlara karşı ajanınızı daha dayanıklı kılmak için yedek seçenekler veya yeniden denemeler ayarlayabilirsiniz. Örneğin, LLM sağlayıcısı A devre dışı kalırsa yedek olarak LLM sağlayıcısı B'ye geçebilirsiniz.
 
-**Kullanıcı Geri Bildirimi:** Doğrudan kullanıcı değerlendirmeleri değerli içgörüler sağlar. Bu açık derecelendirmeler (👍beğeni/👎beğenmeme, ⭐1-5 yıldız) veya metin yorumları içerebilir. Sürekli olumsuz geri bildirim, ajanın beklenen şekilde çalışmadığının göstergesidir.
+**Kullanıcı Geri Bildirimi:** Doğrudan kullanıcı değerlendirmeleri uygulamak değerli içgörüler sağlar. Buna açık puanlamalar dahil olabilir (👍beğeni/👎beğenmeme, ⭐1-5 yıldız) veya metin yorumları. Sürekli olumsuz geri bildirimler, ajanın beklendiği gibi çalışmadığının işareti olduğundan dikkatinizi çekmelidir. 
 
-**Dolaylı Kullanıcı Geri Bildirimi:** Kullanıcı davranışları açık derecelendirme olmadan da dolaylı geri bildirim sağlar. Bu, hemen sorunun yeniden formüle edilmesi, tekrar eden sorgular veya yeniden dene düğmesine tıklanması gibi durumları içerir. Örneğin, kullanıcıların aynı soruyu tekrar tekrar sorması, ajanın beklenen şekilde çalışmadığının işaretidir.
+**Dolaylı Kullanıcı Geri Bildirimi:** Kullanıcı davranışları, açık puanlama olmasa bile dolaylı geri bildirim sağlar. Buna soruyu hemen yeniden ifade etme, sorguları tekrarlama veya yeniden deneme düğmesine tıklama dahil olabilir. Örneğin, kullanıcıların sürekli aynı soruyu sorduğunu görüyorsanız bu, ajanın beklendiği gibi çalışmadığının işaretidir.
 
-**Doğruluk:** Ajan ne sıklıkla doğru veya istenilen çıktı üretir? Doğruluk tanımları değişir (örneğin, problem çözme doğruluğu, bilgi alma doğruluğu, kullanıcı memnuniyeti). İlk adım, ajanın başarısının neye benzediğini tanımlamaktır. Doğruluğu otomatik kontroller, değerlendirme puanları veya görev tamamlanma etiketleri ile takip edebilirsiniz. Örneğin, izleri "başarılı" veya "başarısız" olarak işaretlemek.
+**Doğruluk:** Ajan ne sıklıkla doğru veya istenen çıktılar üretiyor? Doğruluk tanımları değişiklik gösterir (ör. problem çözme doğruluğu, bilgi erişim doğruluğu, kullanıcı memnuniyeti). İlk adım, ajanınız için başarının ne anlama geldiğini tanımlamaktır. Doğruluğu otomatik kontroller, değerlendirme puanları veya görev tamamlama etiketleri aracılığıyla izleyebilirsiniz. Örneğin, izleri "başarılı" veya "başarısız" olarak işaretleyebilirsiniz. 
 
-**Otomatik Değerlendirme Metrixleri:** Ayrıca otomatik değerlendirmeler kurabilirsiniz. Örneğin, bir LLM'yi ajanın çıktısını puanlamak için kullanabilirsiniz; yardımcı, doğru veya değil gibi. Ayrıca, ajanların farklı yönlerini puanlamanıza yardımcı olan çeşitli açık kaynak kütüphaneler vardır. Örneğin, RAG ajanları için [RAGAS](https://docs.ragas.io/) veya zararlı dil ve istem enjeksiyonunu tespit etmek için [LLM Guard](https://llm-guard.com/).
+**Otomatik Değerlendirme Metrikleri:** Otomatik değerlendirmeler de ayarlayabilirsiniz. Örneğin, ajanın çıktısını yararlı veya doğru olup olmadığı gibi ölçütlere göre puanlamak için bir LLM kullanabilirsiniz. Ayrıca ajanın farklı yönlerini puanlamanıza yardımcı olan çeşitli açık kaynak kütüphaneler de vardır. Örneğin, [RAGAS](https://docs.ragas.io/) RAG ajanları için veya [LLM Guard](https://github.com/protectai/llm-guard) zararlı dili ya da istem enjeksiyonunu tespit etmek için. 
 
-Pratikte, bu metriklerin kombinasyonu bir AI ajanın sağlığının en iyi kapsamını sağlar. Bu bölümün [örnek not defterinde](./code_samples/10-expense_claim-demo.ipynb) bu metriklerin gerçek örneklerde nasıl göründüğünü göstereceğiz, ancak önce tipik bir değerlendirme iş akışının nasıl olduğunu öğreneceğiz.
+Uygulamada, bu metriklerin bir arada kullanılması yapay zekâ ajanının sağlığını en kapsamlı biçimde değerlendirmeyi sağlar. Bu bölümdeki [örnek not defterinde](./code_samples/10-expense_claim-demo.ipynb), bu metriklerin gerçek örneklerde nasıl göründüğünü göstereceğiz; ancak önce tipik bir değerlendirme iş akışının nasıl göründüğünü öğreneceğiz.
 
-## Ajanınızı Enstrüman Edin
+## Ajanınızı Enstrümante Edin
 
-İzleme verisi toplamak için kodunuzu enstrüman etmeniz gerekir. Amaç, ajan kodunu izler ve metrikler yayacak şekilde enstrüman etmektir; böylece bunlar bir izlenebilirlik platformu tarafından yakalanabilir, işlenebilir ve görselleştirilebilir.
+İzleme verilerini toplamak için kodunuzu enstrümante etmeniz gerekir. Amaç, gözlemlenebilirlik platformu tarafından yakalanabilen, işlenebilen ve görselleştirilebilen izler ve metrikler üretmesi için ajan kodunu enstrümante etmektir.
 
-**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) LLM izlenebilirliği için sektör standardı olarak ortaya çıkmıştır. Telemetri verisi üretmek, toplamak ve dışa aktarmak için API’ler, SDK’lar ve araçlar seti sağlar.
+**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) LLM gözlemlenebilirliği için sektör standardı olarak öne çıkmıştır. Telemetri verileri oluşturmak, toplamak ve dışa aktarmak için bir dizi API, SDK ve araç sağlar. 
 
-OpenTelemetry aralıklarını izlenebilirlik aracına kolayca dışa aktarmak için var olan ajan çerçevelerini saran birçok enstrüman kütüphanesi vardır. Microsoft Agent Framework OpenTelemetry ile yerel olarak entegredir. Aşağıda bir MAF ajanını enstrüman etme örneği bulunmaktadır:
+Mevcut ajan çerçevelerini sarmalayan ve OpenTelemetry aralıklarını bir gözlemlenebilirlik aracına aktarmayı kolaylaştıran birçok enstrümantasyon kütüphanesi vardır. Microsoft Agent Framework, OpenTelemetry ile yerel olarak tümleşiktir. Aşağıda bir MAF ajanının nasıl enstrümante edileceğine dair bir örnek verilmiştir:
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -75,15 +75,15 @@ tracer = get_tracer()
 meter = get_meter()
 
 with tracer.start_as_current_span("agent_run"):
-    # Ajan yürütmesi otomatik olarak izlenir
+    # Agent execution is traced automatically
     pass
 ```
 
-Bu bölümdeki [örnek not defteri](./code_samples/10-expense_claim-demo.ipynb) MAF ajanın nasıl enstrüman edileceğini gösterecek.
+Bu bölümdeki [örnek not defteri](./code_samples/10-expense_claim-demo.ipynb) MAF ajanınızı nasıl enstrümante edeceğinizi gösterecektir.
 
-**Manuel Aralık Oluşturma:** Enstrüman kütüphaneleri iyi bir temel sağlar, ancak daha detaylı veya özel bilgi gerektiği durumlar olur. Özel uygulama mantığı eklemek için manuel olarak aralıklar oluşturabilirsiniz. Daha önemlisi, otomatik veya manuel oluşturulan aralıklar özel niteliklerle (etiketler veya meta veri olarak da bilinir) zenginleştirilebilir. Bu nitelikler işe özgü veriler, ara hesaplamalar veya hata ayıklama ve analiz için faydalı olabilecek bağlamlar içerebilir; örneğin `user_id`, `session_id` veya `model_version`.
+**Aralıkları Elle Oluşturma:** Enstrümantasyon kütüphaneleri iyi bir temel sunsa da daha ayrıntılı veya özel bilgilere ihtiyaç duyulan durumlar sıkça görülür. Özel uygulama mantığı eklemek için aralıkları elle oluşturabilirsiniz. Daha da önemlisi, bu aralıkları özel özniteliklerle zenginleştirebilirsiniz (etiketler veya meta veriler olarak da bilinir). Bu öznitelikler işletmeye özgü verileri, ara hesaplamaları veya hata ayıklama ya da analiz için yararlı olabilecek bağlamları içerebilir; örneğin `user_id`, `session_id`ya da `model_version`.
 
-[Langfuse Python SDK](https://langfuse.com/docs/sdk/python/sdk-v3) ile manuel olarak izler ve aralıklar oluşturma örneği:
+Şunları kullanarak iz ve aralıkları elle oluşturma örneği: [Langfuse Python SDK](https://langfuse.com/docs/sdk/python/sdk-v3): 
 
 ```python
 from langfuse import get_client
@@ -97,80 +97,93 @@ span.end()
 
 ## Ajan Değerlendirmesi
 
-İzlenebilirlik bize metrikler sağlar, ancak değerlendirme o verileri analiz etme (ve test yapma) sürecidir, AI ajanın ne kadar iyi performans gösterdiğini ve nasıl geliştirilebileceğini belirlemek için. Başka bir deyişle, izler ve metrikler elinizde olduğunda, bunları ajanı nasıl yargılamak ve karar vermek için kullanırsınız?
+Gözlemlenebilirlik bize metrikler sağlar; değerlendirme ise bu verileri analiz etme (ve testler gerçekleştirme) sürecidir; böylece bir yapay zekâ ajanının ne kadar iyi performans gösterdiğini ve nasıl iyileştirilebileceğini belirleriz. Başka bir deyişle, bu izlere ve metriklere sahip olduğunuzda ajanı değerlendirmek ve karar vermek için bunları nasıl kullanırsınız? 
 
-Düzenli değerlendirme önemlidir çünkü AI ajanları sıklıkla belirli olmaktan uzaktır ve evrilebilir (güncellemeler veya model davranışının kayması yoluyla) – değerlendirme olmadan, "akıllı ajanınızın" işini iyi yapıp yapmadığını veya gerilediğini bilemezsiniz.
+Yapay zekâ ajanları çoğu zaman belirlenimci olmadığından ve zaman içinde değişebildiğinden düzenli değerlendirme önemlidir (güncellemeler veya model davranışındaki sapmalar nedeniyle) – değerlendirme olmazsa "akıllı ajanınızın" işini gerçekten iyi yapıp yapmadığını veya performansının gerileyip gerilemediğini bilemezsiniz.
 
-AI ajanları için iki değerlendirme kategorisi vardır: **çevrimiçi değerlendirme** ve **çevrimdışı değerlendirme**. Her ikisi değerlidir ve birbirini tamamlar. Genellikle herhangi bir ajan dağıtmadan önce minimum gerekli adım olan çevrimdışı değerlendirme ile başlarız.
+Yapay zekâ ajanları için iki değerlendirme kategorisi vardır: **çevrimiçi değerlendirme** ve **çevrimdışı değerlendirme**. Her ikisi de değerlidir ve birbirini tamamlar. Genellikle çevrimdışı değerlendirmeyle başlarız; çünkü herhangi bir ajanı dağıtmadan önce atılması gereken asgari adım budur.
 
 ### Çevrimdışı Değerlendirme
 
-![Langfuse’de Veri Kümesi Öğeleri](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
+![Langfuse'daki veri kümesi öğeleri](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
 
-Bu, ajanı kontrollü bir ortamda, genellikle canlı kullanıcı sorguları yerine test veri kümeleri kullanarak değerlendirmeyi içerir. Beklenen çıktı veya doğru davranışı bildiğiniz özenle hazırlanmış veri kümeleri kullanılır ve ajanın bunlar üzerinde çalıştırılır.
+Bu, ajanın genellikle canlı kullanıcı sorguları yerine test veri kümeleri kullanılarak kontrollü bir ortamda değerlendirilmesini içerir. Beklenen çıktıyı veya doğru davranışı bildiğiniz, özenle hazırlanmış veri kümelerini kullanır ve ardından ajanınızı bunlar üzerinde çalıştırırsınız. 
 
-Örneğin, bir matematik kelime problemleri ajanı oluşturduysanız, bilinen cevapları olan 100 problemsel [test veri kümeniz](https://huggingface.co/datasets/gsm8k) olabilir. Çevrimdışı değerlendirme genellikle geliştirme sırasında (ve CI/CD hatlarının bir parçası olabilir) iyileştirmeler kontrolü veya gerilemeleri engellemek için yapılır. Faydası **tekrarlanabilir olması ve temel gerçek bilginizin olduğu durumlarda net doğruluk metrikleri alabilmenizdir**. Ayrıca kullanıcı sorgularını simüle edip ajanın yanıtlarını ideal cevaplara karşı ölçebilir veya yukarıda açıklandığı gibi otomatik metrikler kullanabilirsiniz.
+Örneğin, matematik problemlerini çözen bir ajan oluşturduysanız yanıtları bilinen 100 problemden oluşan bir [test veri kümeniz](https://huggingface.co/datasets/openai/gsm8k) olabilir. Çevrimdışı değerlendirme genellikle geliştirme sırasında yapılır (ve CI/CD hatlarının) bir parçası olarak iyileştirmeleri kontrol etmek veya gerilemeleri önlemek için kullanılabilir. Avantajı, **tekrarlanabilir olması ve temel doğrular elinizde bulunduğu için net doğruluk metrikleri elde edebilmenizdir**. Ayrıca kullanıcı sorgularını simüle edip ajanın yanıtlarını ideal yanıtlarla karşılaştırabilir veya yukarıda açıklanan otomatik metrikleri kullanabilirsiniz. 
 
-Çevrimdışı değerlendirmenin temel zorluğu test veri kümenizin kapsamlı ve güncel kalmasını sağlamaktır – ajan sabit bir test setinde iyi performans gösterse bile üretimde çok farklı sorgularla karşılaşabilir. Bu nedenle, gerçek dünya senaryolarını yansıtan yeni uç durumlar ve örneklerle test setlerini güncel tutmalısınız. Küçük “duman testi” vakaları ile daha geniş performans metrikleri için büyük değerlendirme setlerinin karışımı yararlıdır: hızlı kontroller için küçük setler ve daha geniş performans için büyük setler.
+Çevrimdışı değerlendirmenin temel zorluğu, test veri kümenizin kapsamlı ve güncel olmasını sağlamaktır: ajan sabit bir test kümesinde iyi performans gösterebilir, ancak üretimde çok farklı sorgularla karşılaşabilir. Bu nedenle test kümelerini, gerçek dünya senaryolarını yansıtan yeni uç durumlar ve örneklerle güncel tutmalısınız. Küçük "duman testi" örnekleri ile daha büyük değerlendirme kümelerinin bir arada kullanılması yararlıdır: hızlı kontroller için küçük kümeler, daha kapsamlı performans metrikleri içinse büyük kümeler.
 
-### Çevrimiçi Değerlendirme
+### Çevrimiçi Değerlendirme 
 
-![İzlenebilirlik metrikleri genel bakışı](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
+![Gözlemlenebilirlik metriklerine genel bakış](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
 
-Bu, ajanın canlı, gerçek dünya ortamında, yani üretimde gerçek kullanım sırasında değerlendirilmesini ifade eder. Çevrimiçi değerlendirme gerçek kullanıcı etkileşimlerinde ajanın performansını izler ve sonuçları sürekli analiz eder.
+Bu, ajanın canlı ve gerçek dünya ortamında, yani üretimde gerçek kullanım sırasında değerlendirilmesini ifade eder. Çevrimiçi değerlendirme, ajanın gerçek kullanıcı etkileşimlerindeki performansını izlemeyi ve sonuçları sürekli analiz etmeyi içerir. 
 
-Örneğin, canlı trafiğe başarı oranları, kullanıcı memnuniyeti puanları veya diğer metrikleri takip edebilirsiniz. Çevrimiçi değerlendirmenin avantajı **bir laboratuvar ortamında beklemediğiniz şeyleri yakalayabilmesidir** – zamanla modelin kaymasını (ajanın etkinliğinin girdi kalıpları değiştikçe azalması) gözlemleyebilir ve test verilerinizde olmayan beklenmedik sorgular veya durumları yakalayabilirsiniz. Bu, ajanın doğal ortamda nasıl davrandığına gerçek bir bakış sağlar.
+Örneğin, canlı trafikte başarı oranlarını, kullanıcı memnuniyeti puanlarını veya diğer metrikleri izleyebilirsiniz. Çevrimiçi değerlendirmenin avantajı, **laboratuvar ortamında öngöremeyebileceğiniz durumları yakalamasıdır** – zaman içinde model kaymasını gözlemleyebilirsiniz (girdi örüntüleri değiştikçe ajanın etkinliği azalırsa) ve test verilerinizde bulunmayan beklenmedik sorguları veya durumları fark edebilirsiniz. Bu, ajanın gerçek dünyadaki davranışının doğru bir resmini sunar. 
 
-Çevrimiçi değerlendirme genellikle dolaylı ve açık kullanıcı geri bildirimleri toplamayı içerir ve mümkünse yeni ajan sürümü eskiyle karşılaştırmak için paralel koşan gölge testleri veya A/B testleri yapılır. Zorluk, canlı etkileşimler için güvenilir etiketler veya puanlar almak olabilir – kullanıcı geri bildirimi veya sonrasında ölçülen metriklere (örneğin, kullanıcının sonucu tıklayıp tıklamadığı) dayanabilirsiniz.
+Çevrimiçi değerlendirme genellikle daha önce ele alınan dolaylı ve açık kullanıcı geri bildirimlerini toplamayı ve muhtemelen gölge testleri veya/A/B testleri (yürütmeyi içerir; bu testlerde ajanın yeni sürümü, eskisiyle karşılaştırılmak üzere paralel çalışır). Zorluk, canlı etkileşimler için güvenilir etiketler veya puanlar elde etmenin güç olabilmesidir; kullanıcı geri bildirimlerine veya sonraki aşamalardaki metriklere güvenmeniz gerekebilir (örneğin kullanıcının sonuca tıklayıp tıklamadığı). 
 
-### İkisini Kombinlemek
+### İkisini Birleştirme
 
-Çevrimiçi ve çevrimdışı değerlendirmeler birbirini dışlamaz; oldukça tamamlayıcıdır. Çevrimiçi izlemeden gelen içgörüler (örneğin, ajanın zayıf performans gösterdiği yeni kullanıcı sorgusu türleri) çevrimdışı test veri kümelerini artırmak ve geliştirmek için kullanılabilir. Tersine, çevrimdışı testlerde iyi performans gösteren ajanlar daha güvenle dağıtılır ve çevrimiçi olarak izlenir.
+Çevrimiçi ve çevrimdışı değerlendirmeler birbirini dışlamaz; birbirlerini büyük ölçüde tamamlarlar. Çevrimiçi izleme sırasında elde edilen içgörüler (ör. ajanın başarısız olduğu yeni kullanıcı sorgusu türleri) çevrimdışı test veri kümelerini genişletmek ve iyileştirmek için kullanılabilir. Bunun tersine, çevrimdışı testlerde iyi performans gösteren ajanlar daha güvenle dağıtılıp çevrimiçi izlenebilir. 
 
-Aslında birçok ekip şu döngüyü benimser:
+Aslında birçok ekip şu döngüyü benimser: 
 
-_çevrimdışı değerlendirme -> dağıtım -> çevrimiçi izleme -> yeni başarısızlık vakaları toplama -> çevrimdışı veri setine ekleme -> ajanı iyileştirme -> tekrarlama_.
+_çevrimdışı değerlendir -> dağıt -> çevrimiçi izle -> yeni hata durumlarını topla -> çevrimdışı veri kümesine ekle -> ajanı iyileştir -> tekrarla_.
 
 ## Yaygın Sorunlar
 
-AI ajanlarını üretime alırken çeşitli zorluklarla karşılaşabilirsiniz. İşte bazı yaygın sorunlar ve olası çözümler:
+Yapay zekâ ajanlarını üretime dağıtırken çeşitli zorluklarla karşılaşabilirsiniz. Aşağıda bazı yaygın sorunlar ve olası çözümleri yer almaktadır:
 
 | **Sorun**    | **Olası Çözüm**   |
 | ------------- | ------------------ |
-| AI Ajanı işleri tutarlı şekilde yapamıyor | - Ajan için verilen istemi netleştirin ve hedefleri açık yapın.<br>- Görevleri alt görevlere bölmek ve bunları birden fazla ajanla halletmek yardımcı olabilir.<br> |
-| AI Ajanı sürekli döngülere giriyor | - Ajanın süreci ne zaman durduracağını bilmesi için açık bitirme koşulları oluşturun.<br>- Akıl yürütme ve planlama gerektiren karmaşık görevlerde, bu işleri için özel büyük model kullanın.<br> |
-| AI Ajan arac çağrıları iyi performans göstermiyor | - Aracın çıktısını ajan sisteminin dışında test edip doğrulayın.<br>- Tanımlanan parametreleri, istemleri ve araç adlandırmalarını gözden geçirin.<br> |
-| Çoklu Ajan sistemi tutarlı çalışmıyor | - Her ajana verilen istemleri özel ve birbirinden farklı olacak şekilde düzenleyin.<br>- Doğru ajanı belirlemek için "yönlendirme" veya kontrol ajanı kullanarak hiyerarşik sistem kurun.<br> |
+| Yapay zekâ ajanı görevleri tutarlı biçimde yerine getirmiyor | - Yapay zekâ ajanına verilen istemi iyileştirin; hedefleri açıkça belirtin.<br>- Görevleri alt görevlere bölmenin ve bunları birden fazla ajanla yürütmenin nerede yararlı olabileceğini belirleyin. |
+| Yapay zekâ ajanı sürekli döngülere giriyor  | - Ajanın süreci ne zaman durduracağını bilmesi için net sonlandırma koşullarınız olduğundan emin olun.<br>Akıl yürütme ve planlama gerektiren karmaşık görevlerde, akıl yürütme görevleri için özelleştirilmiş daha büyük bir model kullanın. |
+| Yapay zekâ ajanının araç çağrıları iyi performans göstermiyor   | - Aracın çıktısını ajan sisteminin dışında test edip doğrulayın.<br>- Araçların tanımlı parametrelerini, istemlerini ve adlandırmalarını iyileştirin.  |
+| Çoklu ajan sistemi tutarlı performans göstermiyor | - Her ajana verilen istemleri iyileştirerek bunların özgül ve birbirinden farklı olmasını sağlayın.<br>- Hangi ajanın uygun olduğunu belirlemesi için bir "yönlendirme" veya denetleyici ajan kullanan hiyerarşik bir sistem oluşturun. |
 
-Bu sorunların çoğu izlenebilirlik sayesinde daha etkili tespit edilebilir. Daha önce bahsettiğimiz izler ve metrikler, ajan iş akışında sorunların nerede olduğunu tam olarak bulmaya yardımcı olarak hata ayıklamayı ve optimizasyonu çok daha verimli kılar.
+Bu sorunların çoğu, gözlemlenebilirlik kullanılarak daha etkili biçimde belirlenebilir. Daha önce ele aldığımız izler ve metrikler, ajan iş akışının tam olarak hangi noktasında sorun çıktığını belirlemeye yardımcı olur; böylece hata ayıklama ve optimizasyon çok daha verimli hâle gelir.
 
-## Maliyet Yönetimi
+## Maliyetleri Yönetme
+
+Yapay zekâ ajanlarını üretime dağıtmanın maliyetlerini yönetmek için kullanabileceğiniz bazı stratejiler şunlardır:
+
+**Daha Küçük Modeller Kullanma:** Küçük Dil Modelleri (SLM'ler) belirli ajan tabanlı kullanım senaryolarında iyi performans gösterebilir ve maliyetleri önemli ölçüde azaltabilir. Daha önce belirtildiği gibi, bir SLM'nin kullanım senaryonuzda ne kadar iyi performans göstereceğini anlamanın en iyi yolu, daha büyük modellere kıyasla performansı belirlemek ve karşılaştırmak için bir değerlendirme sistemi oluşturmaktır. Niyet sınıflandırma veya parametre çıkarma gibi daha basit görevlerde SLM kullanmayı, karmaşık akıl yürütme içinse daha büyük modelleri ayırmayı düşünün.
+
+**Yönlendirici Model Kullanma:** Benzer bir strateji, farklı model türlerinden ve boyutlarından yararlanmaktır. İstekleri karmaşıklıklarına göre en uygun modellere yönlendirmek için bir LLM/SLM veya sunucusuz işlev kullanabilirsiniz. Bu, doğru görevlerde performansı korurken maliyetleri düşürmeye de yardımcı olur. Örneğin, basit sorguları daha küçük ve hızlı modellere yönlendirin; pahalı büyük modelleri yalnızca karmaşık akıl yürütme görevlerinde kullanın.
+
+**Yanıtları Önbelleğe Alma:** Yaygın istekleri ve görevleri belirleyip bunlara, ajan tabanlı sisteminizden geçmeden önce yanıt vermek, benzer isteklerin sayısını azaltmanın iyi bir yoludur. Hatta daha temel yapay zeka modellerini kullanarak bir isteğin önbelleğe alınmış isteklerinize ne kadar benzediğini belirleyen bir akış da uygulayabilirsiniz. Bu strateji, sık sorulan sorular veya yaygın iş akışları için maliyetleri önemli ölçüde azaltabilir.
+
+## Bunun pratikte nasıl işlediğine bakalım
+
+Çalıştırmak için [Foundry değerlendirme not defterini](./code_samples/10-python-agent-framework.ipynb), [kurs kurulumunu](../00-course-setup/README.md#verify-your-setup). Değerlendiricisi aynı model dağıtımını kullanır ve harici bir telemetri hizmeti gerektirmez.
+
+Bu bölümün [örnek not defterinde](./code_samples/10-expense_claim-demo.ipynb), ajanımızı izlemek ve değerlendirmek için gözlemlenebilirlik araçlarını nasıl kullanabileceğimize dair örnekler göreceğiz.
 
 
-AI ajanlarını üretime dağıtmanın maliyetlerini yönetmek için bazı stratejiler şunlardır:
+### Üretimdeki Yapay Zeka Ajanları Hakkında Başka Sorularınız mı Var?
 
-**Daha Küçük Modeller Kullanmak:** Küçük Dil Modelleri (SLM'ler) belirli ajan kullanım durumlarında iyi performans gösterebilir ve maliyetleri önemli ölçüde düşürür. Daha önce de belirtildiği gibi, bir değerlendirme sistemi kurmak ve performansı daha büyük modellerle karşılaştırmak, bir SLM'nin kullanım durumunuzda ne kadar iyi performans göstereceğini anlamanın en iyi yoludur. Basit görevler için örneğin niyet sınıflandırması veya parametre çıkarımı gibi, SLM'leri kullanmayı düşünün; karmaşık muhakeme için ise daha büyük modelleri ayırın.
+Diğer öğrencilerle tanışmak, danışma saatlerine katılmak ve yapay zeka ajanlarıyla ilgili sorularınıza yanıt bulmak için [Microsoft Foundry Discord sunucusuna](https://discord.com/invite/ATgtXmAS5D) katılın.
 
-**Yönlendirici Model Kullanmak:** Benzer bir strateji, çeşitli model ve boyutlar kullanmaktır. LLM/SLM veya sunucusuz fonksiyonlar kullanarak, karmaşıklığa göre isteği en uygun modellere yönlendirebilirsiniz. Bu, maliyetleri azaltmaya yardımcı olurken doğru görevlerde performansı da sağlar. Örneğin, basit sorguları daha küçük, hızlı modellere yönlendirin ve yalnızca karmaşık muhakeme görevleri için pahalı büyük modelleri kullanın.
+## Yayına almaya hazır mısınız?
 
-**Yanıtları Önbelleğe Alma:** Ortak istek ve görevleri tanımlayıp, yanıtları ajanik sisteminizden geçmeden önce sağlamak, benzer istek hacmini azaltmanın iyi bir yoludur. Daha temel AI modelleri kullanarak bir isteğin önbelleğe alınmış isteklere ne kadar benzediğini belirlemek için bir akış bile uygulayabilirsiniz. Bu strateji, sık sorulan sorular veya yaygın işler için maliyetleri önemli ölçüde azaltabilir.
+Artık bir ajanı izlerle, aralıklarla ve metriklerle nasıl gözlemleyeceğinizi; çevrimdışı ve çevrimiçi olarak nasıl değerlendireceğinizi biliyorsunuz. Bu fikirler, 16. Ders'teki ölçekli dağıtım da dahil olmak üzere sonraki derslerde birbirinin üzerine inşa edilir. Üretim uygulamalarını tek bir ajan üzerinde bir araya getiren, uçtan uca ve ayrı bir kurs için şuraya göz atın:
 
-## Pratikte bunun nasıl çalıştığını görelim
+**[Yapay Zeka Ajanlarını Sıfırdan Üretime Oluşturma](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production)** tek bir örnek üzerinden sırayla takip edilmek üzere tasarlanmıştır: bir **Geliştirici İşe Alıştırma ajanı**. Bu ajanı tüm yaşam döngüsünden geçirir:
 
-[Bu bölümün örnek not defterinde](./code_samples/10-expense_claim-demo.ipynb), ajanımızı izlemek ve değerlendirmek için gözlemlenebilirlik araçlarını nasıl kullanabileceğimize dair örnekler göreceğiz.
+- **Tasarlama**, ardından **Microsoft Agent Framework ile** oluşturma.
+- **Değerlendirme** bu dersteki çevrimdışı ve çevrimiçi değerlendirme fikirlerini uygulayarak Microsoft Foundry'de.
+- **Dağıtım** barındırılan bir ajan olarak gerçekleştirip üretime hazır hâle getirme: yönetişim, bellek, MCP üzerinden bir araç kutusu ve A2A.
 
-
-### Üretimde AI Ajanları hakkında Daha Fazla Sorunuz mu Var?
-
-Diğer öğrenenlerle tanışmak, çalışma saatlerine katılmak ve AI Ajanları sorularınıza yanıt almak için [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) topluluğuna katılın.
+Bu kurs, üretim kavramlarını birden fazla derste tanıtırken Zero To Production, bunları tek bir ajanla uçtan uca bir yolculukta bir araya getirir.
 
 ## Önceki Ders
 
-[Metakognisyon Tasarım Deseni](../09-metacognition/README.md)
+[Üstbiliş Tasarım Deseni](../09-metacognition/README.md)
 
 ## Sonraki Ders
 
-[Ajanik Protokoller](../11-agentic-protocols/README.md)
+[Ajan Protokolleri](../11-agentic-protocols/README.md)
 
 ---
 

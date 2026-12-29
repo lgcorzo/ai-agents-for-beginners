@@ -1,183 +1,183 @@
-## Sündmuse nimi: Ehita oma koodipõhine rakendus Microsoft Foundry Agent Service abil (EMEA/USA pakkumine)
+## Sündmuse nimi: Loo Microsoft Foundry Agent Service'iga koodikeskne rakendus (EMEA/USA pakkumine)
 
 ## Kirjeldus
 
-Microsoft Foundry Agent Service on sujuv teenuse ja SDK kombinatsioon, mis lihtsustab tugevalt AI-l põhinevate lahenduste arendamist. Selles sessioonis õpid, kuidas ehitada oma koodipõhist AI agenti Azure'iga, kes suudab vastata küsimustele, teha andmeanalüüse ning integreerida väliseid andmeallikaid. Samuti uurid keerukamaid arhitektuure, sealhulgas mitu agenti, kes töötavad koos.
+Microsoft Foundry Agent Service on teenuse ja SDK sujuv kombinatsioon, mis lihtsustab töökindlate tehisintellektil põhinevate lahenduste arendamist. Selles sessioonis saad teada, kuidas luua Azure'iga oma koodikeskne tehisintellektiagent, mis suudab vastata küsimustele, teha andmeanalüüsi ja integreerida väliseid andmeallikaid. Samuti tutvud keerukamate arhitektuuridega, sealhulgas mitme koostööd tegeva agendiga.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25325/>
 
 ---
 
-## Sündmuse nimi: Äriprotsesside muutmine mitmega AI agentidega, kasutades Semantic Kernelit
+## Sündmuse nimi: Äriprotsesside ümberkujundamine mitmeagendilise tehisintellektiga Semantic Kernelit kasutades
 
 ## Kirjeldus
 
-Avastage mitme agendiga AI süsteemide võimsus läbi elavate demo'de ja praktilise õppimise mustritega nagu grupivestlus, refleksioon, valija ja parv. Kasutage Semantic Kernel Process Framework’i, et automatiseerida ja skaleerida kriitilisi äriprotsesse alates klienditoest kuni projektihalduseni, kasutades Pythoni.
+Avasta mitmeagendiliste tehisintellektisüsteemide võimalused otseesitluste ja praktilise õppe kaudu, kasutades mustreid, nagu grupivestlus, refleksioon, valik ja parv. Kasuta Semantic Kernel Process Frameworki kriitiliste äriprotsesside automatiseerimiseks ja skaleerimiseks, alates klienditoest kuni projektijuhtimiseni Pythoniga
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25313/>
 
 ---
 
-## Sündmuse nimi: Agentide ja mitme agentide meeskondade ehitamine AutoGen v0.4-ga
+## Sündmuse nimi: Agentsete rakenduste loomine AutoGen v0.4-ga
 
 ## Kirjeldus
 
-Alustame agentide ja mitme agentide meeskondade ehitamisega AutoGen v0.4 abil. Katame ülevaate uuest AutoGen v0.4 arhitektuurist ja juhatame sind läbi, kuidas ehitada mitme agentide meeskond veebipõhise kasutajaliidese abil.
+Alustame agentide ja mitmeagendiliste meeskondade loomisega AutoGen v0.4 abil. Anname ülevaate uuest AutoGen v0.4 arhitektuurist ja juhendame sind veebipõhise kasutajaliidesega mitmeagendilise meeskonna loomisel.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25327/>
 
 ---
 
-## Sündmuse nimi: AI agentide prototüüpimine GitHubi mudelitega
+## Sündmuse nimi: Tehisintellektiagentide prototüüpimine GitHub Modelsiga
 
 ## Kirjeldus
 
-Tänu GitHub Models'ile on sul esimese AI agendi ehitamiseks vaja vaid GitHubi kontot! GitHub Models sisaldab võimsaid mudeleid nagu OpenAI gpt-4.1, DeepSeek-R1, Llama-3.1 ja palju muud, valmis mänguväljakul või sinu koodis katsetamiseks.
-Selles sessioonis demonstreerime, kuidas ühendada GitHub Modelsiga Pythonist ning seejärel ehitada agente, kasutades populaarsed Python paketid nagu PydanticAI, AutoGen ja Semantic Kernel.
-Võid otseülekandes jälgida GitHub Codespaces'is või proovida näiteid ise pärast sessiooni.
+Tänu GitHub Modelsile on esimese tehisintellektiagendi loomiseks vaja vaid GitHubi kontot! GitHub Models sisaldab võimsaid mudeleid, nagu OpenAI gpt-4.1, DeepSeek-R1, Llama-3.1 ja palju muud, mida saad kohe proovida mänguväljakul või oma koodis.
+Selles sessioonis näitame, kuidas luua Pythonist ühendus GitHub Modelsiga ning seejärel agentide ehitamist populaarsete Pythoni pakettidega, nagu PydanticAI, AutoGen ja Semantic Kernel.
+Saad otse kaasa teha GitHub Codespacesis või proovida näiteid omal käel millal tahes pärast sessiooni.
 
-> **Märkus:** GitHub Models on aegunud (toetakse kuni juuli 2026). Ära kasuta GitHub Models'i uute projektide jaoks — kasuta selle asemel **Microsoft Foundry** mudeleid.
+> **Arhiveeritud salvestise märkus:** GitHub Models lõpetati 2026. aasta juulis. See sündmus kirjeldab ajaloolist integratsiooni; praeguste projektide jaoks kasuta **Microsoft Foundry** mudeleid.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25481/>
 
 ---
 
-## Sündmuse nimi: Agentide ehitamine armee mudelitega Azure AI mudelite kataloogist
+## Sündmuse nimi: Agentide loomine Azure AI mudelikataloogi mudelite armeega
 
 ## Kirjeldus
 
-Azure AI mudelite kataloog pakub suurt valikut mudeleid, erinevate oskuste ja võimekustega. Kuigi algajatele sobib tavaliselt valmis mudeli kasutamine, saavad arendajad keerukamate töövoogude puhul kasutada spetsialiseeritud mudeleid, et nende valitud raamistikus töö lihtsamaks teha. Selles esituses vaatame üle mudelikataloogi pakkumise ja kuidas ehitada agente, kes töötavad suure mudelite armeega koos, ilma et see suurt raha maksaks.
+Azure AI mudelikataloog pakub suurt valikut eri oskuste ja võimekustega mudeleid. Alustuseks võib kasutada valmismudelit, kuid keerukamate töövoogude puhul saavad arendajad oma valitud raamistikus töö tegemiseks kasutada spetsialiseeritud mudeleid. Selles ettekandes tutvume mudelikataloogi pakkumisega ning sellega, kuidas luua agente, mis kasutavad tervet mudelite armeed, ilma et see varandust maksma läheks.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25328/>
 
 ---
 
-## Sündmuse nimi: Mitme agenti API koos LangGraphi ja Azure Cosmos DB-ga
+## Sündmuse nimi: Mitmeagendiline API LangGraphi ja Azure Cosmos DB-ga
 
 ## Kirjeldus
 
-Mitme agenti AI-rakenduste tõus muudab seda, kuidas me ehitame intelligentseid süsteeme — aga kuidas neid arhitektuuriliselt kujundada reaalmaailma skaleeritavuse ja jõudluse jaoks? Selles sessioonis süüvime tootmiskvaliteediga mitme agenti rakendusse, mis on ehitatud LangGraphi abil agentide orkestreerimiseks, FastAPI kasutajaliidese kihina ja Azure Cosmos DB-ga oleku haldamise, vektorisalvestuse ja tehinguliste andmete tugipõhjana.
+Mitmeagendiliste tehisintellektirakenduste esiletõus muudab intelligentsete süsteemide loomise viisi, kuid kuidas kujundada nende arhitektuur nii, et see oleks päriselus skaleeritav ja jõudluslik? Selles sessioonis uurime põhjalikult tootmiskõlbulikku mitmeagendilist rakendust, mis kasutab agentide orkestreerimiseks LangGraphi, API-kihina FastAPI-t ning olekuhalduse, vektorsalvestuse ja tehinguandmete alusena Azure Cosmos DB-d.
 
-Detailse koodikäigu kaudu näed, kuidas disainida ja rakendada agentide juhitud töövoog, mis sujuvalt integreerib andmete tagastamisega rikastatud generatsiooni (RAG), mälu püsivust ja dünaamilisi oleku üleminekuid. Kaasame:
+Üksikasjaliku kooditutvustuse käigus näed, kuidas kavandada ja rakendada agendipõhist töövoogu, mis integreerib sujuvalt otsinguga täiendatud teksti genereerimise (RAG), mälu püsisalvestuse ja dünaamilised olekuüleminekud. Käsitleme järgmist:
 
-Agentide koostöö LangGraphiga struktuurse mõtlemise jaoks
-Reaalajas vestluse ajaloo salvestamine Azure Cosmos DB abil — sama andmebaas, mis toetab ChatGPT vestluse ajalugu, kiiremini kasvavat AI agentide rakendust ajaloos
-Vektoriotsing teadmiste leidmiseks Cosmos DB omavaheliste manustega
-FastAPI asünkroonsed võimalused, et hoida suhtlus responsiivne ja skaleeritav
-Selle sessiooni lõpuks on sul selge plaan, kuidas ehitada ja juurutada omaenda skaleeritavad, pilvepõhised mitme agenti rakendused, mis kasutavad kaasaegse AI ja pilve infrastruktuuri jõudu. Olgu sa AI insener, pilve arhitekt või Python arendaja — see ettekanne annab sulle praktilisi teadmisi ja tõestatud mustreid järgmise generatsiooni AI-l põhinevate rakenduste ehitamiseks.
+Agentide koostöö struktureeritud arutluskäiguks LangGraphi abil
+Reaalajas vestlusajaloo salvestamine Azure Cosmos DB abil – sama andmebaas, mis talletab ChatGPT vestlusajalugu, ajaloo kõige kiiremini kasvavas tehisintellektiagentide rakenduses
+Vektorotsing teadmiste leidmiseks Cosmos DB natiivse manustatud vektorite toe abil
+FastAPI asünkroonsed võimalused, et tagada interaktsioonide reageerimisvõime ja skaleeritavus
+Selle sessiooni lõpuks on sul selge tegevuskava oma skaleeritavate pilvepõhiste mitmeagendiliste rakenduste loomiseks ja juurutamiseks, kasutades tänapäevase tehisintellekti ja pilvetaristu võimsust. Olenemata sellest, kas oled tehisintellektiinsener, pilvearhitekt või Pythoni arendaja, saad sellest ettekandest praktilisi teadmisi ja end tõestanud mustreid järgmise põlvkonna tehisintellektil põhinevate rakenduste loomiseks
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25314/>
 
 ---
 
-## Sündmuse nimi: Sinu esimene AI agent JS-ga Microsoft Foundry Agent Service'iga
+## Sündmuse nimi: Sinu esimene JS-i tehisintellektiagent Microsoft Foundry Agent Service'iga
 
 ## Kirjeldus
 
-Õpi, kuidas ehitada oma esimene AI agent, kasutades Microsoft Foundry Agent Service JavaScript SDK-d, täielikult hallatavat platvormi, mis teeb arenduse lihtsaks. Näitad, kuidas seadistada, ühendada tööriistad nagu Azure AI Search ning juurutada lihtne küsimustele vastav agent. Otseülekande demo abil avastad, kuidas automaatne tööriistade kutsumine ja hallatud olek protsessi lihtsustavad. Sobib algajatele, sessioon annab sulle praktilisi samme ja nõuandeid, et alustada AI agentide teekonda kindlustundega.
+Õpi looma oma esimest tehisintellektiagenti Microsoft Foundry Agent Service'i JavaScripti SDK abil. See on täielikult hallatav platvorm, mis muudab arendamise lihtsaks. Näed, kuidas see seadistada, ühendada tööriistu, nagu Azure AI Search, ja juurutada lihtsa küsimustele vastava agendi. Otseesitluse käigus saad teada, kuidas tööriistade automaatne kutsumine ja hallatav olek protsessi lihtsustavad. Algajatele sobivas sessioonis saad praktilised sammud ja nõuanded, et alustada enesekindlalt oma teekonda tehisintellektiagentidega.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25381/>
 
 ---
 
-## Sündmuse nimi: Promptimine on uus skriptimine: tutvu GenAIScriptiga
+## Sündmuse nimi: Skriptimise uus viis on viipade kasutamine: tutvu GenAIScriptiga
 
 ## Kirjeldus
 
-Kunagi tegi jQuery veebiarenduse lihtsamaks, varjates keerukust, võimaldades arendajatel keskenduda ehitamisele, mitte brauserite vigadega võitlemisele. Täna seisab AI arendus ees sarnane väljakutse. Uued mustrid tekivad pidevalt ja neis kursis hoidmine võib olla üle jõu käiv, eriti kuna AI tööriistad — eriti agentipõhised — muutuvad võimsamaks ja keerukamaks. Mis siis, kui saaksid kasutada tipptasemel AI võimeid ülesannete automatiseerimiseks lihtsate ja tuttavate JavaScripti abstraktsioonide abil? Siin tuleb mängu GenAIScript — viis AI sujuvaks integreerimiseks sinu töövoogu, koheldes suuniseid nagu taaskasutatavaid koodiplokke. Selles kõnes uurime, kuidas GenAIScript muudab AI automatiseerimisagentide kasutamise sama intuitiivseks kui JavaScripti kirjutamise, aidates sul sujuvamaks muuta korduvaid töid ilma sügava AI eriteadmiseta.
+jQuery muutis veebiarenduse kunagi lihtsamaks, varjates keerukuse ja võimaldades arendajatel keskenduda loomisele, mitte brauseri veidrustega võitlemisele. Tänapäeval seisab tehisintellekti arendus silmitsi sarnase väljakutsega. Uued mustrid tekivad pidevalt ja nendega kursis püsimine võib olla kurnav, eriti kuna tehisintellekti tööriistad – eriti agentsed tööriistad – muutuvad võimsamaks ja keerukamaks. Mis oleks, kui saaksid kasutada tipptasemel tehisintellekti võimalusi ülesannete automatiseerimiseks lihtsate ja tuttavate JavaScripti abstraktsioonidega? Siin tulebki appi GenAIScript – viis tehisintellekti hõlpsaks töövoogu integreerimiseks, käsitledes viipasid korduvkasutatavate koodilõikudena. Selles ettekandes uurime, kuidas GenAIScript muudab tehisintellekti automatiseerimisagendid sama intuitiivseks kui JavaScripti kirjutamise, aidates sul korduvat tööd lihtsustada ilma sügavate tehisintellektialaste teadmisteta.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25441/>
 
 ---
 
-## Sündmuse nimi: Teadmistega rikastatud agentid LlamaIndex.TS-iga
+## Sündmuse nimi: Teadmistega täiendatud agendid LlamaIndex.TS-iga
 
 ## Kirjeldus
 
-LlamaIndex on tuntud selle poolest, et lihtsustab Retrieval-Augmented Generationi (RAG) loomist, kuid meie raamistikud muudavad ka agentide ja mitme agentide süsteemide ehitamise lihtsaks! Selles sessioonis tutvustame Workflows'i, meie põhielementi agentipõhiste süsteemide ehitamiseks, ning ehitame agendi, kes kasutab RAG-i ja muid tööriistu.
+LlamaIndex on tuntud selle poolest, et muudab otsinguga täiendatud teksti genereerimise (RAG) loomise lihtsaks, kuid meie raamistikud teevad lihtsaks ka agentide ja mitmeagendiliste süsteemide loomise! Selles sessioonis tutvustame Workflowsi, meie agentsete süsteemide loomise põhikomponenti, ning ehitame agendi, mis kasutab RAG-i ja muid tööriistu.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25440/>
 
 ---
 
-## Sündmuse nimi: AI agentid Java jaoks, kasutades Microsoft Foundryt ja GitHub Copilotit
+## Sündmuse nimi: Java tehisintellektiagendid Microsoft Foundry ja GitHub Copiloti abil
 
 ## Kirjeldus
 
-Selles sessioonis näitame, kuidas integreerida keerukad AI Agentide võimed oma Java rakendustesse Microsoft Foundry abil, sealhulgas projektieesmärkide seadistamine, mudelitega eksperimenteerimine ja turvaline tootmiskõlbulike lahenduste juurutamine suurtes mahus. Samuti õpid, kuidas GitHub Copilot (IntelliJ, VS Code ja Eclipse'is) võib lihtsustada koodi kirjutamist ja süžee loomist, ning parimad mudeli valiku, peenhäälestuse ja agentilise töövoo praktikad tagavad vastutustundliku ja efektiivse arenduse. Olgu sa uus AI Agentide kasutamisel või otsid arenenud agentide loomise tehnikaid, see sessioon annab sulle tööriistad tippkogemuste pakkumiseks juba tuttavate vahenditega.
+Selles sessioonis näitame, kuidas lisada Microsoft Foundry abil Java-rakendustesse täiustatud tehisintellektiagentide võimalusi, sealhulgas seada projekti eesmärke, katsetada mudeleid ja juurutada turvaliselt tootmiskõlblikke lahendusi suures mahus. Õpid ka, kuidas GitHub Copilot (IntelliJ-s, VS Code'is ja Eclipse'is) aitab kiirendada kodeerimist ja viipade loomist, samal ajal kui mudelite valimise, peenhäälestuse ja agentsete töövoogude head tavad tagavad vastutustundliku ja tõhusa arenduse. Olenemata sellest, kas oled tehisintellektiagentidega alles alustamas või otsid täiustatud agentide loomise tehnikaid, saad sellest sessioonist oskused, et pakkuda järgmise taseme kasutuskogemusi juba tuttavate tööriistadega.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25336/>
 
 ---
 
-## Sündmuse nimi: Java AI agentide ehitamine kasutades LangChain4j ja Dünaamilisi Sessioone
+## Sündmuse nimi: Java tehisintellektiagentide loomine LangChain4j ja dünaamiliste seansside abil
 
 ## Kirjeldus
 
-Ava AI agentide potentsiaal oma Java rakendustes, kombineerides LangChain4j Azure Container Apps (ACA) dünaamiliste sessioonidega, mis on ühendatud Azure AI teenustega. See sessioon tutvustab praktilist näidet agendi ehitamisest, kes suudab suhelda kaugete keskkondadega, sealhulgas failihaldusega. Õpi, kuidas määratleda kohandatud tööriistu, integreerida neid agentide töövoogudesse ning kasutada Azure'i skaleeritavat infrastruktuuri intelligentsete, dünaamiliste lahenduste juurutamiseks.
+Kasuta tehisintellektiagentide potentsiaali oma Java-rakendustes, ühendades LangChain4j Azure Container Appsi (ACA) dünaamiliste seanssidega, mis on ühendatud Azure'i tehisintellektiteenustega. Selles sessioonis tutvustatakse praktilist näidet agendi loomisest, mis suudab suhelda kaugkeskkonnaga, sealhulgas hallata faile. Õpi määratlema kohandatud tööriistu, integreerima neid agendi töövoogudesse ja kasutama Azure'i skaleeritavat taristut intelligentsete dünaamiliste lahenduste juurutamiseks.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25337/>
 
 ---
 
-## Sündmuse nimi: Vastutustundetud AI agentid
+## Sündmuse nimi: Vastutustundetud tehisintellektiagendid
 
 ## Kirjeldus
 
-Tule ja avasta AI agentide potentsiaalsed riskid ning võta ette väljakutse usaldusväärsete AI praktikate juurutamiseks vestlusplatvormides! See sessioon süüvib näidetesse vastutustundetute AI agentide kohta — näidates uskumatu valikuga mudelite ebaõnnestumisi, vaenulikke jailbreak'e ja muid riske, mis õõnestavad usaldust ja nõuetele vastavust.
+Tule ja uuri koos meiega tehisintellektiagentide võimalikke riske ning seda, kuidas lisada vestlusliku tehisintellekti platvormidesse usaldusväärse tehisintellekti tavad! Selles sessioonis vaatleme põhjalikult vastutustundetute tehisintellektiagentide näiteid – sealhulgas jahmatavaid näiteid mudelite tõrgetest, ründavatest kaitsepiirangutest möödahiilimistest ja muudest riskidest, mis õõnestavad usaldust ja nõuetele vastavust.
 
-Uurime Microsofti tipptasemel usaldusväärse AI tööriistu, sealhulgas sisufiltreid, punase meeskonna strateegiaid ja hindamisi — esitledes otseülekandes AI agente, kes käituvad vastutustundlikult ja vastutustundetult viisil, mida sa ei usu.
+Uurime Microsofti tipptasemel tööriistu usaldusväärse tehisintellekti tagamiseks, sealhulgas sisufiltreid, ründetestimise strateegiaid ja hindamisi – ning näitame otseesitlustes tehisintellektiagente käitumas nii vastutustundlikult kui ka vastutustundetult, viisil, mida sa ei usuks.
 
 🔥 Mida sellest sessioonist kaasa saad:
-✅ Kuidas tuvastada ja maandada AI riske enne, kui neid saab ära kasutada
-✅ Kuidas juurutada Azure AI Content Safety-d riskikäitumise tuvastamiseks ja maandamiseks
-✅ Saladusega, mis muudab AI agentid usaldusväärseteks
+✅ Kuidas tehisintellektiga seotud riske märgata ja leevendada enne, kui neid saab ära kasutada
+✅ Kuidas juurutada Azure AI Content Safety, et tuvastada ja leevendada riskantset käitumist
+✅ Usaldusväärsete tehisintellektiagentide loomise saladus
 
-Valmista end ette sessiooniks, mis on täis emotsioone, kõrge panusega AI draamat ja hädavajalikke strateegiaid, et hoida oma AI ajaloos õigel poolel. Ära ehita lihtsalt AI-d — ehita AI-d, mis loeb!
+Ole valmis sessiooniks, mis on täis elevust, pingelist tehisintellektidraamat ja olulisi strateegiaid, et hoida oma tehisintellekt õigel ajaloo poolel. Ära loo lihtsalt tehisintellekti – loo tehisintellekt, millel on tähendus!
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25388/>
 
 ---
 
-## Sündmuse nimi: Ehita oma koodipõhine rakendus Microsoft Foundry Agent Service abil (.NET)
+## Sündmuse nimi: Loo Microsoft Foundry Agent Service'iga koodikeskne rakendus (.NET)
 
 ## Kirjeldus
 
-Microsoft Foundry Agent Service on sujuv teenuse ja SDK kombinatsioon, mis lihtsustab tugevate AI-l põhinevate lahenduste arendamist. Selles sessioonis õpid, kuidas ehitada oma koodipõhist AI agenti Azure ja C# abil, kes suudab vastata küsimustele, teha andmeanalüüse ning integreerida väliseid andmeallikaid. Samuti uurid keerukamaid arhitektuure, sealhulgas mitu agenti, kes töötavad koos.
+Microsoft Foundry Agent Service on teenuse ja SDK sujuv kombinatsioon, mis lihtsustab töökindlate tehisintellektil põhinevate lahenduste arendamist. Selles sessioonis saad teada, kuidas luua Azure'i ja C#-iga oma koodikeskne tehisintellektiagent, mis suudab vastata küsimustele, teha andmeanalüüsi ja integreerida väliseid andmeallikaid. Samuti tutvud keerukamate arhitektuuridega, sealhulgas mitme koostööd tegeva agendiga.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25370/>
 
 ---
 
-## Sündmuse nimi: AI agentid + .NET Aspire
+## Sündmuse nimi: Tehisintellektiagendid + Aspire
 
 ## Kirjeldus
 
-Selles sessioonis jagame mõningaid põnevamaid arenguid .NET platvormil agentide ümber. Avastage .NET praegust seisundit, sealhulgas selle uusi funktsioone ja täiustusi. Uurige võimsaid AI agentide võimeid. Teeme ka elava koodi demod agentidega ja .NET Aspire'iga.
+Selles sessioonis jagame mõningaid põnevamaid arenguid .NET-i platvormi agentidega seotud valdkonnas. Tutvu .NET-i praeguse seisuga, sealhulgas selle uute funktsioonide ja täiustustega. Avasta võimsad tehisintellektiagentide võimalused. Teeme ka agentide ja Aspire'iga otse kodeerimist.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25332/>
 
 ---
 
-## Sündmuse nimi: Semantic Kernel C#-ga mitme agentiga AI rakenduste ehitamiseks, mida toetab Azure Cosmos
+## Sündmuse nimi: Semantic Kernel C#-iga Azure Cosmosel põhinevate mitmeagendiliste tehisintellektirakenduste loomiseks
 
 ## Kirjeldus
 
-Viime sind läbi mitme agentiga rakenduse C#-s, mis on ehitatud Semantic Kernel raamistiku peale. Saad aru agentipõhiste rakenduste kontseptsioonidest, mõistad rakenduse detaile ja nüansse ning õpid, kuidas integreerida Azure Cosmos DB erisugusteks kasutusjuhtudeks andmebaasina.
+Juhendame sind läbi C#-is loodud mitmeagendilise rakenduse, mis põhineb Semantic Kerneli raamistikul. Saad aru agentsete rakenduste aluseks olevatest mõistetest, rakenduse üksikasjadest ja nüanssidest ning õpid integreerima Azure Cosmos DB-d eri kasutusjuhtude andmebaasina.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25455/>

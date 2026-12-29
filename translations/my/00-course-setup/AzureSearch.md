@@ -1,91 +1,91 @@
-# Azure AI Search စတက်အပ်လုပ်နည်းလမ်းညွှန်
+# Foundry IQ (Azure AI Search) စနစ်ထည့်သွင်းခြင်း လမ်းညွှန်
 
-ဒီလမ်းညွှန်က Azure ပေါ်တယ်ကို အသုံးပြုပြီး Azure AI Search ကို စတက်အပ်လုပ်နည်းကို အကူအညီပေးပါလိမ့်မယ်။ အောက်ပါအဆင့်များကို လိုက်နာပြီး သင့် Azure AI Search ၀န်ဆောင်မှုကို ဖန်တီးပြီး ပြင်ဆင်ပါ။
+ဤလမ်းညွှန်တွင် သင်တန်း၏ တိုက်ရိုက်ရှာဖွေမှု နမူနာများအတွက် Azure AI Search ဝန်ဆောင်မှုနှင့် အညွှန်းကိန်းတစ်ခုကို စနစ်ထည့်သွင်းပေးထားသည်။ လက်ရှိထုတ်ကုန်အမည်မှာ **Foundry IQ (Azure AI Search)** ဖြစ်သည်။ အညွှန်းကိန်းတစ်ခုကို စီမံခန့်ခွဲထားသော Foundry agent tool အဖြစ် ချိတ်ဆက်ခြင်းသည် သီးခြားပေါင်းစည်းမှုတစ်ခုဖြစ်သည်။ [Foundry IQ tool လမ်းညွှန်](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search) ကို ကြည့်ပါ။
 
-## မလိုအပ်ခင် ပြင်ဆင်ရန်များ
+## ကြိုတင်လိုအပ်ချက်များ
 
-စတင်မလုပ်မီ အောက်ပါအရာများရှိမှသာပါ။
+မစတင်မီ အောက်ပါတို့ရှိကြောင်း သေချာပါစေ-
 
-- Azure subscription တစ်ခု။ Azure subscription မရှိသေးပါက [Azure Free Account](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691) တွင် အခမဲ့အကောင့် တစ်ခု ဖန်တီးနိုင်ပါသည်။
+- Azure စာရင်းသွင်းမှုတစ်ခု။ Azure စာရင်းသွင်းမှုမရှိပါက [Azure အခမဲ့အကောင့်](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691) တွင် အခမဲ့အကောင့်တစ်ခု ဖန်တီးနိုင်သည်။
 
-## အဆင့် ၁: Azure Storage အကောင့် ဖန်တီးခြင်း
+## အဆင့် 1: Azure Storage Account တစ်ခု ဖန်တီးပါ
 
-1. ဒီညွှန်ကြားချက်အတိုင်း လုပ်ဆောင်ပြီး [Create an Azure storage account](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal) မှာ အသစ် Azure Storage အကောင့် ဖန်တီးပါ။
-   **NOTE**: Storage Account အမျိုးအစားကို Standard General Purpose V2 ဖြစ်စေရန် သေချာပါစေ။
+1. Azure Storage Account အသစ်တစ်ခု ဖန်တီးရန် [Azure storage account တစ်ခု ဖန်တီးခြင်း](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal) လမ်းညွှန်ချက်ကို လိုက်နာပါ။
+   **မှတ်ချက်**: Storage Account အမျိုးအစားသည် Standard General Purpose V2 ဖြစ်ကြောင်း သေချာပါစေ။
 
-## အဆင့် ၂: Azure AI Search ၀န်ဆောင်မှု ဖန်တီးခြင်း
+## အဆင့် 2: Foundry IQ (Azure AI Search) ဝန်ဆောင်မှုတစ်ခု ဖန်တီးပါ
 
-1. [Azure portal](https://portal.azure.com/?wt.mc_id=studentamb_258691) မှာ စာရင်းဝင်ပါ။
-2. ဘယ်ဖက် navigation ဖက်မှာ **Create a resource** ကို နှိပ်ပါ။
-3. ရှာဖွေခြင်းမိုးကြီးမှာ "Azure AI Search" ဟုပုံစံရိုက်ထည့်ပြီး ရလဒ်စာရင်းမှ **Azure AI Search** ကို ရွေးချယ်ပါ။
-4. **Create** ခလုတ်ကို နှိပ်ပါ။
-5. **Basics** တက်ဘ်အတွင်း အောက်ပါအချက်အလက်များကို ဖြည့်စွက်ပါ။
-   - **Subscription**: သင့် Azure subscription ကို ရွေးပါ။
-   - **Resource group**: အသစ် Resource group တစ်ခု ဖန်တီးရန် သို့မဟုတ် ရှိပြီးသား ရွေးချယ်ပါ။
-   - **Resource name**: သင့် search ၀န်ဆောင်မှုအတွက် ထူးခြားသောနာမည် ရိုက်ထည့်ပါ။
-   - **Region**: သင့်အသုံးပြုသူများနီးပါးတည့်ရာ ဒေသကို ရွေးပါ။
-   - **Pricing tier**: သင့်လိုအပ်ချက်နှင့် ကိုက်ညီသော စျေးနှုန်းအဆင့်ကို ရွေးပါ။ စမ်းသပ်ရန် Free tier နဲ့ စတင်နိုင်ပါသည်။
-6. **Review + create** ကို နှိပ်ပါ။
-7. အဆင်ပြေအောင် ပြုပြင်ပြီး **Create** ကို နှိပ်ကာ search ၀န်ဆောင်မှု ဖန်တီးပါ။
+1. [Azure portal](https://portal.azure.com/?wt.mc_id=studentamb_258691) သို့ ဝင်ရောက်ပါ။
+2. ဘယ်ဘက်ရှိ လမ်းညွှန်ဘောင်တွင် **အရင်းအမြစ်တစ်ခု ဖန်တီးရန်** ကို နှိပ်ပါ။
+3. ရှာဖွေရေးဘောက်စ်တွင် "Azure AI Search" ဟု ရိုက်ထည့်ပြီး ရလဒ်များစာရင်းမှ **Azure AI Search** ကို ရွေးပါ။
+4. **ဖန်တီးရန်** ခလုတ်ကို နှိပ်ပါ။
+5. **အခြေခံများ** တက်ဘ်တွင် အောက်ပါအချက်အလက်များကို ဖြည့်ပါ-
+   - **စာရင်းသွင်းမှု**: သင်၏ Azure စာရင်းသွင်းမှုကို ရွေးပါ။
+   - **အရင်းအမြစ်အုပ်စု**: အရင်းအမြစ်အုပ်စုအသစ်တစ်ခု ဖန်တီးပါ သို့မဟုတ် ရှိပြီးသားတစ်ခုကို ရွေးပါ။
+   - **အရင်းအမြစ်အမည်**: သင်၏ရှာဖွေရေးဝန်ဆောင်မှုအတွက် သီးသန့်အမည်တစ်ခု ထည့်ပါ။
+   - **ဒေသ**: သင့်အသုံးပြုသူများနှင့် အနီးဆုံးဒေသကို ရွေးပါ။
+   - **စျေးနှုန်းအဆင့်**: သင်၏လိုအပ်ချက်နှင့်ကိုက်ညီသော စျေးနှုန်းအဆင့်တစ်ခုကို ရွေးပါ။ စမ်းသပ်ရန်အတွက် အခမဲ့အဆင့်ဖြင့် စတင်နိုင်သည်။
+6. **စစ်ဆေးရန် + ဖန်တီးရန်** ကို နှိပ်ပါ။
+7. ဆက်တင်များကို စစ်ဆေးပြီး ရှာဖွေရေးဝန်ဆောင်မှုဖန်တီးရန် **ဖန်တီးရန်** ကို နှိပ်ပါ။
 
-## အဆင့် ၃: Azure AI Search စတင်အသုံးပြုခြင်း
+## အဆင့် 3: Foundry IQ (Azure AI Search) ကို စတင်အသုံးပြုပါ
 
-1. တပ်ဆင်ပြီးဆုံးသည်နှင့် သင့် search ၀န်ဆောင်မှုပေါ်သို့ သွားပါ။
-2. Search ၀န်ဆောင်မှု အနှစ်ချုပ် မျက်နှာပြင်တွင် URL ကို ကူးယူပါ။ `https://<service-name>.search.windows.net` သို့မဟုတ် ထိုသို့ပုံစံရှိပါမည်။
-3. **(အကြံပြု)** Microsoft Entra ID (RBAC) ဖြင့် keyless access ကို အောက်ပါ အဆင့် ၄ မှာ ဖော်ပြသည့်အတိုင်း ဖွင့်ပါ — key မလိုပါ။ ဒီလမ်းညွှန်အတွက် ဥပမာများသည် index များ ဖန်တီး/တိုးမြှင့်ခြင်းနှင့် စာရွက်စာတမ်းများ အပ်လုပ္ခြင်းကို လုပ်သည်။ ၎င်းအတွက် **Search Service Contributor** နှင့် **Search Index Data Contributor** အခန်းကဏ္ဍများ လိုအပ်သည် (သို့မဟုတ် key-based authentication အတွက်, **primary admin key** သာ အဆင်ပြေပြီး query key မလိုပါ။) RBAC မသုံးနိုင်ရင်ဘဲ **Settings > Keys** ဖောက်ရှာပြီး **primary admin key** ကို ကူးယူပါ။
-4. [Quickstart guide](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) စာမျက်နှာမှ အဆင့်များကို လိုက်နာကာ index ဖန်တီးခြင်း၊ data အပ်လုပ္ခြင်း၊ နှင့် ရှာဖွေရေးလုပ်ဆောင်ပါ။
+1. ဖြန့်ကျက်မှု ပြီးဆုံးသည်နှင့် Azure portal ရှိ သင်၏ရှာဖွေရေးဝန်ဆောင်မှုသို့ သွားပါ။
+2. ရှာဖွေရေးဝန်ဆောင်မှု၏ အကျဉ်းချုပ်ဘောင်တွင် URL ကို ကူးယူပါ။ ၎င်းသည် `https://<service-name>.search.windows.net` ကဲ့သို့ ဖြစ်သင့်သည်။
+3. **(အကြံပြုထားသည်)** အောက်ပါ အဆင့် 4 တွင် ပြထားသည့်အတိုင်း Microsoft Entra ID (RBAC) ဖြင့် သော့မဲ့ဝင်ရောက်ခွင့်ကို ဖွင့်ပါ — သော့မလိုအပ်ပါ။ ဤလမ်းညွှန်ရှိ နမူနာများသည် အညွှန်းကိန်းများကို ဖန်တီး/အပ်ဒိတ်လုပ်ပြီး စာရွက်စာတမ်းများကို အပ်လုဒ်လုပ်သည်။ ထိုလုပ်ဆောင်ချက်များအတွက် **Search Service Contributor** နှင့် **Search Index Data Contributor** အခန်းကဏ္ဍများ (သို့မဟုတ် သော့အခြေပြု အထောက်အထားစိစစ်ခြင်းအတွက် **မူလစီမံခန့်ခွဲသူသော့** — မေးမြန်းမှုသော့မဟုတ်ပါ) လိုအပ်သည်။ RBAC ကို အသုံးမပြုနိုင်မှသာ **Settings > Keys** ဘောင်ကို ဖွင့်ပြီး **မူလစီမံခန့်ခွဲသူသော့** ကို ကူးယူပါ။
+4. အညွှန်းကိန်းဖန်တီးခြင်း၊ ဒေတာအပ်လုဒ်လုပ်ခြင်းနှင့် ရှာဖွေမှုလုပ်ဆောင်ခြင်းတို့အတွက် [အမြန်စတင်လမ်းညွှန်](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) စာမျက်နှာရှိ အဆင့်များကို လိုက်နာပါ။
 
-## အဆင့် ၄: Azure AI Search ကိရိယာများ အသုံးပြုခြင်း
+## အဆင့် 4: Azure AI Search ကိရိယာများကို အသုံးပြုပါ
 
-Azure AI Search သည် သင့်ရှာဖွေမှု စွမ်းဆောင်ရည်အား ပိုမိုကောင်းမွန်အောင် အမျိုးမျိုးသောကိရိယာများနှင့် ပေါင်းစပ် အသုံးပြုနိုင်သည်။ Azure CLI၊ Python SDK၊ .NET SDK နှင့် အခြားကိရိယာများကို အဆင့်မြင့်ချိန်ညှိမှုနှင့် လုပ်ဆောင်ချက်များအတွက် အသုံးပြုနိုင်သည်။
+Azure AI Search သည် ရှာဖွေနိုင်စွမ်းကို မြှင့်တင်ရန် ကိရိယာအမျိုးမျိုးနှင့် ပေါင်းစပ်အသုံးပြုနိုင်သည်။ အဆင့်မြင့်ပြင်ဆင်သတ်မှတ်မှုများနှင့် လုပ်ဆောင်ချက်များအတွက် Azure CLI၊ Python SDK၊ .NET SDK နှင့် အခြားကိရိယာများကို အသုံးပြုနိုင်သည်။
 
-### Azure CLI အသုံးပြုခြင်း
+### Azure CLI ကို အသုံးပြုခြင်း
 
-1. [Install Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691) ပြဿနာများကိုလိုက်နာပြီး Azure CLI ကို ဒေါင်းလုဒ်လုပ်ပါ။
-2. Azure CLI သို့ အောက်ပါ command ဖြင့် စာရင်းဝင်ပါ။
+1. [Azure CLI ထည့်သွင်းခြင်း](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691) ရှိ ညွှန်ကြားချက်များကို လိုက်နာ၍ Azure CLI ကို ထည့်သွင်းပါ။
+2. အောက်ပါ command ကို အသုံးပြု၍ Azure CLI သို့ ဝင်ရောက်ပါ-
 
    ```bash
    az login
    ```
-3. **(အကြံပြု) Microsoft Entra ID (RBAC) ဖြင့် keyless access ဖွင့်ပါ:**
+3. **(အကြံပြုထားသည်) Microsoft Entra ID (RBAC) ဖြင့် သော့မဲ့ဝင်ရောက်ခွင့်ကို ဖွင့်ပါ-**
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Service Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Index Data Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
-    # az search service show တွင် "endpoint" နယ်ပယ်မရှိပါ; URL ကို ဝန်ဆောင်မှုအမည်မှ တည်ဆောက်ပါ။
+    # az search service show has no "endpoint" field; build the URL from the service name.
     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    RBAC ဖွင့်ထားပါက Python နှင့် .NET SDK ဥပမာများသည် `DefaultAzureCredential` ဖြင့် authentication ပြုလုပ်သည်၊ ၎င်းသည် သင့်ရဲ့ `az login` စာရင်းဝင် အစီအစဉ်ကို local ဖွံ့ဖြိုးမှုတွင် အသုံးပြုသည် --- admin key မလိုအပ်ပါ။ ကြည့်ရှုရန် [Connect to Azure AI Search using roles](https://learn.microsoft.com/azure/search/search-security-rbac)။
+    RBAC ကို ဖွင့်ထားပါက အောက်ပါ Python နှင့် .NET SDK နမူနာများသည် `DefaultAzureCredential` ဖြင့် အထောက်အထားစိစစ်ပြီး၊ ၎င်းသည် စက်တွင်းဖွံ့ဖြိုးရေးလုပ်ဆောင်နေစဉ် သင်၏ `az login` စက်ရှင်ကို အသုံးပြုသည် — စီမံခန့်ခွဲသူသော့ မလိုအပ်ပါ။ [အခန်းကဏ္ဍများကို အသုံးပြု၍ Azure AI Search သို့ ချိတ်ဆက်ခြင်း](https://learn.microsoft.com/azure/search/search-security-rbac) ကို ကြည့်ပါ။
 
-4. **(Fallback) Key-based authentication** — RBAC မသုံးနိုင်သည့်အခါ admin key ကိုလည်းသိမ်းဆည်းပါ။
+4. **(အစားထိုးနည်း) သော့အခြေပြု အထောက်အထားစိစစ်ခြင်း** — RBAC ကို အသုံးမပြုနိုင်မှသာ စီမံခန့်ခွဲသူသော့ကိုလည်း သိမ်းဆည်းပါ-
 
-#### Azure AI Search instance အတွက် endpoint နှင့် API key တို့ကို environment variables တွင် သိမ်းဆည်းရန်။
+#### Azure AI Search instance အတွက် endpoint နှင့် API key နှစ်ခုစလုံးကို ပတ်ဝန်းကျင်ပြောင်းလဲကိန်းများတွင် သိမ်းဆည်းပါ။
 
-    ```bash
-    # zsh/bash
-    # az search service show တွင် "endpoint" field မရှိပါ; service name မှ URL ဖန်တီးပါ။
-    export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
-    export AZURE_SEARCH_API_KEY=$(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
-    ```
+   * **zsh / bash**
+     ```bash
+     # az search service show has no "endpoint" field; build the URL from the service name.
+     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
+     export AZURE_SEARCH_API_KEY=$(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
+     ```
 
-    ```powershell
-    # PowerShell
-    # az search service show တွင် "endpoint" field မရှိပါ; service name မှ URL ဖန်တီးပါ။
-    $env:AZURE_SEARCH_SERVICE_ENDPOINT = "https://<service-name>.search.windows.net"
-    $env:AZURE_SEARCH_API_KEY = $(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
-    ```
+   * **PowerShell**
+     ```powershell
+     # az search service show has no "endpoint" field; build the URL from the service name.
+     $env:AZURE_SEARCH_SERVICE_ENDPOINT = "https://<service-name>.search.windows.net"
+     $env:AZURE_SEARCH_API_KEY = $(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
+     ```
 
-### Python SDK အသုံးပြုခြင်း
+### Python SDK ကို အသုံးပြုခြင်း
 
-1. Azure Cognitive Search client library နှင့် Azure Identity ကို Python အတွက် 설치ပါ:
+1. Python အတွက် Azure Cognitive Search client library နှင့် Azure Identity ကို ထည့်သွင်းပါ-
 
    ```bash
    pip install azure-search-documents azure-identity
    ```
 
-2. ဤ Python ကုဒ်ကို အသုံးပြုပြီး index ဖန်တီးခြင်းနှင့် စာရွက်စာတမ်းများ အပ်လုပ္နိုင်သည်။
+2. အညွှန်းကိန်းတစ်ခုဖန်တီးပြီး စာရွက်စာတမ်းများအပ်လုဒ်လုပ်ရန် အောက်ပါ Python ကုဒ်ကို အသုံးပြုပါ-
 
     ```python
     import os
@@ -97,10 +97,10 @@ Azure AI Search သည် သင့်ရှာဖွေမှု စွမ်�
     service_endpoint = os.getenv("AZURE_SEARCH_SERVICE_ENDPOINT")
     index_name = "sample-index"
 
-    # Keyless (အကြံပြုသည်): သင်၏ `az login` ကို Entra ID RBAC မှတဆင့် အသုံးပြုသည်။
-    # "Search Service Contributor" နှင့် "Search Index Data Contributor" အခန်းကဏ္ဍများလိုအပ်သည်။
+    # Keyless (recommended): uses your `az login` identity via Entra ID RBAC.
+    # Requires the "Search Service Contributor" and "Search Index Data Contributor" roles.
     credential = DefaultAzureCredential()
-    # နောက်ထပ်လမ်းစဉ် (key-based auth):
+    # Fallback (key-based auth):
     # from azure.core.credentials import AzureKeyCredential
     # credential = AzureKeyCredential(os.getenv("AZURE_SEARCH_API_KEY"))
     index_client = SearchIndexClient(service_endpoint, credential)
@@ -124,74 +124,29 @@ Azure AI Search သည် သင့်ရှာဖွေမှု စွမ်�
     search_client.upload_documents(documents)
     ```
 
-### .NET SDK အသုံးပြုခြင်း
+### .NET SDK ကို အသုံးပြုခြင်း
 
-1. အောက်ပါ command ဖြင့် index ဖန်တီးခြင်းနှင့် စာရွက်စာတမ်းများ အပ်လုပ္ပါ:
+1. .NET 10 SDK ဖြင့် အညွှန်းကိန်းတစ်ခုဖန်တီးပြီး စာရွက်စာတမ်းများအပ်လုဒ်လုပ်ရန် အောက်ပါ command ကို လုပ်ဆောင်ပါ-
 
     ```bash
     dotnet run ./AzureSearch.cs
     ```
 
-    အောက်ပါ .NET ဥပမာသည် `DefaultAzureCredential` ကို အသုံးပြုသည်၊ ၎င်းသည် သင့် Azure CLI မှ `az login` ဖွင့်ထားသောစာရင်းဝင်မှုကို local ဖွံ့ဖြိုးမှုတွင် အသုံးပြုနိုင်သည်။
+    .NET နမူနာသည် `DefaultAzureCredential` ကို အသုံးပြုပြီး၊ စက်တွင်းဖွံ့ဖြိုးရေးလုပ်ဆောင်နေစဉ် `az login` မှတစ်ဆင့် သင်၏ Azure CLI ဝင်ရောက်မှုကို အသုံးပြုနိုင်သည်။
 
-2. ဒီမှာ `AzureSearch.cs` .NET ကုဒ် ပါသည်:
+2. သတ်မှတ်ထားသော packages၊ အညွှန်းကိန်း schema၊ စာရွက်စာတမ်းအပ်လုဒ်လုပ်ခြင်းနှင့် ရွေးချယ်နိုင်သော သော့အခြေပြု အထောက်အထားစိစစ်ခြင်းတို့အတွက် [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) ကို ကြည့်ပါ။
 
-    ```csharp
-    #:package Azure.Search.Documents@11.*
-    #:package Azure.Identity@1.21.0
-    #:property PublishAot=false
+ပိုမိုအသေးစိတ်သိရှိလိုပါက အောက်ပါစာရွက်စာတမ်းများကို ကိုးကားပါ-
 
-    using Azure;
-    using Azure.Identity;
-    using Azure.Search.Documents;
-    using Azure.Search.Documents.Indexes;
-    using Azure.Search.Documents.Indexes.Models;
-
-    var serviceEndpoint = new Uri(Environment.GetEnvironmentVariable("AZURE_SEARCH_SERVICE_ENDPOINT")!);
-    var indexName = "sample-index";
-
-    // Keyless (recommended): uses your `az login` identity via Entra ID RBAC.
-    // Requires the "Search Service Contributor" and "Search Index Data Contributor" roles.
-    var credential = new DefaultAzureCredential();
-    // Fallback (key-based auth): the `using Azure;` directive above already imports
-    // AzureKeyCredential; replace the credential line above with:
-    // var credential = new AzureKeyCredential(Environment.GetEnvironmentVariable("AZURE_SEARCH_API_KEY")!);
-    var indexClient = new SearchIndexClient(serviceEndpoint, credential);
-
-    var fields = new List<SearchField>()
-    {
-        new SimpleField("id", SearchFieldDataType.String) { IsKey = true },
-        new SearchableField("content")
-    };
-
-    var index = new SearchIndex(name: indexName, fields: fields);
-
-    var response = await indexClient.CreateOrUpdateIndexAsync(index);
-    Console.WriteLine($"Index '{response.Value.Name}' ready.");
-
-    var searchClient = new SearchClient(serviceEndpoint, indexName, credential);
-
-    var documents = new[]
-    {
-        new { id = "1", content = "Hello world" },
-        new { id = "2", content = "Azure Cognitive Search" }
-    };
-
-    var result = await searchClient.UploadDocumentsAsync(documents);
-    Console.WriteLine($"Uploaded {result.Value.Results.Count} documents to index '{response.Value.Name}'.");
-    ```
-
-အချက်အလက်ပိုမို အသေးစိတ်များအတွက် အောက်ပါစာရွက်စာတမ်းများကို ကြည့်ပါ။
-
-- [Create an Azure Cognitive Search service](https://learn.microsoft.com/azure/search/search-create-service-portal?wt.mc_id=studentamb_258691)
-- [Get started with Azure Cognitive Search](https://learn.microsoft.com/azure/search/search-get-started-portal?wt.mc_id=studentamb_258691)
-- [Azure AI Search Tools](https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=code-examples?wt.mc_id=studentamb_258691)
+- [Foundry IQ (Azure AI Search) ဝန်ဆောင်မှုတစ်ခု ဖန်တီးခြင်း](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [Foundry IQ (Azure AI Search) ကို စတင်အသုံးပြုခြင်း](https://learn.microsoft.com/azure/search/search-get-started-portal)
+- [အေးဂျင့်များအတွက် Foundry IQ (Azure AI Search) ကိရိယာ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
 ## နိဂုံးချုပ်
 
-သင်သည် Azure ပေါ်တယ်ကို အသုံးပြု၍ Azure AI Search ကို အောင်မြင်စွာ စတက်အပ်လုပ်ပြီး ကိရိယာများနှင့်ပေါင်းစပ်အသုံးပြုမှုများ ပြုလုပ်နိုင်ပါပြီ။ ယခုတွင် Azure AI Search ၏ အဆင့်မြင့် လုပ်ဆောင်ချက်များနှင့် စွမ်းရည်များကို ပိုမိုလေ့လာပြီး ရှာဖွေရေး ဖြေရှင်းချက်များ မြှင့်တင်နိုင်ပါပြီ။
+Azure portal နှင့် ပေါင်းစပ်ကိရိယာများကို အသုံးပြု၍ Azure AI Search ကို အောင်မြင်စွာ စနစ်ထည့်သွင်းပြီးဖြစ်သည်။ ရှာဖွေရေးဖြေရှင်းချက်များကို ပိုမိုကောင်းမွန်စေရန် Azure AI Search ၏ ပိုမိုအဆင့်မြင့်သော လုပ်ဆောင်ချက်များနှင့် စွမ်းဆောင်ရည်များကို ယခု စူးစမ်းလေ့လာနိုင်ပါပြီ။
 
-ထပ်မံ အကူအညီလိုပါက [Azure Cognitive Search documentation](https://learn.microsoft.com/azure/search/?wt.mc_id=studentamb_258691) သို့ သွားရောက်ကြည့်ရှုပါ။
+ထပ်မံအကူအညီလိုအပ်ပါက [Foundry IQ (Azure AI Search) စာရွက်စာတမ်းများ](https://learn.microsoft.com/azure/search/) သို့ ဝင်ရောက်ကြည့်ရှုပါ။
 
 ---
 

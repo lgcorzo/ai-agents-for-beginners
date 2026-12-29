@@ -1,66 +1,69 @@
-[Nézze meg az óravideót: AI ügynökök védelme kriptográfiai bizonylatokkal](https://youtu.be/PLACEHOLDER_VIDEO_ID)
+[Nézd meg az oktatóvideót: AI-ügynökök védelme kriptográfiai igazolásokkal](https://youtu.be/PLACEHOLDER_VIDEO_ID)
 
-> _(Az óravideót és a bélyegképet a Microsoft tartalomcsapata adja hozzá az összefésülés után, az 14/15. lecke mintájának megfelelően.)_
+> _(Az oktatóvideót és a bélyegképet a Microsoft tartalomkészítő csapata adja hozzá az összevonás után, a 14. / 15. lecke mintáját követve.)_
 
-# AI ügynökök védelme kriptográfiai bizonylatokkal
+# AI-ügynökök védelme kriptográfiai igazolásokkal
 
 ## Bevezetés
 
-Ez az óra a következő témákat fogja érinteni:
+Ebben a leckében a következőkről lesz szó:
 
-- Miért fontosak az audit nyomvonalak az AI ügynökök számára megfelelőség, hibakeresés és bizalom szempontjából.
-- Mi az a kriptográfiai bizonylat, és miben különbözik egy aláíratlan naplóbejegyzéstől.
-- Hogyan készítsünk aláírt bizonylatot egy ügynök eszközhívásáról egyszerű Pythonban.
-- Hogyan ellenőrizzünk bizonylatot offline, és hogyan észleljük a manipulációt.
-- Hogyan láncoljunk össze bizonylatokat úgy, hogy egy eltávolítás vagy átrendezés megszakítsa a láncot.
-- Mit bizonyítanak a bizonylatok, és mit kifejezetten nem bizonyítanak.
+- Miért fontosak az AI-ügynökök auditnyomai a megfelelőség, a hibakeresés és a bizalom szempontjából?
+- Mi a kriptográfiai igazolás, és miben különbözik egy aláíratlan naplóbejegyzéstől?
+- Hogyan készíthető aláírt igazolás egy ügynök eszközhívásáról tiszta Pythonban?
+- Hogyan ellenőrizhető egy igazolás offline, és hogyan észlelhető a manipuláció?
+- Hogyan fűzhetők láncba az igazolások úgy, hogy egy elem eltávolítása vagy átrendezése megszakítsa a láncot?
+- Mit bizonyítanak az igazolások, és mit nem bizonyítanak kifejezetten?
 
 ## Tanulási célok
 
-Az óra elvégzése után tudni fogja, hogyan:
+A lecke elvégzése után képes leszel:
 
-- Azonosítsa azokat a hibamódokat, amelyek az ügynök műveleteinek kriptográfiai eredetének motivációját adják.
-- Készítsen Ed25519 aláírt bizonylatot egy kanonikus JSON adatcsomag felett.
-- Ellenőrizzen egy bizonylatot önállóan, csak az aláíró nyilvános kulcsát használva.
-- Észlelje a manipulációt úgy, hogy újra lefuttatja az ellenőrzést egy módosított bizonylaton.
-- Hozzon létre hash-láncolt bizonylat-szekvenciát, és magyarázza el, miért fontos a lánc.
-- Ismerje fel a határt, hogy mit bizonyítanak a bizonylatok (hozzárendelés, integritás, sorrendiség), és mit nem (a művelet helyessége, a szabályzat helyessége).
+- Azonosítani azokat a hibalehetőségeket, amelyek indokolják az ügynöki műveletek kriptográfiai eredetigazolását.
+- Ed25519-aláírással ellátott igazolást készíteni egy kanonikus JSON-adattartalomról.
+- Önállóan ellenőrizni egy igazolást kizárólag az aláíró nyilvános kulcsával.
+- Észlelni a manipulációt egy módosított igazolás újbóli ellenőrzésével.
+- Hashláncba fűzött igazolássorozatot létrehozni, és elmagyarázni, miért fontos a lánc.
+- Felismerni a határt aközött, amit az igazolások bizonyítanak (hozzárendelhetőség, sértetlenség, sorrendiség) és amit nem (a művelet helyessége, a szabályzat megalapozottsága).
 
-## A probléma: Az ügynöke audit nyomvonala
+## A probléma: az ügynök auditnyoma
 
-Képzelje el, hogy telepített egy AI ügynököt a Contoso Travel számára. Az ügynök olvassa az ügyfél kéréseit, meghív egy járatok API-t az opciók lekérdezéséhez, és lefoglal helyeket az ügyfél nevében. Az előző negyedévben az ügynök 50 000 foglalást dolgozott fel.
+Képzeld el, hogy telepítettél egy AI-ügynököt a Contoso Travel számára. Az ügynök elolvassa az ügyfélkéréseket, meghív egy járatkereső API-t a lehetőségek felkutatásához, majd helyeket foglal az ügyfél nevében. Az elmúlt negyedévben 50 000 foglalást dolgozott fel.
 
-Ma megérkezik egy auditor. Egy egyszerű kérdést tesz fel: "Mutassa meg, mit csinált az ügynöke."
+Ma megérkezik egy auditor. Egy egyszerű kérdést tesz fel: „Mutassa meg, mit tett az ügynöke.”
 
-Átadja a naplófájlokat. Az auditor megnézi azokat, majd egy nehezebb kérdést tesz fel: "Honnan tudom, hogy ezeket a naplókat nem szerkesztették?"
+Átadod a naplófájlokat. Az auditor átnézi őket, és felteszi a nehezebb kérdést: „Honnan tudhatom, hogy ezeket a naplókat nem módosították?”
 
-Ez az audit nyomvonali probléma. A mai ügynök telepítések többsége a következőkre támaszkodik:
+Ez az auditnyom problémája. A legtöbb jelenlegi ügynöktelepítés az alábbiakra támaszkodik:
 
-- **Alkalmazásnaplók**: maguk az ügynökök írják, szerkeszthető bármely fájlrendszer-hozzáféréssel rendelkező személy által.
-- **Felhőalapú naplózási szolgáltatások**: a platform szintjén manipulációt jelző, de csak akkor, ha az auditor megbízik a platform üzemeltetőjében.
-- **Adatbázis tranzakciós naplók**: jól használhatók adatbázis-változásokhoz, de nem tetszőleges eszközhívásokhoz.
+- **Alkalmazásnaplók**: ezeket maga az ügynök írja, és bárki szerkesztheti, aki hozzáfér a fájlrendszerhez.
+- **Felhőalapú naplózási szolgáltatások**: platformszinten kimutathatóvá teszik a manipulációt, de csak akkor, ha az auditor megbízik a platform üzemeltetőjében.
+- **Adatbázis-tranzakciónaplók**: az adatbázis módosításaihoz jól használhatók, tetszőleges eszközhívásokhoz azonban nem.
 
-Ezek egyike sem tud választ adni az auditor kérdésére anélkül, hogy az auditor valakiben megbízzon (Önben, a felhőszolgáltatóban vagy az adatbázis szállítójában). Belső használatra ez az elfogadható megbízhatóság gyakran elegendő. Szabályozott munkafolyamatokhoz (pénzügy, egészségügy, minden, amire az EU AI irányelv vonatkozik) nem az.
+Ezek egyike sem ad választ az auditor kérdésére anélkül, hogy az auditornak meg kellene bíznia valakiben (benned, a felhőszolgáltatódban vagy az adatbázis szállítójában). Belső használatra ez a bizalom gyakran elfogadható. Szabályozott területeken (pénzügy, egészségügy, illetve minden, amire az EU AI Act vonatkozik)viszont nem.
 
-A kriptográfiai bizonylatok ezt úgy oldják meg, hogy minden egyes ügynöki művelet függetlenül ellenőrizhetővé válik. Az auditor nem Önben bízik meg, csak a nyilvános kulcsban és magában a bizonylatban.
+A kriptográfiai igazolások enyhítik ezt a problémát azzal, hogy egy aláírt állítást függetlenül
+ellenőrizhetővé tesznek. Az auditornak továbbra is szüksége van egy külső okra, hogy megbízzon az aláíró kulcsban és
+az állítást előállító komponensben. A beágyazott kulcs az önmagával való konzisztenciát bizonyítja,
+nem pedig a kibocsátó azonosságát vagy a kikényszerítés helyét.
 
-## Mi az a kriptográfiai bizonylat?
+## Mi a kriptográfiai igazolás?
 
-Egy bizonylat egy JSON objektum, amely rögzíti, mit tett az ügynök, digitális aláírással ellátva.
+Az igazolás egy digitális aláírással ellátott JSON-objektum, amely rögzíti, hogy mit tett egy ügynök.
 
 ```mermaid
 flowchart LR
-    A[Az ügynök eszközt hív meg] --> B[Nyugta adattermék összeállítása]
-    B --> C[JSON kanonizálás RFC 8785 szerint]
-    C --> E[Ed25519 aláírás a kanonikus bájtokon]
-    E --> F[Aláírt nyugta]
-    F --> G[Az auditor offline módon ellenőrzi]
-    G --> H{Az aláírás érvényes?}
-    H -- yes --> I[Változtatás-ellenálló bizonyíték]
-    H -- no --> J[Nyugta elutasítva]
+    A[Agent invokes a tool] --> B[Build receipt payload]
+    B --> C[Canonicalize JSON RFC 8785]
+    C --> E[Ed25519 sign canonical bytes]
+    E --> F[Receipt with signature]
+    F --> G[Auditor verifies offline]
+    G --> H{Signature valid?}
+    H -- yes --> I[Signed statement is intact]
+    H -- no --> J[Receipt rejected]
 ```
 
-Egy minimális bizonylat így néz ki:
+Egy minimális igazolás így néz ki:
 
 ```json
 {
@@ -81,32 +84,32 @@ Egy minimális bizonylat így néz ki:
 }
 ```
 
-Három tulajdonság végzi a munkát:
+Három tulajdonság gondoskodik a működésről:
 
-1. **Az aláírás**. A bizonylatot az ügynök átjárója írja alá Ed25519 privát kulccsal. Bárki, aki rendelkezik a megfelelő nyilvános kulccsal, offline ellenőrizheti az aláírást. A mezők bármilyen manipulációja érvénytelenné teszi az aláírást.
+1. **Az aláírás**. Az igazolást az ügynök átjárója írja alá egy Ed25519 privát kulccsal. A megfelelő nyilvános kulcs birtokában bárki ellenőrizheti az aláírást offline. Az igazolásra támaszkodó félnek előzetesen rögzítenie kell ezt a kulcsot, vagy az igazoláson kívüli, megbízható nyilvántartásból kell feloldania. Bármely aláírt mező módosítása érvényteleníti az aláírást.
 
-2. **Kanonikus kódolás**. Aláírás előtt a bizonylatot a JSON Canonicalization Scheme (JCS, RFC 8785) szerint szerializálják. Ez biztosítja, hogy két implementáció, amely ugyanazt az értelmi bizonylatot állítja elő, bájtazonos outputot generáljon. Kanonikalizáció nélkül különböző JSON szerializálók eltérő aláírásokat állítanának elő azonos tartalomhoz.
+2. **Kanonikus kódolás**. Aláírás előtt az igazolást a JSON Canonicalization Scheme szerint szerializáljuk (JCS, RFC 8785). Ez biztosítja, hogy két, logikailag azonos igazolást előállító implementáció bájtonként azonos kimenetet hozzon létre. Kanonizálás nélkül a különböző JSON-szerializálók ugyanahhoz a tartalomhoz eltérő aláírásokat eredményeznének.
 
-3. **Hash-láncolás**. A `previous_receipt_hash` mező összekapcsolja minden bizonylatot az előzővel. Egy bizonylat eltávolítása vagy átrendezése megszakítja az utána következő minden bizonylatot. A manipuláció a láncnál is láthatóvá válik, még ha az egyedi aláírásokat meg is kerülik.
+3. **Hashláncolás**. A `previous_receipt_hash` mező minden igazolást az előzőhöz kapcsol. Egy igazolás eltávolítása vagy átrendezése megszakítja a bemutatott sorozatot. A csonkolás vagy az aláíró által végzett átírás észleléséhez rögzített aktuális láncvég, függetlenül tanúsított ellenőrzőpont vagy egy zárt halmazra vonatkozó hitelesített elköteleződés is szükséges.
 
-Ezek a tulajdonságok három garanciát nyújtanak:
+Ezek a tulajdonságok együtt három garanciát nyújtanak:
 
-- **Hozzárendelés**: ez a kulcs írta alá ezt a tartalmat.
-- **Integritás**: a tartalom nem változott az aláírás óta.
-- **Sorrendiség**: ez a bizonylat az után a bizonylat után keletkezett a láncban.
+- **Kulcshoz rendelhetőség**: ez a kulcs írta alá ezt a tartalmat. Szervezeti vagy személyes azonossághoz megbízható kulcshozzárendelés szükséges.
+- **Sértetlenség**: a tartalom nem változott meg az aláírás óta.
+- **Sorrendiség az ellenőrzött sorozaton belül**: ez az igazolás ahhoz az elődhöz kapcsolódik.
 
-## Bizonylat készítése Pythonban
+## Igazolás készítése Pythonban
 
-Nincs szükség külön könyvtárra a bizonylat készítéséhez. A kriptográfiai primitívek széles körben elérhetők, és a logika néhány tucat sor Python.
+Igazolás készítéséhez nincs szükség különleges könyvtárra. A kriptográfiai primitívek széles körben elérhetők, a logika pedig néhány tucat sor Python-kódból áll.
 
-A gyakorlati gyakorlatok a `code_samples/18-signed-receipts.ipynb` fájlban lépésről lépésre végigvezetik a teljes folyamatot. A rövid összefoglaló:
+A gyakorlati feladatok itt: `code_samples/18-signed-receipts.ipynb` végigvezetnek a teljes folyamaton. A verziókövetett `code_samples/18-signed-receipts.execution-receipt.json` rögzíti a jegyzetfüzet pontos hashét, a Python-környezetet, a cellák számát és a legutóbbi tiszta futtatás ellenőrzéseit, anélkül hogy módosítaná a lecke mentett kimeneteit. A rövidített változat:
 
 ```python
 import json
 import hashlib
 import base64
 from nacl import signing
-from jcs import canonicalize  # RFC 8785 kanonikus JSON
+from jcs import canonicalize  # RFC 8785 canonical JSON
 
 def b64url_nopad(data: bytes) -> str:
     return base64.urlsafe_b64encode(data).decode("ascii").rstrip("=")
@@ -115,11 +118,12 @@ def sha256_canonical(obj) -> str:
     """SHA-256 of a Python object's JCS-canonical JSON form."""
     return f"sha256:{hashlib.sha256(canonicalize(obj)).hexdigest()}"
 
-# Aláíró kulcs generálása vagy betöltése (éles környezetben tárolja kulcstárban)
+# Generate or load a signing key (in production, store in a key vault)
 signing_key = signing.SigningKey.generate()
 verify_key = signing_key.verify_key
+TRUSTED_PUBLIC_KEYS = {b64url_nopad(bytes(verify_key))}  # pinned out of band by the verifier
 
-# A blokk nyugtázási tartalom összeállítása (még nincs aláírás)
+# Build the receipt payload (no signature yet)
 tool_args = {"origin": "SYD", "destination": "LAX"}
 tool_result = [{"flight": "QF11", "price": 1850, "stops": 0}]
 
@@ -135,11 +139,11 @@ payload = {
     "previous_receipt_hash": None,
 }
 
-# A JCS bájtokat kanonizálja és aláírja közvetlenül. A PureEdDSA belsőleg hashel.
+# Canonicalize and sign the JCS bytes directly. PureEdDSA hashes internally.
 canonical_bytes = canonicalize(payload)
 signature_bytes = signing_key.sign(canonical_bytes).signature
 
-# Struktúrált aláírási objektum csatolása.
+# Attach a structured signature object.
 receipt = {
     **payload,
     "signature": {
@@ -150,244 +154,285 @@ receipt = {
 }
 ```
 
-Ez a teljes aláírási folyamat. A jegyzetfüzet lépésenként végigvezeti minden részét.
+Ez a teljes aláírási folyamat. A jegyzetfüzet feladatai minden lépésen végigvezetnek.
 
-## Bizonylat ellenőrzése és manipuláció észlelése
+## Igazolás ellenőrzése és manipuláció észlelése
 
-Az ellenőrzés az ellentétes művelet:
+Az ellenőrzés a fordított művelet:
 
 ```python
 import base64
 import hashlib
 from nacl import signing
-from nacl.exceptions import BadSignatureError
+from nacl.exceptions import CryptoError
 from jcs import canonicalize
 
 def b64url_decode(s: str) -> bytes:
+    # Strict: Python's decoder skips characters outside the alphabet and also
+    # accepts padding, the standard +/ alphabet and non-zero spare bits.
+    # Re-encoding and comparing accepts only the one unpadded base64url form.
     padding = "=" * ((4 - len(s) % 4) % 4)
-    return base64.urlsafe_b64decode(s + padding)
+    data = base64.urlsafe_b64decode(s + padding)
+    if base64.urlsafe_b64encode(data).decode("ascii").rstrip("=") != s:
+        raise ValueError("not canonical unpadded base64url")
+    return data
 
-def verify_receipt(receipt: dict) -> bool:
-    # Az aláírás egy strukturált objektum: {"alg", "sig", "public_key"}.
+def verify_receipt(receipt: dict, trusted_public_key: str) -> bool:
+    # trusted_public_key is the issuer's key, obtained from somewhere other
+    # than this receipt. Never use receipt["signature"]["public_key"] here:
+    # see "What Receipts Prove (and What They Do Not)" below.
+    # Fails closed: anything malformed returns False instead of raising.
+    if not isinstance(receipt, dict) or not isinstance(trusted_public_key, str):
+        return False
     sig_obj = receipt.get("signature")
-    if not sig_obj or sig_obj.get("alg") != "EdDSA":
+    if not isinstance(sig_obj, dict) or sig_obj.get("alg") != "EdDSA":
+        return False
+    sig_b64 = sig_obj.get("sig")
+    if not isinstance(sig_b64, str):
         return False
 
-    # Állítsuk vissza a ténylegesen aláírt tartalmat (minden, az aláírást kivéve).
-    payload = {k: v for k, v in receipt.items() if k != "signature"}
-
-    canonical_bytes = canonicalize(payload)
-
     try:
-        verify_key = signing.VerifyKey(b64url_decode(sig_obj["public_key"]))
-        verify_key.verify(canonical_bytes, b64url_decode(sig_obj["sig"]))
+        # Reconstruct the payload that was actually signed (everything except signature).
+        payload = {k: v for k, v in receipt.items() if k != "signature"}
+        canonical_bytes = canonicalize(payload)
+        verify_key = signing.VerifyKey(b64url_decode(trusted_public_key))
+        verify_key.verify(canonical_bytes, b64url_decode(sig_b64))
         return True
-    except BadSignatureError:
+    except (CryptoError, TypeError, ValueError, KeyError, OverflowError):
+        return False
+    except Exception:
+        # An undecodable key or signature, or a payload that cannot be
+        # canonicalized: fail closed rather than raise.
         return False
 ```
 
-Ez a függvény kap egy bizonylatot, és `True`-t ad vissza, ha az aláírás érvényes, ellenkező esetben `False`-t. Nincs hálózati hívás, nincs szolgáltatásfüggőség, nem szükséges megbízni harmadik félben.
+Ez a függvény egy igazolást és a kibocsátó nyilvános kulcsát fogadja, majd ezt adja vissza: `True` ha az aláírás érvényes, egyébként pedig ezt: `False` beleértve azt is, ha a bemenet hibás formátumú. Nincs hálózati hívás és nincs ellenőrző szolgáltatás: ha már rendelkezel a kibocsátó kulcsával, az ellenőrzés teljesen helyben és offline történik. Arra azonban továbbra is szükség van, hogy a kulcsot ne magából az igazolásból szerezd meg.
 
-A manipuláció észlelésének megtekintéséhez a jegyzetfüzet bemutatja:
+A manipuláció észlelésének bemutatásához a jegyzetfüzet a következőkön vezet végig:
 
-1. Érvényes bizonylat készítése és ellenőrzésének megerősítése.
-2. Egy bájt megváltoztatása a `tool_args_hash` mezőben.
-3. Az ellenőrzés újrafuttatása és az ellenőrzés sikertelenségének megfigyelése.
+1. Érvényes igazolás készítése és annak megerősítése, hogy átmegy az ellenőrzésen.
+2. Egy bájt módosítása a következő mezőben: `tool_args_hash` .
+3. Az ellenőrzés újbóli futtatása és a sikertelenség megfigyelése.
+4. Újabb manipuláció, de ezúttal a támadó által generált kulccsal történő újraaláírással és a kulcs igazolásba ágyazásával.
 
-Ez a gyakorlati bemutató, hogy a bizonylatok manipulációt láthatóvá tesznek: bármilyen módosítás, akár kicsi is, megszakítja az aláírást.
+A 4. lépésen érdemes elidőzni. Az az igazolás önmagával konzisztens: az aláírása érvényes a tartalmára és a benne szereplő kulcsra nézve, ezért a benne lévő kulccsal ellenőrizve megfelel. Csak a kibocsátó valódi kulcsával ellenőrizve bukik meg. A 2. és 3. lépés azt a támadót leplezi le, aki nem írta alá újra; a 4. azt, aki igen.
 
-## Bizonylatok láncolása több lépéses ügynökök esetén
+Ez szemlélteti a gyakorlatban, hogy az igazolásokon kimutatható a manipuláció: egy aláírt mező bármilyen módosítása érvényteleníti az aláírást, feltéve, hogy nem a támadó által megadott kulccsal ellenőrzöl. Maga a `signature` objektum az aláírt bájtokon kívül van, ezért az ellenőrzéshez használt kulcsnak az igazolástól független forrásból kell származnia.
 
-Egyetlen aláírt bizonylat egy műveletet véd. A bizonylatok láncolata egy szekvenciát véd.
+## Igazolások láncolása többlépéses ügynökökhöz
+
+Egyetlen aláírt igazolás egy műveletet véd. Az igazolások lánca egy sorozatot véd.
 
 ```mermaid
 flowchart LR
-    R0[Nyugta 0<br/>kezdete] --> R1[Nyugta 1]
-    R1 --> R2[Nyugta 2]
-    R2 --> R3[Nyugta 3]
+    R0[Receipt 0<br/>genesis] --> R1[Receipt 1]
+    R1 --> R2[Receipt 2]
+    R2 --> R3[Receipt 3]
     R1 -. previous_receipt_hash .-> R0
     R2 -. previous_receipt_hash .-> R1
     R3 -. previous_receipt_hash .-> R2
 ```
 
-Minden bizonylat rögzíti az előző bizonylat hash-ét. Egy támadó ahhoz, hogy a 2. bizonylatot csendben eltávolítsa, vagy:
+Minden igazolás rögzíti az előző igazolás hashét. A 2. igazolás észrevétlen eltávolításához a támadónak vagy:
 
-- Megváltoztatja a 3. bizonylat `previous_receipt_hash` mezőjét (ezzel megszakad a 3. bizonylat aláírása), VAGY
-- Új aláírást hamisít egy módosított 3. bizonylaton (ez az ügynök privát kulcsát igényli).
+- Módosítania kellene a 3. igazolás `previous_receipt_hash` mezőjét (ez érvényteleníti a 3. igazolás aláírását), VAGY
+- Új aláírást kellene hamisítania egy módosított 3. igazoláshoz (ehhez szükség van az ügynök privát kulcsára).
 
-Ha a privát kulcs hardveres kulcstárolóban van, és közzéteszi a nyilvános kulcsot minden bizonylattal, egyik támadás sem kivitelezhető észrevétel nélkül.
+Ha a privát kulcs hardveres kulcstárolóban van, és az ellenőrzők minden igazolást a kibocsátó függetlenül beszerzett nyilvános kulcsával ellenőriznek (például egy közzétett JWK Setből vagy rögzített konfigurációs értékből), egyik támadás sem valósítható meg észrevétlenül. Nem elég minden igazoláson belül közzétenni a kulcsot: a támadó újra aláírhatja az igazolást a saját kulcsával, és azt ágyazhatja be helyette; ezt szemlélteti a következő teszteset: `04_resigned_receipt.json`.
 
-A jegyzetfüzet bemutatja:
+A jegyzetfüzet a következőkön vezet végig:
 
-1. Három bizonylat láncolatának létrehozása.
-2. Annak ellenőrzése, hogy minden bizonylat `previous_receipt_hash` megegyezik az előző bizonylat valódi hash-ével.
-3. Egy bizonylat manipulálása a lánc közepén, és a lánc pontosan ott megszakad.
+1. Három igazolásból álló lánc létrehozása.
+2. Annak ellenőrzése, hogy minden igazolás következő mezőjének értéke: `previous_receipt_hash` megegyezik-e az előző igazolás tényleges hashével.
+3. Egy középső igazolás módosítása és annak megfigyelése, hogy a lánc pontosan annál a pontnál szakad meg.
 
-Így készíthet audit nyomvonalat, amelyet egy külső auditor ellenőrizhet anélkül, hogy Önben bíznia kellene.
+Így készíthetsz olyan auditnyomot, amelyet egy külső auditor a saját
+rögzített kibocsátói kulcsaival és láncellenőrzőpontjaival ellenőrizhet anélkül, hogy megbízna a módosítható naplótáradban.
 
-## Mit bizonyítanak a bizonylatok (és mit nem)
+## Mit bizonyítanak az igazolások (és mit nem)
 
-Ez a lecke legfontosabb része. A bizonylatok erőteljesek, de korlátok között.
+Ez a lecke legfontosabb szakasza. Az igazolások hatékonyak, de a képességeik korlátozottak.
 
-**A bizonylatok három dolgot bizonyítanak:**
+**Az igazolások három dolgot bizonyítanak:**
 
-1. **Hozzárendelés**: egy adott kulcs aláírt egy adott feldolgozandó tartalmat.
-2. **Integritás**: a tartalom nem változott az aláírás óta.
-3. **Sorrendiség**: ez a bizonylat a hash láncban az után keletkezett.
+1. **Hozzárendelhetőség**: egy adott kulcs egy adott adattartalmat írt alá.
+2. **Sértetlenség**: az adattartalom nem változott meg az aláírás óta.
+3. **Sorrendiség egy bemutatott, ellenőrzött sorozaton belül**: ez az igazolás ahhoz az elődhöz kapcsolódik.
 
-**A bizonylatok NEM bizonyítanak:**
+**Az igazolások NEM bizonyítják:**
 
-1. **Helyesség**: hogy az ügynök művelete helyes volt. Egy bizonylat ugyanúgy aláírható hibás válaszra is, mint helyesre.
-2. **Szabályzati megfelelőség**: hogy a `policy_id`-ban hivatkozott szabályzatot ténylegesen alkalmazták-e, vagy hogy engedélyezte volna-e ezt a műveletet, ha ellenőrizték volna. A bizonylat azt rögzíti, amit állítottak, nem azt, amit végrehajtottak.
-3. **Személyazonosság a kulcson túl**: a bizonylat csak annyit mond, "ez a kulcs írta alá ezt a tartalmat." Nem mondja azt, hogy "ez az ember engedélyezte ezt." Egy kulcs személyhez vagy szervezethez kötése külön identitás infrastruktúrát igényel (pl. címtár, nyilvános kulcs regiszter).
-4. **A bemenetek valóságtartalma**: ha az ügynök manipulált parancsot kap, és annak alapján cselekszik, a bizonylat hűen rögzíti a műveletet. A bizonylatok a bemeneti ellenőrzés után, nem helyettesei annak.
+1. **Helyesség**: hogy az ügynök helyesen cselekedett. Egy hibás válaszhoz ugyanúgy aláírható igazolás, mint egy helyeshez.
+2. **A szabályzatnak való megfelelés**: hogy az itt hivatkozott szabályzatot: `policy_id` ténylegesen kiértékelték, vagy hogy ellenőrzés esetén engedélyezte volna a műveletet. Az igazolás az állítást rögzíti, nem pedig a kikényszerített szabályokat.
+3. **A kulcson túli azonosság**: az igazolás azt mondja: „ez a kulcs írta alá ezt a tartalmat.” Azt nem mondja: „ez az ember engedélyezte ezt.” Egy kulcs személyhez vagy szervezethez kapcsolásához külön identitáskezelési infrastruktúra szükséges (címtár, nyilvánoskulcs-nyilvántartás stb.).
+4. **A bemenetek valóságtartalma**: ha az ügynök manipulált promptot kap, és annak alapján cselekszik, az igazolás hűen rögzíti a műveletet. Az igazolások a bemenetellenőrzés után keletkeznek, nem helyettesítik azt.
+5. **Végrehajtás vagy valós hatás**: egy hívás utáni igazolás azt rögzíti, amit a kibocsátója állít a történtekről. Az engedélyezés bizonyításához vagy egy külső hatás egyeztetéséhez a tényleges végrehajtó vagy szolgáltató határáról származó bizonyíték szükséges.
+6. **Teljesség**: egy hiányzó igazolás jelentheti azt, hogy a műveletet blokkolták, kihagyták, elveszett, vagy nem látták el a szükséges megfigyelési eszközökkel. A hiány csak egy hitelesített, zárt halmazon belül válik bizonyítékká.
+7. **Megbízható idő**: egy aláírt időbélyeg azt bizonyítja, hogy az aláíró ezt az értéket használta, nem pedig azt, hogy az érték helyes volt. A megbízható időhöz külön időhitelesítő szolgáltató vagy tanúsított ellenőrzőpont szükséges.
 
-Ez a határvonal két okból fontos:
+**Az igazolásban lévő kulcs nem az ellenőrzéshez használt kulcs.** Ez a 3. pontból következik, és itt a különbségnek nemcsak a gondolkodásodat, hanem a kódodat is meg kell változtatnia. A fenti példában szereplő `public_key` azért van ott, hogy a példa önmagában teljes legyen. Az ellenőrző soha nem bízhat meg benne. Bárki vehet egy igazolást, módosíthatja, aláírhatja egy általa generált kulccsal, és beágyazhatja azt; az eredmény önmagához képest tökéletesen ellenőrizhető. Ez a következő teszteset: `04_resigned_receipt.json` itt: `sample_receipts/`, és ezért kapja meg a fenti `verify_receipt` argumentumként a kulcsot ahelyett, hogy kiolvasná az igazolásból. Szerezd be a kibocsátó kulcsát független forrásból, az alábbi éles üzemi ellenőrzőlista JWK Setjéből vagy egy másik, előre rögzített bizalmi horgonyból, és azzal végezd az ellenőrzést. Az ugyanabban a csomagban érkezett kulccsal ellenőrzött aláírás csak azt bizonyítja, hogy a csomag önmagával konzisztens.
 
-- Megmutatja, mire jók a bizonylatok: az ügynöki viselkedés auditálható és manipulációt jelzővé tétele, még szervezeti határokon át is.
-- Megmutatja, milyen további rétegekre van még szükség: bemeneti ellenőrzés (6. lecke), szabályzat érvényesítés (röviden később), identitás infrastruktúra (nem része ennek az órának).
+Ez a határ két okból fontos:
 
-Gyakori tévedés azt hinni, hogy "van bizonylatunk" azt jelenti, hogy "megfelelünk." Ez nem igaz. A bizonylatok alapot adnak. A szabályozás az a rendszer, amelyet erre építünk.
+- Megmutatja, mire hasznosak az igazolások: az ügynök viselkedésének auditálhatóvá és a manipulációnak kimutathatóvá tételére, akár szervezeti határokon át is.
+- Megmutatja, milyen további rétegekre van szükség: bemenetellenőrzésre (6. lecke), a szabályzatok kikényszerítésére (röviden lásd alább)és identitáskezelési infrastruktúrára (nem része ennek a leckének).
 
-## Bizonyítása, hogy egy ember jóváhagyta az adott műveletet
+Gyakori hiba azt feltételezni, hogy „vannak igazolásaink” azt jelenti, hogy „megfelelő irányítás alatt állunk”. Nem ezt jelenti. Az igazolások alapot képeznek. Az irányítás az erre épített rendszer.
 
-A fenti 3. pont megérdemel egy külön szakaszt: egy művelet bizonylat azt mondja, "ez a kulcs írta alá ezt a tartalmat," sosem azt, hogy "egy ember engedélyezte ezt." Magas kockázatú műveleteknél (visszatérítések, törlések, átutalások) a szabályozási keretrendszerek egyre inkább kifejezetten ezt a hiányzó igazolást követelik meg, amely előállítható ugyanazokkal az eszközökkel, amelyeket ebben a leckében már használt.
+## A jóváhagyó aláírásának hozzákötése a pontos művelethez
 
-A folytató jegyzetfüzet, a `code_samples/human-authorization-receipts.ipynb` egy második típusú bizonylatot, a `human.approval.v1`-et ad hozzá, amely ugyanabban a boríték formában van, mint a lecke bizonylatai (tipizált csomag, amelyet Ed25519 ír alá kanonikus JCS bájtokon, az aláírás objektum a bájtokon kívül). Egy névvel ellátott jóváhagyó írja alá a **teljes kanonikus műveletet és annak hash-ét** a végrehajtás előtt; az ügynök műveleti bizonylata hordozza a **ugyanazt a műveleti hash-t** és egy `parent_approval_ref`-et, a jóváhagyás bizonylatának `receipt_hash`-ét, ugyanazzal a konvencióval, mint a láncban az előző bizonylat hash-e, `previous_receipt_hash`. Egy `verify_chain` mindkét artefaktumot ellenőrzi **külön állított kulcsnyilvántartások alatt** (jóváhagyó kulcsok vs ügynök kulcsok), így a kódút közös, de a hatóságok soha nem.
+A fenti 3. pont külön szakaszt érdemel: egy műveleti igazolás azt mondja, hogy „ez a kulcs írta alá ezt a tartalmat”, azt soha, hogy „egy ember engedélyezte ezt”. Nagy kockázatú műveleteknél (visszatérítések, törlések, banki átutalások)egy külön jóváhagyói aláírás köthető a pontos művelethez. A kulcs emberhez kapcsolása és az emberi jelenlét ellenőrzése továbbra is külön feladat.
 
-A tulajdonság, amelyet így kapunk, gondosan megfogalmazva: *az ember jóváhagyta ezt az adott műveletet, és az ügynök pontosan ezt az engedélyezett műveletet hajtotta végre.* A jegyzetfüzet elutasítási eset tesztjei teszik megalapozottá ezt a tulajdonságot:
+A következő jegyzetfüzet, `code_samples/human-authorization-receipts.ipynb` egy második igazolástípussal egészíti ki a rendszert: `human.approval.v1`, a lecke igazolásaival megegyező csomagszerkezetben (egy típusos adattartalom, amelyet az Ed25519 a kanonikus JCS-bájtjain ír alá, miközben a `signature` objektum az aláírt bájtokon kívül van). Egy jóváhagyói kulcs írja alá a **teljes kanonikus műveletet és annak kivonatát**; egy ügynökkulcs pedig egy olyan állítást ír alá, amely tartalmazza **ugyanazt a műveleti kivonatot** és egy `parent_approval_ref`értéket, a jóváhagyás `receipt_hash` értékét, ugyanazzal a konvencióval, mint a `previous_receipt_hash` a fent létrehozott láncban. Egyetlen `verify_chain` bejárja mindkét objektumot **külön rögzített kulcsnyilvántartások alapján** (jóváhagyói kulcsok és ügynökkulcsok)így a kódútvonal közös, de a jogosultsági körök soha nem keverednek.
 
-- a klasszikus esetek: manipuláció, összezavart ügynök, újrajátszás, hamisított kulcsok mindkét oldalon, rossz formátumú bemenet;
-- **lejárt hatóság**: olyan aláírás, amely még ellenőrizhető, de elutasításra kerül, mert a szabályzat verziója változott, a jóváhagyó kulcsot eltávolították a nyilvántartásból, vagy a jóváhagyás lejárt a végrehajtás előtt;
-- **hash helyettesítés**: egy érvényesen aláírt műveleti bizonylat, amely valódi jóváhagyásra mutat, de az egy másik kanonikus művelethez kötődik.
+A pontosan megfogalmazott tulajdonság, amelyet ez biztosít: *a rögzített jóváhagyói kulcs pontosan ezt a
+műveletet írta alá, és az ügynökkulcs később aláírt egy ugyanazt a műveleti kivonatot tartalmazó állítást.*
+Ez hasznos bizonyíték, de önmagában nem bizonyítja, hogy a művelet végrehajtódott. A
+végrehajtás szabályozásához a pontos jóváhagyást a tényleges végrehajtó határán
+egyszeri felhasználásra le is kell foglalni és fel kell használni; a szolgáltató ismeretlen kimeneteleit ismeretlenként kell kezelni, nem pedig
+vakon újrapróbálni. A jegyzetfüzet elutasítási tesztesetei az igazoláslánc rétegét vizsgálják:
 
-Minden hiba elutasítással jár, egyedi okkal, így az auditor meg tudja különböztetni, hogy lejárt-e a hatóság, vagy változott-e a végrehajtott művelet. A jegyzetfüzet által tanított szabály: egy aláírt jóváhagyás nem hatóság önmagában. A hatóság csak akkor áll fenn, ha mindkét bizonylat ugyanahhoz a kanonikus művelethez kötött a végrehajtás idején. Az emberi jóváhagyás bizonylata oktatási kompozíció, amelyet ez az óra definiál, nem a `draft-farley-acta-signed-receipts` által definiált bizonylattípus.
+- manipuláció, megtévesztett közvetítő, hamisított kulcsok mindkét oldalon és hibás formátumú bemenet;
+- **elavult jogosultság**: egy továbbra is ellenőrizhető aláírás elutasítása, mert megváltozott a szabályzat verziója, kivezették a jóváhagyói kulcsot a rögzített nyilvántartásból, vagy a jóváhagyás lejárt a megadott ellenőrzési idő előtt;
+- **kivonathelyettesítés**: egy érvényesen aláírt műveleti igazolás, amely egy *valódi* jóváhagyásra mutat, amely egy *másik* kanonikus művelethez kötődik.
 
-## Gyártási hivatkozások
+Minden sikertelen eset külön indokkal utasít el, így az elutasítást olvasó auditor meg tudja állapítani, hogy a jogosultság avult-e el, vagy az állított művelet változott meg. Az ellenőrzés csak olvasási művelet és megismételhető: nem használja fel a jóváhagyást, és nem hív meg szolgáltatót. Egy külön végrehajtónak tartós, atomi újrajátszás elleni védelemre, valamint kifejezett sikeres, sikertelen és bizonytalan kimenetelekre van szüksége. Az emberi jóváhagyás igazolása e lecke által meghatározott oktatási konstrukció, nem pedig a következő által definiált igazolástípus: `draft-farley-acta-signed-receipts`.
 
-Ennek az órának a Python kódja szándékosan minimális, hogy minden sort elolvashasson és pontosan értse, mi történik. Éles környezetben két lehetősége van:
+## Éles üzemi hivatkozások
 
-1. **Közvetlenül a kriptográfiai primitívekre építkezik.** A fent látott 50 sor sok esetben elegendő. A PyNaCl (Ed25519) és a `jcs` csomag (kanonikus JSON) jól karbantartott és auditált könyvtárak.
+A lecke Python-kódja szándékosan minimális, hogy minden sort elolvashass, és pontosan megérthesd, mi történik. Éles környezetben két lehetőséged van:
 
-2. **Használ egy éles bizonylat könyvtárat.** Több nyílt forráskódú projekt valósítja meg ugyanazt a mintát további funkciókkal (kulcscsere, tömeges ellenőrzés, JWK készlet terjesztés, integráció a szabályzat motorokkal):
-   - Az aláírási folyamat az IETF független internetes tervezetének (Internet-Draft) JCS és aláírási hatókör konvencióit használja ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), 02. revízió). A lecke lapos oktató bizonylata különbözik a tervezet `{payload, signature}` borítékától és nem konform megvalósításként jelenik meg. A tervezet közzétesz egy megosztott konformancia csomagot ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) a formátum célzott megvalósításaihoz.
-   - A Microsoft Agent Governance Toolkit a bizonylatokat Cedar-alapú szabályzati döntésekkel összefűzi; az ehhez kapcsolódó 33. oktatóanyagban látható egy végponttól végpontig példa.
-   - A `protect-mcp` (npm) és `@veritasacta/verify` (npm) csomagok Node-alapú megvalósítást kínálnak bizonylat aláíráshoz és offline ellenőrzéshez, céljuk MCP szerverek tamper-evidens audit nyomvonalának becsomagolása, beleértve egy tárgyalt co-sign (együtt aláírás) folyamatot is, ahol egy szüneteltetett művelet jóváhagyási bizonylatot bocsát ki, amely a műveleti hash-hez kötött (desktop folyamatban WebAuthn-támogatással), ugyanaz a jóváhagyási bizonylat minta, mint az emberi jóváhagyás jegyzetfüzetben.
-   - A **[nobulex](https://github.com/arian-gogani/nobulex)** Python SDK (`pip install nobulex`) ugyanazt az Ed25519 + JCS aláírási mintát nyújtja Pythonban LangChain és CrewAI integrációkkal, publikált keresztezési tesztvektorokkal és megfelelés térképezéssel, amelyet a [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210) járult hozzá.
+1. **Építs közvetlenül a kriptográfiai primitívekre.** A fent látott 50 sor számos felhasználási esethez elegendő. A PyNaCl (Ed25519) és a `jcs` csomag (kanonikus JSON) jól karbantartott és auditált könyvtárak.
 
-Az, hogy sajátot készít vagy könyvtárat használ, hasonló döntés, mint JWT könyvtár esetén: mindkettő ésszerű; a könyvtár időt spórol és csökkenti az audit felületet; a nulláról építkezés arra kényszerít, hogy minden primitívát megértsen. Ez az óra az alapoktól induló utat tanítja, hogy mindkét választás alapját ismerje.
+2. **Használj éles környezetbe szánt bizonylatkönyvtárat.** Több nyílt forráskódú projekt valósítja meg ugyanezt a mintát további funkciókkal (kulcsrotáció, kötegelt ellenőrzés, JWK-készlet terjesztése, integráció szabálymotorokkal):
+   - Az aláírási folyamat egy független IETF Internet-Draftban szereplő JCS- és aláírási hatókör-konvenciókat használ ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), 02. változat). Ennek a leckének az egyszerű oktatási célú bizonylata eltér a tervezet `{payload, signature}` burkolójától, és nem tekinthető azzal konform megvalósításnak. A tervezet közös megfelelőségi tesztcsomagot tesz közzé ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) a saját vezetékformátumát célzó megvalósítások számára.
+   - A Microsoft Agent Governance Toolkit Cedar-alapú szabályzati döntésekkel kombinálja a bizonylatokat; teljes körű példáért lásd az adott tárház 33. oktatóanyagát.
+   - A `protect-mcp` (npm) és a `@veritasacta/verify` (npm) csomagok Node-alapú megvalósítást kínálnak a bizonylatok aláírásához és offline ellenőrzéséhez. Bármely MCP-kiszolgáló meghamisításra utaló nyomokat őrző auditnaplóval való kiegészítésére készültek, beleértve a társaláírásra váró folyamatot is, amelyben egy szüneteltetett művelet a művelet kivonatához kötött jóváhagyási bizonylatot bocsát ki (az asztali folyamatban WebAuthn-alapú módon). Ez ugyanaz a jóváhagyási bizonylatminta, mint a fenti, emberi jóváhagyásról szóló jegyzetfüzetben.
+   - A **[nobulex](https://github.com/arian-gogani/nobulex)** Python SDK (`pip install nobulex`) ugyanazt az Ed25519 + JCS aláírási mintát kínálja Pythonban, LangChain- és CrewAI-integrációkkal, közzétett keresztellenőrzési tesztvektorokkal, valamint az [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210) keretében közreműködött megfelelőségi leképezéssel.
+   - Az **[EMILIA Protocol](https://github.com/emiliaprotocol/emilia-protocol)** kiegészítő, pontos műveletkikényszerítési réteget biztosít: offline ellenőrizhető jóváhagyási bizonylatokat, rögzített WebAuthn- vagy kvórumalapú jogosultságot, egyszeri felhasználást a végrehajtó határán, valamint kifejezett, nem eldönthető kimeneti útvonalat. A keretrendszer-adapterei a bizonylatot szükséges bizonyítéknak tekintik, nem pedig annak bizonyítékaként, hogy egy külső hatás bekövetkezett.
+
+A saját megoldás készítése és egy könyvtár használata közötti döntés hasonlít ahhoz, amikor arról döntesz, hogy saját JWT-könyvtárat írsz, vagy egy teszteltet használsz: mindkettő ésszerű; a könyvtár időt takarít meg és csökkenti az auditálandó felületet; a nulláról induló megközelítés pedig arra kényszerít, hogy minden primitívet megérts. Ez a lecke a nulláról induló utat mutatja be, így bármelyik választáshoz meglesz az alapod.
 
 ## Tudásellenőrzés
 
-Tesztelje megértését, mielőtt a gyakorlati feladathoz lép.
+A gyakorlófeladat előtt teszteld, mennyire érted az anyagot.
 
-**1. Egy bizonylatot az ügynök Ed25519 privát kulcsával írnak alá. Az auditor csak a nyilvános kulccsal rendelkezik. Tudja az auditor offline ellenőrizni a bizonylatot?**
-
-<details>
-<summary>Válasz</summary>
-
-Igen. Az Ed25519 ellenőrzéshez csak a nyilvános kulcs és az aláírt bájtok szükségesek. Nincs hálózati hívás, nincs szolgáltatásfüggőség. Ez az a tulajdonság, amely hasznossá teszi a bizonylatokat légmentesen leválasztott, több szervezetet átfogó vagy alacsony bizalmi audit környezetben.
-</details>
-
-**2. Egy támadó módosítja a bizonylat `policy_id` mezőjét, azt állítva, hogy egy engedékenyebb szabályzat irányította. Az aláírás a eredeti adatokon alapult. Mi történik az ellenőrzés során?**
+**1. Egy bizonylatot az ügynök Ed25519 privát kulcsával írnak alá. Az auditor csak a nyilvános kulccsal rendelkezik. Ellenőrizheti offline a bizonylatot?**
 
 <details>
 <summary>Válasz</summary>
 
-
-Az ellenőrzés sikertelen. Az aláírás az eredeti adathordozó kanonikus bájtjain alapult; bármely mező módosítása megváltoztatja azokat a bájtokat, ami az aláírás érvénytelenségét eredményezi. A támadónak szüksége lenne a privát kulcsra, hogy új érvényes aláírást készítsen, amit azonban nem birtokol.
+Igen, a kriptográfiai ellenőrzéshez csak a nyilvános kulcsra és az aláírt bájtokra van szükség. Az
+auditornak a bizonylattól függetlenül kell megszereznie és rögzítenie az elfogadott nyilvános kulcsot.
+A bizalmi beállítás megadása után nincs szükség hálózati hívásra.
 </details>
 
-**3. Miért tartalmaz a blokk `tool_args_hash` és `result_hash` mezőket a nyers argumentumok és eredmény helyett?**
+**2. Egy támadó módosítja a bizonylat `policy_id` mezőjét, azt állítva, hogy arra egy engedékenyebb szabályzat vonatkozott. Az aláírás az eredeti adatokra készült. Mi történik az ellenőrzés során?**
 
 <details>
 <summary>Válasz</summary>
 
-Két ok miatt. Először is, szükség lehet arra, hogy a blokkot archiválják vagy továbbítsák olyan környezetben, ahol a nyers tartalom (személyes adatok, üzleti adatok) kiszivárgása problémát okoz. A hash-elés kicsiben tartja a blokkot és védi a tartalmat; az auditornak elegendő ellenőriznie, hogy a hash megfelel egy külön tárolt másolatnak. Másodszor, a hashek fix méretűek; a hash-eket tartalmazó blokk mérete korlátos, függetlenül attól, hogy az inputok vagy outputok milyen nagyok voltak.
+Az ellenőrzés sikertelen. Az aláírás az eredeti adatok kanonikus bájtjai alapján készült; bármely adatmező módosítása megváltoztatja ezeket a bájtokat, amitől érvénytelenné válik az aláírás. A támadónak friss, érvényes aláírás létrehozásához szüksége lenne a privát kulcsra, amellyel nem rendelkezik.
 </details>
 
-**4. A `previous_receipt_hash` mező minden blokkot az elődjéhez köt. Ha egy támadó csendben töröl egy blokkot egy lánc közepéről, mi lesz érvénytelen?**
+**3. Miért tartalmaz a bizonylat `tool_args_hash` és `result_hash` mezőt a nyers argumentumok és az eredmény helyett?**
 
 <details>
 <summary>Válasz</summary>
 
-Minden blokk, amely a törölt blokk után következik. Az ő `previous_receipt_hash` mezőik már nem illeszkednek a tényleges lánchoz (mert a hivatkozott blokk már nem létezik, vagy a lánc más elődöt mutat). A törlés elrejtéséhez a támadónak újra kellene írnia és aláírnia minden későbbi blokkot, amihez a privát kulcs szükséges.
+Két okból. Először is, előfordulhat, hogy a bizonylatot olyan környezetben kell archiválni vagy továbbítani, ahol problémát jelentene a nyers tartalom kiszivárgása (személyazonosításra alkalmas adatok, üzleti adatok). A kivonatolás kicsiben tartja a bizonylatot, és megőrzi a tartalom bizalmasságát; az auditor ellenőrzi, hogy a kivonat megegyezik-e a tartalom külön tárolt példányáéval. Másodszor, a kivonatok mérete rögzített; a kivonatokat tartalmazó bizonylat mérete korlátozott marad, függetlenül a bemenetek és kimenetek méretétől.
 </details>
 
-**5. Egy blokk tisztán ellenőrzött. Vajon ez bizonyítja, hogy az ügynök művelete helyes, megalapozott vagy megfelel a szabályzatnak?**
+**4. A `previous_receipt_hash` mező minden bizonylatot az elődjéhez kapcsol. Ha egy támadó észrevétlenül töröl egy bizonylatot a lánc közepéről, mi válik érvénytelenné?**
 
 <details>
 <summary>Válasz</summary>
 
-Nem. Egy érvényes blokk három dolgot igazol: hozzárendelhetőséget (ez a kulcs írta alá ezt a tartalmat), sértetlenséget (a tartalom nem változott), és sorrendet (ez a blokk az adott blokk után érkezett). Nem bizonyítja, hogy a művelet helyes volt, hogy a `policy_id`-ban nevezett szabályzatot valóban kiértékelték, vagy hogy az ügynök betartotta az összes szabályt. A blokkok az ügynök viselkedését vizsgálhatóvá teszik, de nem feltétlenül helyessé. Ez a leckében a legfontosabb határvonal.
+A törölt bizonylat után következő összes bizonylat. A `previous_receipt_hash` mezőik többé nem egyeznek a tényleges lánccal (mert a hivatkozott bizonylat már nem létezik, vagy a lánc most egy másik elődre mutat). A törlés elrejtéséhez a támadónak újra alá kellene írnia minden későbbi bizonylatot, amihez szüksége lenne a kibocsátó privát kulcsára. Bármely más kulccsal készült új aláírás megbukik a kibocsátó kulcsával végzett ellenőrzéskor.
 </details>
 
-## Gyakorlati feladat
+**5. Egy bizonylat ellenőrzése sikeres. Ez bizonyítja, hogy az ügynök művelete helyes, megalapozott vagy szabályzatnak megfelelő volt?**
 
-Nyissa meg a `code_samples/18-signed-receipts.ipynb` fájlt és fejezze be a négy részt:
+<details>
+<summary>Válasz</summary>
 
-1. **1. rész**: Írja alá az első blokkot és ellenőrizze.
-2. **2. rész**: Manipulálja a blokkot és figyelje meg az ellenőrzés kudarcát.
-3. **3. rész**: Építsen egy három blokkos láncot és ellenőrizze a lánc épségét.
-4. **4. rész**: Alkalmazza mintaként egy Microsoft Agent Framework-kel épített ügynöknél: csomagolja eszközhívást blokk-aláírásba, majd külön ellenőrizze a blokkot.
+Nem. Rögzített kulcs és lánckörnyezet mellett egy érvényes bizonylat bizonyítja az aláíróhoz való hozzárendelést,
+a tartalom sértetlenségét, valamint a bemutatott elődhöz való kapcsolódást. NEM bizonyítja, hogy a
+művelet helyes volt vagy végrehajtották, hogy a szabályzatot kiértékelték, hogy az időbélyeg
+megbízható, vagy hogy a rekordkészlet teljes. Ez a lecke legfontosabb korlátja.
+</details>
 
-**Haladó feladat 1:** Bővítse a blokk sémáját egy saját választott mezővel (például nyomkövetési kérésazonosítóval), frissítse a kanonikus aláírási logikát, hogy ezt is tartalmazza, és győződjön meg róla, hogy a blokk továbbra is helyesen ellenőrződik. Ezután módosítsa a mezőt aláírás után, és győződjön meg róla, hogy az ellenőrzés megbukik. Ez arra készteti, hogy megértse, hogyan járul hozzá a kanonikus kódolás minden bájtja az aláíráshoz.
+## Gyakorlófeladat
 
-**Haladó feladat 2:** Készítsen SHA-256-at két blokkjára együttesen (kanonikus bájtjaikat determinisztikus sorrendben összefűzve), majd ágyazza be a keletkezett digest-et egy harmadik blokk új mezőjeként aláírás előtt. Ellenőrizze, hogy mindhárom blokk továbbra is helyesen ellenőrződik. Ezzel egy egylépéses befogadási bizonyítékot épített: aki a harmadik blokkot birtokolja, igazolhatja, hogy az első kettő létezett az aláírás időpontjában anélkül, hogy azok tartalmát felfedné. Ez az a minta, amelyet a kiválasztó közzétételi blokkok nagy léptékben használnak (Merkle-elköteleződések, RFC 6962).
+Nyisd meg a `code_samples/18-signed-receipts.ipynb` fájlt, és végezd el mind a négy részt:
+
+1. **1. szakasz**: Írd alá az első bizonylatodat, majd ellenőrizd.
+2. **2. szakasz**: Hamisítsd meg a bizonylatot, és figyeld meg, hogy az ellenőrzés sikertelen lesz.
+3. **3. szakasz**: Építs három bizonylatból álló láncot, és ellenőrizd a lánc sértetlenségét.
+4. **4. szakasz**: Alkalmazd a mintát a Microsoft Agent Frameworkkel készített ügynökre: csomagolj egy eszközhívást bizonylat-aláírásba, majd ellenőrizd a bizonylatot önállóan.
+
+**1. kiegészítő kihívás:** bővítsd ki a bizonylatsémát egy általad választott további mezővel (például egy nyomkövetésre szolgáló kérésazonosítóval), frissítsd úgy a kanonikus aláírási logikát, hogy az is szerepeljen benne, majd ellenőrizd, hogy a bizonylat továbbra is sikeresen oda-vissza bejárja-e az ellenőrzési folyamatot. Ezután aláírás után módosítsd a mezőt, és ellenőrizd, hogy az ellenőrzés sikertelen-e. Ezzel meg kell értened, hogyan járul hozzá a kanonikus kódolás minden bájtja az aláíráshoz.
+
+**2. kiegészítő kihívás:** készíts SHA-256-kivonatot két bizonylatodról (kanonikus bájtjaik determinisztikus sorrendű összefűzésével), majd a kapott kivonatot aláírás előtt ágyazd be egy harmadik bizonylat új mezőjeként. Ellenőrizd, hogy mindhárom bizonylat továbbra is sikeresen oda-vissza bejárja-e az ellenőrzési folyamatot. Ezzel egy egylépéses tagsági bizonyítást építettél: a harmadik bizonylat birtokában bárki bizonyíthatja, hogy az első kettő létezett az aláírás időpontjában, anélkül, hogy fel kellene fednie a tartalmukat. Ezt a mintát használják nagy léptékben a szelektív közzétételre szolgáló bizonylatok (Merkle-kötelezettségvállalások, RFC 6962).
 
 ## Összefoglalás
 
-A kriptográfiai blokkok olyan audit nyomot adnak az AI ügynököknek, amely:
+A kriptográfiai bizonylatok auditnyomot biztosítanak a MI-ügynököknek, amely:
 
-- **Függetlenül ellenőrizhető:** bármely fél, aki birtokolja a nyilvános kulcsot, ellenőrizheti, nincs szolgáltatásfüggőség.
-- **Hamisítás-biztos:** minden módosítás érvényteleníti az aláírást.
-- **Hordozható:** egy blokk egy kis JSON fájl; archiválható, továbbítható és bármikor ellenőrizhető.
-- **Szabványkövető:** Ed25519 (RFC 8032), JCS (RFC 8785), és SHA-256 alapú, mind széles körben elterjedt primitívek.
+- **Rögzített bizalom mellett önállóan ellenőrizhető**: az elfogadott nyilvános kulcsokkal és aláírt bájtokkal rendelkező fél szolgáltatási függőség nélkül is ellenőrizheti.
+- **Hamisításra utaló nyomokat őriz**: bármilyen módosítás érvényteleníti az aláírást.
+- **Hordozható**: a bizonylat egy kis méretű JSON-fájl; bárhol archiválható, továbbítható és ellenőrizhető.
+- **Szabványokhoz igazodik**: Ed25519-re (RFC 8032), JCS-re (RFC 8785) és SHA-256-ra épül, amelyek mind széles körben alkalmazott primitívek.
 
-Nem helyettesítik a bemeneti ellenőrzést, szabályzatvégrehajtást vagy identitásinfrastruktúrát. Ezek ezek alapját képezik. Amikor ügynököket telepít szabályozott környezetbe, több szervezetes munkafolyamatokba vagy bármilyen olyan helyzetbe, ahol a jövőbeni auditor nem feltételezhetően bízik önben, a blokkok teszik az audit nyomot őszintévé.
+Nem helyettesítik a bemenetek ellenőrzését, a szabályzatok kikényszerítését, a végrehajtói befogadási
+folyamatot, az eredményt alátámasztó bizonyítékokat, a teljesség ellenőrzését vagy az identitási infrastruktúrát. Ezekhez a rétegekhez
+nyújtanak alapot. Szabályozott vagy több szervezetet érintő munkafolyamatokban a bizonylatok révén az auditor saját
+bizalmi beállításai alapján önállóan ellenőrizheti a kibocsátók konkrét állításait.
 
-A legfontosabb tanulság: a blokkok bizonyítják, ki, mit, mikor mondott. Nem bizonyítják, hogy az elmondott igaz vagy helyes volt. Ezt a különbséget szorosan tartsa szem előtt. Ez a különbség egy becsületes eredettörténeti rendszer és egy megtévesztő között.
+A legfontosabb tanulság: a bizonylatok azt bizonyítják, hogy egy adott kulcs adott
+tartalmat írt alá. A továbbított időbélyeg a kibocsátó állítása, kivéve, ha külön időhitelesítéssel látták el. Egy
+bizonylat nem bizonyítja, hogy a tartalma igaz volt, hogy végrehajtottak egy műveletet, vagy hogy a
+rekordkészlet teljes. Tartsd szem előtt ezeket a különbségeket.
 
-## Éles üzem checklist
+## Éles környezetbe állítási ellenőrzőlista
 
-Amikor készen áll arra, hogy a leckéből továbblépve éles környezetben telepítsen blokk-aláírásos ügynököket:
+Ha készen állsz arra, hogy a lecke után valódi környezetben telepíts bizonylatokkal aláíró ügynököket:
 
-- [ ] **Mozgassa el az aláíró kulcsot a fejlesztői laptopról.** Használjon Azure Key Vault-ot, AWS KMS-t vagy hardveres biztonsági modult. Az aláíró privát kulcs soha nem kerülhet forráskód-tárba vagy alkalmazásgépen törtszövegként.
-- [ ] **Tegye közzé az ellenőrzési nyilvános kulcsot.** Az auditoroknak offline ellenőrzéshez szükségük van erre. A szabványos minta egy JWK készlet egy jól ismert URL-en (RFC 7517), pl. `https://your-org.example.com/.well-known/agent-keys.json`.
-- [ ] **Horgonyozza le a láncot külsőleg.** Időszakosan írja a legfrissebb láncfej hash-ét egy átláthatósági naplóba (Sigstore Rekor, RFC 3161 időbélyegző hatóság vagy egy második belső rendszer) hogy egy külső fél igazolhassa, hogy "ez a lánc létezett ezen az időponton."
-- [ ] **Tárolja a blokkokat változtathatatlanul.** Csak hozzáfűzős tárhely (Azure Storageimmutabilitás-politikákkal, AWS S3 Object Lock) megakadályoz egy belső támadót, hogy átírja a történelmet a tárolási rétegben.
-- [ ] **Döntse el a megőrzési időt.** Sok megfelelőségi szabály többéves megőrzést ír elő. Tervezze a blokkok növekedését (egy blokk ~500 bájt; egy ügynök napi 10K hívással évente kb. 1,8 GB-ot generál).
-- [ ] **Dokumentálja, mit nem fednek a blokkok.** A blokkok bizonyítják a hozzárendelhetőséget, sértetlenséget és sorrendet. A futtatási könyvben világosan sorolja fel, hogy milyen további kontrollok (bemeneti ellenőrzés, szabályzati végrehajtás, sebességkorlátozás, identitásinfrastruktúra) működnek a blokkok mellett az irányítási keretében.
+- [ ] **Helyezd át az aláírókulcsot a fejlesztői laptopról.** Használj Azure Key Vaultot, AWS KMS-t vagy hardveres biztonsági modult. A bizonylataidat aláíró privát kulcs soha ne kerüljön forráskódkezelőbe, és ne legyen egyszerű szövegként tárolva az alkalmazásgépeken.
+- [ ] **Alakítsd ki az ellenőrző kulcsokba vetett bizalmat.** Tedd közzé a kulcsokat JWK-készleten vagy regiszteren keresztül, majd gondoskodj arról, hogy a bizaló felek az elfogadott kibocsátói identitást, kulcskészletet és rotációs szabályzatot az egyes bizonylatokon kívül rögzítsék. Egy önmagában megadott kulcs nem bizalmi horgony.
+- [ ] **Rögzítsd külsőleg a láncot.** Rendszeres időközönként írd ki a lánc legfrissebb fejének kivonatát egy átláthatósági naplóba (Sigstore Rekor, RFC 3161 szerinti időbélyegző szolgáltató vagy egy második belső rendszer), hogy egy külső fél megerősíthesse: „ez a lánc ekkor már létezett”.
+- [ ] **Tárold a bizonylatokat változtathatatlanul.** A csak hozzáfűzést engedő blobtárolás (Azure Storage változtathatatlansági szabályzatokkal, AWS S3 Object Lock) megakadályozza, hogy egy bennfentes az adattárolási rétegen átírja az előzményeket.
+- [ ] **Dönts az adatmegőrzésről.** Számos megfelelőségi rendszer többéves adatmegőrzést ír elő. Tervezz a bizonylatok számának növekedésével (egy bizonylat ~500 bájt; egy napi 10K hívást végző ügynök évente ~1,8 GB adatot termel).
+- [ ] **Dokumentáld, mire nem terjednek ki a bizonylatok.** A bizonylatok a hozzárendelést, a sértetlenséget és a sorrendet bizonyítják. Az üzemeltetési útmutatód sorolja fel kifejezetten, hogy mely további kontrollok (bemenet-ellenőrzés, szabályzat-kikényszerítés, sebességkorlátozás, identitási infrastruktúra) egészítik ki a bizonylatokat az irányítási keretrendszeredben.
 
-### Van még kérdése az AI ügynökök biztonságáról?
+### További kérdéseid vannak a MI-ügynökök biztonságossá tételéről?
 
-Csatlakozzon a [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) közösséghez, találkozzon más tanulókkal, vegyen részt hivatalos fogadóórákon, és kapja meg AI ügynökök kérdéseire a válaszokat.
+Csatlakozz a [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) szerverhez, ismerkedj meg más tanulókkal, vegyél részt fogadóórákon, és kapj választ a MI-ügynökökkel kapcsolatos kérdéseidre.
 
-## A lecke utáni fejlesztések
+## A lecke utáni témák
 
-Ez a lecke egyetlen blokk aláírását és hash láncolt sorozatokat mutat be. Ugyanazok a primitívek számos fejlettebb mintává állnak össze, amelyekkel találkozhat, ahogy irányítási környezete fejlődik:
+Ez a lecke az egyedi bizonylatok aláírásáról és a hash-láncba rendezett sorozatokról szól. Ugyanezekből a primitívekből több fejlettebb minta is összeállítható, amelyekkel az irányítási keretrendszered fejlődésével találkozhatsz:
 
-- **Szelektív közzététel.** Amikor egy blokk mezői független elkötelezettséggel rendelkeznek (RFC 6962-stílusú Merkle-fa), bizonyos mezőket külön auditoroknak is felfedhet és igazolhatja, hogy a többi nem változott anélkül, hogy nyilvánosságra hozná azokat. Hasznos, ha ugyanaz a blokk egy átfogó auditnak (mely teljességet akar) és adatminimalizálási szabályozásoknak, mint a GDPR (mely a lehető legkevesebbet akarja mutatni az auditor számára) is meg kell feleljen.
-- **Blokk visszavonás.** Ha egy aláíró kulcs kompromittálódik, szükséges mód az összes ezzel az aláíró kulccsal aláírt blokk megbízhatatlannak jelölésére a visszavonástól kezdve. Szabványos minták: rövid életű aláíró kulcsok plusz közzétett visszavonási lista, vagy egy átláthatósági napló visszavonási bejegyzésekkel.
-- **Kétoldalú / megosztott aláírású blokkok.** Egyes megvalósítások az aláírt adatot kettéosztják elő-végrehajtási (`authorization_*`) és utó-végrehajtási (`result_*`) részekre független aláírásokkal, ami hasznos, ha az engedélyezési döntést és az észlelt eredményt külön szereplők vagy időpontok állítják elő. Ez összerakható a leckében tanult blokk formátumra.
-- **Adathordozó összeállítás.** Egy blokk lezárja azokat a bájtokat, amelyeket `result_hash`-ban ad meg. A valós adatok gyakran gazdagabbak, mint egyetlen eszközhívás eredménye: döntés előtti gondolkodás (modell-előrejelzés, fontolóra vett opciók, bizonyíték és annak teljessége, kockázati helyzet, elszámoltathatósági lánc, döntő kapu eredmény) mind beleférnek az adathordozóba, amelyet egy blokk zár le. Ez minimalizálja a blokk formátumát, miközben az adatsémák egyes területek szerint fejlődhetnek.
-- **Több implementáció közötti összhang.** Több független megvalósítás ugyanabba a blokk formátumba (Python, TypeScript, Rust, Go) keresztellenőrződik a közös tesztvektorokkal. Ha saját maga valósítja meg, a nyilvános vektorokkal való validáció megerősíti a kompatibilitást.
-- **Post-kvantum átállás.** Az Ed25519 ma széles körben használatos, de nem kvantumbiztos. A blokk formátum algoritmus-ügyes: a `signature.alg` mező tartalmazhatja az `ML-DSA-65`-öt (a NIST poszt-kvantum aláírási szabványát), amikor szükséges az átállás. Tervezzen átmeneti időszakot, amikor a blokkok két aláírással rendelkeznek.
+- **Szelektív közzététel.** Ha a bizonylat mezői külön-külön vannak lekötve (RFC 6962-stílusú Merkle-fa), meghatározott mezőket tárhatsz fel bizonyos auditorok előtt, és bizonyíthatod, hogy a többi változatlan maradt, anélkül, hogy felfednéd őket. Ez akkor hasznos, ha ugyanannak a bizonylatnak egy átfogó audit (amely teljességet követel) és az olyan adatminimalizálási szabályozások, mint a GDPR (amelyek szerint az auditor csak a szükséges mértékben láthatja az adatokat) követelményeinek is meg kell felelnie.
+- **Bizonylat-visszavonás.** Ha egy aláírókulcs illetéktelen kezekbe kerül, módot kell találnod arra, hogy egy adott időponttól kezdve megbízhatatlannak jelöld az adott kulccsal aláírt összes bizonylatot. Szokásos megoldások: rövid élettartamú aláírókulcsok és közzétett visszavonási lista, vagy visszavonási bejegyzéseket tartalmazó átláthatósági napló.
+- **Kétoldalú / megosztott aláírású bizonylatok.** Egyes megvalósítások az aláírt adatokat végrehajtás előtti (`authorization_*`) és végrehajtás utáni (`result_*`) részre bontják, független aláírásokkal. Ez akkor hasznos, ha a jogosultsági döntést és a megfigyelt eredményt különböző szereplők vagy különböző időpontokban hozzák létre. Ez a minta a leckében tanított bizonylatformátumra épül.
+- **Adatok összetétele.** A bizonylat lezárja az `result_hash` mezőben megadott bájtokat, bármi legyen is az. A valós adatok gyakran összetettebbek egyetlen eszközhívás eredményénél: a döntés előtti gondolatmenet (modell-előrejelzés, megfontolt lehetőségek, bizonyítékok és azok teljessége, kockázati helyzet, elszámoltathatósági lánc, kapu eredménye) mind elhelyezhető az adatok között, és egyetlen bizonylattal lezárható. Így a bizonylatformátum egyszerű marad, miközben az adatsémák területenként fejlődhetnek.
+- **Megfelelőség megvalósítások között.** Ugyanazon bizonylatformátum több, egymástól független megvalósítása (Python, TypeScript, Rust, Go) közös tesztvektorokkal keresztellenőrzi egymást. Ha saját megvalósítást készítesz, a közzétett vektorokkal való ellenőrzés igazolja a vezetékformátum-kompatibilitást.
+- **Átállás kvantumrezisztens kriptográfiára.** Az Ed25519 ma széles körben alkalmazott, de nem kvantumrezisztens. Egy `alg` címke önmagában még nem jelent átállást: a profilnak meg kell határoznia az ML-DSA-kulcs kódolását, az aláírt bájtok kanonikus formáját, az ellenőrzést, a bizaló felek szabályzatát, a gyengébb algoritmusra való visszalépés elleni védelmet és az átmenet szemantikáját. Mielőtt kompatibilitási állításokat tennél, tervezd meg és teszteld a kettős aláírású átállást közös tesztvektorokkal.
 
 ## További források
 
-- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">IETF Internet-javaslat: Gépek közötti hozzáférés-vezérlés aláírt döntési blokkokkal</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Felelős AI áttekintés (Azure AI)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Edwards-görbe digitális aláírási algoritmus (EdDSA)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: JSON kanonizálási séma (JCS)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Tanúsítvány Átláthatóság</a> (Merkle-fa szerkezet alkalmazva szelektív közzétételi blokkokban)
-- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, 33. oktatóanyag: Offline ellenőrizhető döntési blokkok</a>
-- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Implementációk közötti összhang tesztvektorok</a> a tanult blokk formátumhoz (Apache-2.0)
-- <a href="https://pynacl.readthedocs.io/" target="_blank">PyNaCl dokumentáció</a> (Ed25519 Pythonban)
+- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">IETF Internet-Draft: Aláírt döntési bizonylatok gépek közötti hozzáférés-szabályozáshoz</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Felelősségteljes MI a Microsoft Foundryban</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Edwards-görbén alapuló digitális aláírási algoritmus (EdDSA)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: JSON-kanonizálási séma (JCS)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Tanúsítvány-átláthatóság</a> (szelektív közzétételre szolgáló bizonylatok által használt Merkle-fa felépítése)
+- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, 33. oktatóanyag: Offline ellenőrizhető döntési bizonylatok</a>
+- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Keresztmegvalósítási megfelelőségi tesztvektorok</a> a leckében használt bizonylatformátumhoz (Apache-2.0)
+- <a href="https://pynacl.readthedocs.io/" target="_blank">PyNaCl-dokumentáció</a> (Ed25519 Pythonban)
 
 ## Előző lecke
 
-[Helyi AI ügynökök létrehozása](../17-creating-local-ai-agents/README.md)
+[Helyi MI-ügynökök létrehozása](../17-creating-local-ai-agents/README.md)
 
 ---
 

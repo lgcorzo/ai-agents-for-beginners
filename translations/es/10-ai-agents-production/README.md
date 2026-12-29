@@ -1,72 +1,72 @@
-# Agentes de IA en Producción: Observabilidad y Evaluación
+# Agentes de IA en producción: observabilidad y evaluación
 
-[![Agentes de IA en Producción](../../../translated_images/es/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
+[![Agentes de IA en producción](../../../translated_images/es/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
 
-A medida que los agentes de IA pasan de prototipos experimentales a aplicaciones del mundo real, la capacidad para entender su comportamiento, monitorear su desempeño y evaluar sistemáticamente sus resultados se vuelve importante.
+A medida que los agentes de IA pasan de ser prototipos experimentales a aplicaciones del mundo real, cobra importancia la capacidad de comprender su comportamiento, supervisar su rendimiento y evaluar sistemáticamente sus resultados.
 
-## Objetivos de Aprendizaje
+## Objetivos de aprendizaje
 
-Después de completar esta lección, sabrás cómo / entenderás:
+Al completar esta lección, sabrás cómo/comprender:
 - Conceptos básicos de observabilidad y evaluación de agentes
-- Técnicas para mejorar el rendimiento, los costos y la efectividad de los agentes
-- Qué y cómo evaluar sistemáticamente tus agentes de IA
+- Técnicas para mejorar el rendimiento, los costos y la eficacia de los agentes
+- Qué evaluar en tus agentes de IA y cómo hacerlo sistemáticamente
 - Cómo controlar los costos al implementar agentes de IA en producción
-- Cómo instrumentar agentes construidos con Microsoft Agent Framework
+- Cómo instrumentar agentes creados con Microsoft Agent Framework
 
-El objetivo es equiparte con el conocimiento para transformar tus agentes "caja negra" en sistemas transparentes, gestionables y confiables.
+El objetivo es proporcionarte los conocimientos necesarios para transformar tus agentes de «caja negra» en sistemas transparentes, manejables y fiables.
 
-_**Nota:** Es importante desplegar agentes de IA que sean seguros y confiables. También consulta la lección [Construyendo Agentes de IA Confiables](../06-building-trustworthy-agents/README.md)._
+_**Nota:** Es importante implementar agentes de IA seguros y confiables. Consulta también la lección [Creación de agentes de IA confiables](../06-building-trustworthy-agents/README.md) .._
 
-## Rastros y Segmentos
+## Trazas y segmentos
 
-Las herramientas de observabilidad como [Langfuse](https://langfuse.com/) o [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry) usualmente representan ejecuciones de agentes como rastros y segmentos.
+Las herramientas de observabilidad, como [Langfuse](https://langfuse.com/) o [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry) suelen representar las ejecuciones de los agentes como trazas y segmentos.
 
-- **Rastro** representa una tarea completa del agente de inicio a fin (como atender una consulta de usuario).
-- **Segmentos** son pasos individuales dentro del rastro (como llamar a un modelo de lenguaje o recuperar datos).
+- **Traza** representa una tarea completa del agente, de principio a fin (como atender una consulta de un usuario).
+- **Los segmentos** son pasos individuales dentro de la traza (como llamar a un modelo de lenguaje o recuperar datos).
 
-![Árbol de rastros en Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
+![Árbol de trazas en Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
 <!-- Image URL retained for illustration purposes -->
 
-Sin observabilidad, un agente de IA puede sentirse como una "caja negra": su estado interno y razonamiento son opacos, dificultando diagnosticar problemas u optimizar el rendimiento. Con observabilidad, los agentes se vuelven "cajas de cristal", ofreciendo transparencia vital para generar confianza y asegurar que operen como se espera.
+Sin observabilidad, un agente de IA puede parecer una «caja negra»: su estado interno y su razonamiento son opacos, lo que dificulta diagnosticar problemas u optimizar el rendimiento. Con observabilidad, los agentes se convierten en «cajas de cristal» que ofrecen la transparencia indispensable para generar confianza y garantizar que funcionen según lo previsto. 
 
-## Por Qué la Observabilidad es Importante en Entornos de Producción
+## Por qué importa la observabilidad en entornos de producción
 
-Pasar los agentes de IA a entornos de producción introduce nuevos desafíos y requisitos. La observabilidad ya no es un "bono", sino una capacidad crítica:
+La transición de los agentes de IA a entornos de producción plantea nuevos desafíos y requisitos. La observabilidad ya no es algo «deseable», sino una capacidad fundamental:
 
-*   **Depuración y Análisis de Causas Raíz**: Cuando un agente falla o produce un resultado inesperado, las herramientas de observabilidad proporcionan los rastros necesarios para localizar la fuente del error. Esto es especialmente importante en agentes complejos que pueden involucrar múltiples llamadas a LLM, interacciones con herramientas y lógica condicional.
-*   **Gestión de Latencia y Costos**: Los agentes de IA a menudo dependen de LLM y otras API externas que cobran por token o por llamada. La observabilidad permite un seguimiento preciso de estas llamadas, ayudando a identificar operaciones que son excesivamente lentas o costosas. Esto permite optimizar los prompts, seleccionar modelos más eficientes o rediseñar flujos de trabajo para gestionar costos operativos y asegurar una buena experiencia de usuario.
-*   **Confianza, Seguridad y Cumplimiento**: En muchas aplicaciones, es importante asegurar que los agentes se comporten de manera segura y ética. La observabilidad brinda una pista de auditoría de las acciones y decisiones del agente. Esto puede usarse para detectar y mitigar problemas como inyección de prompts, generación de contenido dañino o manejo incorrecto de información personal identificable (PII). Por ejemplo, puedes revisar rastros para entender por qué un agente proporcionó cierta respuesta o usó una herramienta específica.
-*   **Ciclos de Mejora Continua**: Los datos de observabilidad son la base de un proceso de desarrollo iterativo. Al monitorear cómo se desempeñan los agentes en el mundo real, los equipos pueden identificar áreas para mejorar, recopilar datos para ajustar modelos y validar el impacto de cambios. Esto crea un ciclo de retroalimentación donde los insights de producción de la evaluación en línea informan la experimentación y refinamiento fuera de línea, llevando a un mejor rendimiento progresivo del agente.
+*   **Depuración y análisis de causas raíz**: Cuando un agente falla o genera un resultado inesperado, las herramientas de observabilidad proporcionan las trazas necesarias para localizar el origen del error. Esto es especialmente importante en agentes complejos que pueden implicar varias llamadas a LLM, interacciones con herramientas y lógica condicional.
+*   **Gestión de la latencia y los costos**: Los agentes de IA suelen depender de LLM y otras API externas que cobran por token o por llamada. La observabilidad permite realizar un seguimiento preciso de estas llamadas y ayuda a identificar operaciones excesivamente lentas o costosas. Así, los equipos pueden optimizar las indicaciones, elegir modelos más eficientes o rediseñar los flujos de trabajo para gestionar los costos operativos y garantizar una buena experiencia de usuario.
+*   **Confianza, seguridad y cumplimiento**: En muchas aplicaciones, es importante garantizar que los agentes se comporten de forma segura y ética. La observabilidad proporciona un registro de auditoría de las acciones y decisiones del agente. Esto puede servir para detectar y mitigar problemas como la inyección de instrucciones, la generación de contenido perjudicial o el tratamiento inadecuado de información de identificación personal (PII). Por ejemplo, puedes revisar las trazas para entender por qué un agente dio una respuesta determinada o usó una herramienta específica.
+*   **Ciclos de mejora continua**: Los datos de observabilidad son la base de un proceso de desarrollo iterativo. Al supervisar el rendimiento de los agentes en el mundo real, los equipos pueden identificar áreas de mejora, recopilar datos para ajustar los modelos y validar el impacto de los cambios. Esto crea un ciclo de retroalimentación en el que los conocimientos obtenidos en producción mediante evaluaciones en línea orientan la experimentación y el perfeccionamiento sin conexión, lo que mejora progresivamente el rendimiento de los agentes.
 
-## Métricas Clave para Monitorear
+## Métricas clave que se deben seguir
 
-Para monitorear y entender el comportamiento del agente, se debe rastrear una variedad de métricas y señales. Aunque las métricas específicas pueden variar según el propósito del agente, algunas son universalmente importantes.
+Para supervisar y comprender el comportamiento de los agentes, se deben seguir diversas métricas y señales. Aunque las métricas específicas pueden variar según el propósito del agente, algunas son importantes en todos los casos.
 
-Aquí están algunas de las métricas más comunes que monitorean las herramientas de observabilidad:
+Estas son algunas de las métricas más comunes que supervisan las herramientas de observabilidad:
 
-**Latencia:** ¿Qué tan rápido responde el agente? Los tiempos de espera largos impactan negativamente la experiencia del usuario. Debes medir la latencia para tareas y pasos individuales rastreando ejecuciones del agente. Por ejemplo, un agente que tarda 20 segundos en todas las llamadas de modelo podría acelerarse utilizando un modelo más rápido o ejecutando llamadas de modelo en paralelo.
+**Latencia:** ¿Con qué rapidez responde el agente? Las esperas prolongadas afectan negativamente la experiencia del usuario. Debes medir la latencia de las tareas y de los pasos individuales mediante el seguimiento de las ejecuciones del agente. Por ejemplo, un agente que tarda 20 segundos en completar todas las llamadas al modelo podría acelerarse usando un modelo más rápido o ejecutando las llamadas al modelo en paralelo.
 
-**Costos:** ¿Cuál es el gasto por ejecución del agente? Los agentes de IA dependen de llamadas a LLM facturadas por token o APIs externas. El uso frecuente de herramientas o múltiples prompts puede aumentar rápidamente los costos. Por ejemplo, si un agente llama a un LLM cinco veces para una mejora marginal de calidad, debes evaluar si el costo se justifica o si podrías reducir el número de llamadas o usar un modelo más económico. El monitoreo en tiempo real también ayuda a identificar picos inesperados (por ejemplo, bugs que causan bucles excesivos en la API).
+**Costos:** ¿Cuánto cuesta cada ejecución del agente? Los agentes de IA dependen de llamadas a LLM que se cobran por token o de API externas. El uso frecuente de herramientas o varias indicaciones pueden aumentar rápidamente los costos. Por ejemplo, si un agente llama a un LLM cinco veces para lograr una mejora marginal en la calidad, debes evaluar si el costo está justificado o si podrías reducir el número de llamadas o usar un modelo más económico. La supervisión en tiempo real también puede ayudar a identificar aumentos inesperados (p. ej., errores que provocan bucles excesivos de llamadas a la API).
 
-**Errores en las Solicitudes:** ¿Cuántas solicitudes falló el agente? Esto puede incluir errores de API o llamadas a herramientas fallidas. Para hacer tu agente más robusto contra estos en producción, puedes configurar mecanismos de respaldo o reintentos. Por ejemplo, si el proveedor LLM A está caído, cambias al proveedor LLM B como respaldo.
+**Errores en las solicitudes:** ¿Cuántas solicitudes ha procesado mal el agente? Esto puede incluir errores de API o llamadas fallidas a herramientas. Para que tu agente sea más robusto frente a estos problemas en producción, puedes configurar alternativas o reintentos. Por ejemplo, si el proveedor de LLM A no está disponible, puedes cambiar al proveedor de LLM B como respaldo.
 
-**Retroalimentación del Usuario:** Implementar evaluaciones directas de usuarios proporciona valiosos insights. Esto puede incluir valoraciones explícitas (👍positivo/👎negativo, ⭐1-5 estrellas) o comentarios textuales. Retroalimentación negativa constante debería alertarte, ya que es señal de que el agente no está funcionando como se espera.
+**Comentarios de los usuarios:** La implementación de evaluaciones directas por parte de los usuarios proporciona información valiosa. Esto puede incluir calificaciones explícitas (👍 pulgares arriba/👎 pulgares abajo, ⭐ de 1 a 5 estrellas) o comentarios escritos. Los comentarios negativos constantes deberían alertarte, ya que indican que el agente no está funcionando según lo previsto. 
 
-**Retroalimentación Implícita del Usuario:** Los comportamientos de los usuarios dan retroalimentación indirecta incluso sin valoraciones explícitas. Esto puede incluir reformulación inmediata de preguntas, consultas repetidas o clicar un botón de reintento. Por ejemplo, si ves que los usuarios preguntan repetidamente la misma cuestión, es señal de que el agente no está funcionando como se espera.
+**Comentarios implícitos de los usuarios:** El comportamiento de los usuarios proporciona comentarios indirectos incluso sin calificaciones explícitas. Esto puede incluir reformular una pregunta de inmediato, repetir consultas o hacer clic en un botón para volver a intentarlo. Por ejemplo, si ves que los usuarios hacen repetidamente la misma pregunta, es señal de que el agente no está funcionando según lo previsto.
 
-**Precisión:** ¿Con qué frecuencia el agente produce resultados correctos o deseables? Las definiciones de precisión varían (por ejemplo, corrección en resolución de problemas, precisión en recuperación de información, satisfacción del usuario). El primer paso es definir cómo se ve el éxito para tu agente. Puedes medir precisión con chequeos automatizados, puntajes de evaluación o etiquetas de tarea completada. Por ejemplo, marcar rastros como "exitoso" o "fallido".
+**Precisión:** ¿Con qué frecuencia produce el agente resultados correctos o deseables? La definición de precisión varía (p. ej., corrección en la resolución de problemas, precisión en la recuperación de información, satisfacción del usuario). El primer paso es definir cómo se ve el éxito para tu agente. Puedes hacer un seguimiento de la precisión mediante comprobaciones automatizadas, puntuaciones de evaluación o etiquetas de finalización de tareas. Por ejemplo, puedes marcar las trazas como «completada correctamente» o «fallida». 
 
-**Métricas de Evaluación Automatizadas:** También puedes configurar evaluaciones automáticas. Por ejemplo, usar un LLM para puntuar la salida del agente, si es útil, precisa o no. También existen diversas bibliotecas de código abierto que ayudan a puntuar diferentes aspectos del agente, por ejemplo, [RAGAS](https://docs.ragas.io/) para agentes RAG o [LLM Guard](https://llm-guard.com/) para detectar lenguaje dañino o inyección de prompts.
+**Métricas de evaluación automatizada:** También puedes configurar evaluaciones automatizadas. Por ejemplo, puedes usar un LLM para calificar el resultado del agente y determinar si es útil, preciso o no. También hay varias bibliotecas de código abierto que te ayudan a evaluar distintos aspectos del agente. Por ejemplo: [RAGAS](https://docs.ragas.io/) para agentes RAG o [LLM Guard](https://github.com/protectai/llm-guard) para detectar lenguaje perjudicial o inyección de instrucciones. 
 
-En la práctica, una combinación de estas métricas brinda la mejor cobertura del estado de salud de un agente de IA. En el [notebook de ejemplo](./code_samples/10-expense_claim-demo.ipynb) de este capítulo, te mostraremos cómo se ven estas métricas en ejemplos reales, pero primero aprenderemos cómo es el flujo típico de evaluación.
+En la práctica, una combinación de estas métricas ofrece la mejor cobertura del estado de un agente de IA. En este capítulo, el [cuaderno de ejemplo](./code_samples/10-expense_claim-demo.ipynb)te mostraremos cómo se ven estas métricas con ejemplos reales, pero primero aprenderemos cómo es un flujo de trabajo de evaluación típico.
 
-## Instrumenta tu Agente
+## Instrumenta tu agente
 
-Para recopilar datos de rastreo, necesitarás instrumentar tu código. El objetivo es instrumentar el código del agente para emitir rastros y métricas que puedan ser capturados, procesados y visualizados por una plataforma de observabilidad.
+Para recopilar datos de trazas, tendrás que instrumentar tu código. El objetivo es instrumentar el código del agente para que emita trazas y métricas que una plataforma de observabilidad pueda capturar, procesar y visualizar.
 
-**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) se ha convertido en un estándar de la industria para la observabilidad en LLM. Proporciona un conjunto de APIs, SDKs y herramientas para generar, recopilar y exportar datos de telemetría.
+**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) se ha convertido en un estándar del sector para la observabilidad de LLM. Proporciona un conjunto de API, SDK y herramientas para generar, recopilar y exportar datos de telemetría. 
 
-Hay muchas bibliotecas de instrumentación que envuelven frameworks existentes de agentes y facilitan exportar segmentos de OpenTelemetry a una herramienta de observabilidad. Microsoft Agent Framework integra OpenTelemetry de forma nativa. Abajo hay un ejemplo de cómo instrumentar un agente MAF:
+Hay muchas bibliotecas de instrumentación que envuelven los marcos de trabajo de agentes existentes y facilitan la exportación de segmentos de OpenTelemetry a una herramienta de observabilidad. Microsoft Agent Framework se integra de forma nativa con OpenTelemetry. A continuación, se muestra un ejemplo de instrumentación de un agente de MAF:
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -75,15 +75,15 @@ tracer = get_tracer()
 meter = get_meter()
 
 with tracer.start_as_current_span("agent_run"):
-    # La ejecución del agente se rastrea automáticamente
+    # Agent execution is traced automatically
     pass
 ```
 
-El [notebook de ejemplo](./code_samples/10-expense_claim-demo.ipynb) en este capítulo demostrará cómo instrumentar tu agente MAF.
+El [cuaderno de ejemplo](./code_samples/10-expense_claim-demo.ipynb) de este capítulo mostrará cómo instrumentar tu agente de MAF.
 
-**Creación Manual de Segmentos:** Aunque las bibliotecas de instrumentación proveen una buena base, a menudo se necesitan casos donde se requiere información más detallada o personalizada. Puedes crear segmentos manualmente para añadir lógica de aplicación personalizada. Más importante aún, pueden enriquecer segmentos creados automáticamente o manualmente con atributos personalizados (también conocidos como etiquetas o metadatos). Estos atributos pueden incluir datos específicos del negocio, cálculos intermedios o cualquier contexto útil para depuración o análisis, como `user_id`, `session_id` o `model_version`.
+**Creación manual de segmentos:** Aunque las bibliotecas de instrumentación proporcionan una buena base, a menudo se necesita información más detallada o personalizada. Puedes crear segmentos manualmente para añadir lógica personalizada de la aplicación. Y, lo que es más importante, puedes enriquecer los segmentos creados de forma automática o manual con atributos personalizados (también conocidos como etiquetas o metadatos). Estos atributos pueden incluir datos específicos del negocio, cálculos intermedios o cualquier contexto que pueda ser útil para la depuración o el análisis, como `user_id`, `session_id`, o `model_version`.
 
-Ejemplo de creación manual de rastros y segmentos con el [SDK de Langfuse para Python](https://langfuse.com/docs/sdk/python/sdk-v3):
+Ejemplo de creación manual de trazas y segmentos con el [SDK de Langfuse para Python](https://langfuse.com/docs/sdk/python/sdk-v3): 
 
 ```python
 from langfuse import get_client
@@ -95,82 +95,95 @@ span = langfuse.start_span(name="my-span")
 span.end()
 ```
 
-## Evaluación del Agente
+## Evaluación de agentes
 
-La observabilidad nos da métricas, pero la evaluación es el proceso de analizar esos datos (y realizar pruebas) para determinar qué tan bien se está desempeñando un agente de IA y cómo puede mejorarse. En otras palabras, una vez que tienes esos rastros y métricas, ¿cómo los usas para juzgar al agente y tomar decisiones?
+La observabilidad nos proporciona métricas, pero la evaluación es el proceso de analizar esos datos (y realizar pruebas) para determinar el rendimiento de un agente de IA y cómo se puede mejorar. En otras palabras, una vez que tienes esas trazas y métricas, ¿cómo las usas para evaluar al agente y tomar decisiones? 
 
-La evaluación regular es importante porque los agentes de IA a menudo no son determinísticos y pueden evolucionar (a través de actualizaciones o cambios en el comportamiento del modelo) – sin evaluación no sabrías si tu “agente inteligente” realmente está haciendo bien su trabajo o si ha retrocedido.
+La evaluación periódica es importante porque los agentes de IA suelen ser no deterministas y pueden cambiar (a causa de actualizaciones o de variaciones en el comportamiento del modelo) ; sin evaluación, no sabrías si tu «agente inteligente» realmente está haciendo bien su trabajo o si su rendimiento ha empeorado.
 
-Hay dos categorías de evaluaciones para agentes de IA: **evaluación en línea (online)** y **evaluación fuera de línea (offline)**. Ambas son valiosas y se complementan. Usualmente comenzamos con la evaluación fuera de línea, ya que es el paso mínimo necesario antes de desplegar cualquier agente.
+Hay dos categorías de evaluaciones para los agentes de IA: **evaluación en línea** y **evaluación sin conexión**. Ambas son valiosas y se complementan. Por lo general, empezamos con la evaluación sin conexión, ya que es el paso mínimo necesario antes de implementar cualquier agente.
 
-### Evaluación fuera de línea
+### Evaluación sin conexión
 
-![Items del conjunto de datos en Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
+![Elementos del conjunto de datos en Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
 
-Esto implica evaluar al agente en un entorno controlado, típicamente usando conjuntos de datos de prueba, no consultas de usuarios en vivo. Usas conjuntos de datos curados donde sabes cuál es el resultado esperado o el comportamiento correcto, y luego ejecutas tu agente sobre ellos.
+Esto consiste en evaluar al agente en un entorno controlado, normalmente con conjuntos de datos de prueba y no con consultas de usuarios reales. Se usan conjuntos de datos seleccionados en los que se conoce el resultado esperado o el comportamiento correcto y, luego, se ejecuta el agente con ellos. 
 
-Por ejemplo, si construiste un agente para problemas matemáticos de palabras, podrías tener un [conjunto de datos de prueba](https://huggingface.co/datasets/gsm8k) de 100 problemas con respuestas conocidas. La evaluación fuera de línea usualmente se realiza durante el desarrollo (y puede ser parte de pipelines CI/CD) para verificar mejoras o prevenir regresiones. La ventaja es que es **repetible y puedes obtener métricas claras de precisión porque tienes la verdad en tierra**. También podrías simular consultas de usuarios y medir las respuestas del agente contra respuestas ideales o usar métricas automatizadas como se describió antes.
+Por ejemplo, si has creado un agente para resolver problemas matemáticos expresados en palabras, podrías tener un [conjunto de datos de prueba](https://huggingface.co/datasets/openai/gsm8k) con 100 problemas cuyas respuestas conoces. La evaluación sin conexión suele realizarse durante el desarrollo (y puede formar parte de las canalizaciones de CI/CD) para comprobar las mejoras o evitar regresiones. La ventaja es que es **repetible y permite obtener métricas de precisión claras, ya que se conocen las respuestas correctas**. También podrías simular consultas de usuarios y comparar las respuestas del agente con respuestas ideales, o usar las métricas automatizadas descritas anteriormente. 
 
-El reto clave con la evaluación fuera de línea es asegurar que tu conjunto de datos de prueba sea completo y se mantenga relevante: el agente podría funcionar bien en un conjunto de prueba fijo pero enfrentarse a consultas muy diferentes en producción. Por lo tanto, debes mantener los conjuntos de prueba actualizados con nuevos casos límite y ejemplos que reflejen escenarios reales. Una combinación de conjuntos pequeños de “prueba rápida” y conjuntos de evaluación más grandes es útil: sets pequeños para revisiones rápidas y grandes para métricas más amplias de rendimiento.
+El principal desafío de la evaluación sin conexión es asegurarse de que el conjunto de datos de prueba sea exhaustivo y siga siendo pertinente: el agente puede funcionar bien con un conjunto de prueba fijo, pero encontrarse en producción con consultas muy diferentes. Por lo tanto, debes mantener los conjuntos de prueba actualizados con nuevos casos límite y ejemplos que reflejen situaciones del mundo real. Es útil combinar pequeños casos de «prueba rápida» con conjuntos de evaluación más grandes: los pequeños sirven para comprobaciones rápidas y los más grandes, para obtener métricas de rendimiento más amplias.
 
-### Evaluación en línea
+### Evaluación en línea 
 
-![Resumen de métricas de observabilidad](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
+![Descripción general de las métricas de observabilidad](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
 
-Esto se refiere a evaluar al agente en un entorno real y en vivo, es decir, durante el uso real en producción. La evaluación en línea implica monitorizar el desempeño del agente en interacciones reales con usuarios y analizar resultados de forma continua.
+Esto se refiere a evaluar al agente en un entorno real, es decir, durante su uso efectivo en producción. La evaluación en línea implica supervisar continuamente el rendimiento del agente en interacciones reales con usuarios y analizar los resultados. 
 
-Por ejemplo, podrías hacer seguimiento de tasas de éxito, puntajes de satisfacción del usuario u otras métricas sobre tráfico en vivo. La ventaja de la evaluación en línea es que **captura cosas que quizá no anticipas en un entorno de laboratorio** – puedes observar la deriva del modelo con el tiempo (si la efectividad del agente se degrada a medida que cambian los patrones de entrada) y detectar consultas o situaciones inesperadas que no estaban en tus datos de prueba. Proporciona una imagen real de cómo se comporta el agente en condiciones reales.
+Por ejemplo, podrías hacer un seguimiento de las tasas de éxito, las puntuaciones de satisfacción de los usuarios u otras métricas del tráfico en vivo. La ventaja de la evaluación en línea es que **permite detectar aspectos que quizá no preveas en un entorno de laboratorio** ; puedes observar la deriva del modelo con el tiempo (si la eficacia del agente disminuye a medida que cambian los patrones de entrada) y detectar consultas o situaciones inesperadas que no estaban en tus datos de prueba. Proporciona una imagen fiel del comportamiento del agente en condiciones reales. 
 
-La evaluación en línea a menudo implica recolectar retroalimentación implícita y explícita del usuario, como se discutió, y posiblemente ejecutar pruebas shadow o tests A/B (donde una nueva versión del agente corre en paralelo para comparar con la antigua). El reto es que puede ser complicado obtener etiquetas o puntajes fiables para interacciones en vivo – podrías depender de la retroalimentación del usuario o de métricas downstream (por ejemplo, si el usuario hizo clic en el resultado).
+La evaluación en línea suele implicar la recopilación de comentarios implícitos y explícitos de los usuarios, como se ha explicado, y quizá la realización de pruebas en sombra o pruebas A/B (en las que una nueva versión del agente se ejecuta en paralelo para compararla con la anterior). El desafío es que puede ser difícil obtener etiquetas o puntuaciones fiables para las interacciones en vivo; quizá tengas que basarte en los comentarios de los usuarios o en métricas posteriores (como si el usuario hizo clic en el resultado). 
 
-### Combinando ambos
+### Combinar ambas
 
-Las evaluaciones en línea y fuera de línea no son mutuamente exclusivas; son altamente complementarias. Los insights del monitoreo en línea (por ejemplo, nuevos tipos de consultas donde el agente tiene bajo rendimiento) pueden usarse para ampliar y mejorar conjuntos de prueba fuera de línea. A la inversa, agentes que funcionan bien en pruebas fuera de línea pueden desplegarse y monitorearse con más confianza en línea.
+Las evaluaciones en línea y sin conexión no son excluyentes; son muy complementarias. La información obtenida mediante la supervisión en línea (p. ej., nuevos tipos de consultas de usuarios con las que el agente tiene dificultades) se puede usar para ampliar y mejorar los conjuntos de datos de prueba sin conexión. A la inversa, los agentes que funcionan bien en las pruebas sin conexión pueden implementarse con mayor confianza y supervisarse en línea. 
 
-De hecho, muchos equipos adoptan un ciclo:
+De hecho, muchos equipos adoptan un ciclo: 
 
-_evaluar fuera de línea -> desplegar -> monitorear en línea -> recopilar nuevos casos de fallos -> agregar al conjunto de datos fuera de línea -> refinar agente -> repetir_.
+_evaluar sin conexión -> implementar -> supervisar en línea -> recopilar nuevos casos de fallo -> añadirlos al conjunto de datos sin conexión -> perfeccionar el agente -> repetir_.
 
-## Problemas Comunes
+## Problemas comunes
 
-Al desplegar agentes de IA en producción, puedes encontrar varios desafíos. Aquí algunos problemas comunes y sus posibles soluciones:
+Al implementar agentes de IA en producción, puedes encontrarte con diversos desafíos. Estos son algunos problemas comunes y sus posibles soluciones:
 
-| **Problema**    | **Solución Potencial**   |
+| **Problema**    | **Posible solución**   |
 | ------------- | ------------------ |
-| El Agente de IA no realiza las tareas consistentemente | - Refinar el prompt dado al agente de IA; ser claro en los objetivos.<br>- Identificar cuándo dividir las tareas en subtareas y manejarlas por múltiples agentes puede ayudar. |
-| El Agente de IA entra en bucles continuos  | - Asegurarse de contar con términos y condiciones de terminación claros para que el agente sepa cuándo detener el proceso.<br>- Para tareas complejas que requieren razonamiento y planificación, usar un modelo más grande especializado en tareas de razonamiento. |
-| Las llamadas a herramientas del agente no funcionan bien   | - Probar y validar la salida de la herramienta fuera del sistema del agente.<br>- Refinar los parámetros definidos, prompts y nombres de las herramientas.  |
-| Sistema Multi-Agente no funciona consistentemente | - Refinar los prompts dados a cada agente para asegurar que sean específicos y distintos entre sí.<br>- Construir un sistema jerárquico usando un agente "enrutador" o controlador para determinar cuál agente es el correcto. |
+| El agente de IA no realiza las tareas de manera consistente | - Perfecciona la indicación que se proporciona al agente de IA; define claramente los objetivos.<br>- Identifica en qué casos puede ayudar dividir las tareas en subtareas y asignarlas a varios agentes. |
+| El agente de IA entra en bucles continuos  | - Asegúrate de definir claramente las condiciones de terminación para que el agente sepa cuándo detener el proceso.<br>- Para tareas complejas que requieran razonamiento y planificación, usa un modelo más grande especializado en tareas de razonamiento. |
+| Las llamadas del agente de IA a las herramientas no funcionan bien   | - Prueba y valida el resultado de la herramienta fuera del sistema del agente.<br>- Perfecciona los parámetros definidos, las indicaciones y los nombres de las herramientas.  |
+| El sistema multiagente no funciona de manera consistente | - Perfecciona las indicaciones que se proporcionan a cada agente para que sean específicas y distintas entre sí.<br>- Crea un sistema jerárquico que use un agente de «enrutamiento» o controlador para determinar cuál es el agente adecuado. |
 
-Muchos de estos problemas pueden identificarse más efectivamente con la observabilidad activada. Los rastros y métricas que discutimos antes ayudan a localizar exactamente dónde en el flujo de trabajo del agente ocurren los problemas, haciendo la depuración y optimización mucho más eficiente.
+Muchos de estos problemas se pueden identificar de manera más eficaz si se cuenta con observabilidad. Las trazas y métricas que hemos comentado ayudan a localizar exactamente dónde surgen los problemas en el flujo de trabajo del agente, lo que hace que la depuración y la optimización sean mucho más eficientes.
 
-## Gestión de Costos
+## Gestión de costos
+
+Estas son algunas estrategias para gestionar los costos de implementar agentes de IA en producción:
+
+**Uso de modelos más pequeños:** Modelos de lenguaje pequeños (SLM) pueden funcionar bien en ciertos casos de uso de agentes y reducirán significativamente los costos. Como se mencionó anteriormente, crear un sistema de evaluación para determinar y comparar el rendimiento con el de modelos más grandes es la mejor manera de entender qué tan bien funcionará un SLM para tu caso de uso. Considera usar SLM para tareas más sencillas, como la clasificación de intenciones o la extracción de parámetros, y reservar los modelos más grandes para el razonamiento complejo.
+
+**Uso de un modelo enrutador:** Una estrategia similar consiste en usar una variedad de modelos y tamaños. Puedes usar un LLM/SLM o una función sin servidor para enrutar solicitudes según su complejidad a los modelos más adecuados. Esto también ayudará a reducir los costos y, al mismo tiempo, garantizará el rendimiento en las tareas adecuadas. Por ejemplo, enruta las consultas sencillas a modelos más pequeños y rápidos, y usa modelos grandes y costosos solo para tareas de razonamiento complejo.
+
+**Almacenamiento en caché de respuestas:** Identificar solicitudes y tareas comunes, y proporcionar las respuestas antes de que pasen por tu sistema de agentes, es una buena manera de reducir el volumen de solicitudes similares. Incluso puedes implementar un flujo para determinar cuánto se parece una solicitud a las solicitudes almacenadas en caché, usando modelos de IA más básicos. Esta estrategia puede reducir significativamente los costos de las preguntas frecuentes o los flujos de trabajo comunes.
+
+## Veamos cómo funciona en la práctica
+
+Para ejecutar el [cuaderno de evaluación de Foundry](./code_samples/10-python-agent-framework.ipynb), completa la [configuración del curso](../00-course-setup/README.md#verify-your-setup). Su evaluador usa la misma implementación del modelo y no requiere un servicio de telemetría externo.
+
+En el [cuaderno de ejemplo de esta sección](./code_samples/10-expense_claim-demo.ipynb), veremos ejemplos de cómo podemos usar herramientas de observabilidad para supervisar y evaluar nuestro agente.
 
 
-Aquí hay algunas estrategias para gestionar los costos de desplegar agentes de IA en producción:
+### ¿Tienes más preguntas sobre los agentes de IA en producción?
 
-**Uso de modelos más pequeños:** Los Modelos de Lenguaje Pequeños (SLMs) pueden funcionar bien en ciertos casos de uso agente y reducirán los costos significativamente. Como se mencionó anteriormente, construir un sistema de evaluación para determinar y comparar el rendimiento frente a modelos más grandes es la mejor manera de entender qué tan bien funcionará un SLM en tu caso de uso. Considera usar SLMs para tareas más simples como clasificación de intenciones o extracción de parámetros, mientras reservas los modelos más grandes para razonamientos complejos.
+Únete al [Discord de Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) para conocer a otros estudiantes, asistir a sesiones de consulta y obtener respuestas a tus preguntas sobre agentes de IA.
 
-**Uso de un modelo enrutador:** Una estrategia similar es usar una diversidad de modelos y tamaños. Puedes usar un LLM/SLM o una función serverless para enrutar las solicitudes según la complejidad al modelo más adecuado. Esto también ayudará a reducir costos mientras aseguras rendimiento en las tareas correctas. Por ejemplo, enruta consultas simples a modelos más pequeños y rápidos, y solo usa modelos grandes y costosos para tareas de razonamiento complejas.
+## ¿Listo para publicar?
 
-**Cacheo de respuestas:** Identificar solicitudes y tareas comunes y proporcionar las respuestas antes de que pasen por tu sistema agente es una buena forma de reducir el volumen de solicitudes similares. Incluso puedes implementar un flujo para identificar qué tan similar es una solicitud a tus solicitudes almacenadas en caché usando modelos de IA más básicos. Esta estrategia puede reducir significativamente los costos para preguntas frecuentes o flujos de trabajo comunes.
+Ahora sabes cómo observar un agente mediante trazas, intervalos y métricas, y cómo evaluarlo sin conexión y en línea. Estas ideas se desarrollan en lecciones posteriores, incluida la Lección 16 sobre la implementación a escala. Si buscas un curso independiente e integral que reúna las prácticas de producción en un solo agente, explora:
 
-## Veamos cómo funciona esto en la práctica
+**[Creación de agentes de IA desde cero hasta producción](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production)** está diseñado para seguirse en orden, usando un único ejemplo: un agente de incorporación para desarrolladores **Agente de incorporación para desarrolladores**. Acompaña a ese agente a lo largo de todo su ciclo de vida:
 
-En el [cuaderno de ejemplo de esta sección](./code_samples/10-expense_claim-demo.ipynb), veremos ejemplos de cómo podemos usar herramientas de observabilidad para monitorear y evaluar a nuestro agente.
+- **Diseño**, y luego **creación** con Microsoft Agent Framework.
+- **Evaluación** en Microsoft Foundry, aplicando las ideas de evaluación sin conexión y en línea de esta lección.
+- **Implementación** como agente alojado y preparación para producción: gobernanza, memoria, un conjunto de herramientas mediante MCP y A2A.
 
-
-### ¿Tienes más preguntas sobre agentes de IA en producción?
-
-Únete al [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) para conocer a otros aprendices, asistir a horas de oficina y resolver tus preguntas sobre agentes de IA.
+Aunque este curso presenta conceptos de producción en varias lecciones, De cero a producción los reúne en un recorrido integral con un solo agente.
 
 ## Lección anterior
 
 [Patrón de diseño de metacognición](../09-metacognition/README.md)
 
-## Próxima lección
+## Lección siguiente
 
-[Protocolos agenticos](../11-agentic-protocols/README.md)
+[Protocolos de agentes](../11-agentic-protocols/README.md)
 
 ---
 

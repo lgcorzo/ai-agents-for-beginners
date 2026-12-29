@@ -1,66 +1,69 @@
-[Panoorin ang video ng leksyon: Pag-seguro sa AI Agents gamit ang Cryptographic Receipts](https://youtu.be/PLACEHOLDER_VIDEO_ID)
+[Panoorin ang video ng aralin: Pag-secure sa mga AI Agent gamit ang mga Cryptographic Receipt](https://youtu.be/PLACEHOLDER_VIDEO_ID)
 
-> _(Idadagdag ng Microsoft content team ang video ng leksyon at thumbnail pagkatapos pag-merge, na tumutugma sa pattern ng leksyon 14 / 15.)_
+> _(Idadagdag ng Microsoft content team ang video ng aralin at thumbnail pagkatapos ng merge, alinsunod sa pattern ng aralin 14 / 15.)_
 
-# Pag-seguro sa AI Agents gamit ang Cryptographic Receipts
+# Pag-secure sa mga AI Agent gamit ang mga Cryptographic Receipt
 
 ## Panimula
 
-Tatalakayin sa leksyong ito ang:
+Tatalakayin sa araling ito ang:
 
-- Bakit mahalaga ang audit trails para sa AI agents sa pagsunod, debugging, at pagtitiwala.
-- Ano ang cryptographic receipt at paano ito naiiba sa unsigned log line.
-- Paano gumawa ng signed receipt para sa tool call ng agent gamit ang plain Python.
-- Paano beripikahin ang receipt nang offline at matukoy ang pamemeke.
-- Paano ikabit ang mga receipt nang ang pagtanggal o pag-reorder ng isa ay nagpapasira sa chain.
-- Ano ang pinatutunayan ng mga receipt at ano ang hindi nila pinatutunayan.
+- Bakit mahalaga ang mga audit trail para sa mga AI agent pagdating sa compliance, pag-debug, at tiwala.
+- Ano ang cryptographic receipt at paano ito naiiba sa isang hindi nilagdaang linya ng log.
+- Paano gumawa ng nilagdaang receipt para sa tawag ng isang agent sa tool gamit ang payak na Python.
+- Paano beripikahin ang isang receipt offline at tuklasin ang pakikialam dito.
+- Paano pagdugtungin ang mga receipt upang maputol ang pagkakadugtong kapag may inalis o inayos muli.
+- Ano ang pinatutunayan ng mga receipt at ano ang tahasan nilang hindi pinatutunayan.
 
 ## Mga Layunin sa Pagkatuto
 
-Pagkatapos ng leksyong ito, malalaman mo kung paano:
+Pagkatapos makumpleto ang araling ito, malalaman mo kung paano:
 
-- Tukuyin ang mga failure mode na nagtutulak ng cryptographic provenance para sa aksyon ng agent.
-- Gumawa ng Ed25519-signed receipt gamit ang canonical JSON payload.
-- Beripikahin ang receipt nang independiyente gamit lamang ang pampublikong susi ng pirma.
-- Matukoy ang pamemeke sa pamamagitan ng muling pag-verify sa nabagong receipt.
-- Bumuo ng hash-chained sequence ng mga receipt at ipaliwanag kung bakit mahalaga ang chain.
-- Kilalanin ang hangganan ng kung ano ang pinatutunayan ng mga receipt (atribusyon, integridad, pagkakasunod-sunod) at kung ano ang hindi nila pinatutunayan (katumpakan ng aksyon, katibayan ng patakaran).
+- Tukuyin ang mga paraan ng pagkabigo na nagbibigay-katwiran sa paggamit ng cryptographic provenance para sa mga kilos ng agent.
+- Gumawa ng Ed25519-signed receipt sa ibabaw ng isang canonical JSON payload.
+- Malayang beripikahin ang isang receipt gamit lamang ang pampublikong key ng lumagda.
+- Tumuklas ng pakikialam sa pamamagitan ng muling pagpapatakbo ng beripikasyon sa binagong receipt.
+- Bumuo ng hanay ng mga receipt na magkakadugtong sa pamamagitan ng hash at ipaliwanag kung bakit mahalaga ang pagkakadugtong.
+- Kilalanin ang hangganan sa pagitan ng pinatutunayan ng mga receipt (pag-uugnay sa lumagda, integridad, pagkakasunod-sunod) at hindi nila pinatutunayan (kawastuhan ng kilos, katatagan ng patakaran).
 
 ## Ang Problema: Audit Trail ng Iyong Agent
 
-Isipin na nagde-deploy ka ng AI agent para sa Contoso Travel. Binabasa ng agent ang mga kahilingan ng customer, tumatawag sa flights API para maghanap ng mga pagpipilian, at nagbu-book ng mga upuan para sa customer. Noong nakaraang quarter, ang agent ay nakaproseso ng 50,000 bookings.
+Isipin na nag-deploy ka ng AI agent para sa Contoso Travel. Binabasa ng agent ang mga kahilingan ng customer, tumatawag sa flights API para maghanap ng mga opsyon, at nagbu-book ng mga upuan para sa customer. Noong nakaraang quarter, nagproseso ang agent ng 50,000 booking.
 
-Dumating ngayon ang isang auditor. Nagtanong siya ng simpleng tanong: "Ipakita mo sa akin kung ano ang ginawa ng iyong agent."
+Ngayon, dumating ang isang auditor. Nagtanong siya ng simpleng tanong: "Ipakita mo sa akin kung ano ang ginawa ng agent mo."
 
-Inabot mo ang iyong mga log file. Tiningnan ito ng auditor at nagtanong ng mas mahirap na tanong: "Paano ko malalaman na hindi na-edit ang mga logs na ito?"
+Ibinigay mo sa kanya ang iyong mga log file. Tiningnan niya ang mga ito at nagtanong ng mas mahirap na tanong: "Paano ko malalaman na hindi binago ang mga log na ito?"
 
 Ito ang problema sa audit trail. Karamihan sa mga deployment ng agent ngayon ay umaasa sa:
 
-- **Application logs**: isinusulat ng mismong agent, maaaring i-edit ng sinumang may access sa file system.
-- **Cloud logging services**: may tamper-evident sa platform level ngunit kailangan munang magtiwala ang auditor sa operator ng platform.
-- **Database transaction logs**: angkop para sa mga pagbabago sa database ngunit hindi para sa kahit anong tawag sa tool.
+- **Mga log ng application**: isinusulat mismo ng agent, at maaaring i-edit ng sinumang may access sa file system.
+- **Mga serbisyo ng cloud logging**: natutukoy ang pakikialam sa antas ng platform, ngunit kung pinagkakatiwalaan lamang ng auditor ang operator ng platform.
+- **Mga log ng transaksyon sa database**: angkop para sa mga pagbabago sa database ngunit hindi para sa mga arbitraryong tawag sa tool.
 
-Wala sa mga ito ang makakasagot sa tanong ng auditor nang hindi kailangan magtiwala ang auditor sa kahit sino (ikaw, ang iyong cloud provider, ang vendor ng iyong database). Para sa panloob na gamit, madalas ay katanggap-tanggap ang pagtitiwala na iyon. Para sa mga regulated workloads (finance, healthcare, anumang sakop ng EU AI Act), hindi ito pwede.
+Wala sa mga ito ang makasasagot sa tanong ng auditor nang hindi hinihinging magtiwala siya sa isang tao (sa iyo, sa iyong cloud provider, o sa iyong vendor ng database). Para sa panloob na paggamit, madalas na katanggap-tanggap ang pagtitiwalang iyon. Para sa mga workload na saklaw ng regulasyon (pananalapi, pangangalagang pangkalusugan, anumang saklaw ng EU AI Act), hindi ito katanggap-tanggap.
 
-Nilulutas ng cryptographic receipts ito sa pamamagitan ng paggawa ng bawat aksyon ng agent na independently verifiable. Hindi na kailangang magtiwala ang auditor sa iyo. Kailangan lang nila ang iyong public key at ang mismong receipt.
+Nililimitahan ng mga cryptographic receipt ang problemang ito sa pamamagitan ng paggawa ng nilagdaang pahayag na malayang
+mabeberipika. Kailangan pa rin ng auditor ng dahilan mula sa labas ng pahayag para pagkatiwalaan ang signing key at
+ang component na gumawa ng pahayag. Pinatutunayan ng naka-embed na key ang pagiging konsistente ng pahayag,
+hindi ang pagkakakilanlan ng nagbigay o kung saan ipinatupad ang pagpapatupad.
 
 ## Ano ang Cryptographic Receipt?
 
-Ang receipt ay isang JSON object na nagtatala kung ano ang ginawa ng agent, na may digital signature.
+Ang receipt ay isang JSON object na nagtatala ng ginawa ng isang agent, na nilagdaan gamit ang digital signature.
 
 ```mermaid
 flowchart LR
-    A[Gumagamit ang ahente ng isang kasangkapan] --> B[Buuhin ang payload ng resibo]
-    B --> C[I-canonicalize ang JSON RFC 8785]
-    C --> E[Lagdaan ng Ed25519 ang mga canonical na bytes]
-    E --> F[Resibo na may pirma]
-    F --> G[Suriin offline ng auditor]
-    G --> H{Valid ba ang pirma?}
-    H -- yes --> I[Patunay na nagpapakita ng pamemeke]
-    H -- no --> J[Tinanggihan ang resibo]
+    A[Agent invokes a tool] --> B[Build receipt payload]
+    B --> C[Canonicalize JSON RFC 8785]
+    C --> E[Ed25519 sign canonical bytes]
+    E --> F[Receipt with signature]
+    F --> G[Auditor verifies offline]
+    G --> H{Signature valid?}
+    H -- yes --> I[Signed statement is intact]
+    H -- no --> J[Receipt rejected]
 ```
 
-Ang minimal na receipt ay ganito ang hitsura:
+Ganito ang hitsura ng isang payak na receipt:
 
 ```json
 {
@@ -81,32 +84,32 @@ Ang minimal na receipt ay ganito ang hitsura:
 }
 ```
 
-Tatlong katangian ang gumagana dito:
+Tatlong katangian ang gumaganap dito:
 
-1. **Ang pirma**. Nilagdaan ang receipt ng gateway ng agent gamit ang Ed25519 private key. Mayroon ang sinumang may kaugnay na public key para magberipika ng pirma nang offline. Ang pamemeke ng anumang field ay nagpapawalang-bisa sa pirma.
+1. **Ang lagda**. Nilalagdaan ang receipt ng gateway ng agent gamit ang pribadong key na Ed25519. Maaaring beripikahin ng sinumang may katumbas na pampublikong key ang lagda offline. Dapat i-pin ng umaasang partido ang key na iyon o kunin ito mula sa isang pinagkakatiwalaang registry sa labas ng receipt. Pinawawalang-bisa ng pakikialam sa anumang nilagdaang field ang lagda.
 
-2. **Canonical encoding**. Bago pumirma, ang receipt ay na-serialize gamit ang JSON Canonicalization Scheme (JCS, RFC 8785). Tinitiyak nito na ang dalawang implementations na lumilikha ng parehong lohikal na receipt ay gumagawa ng byte-identical output. Kung walang canonicalization, iba't ibang JSON serializers ang magbibigay ng iba't ibang pirma para sa parehong nilalaman.
+2. **Canonical encoding**. Bago lagdaan, sini-serialize ang receipt gamit ang JSON Canonicalization Scheme (JCS, RFC 8785). Tinitiyak nito na ang dalawang implementasyong gumagawa ng magkaparehong lohikal na receipt ay maglalabas ng byte-identical na output. Kung walang canonicalization, maglalabas ng magkakaibang lagda ang iba’t ibang JSON serializer para sa iisang nilalaman.
 
-3. **Hash chaining**. Ang field na `previous_receipt_hash` ay nag-uugnay sa bawat receipt sa nakaraang receipt. Ang pagtanggal o pag-reorder ng isang receipt ay nagpapasira sa lahat ng sumusunod na receipts. Nakikita ang pamemeke sa antas ng chain kahit ma-bypass ang mga individual na pirma.
+3. **Pagkakadugtong ng hash**. Iniuugnay ng field na `previous_receipt_hash` ang bawat receipt sa nauna rito. Napuputol ang ipinakitang pagkakasunod-sunod kapag inalis o inayos muli ang isang receipt. Para matukoy ang pagputol o muling pagsulat na kontrolado ng lumagda, kailangan din ng naka-pin na kasalukuyang dulo ng chain, checkpoint na hiwalay na nasaksihan, o commitment sa isang napatotohanang saradong populasyon.
 
-Sama-sama, ang mga katangiang ito ay nagbibigay ng tatlong garantiya:
+Magkakasama, nagbibigay ang mga katangiang ito ng tatlong garantiya:
 
-- **Atribusyon**: ang key na ito ang pumirma sa mga nilalaman.
-- **Integridad**: hindi nagbago ang nilalaman mula noong napirmahan.
-- **Pagkakasunod-sunod**: ang receipt na ito ay sumunod sa receipt na iyon sa chain.
+- **Pag-uugnay sa isang key**: nilagdaan ng key na ito ang nilalamang ito. Kailangan ng pinagkakatiwalaang pag-uugnay sa key para matukoy ang organisasyon o tao.
+- **Integridad**: hindi nagbago ang nilalaman mula nang lagdaan ito.
+- **Pagkakasunod-sunod sa loob ng beripikadong hanay**: iniuugnay ng receipt na ito ang sarili nito sa nauunang receipt na iyon.
 
 ## Paggawa ng Receipt sa Python
 
-Hindi mo kailangan ng espesyal na library para gumawa ng receipt. Malawak na available ang cryptographic primitives at ang lohika ay ilang dosenang linya ng Python lang.
+Hindi mo kailangan ng espesyal na library para gumawa ng receipt. Malawakang magagamit ang mga cryptographic primitive at ilang dosenang linya lang ng Python ang kailangan para sa lohika nito.
 
-Ang mga hands-on na ehersisyo sa `code_samples/18-signed-receipts.ipynb` ay naglalakad sa buong flow. Ang summary na bersyon:
+Ipinapakita nang sunod-sunod ng mga hands-on na pagsasanay sa `code_samples/18-signed-receipts.ipynb` ang buong daloy. Itinatala ng kontroladong-pinagmulan na `code_samples/18-signed-receipts.execution-receipt.json` ang eksaktong hash ng notebook, kapaligiran ng Python, bilang ng cell, at mga pagsusuri mula sa pinakahuling malinis na pagpapatakbo, nang hindi binabago ang mga naka-save na output ng aralin. Narito ang buod na bersyon:
 
 ```python
 import json
 import hashlib
 import base64
 from nacl import signing
-from jcs import canonicalize  # RFC 8785 canoniko JSON
+from jcs import canonicalize  # RFC 8785 canonical JSON
 
 def b64url_nopad(data: bytes) -> str:
     return base64.urlsafe_b64encode(data).decode("ascii").rstrip("=")
@@ -115,11 +118,12 @@ def sha256_canonical(obj) -> str:
     """SHA-256 of a Python object's JCS-canonical JSON form."""
     return f"sha256:{hashlib.sha256(canonicalize(obj)).hexdigest()}"
 
-# Gumawa o mag-load ng isang signing key (sa produksyon, itago sa isang key vault)
+# Generate or load a signing key (in production, store in a key vault)
 signing_key = signing.SigningKey.generate()
 verify_key = signing_key.verify_key
+TRUSTED_PUBLIC_KEYS = {b64url_nopad(bytes(verify_key))}  # pinned out of band by the verifier
 
-# Bumuo ng payload ng resibo (walang lagda pa)
+# Build the receipt payload (no signature yet)
 tool_args = {"origin": "SYD", "destination": "LAX"}
 tool_result = [{"flight": "QF11", "price": 1850, "stops": 0}]
 
@@ -135,11 +139,11 @@ payload = {
     "previous_receipt_hash": None,
 }
 
-# I-canonicalize at lagdaan ang mga bytes ng JCS nang direkta. Naghahash ang PureEdDSA nang internal.
+# Canonicalize and sign the JCS bytes directly. PureEdDSA hashes internally.
 canonical_bytes = canonicalize(payload)
 signature_bytes = signing_key.sign(canonical_bytes).signature
 
-# Ikabit ang isang istrukturadong signature na bagay.
+# Attach a structured signature object.
 receipt = {
     **payload,
     "signature": {
@@ -150,244 +154,285 @@ receipt = {
 }
 ```
 
-Iyan ang buong pipeline ng pag-pirma. Tinatalakay ng mga ehersisyo sa notebook ang bawat hakbang.
+Iyan ang buong pipeline ng paglalagda. Ipinapakita nang sunod-sunod ng mga pagsasanay sa notebook ang bawat hakbang.
 
-## Pag-beripika ng Receipt at Pagtukoy ng Pamemeke
+## Pagberipika ng Receipt at Pagtuklas ng Pakikialam
 
-Ang pag-beripika ay ang kabaligtaran na operasyon:
+Kabaligtaran ng operasyon ang beripikasyon:
 
 ```python
 import base64
 import hashlib
 from nacl import signing
-from nacl.exceptions import BadSignatureError
+from nacl.exceptions import CryptoError
 from jcs import canonicalize
 
 def b64url_decode(s: str) -> bytes:
+    # Strict: Python's decoder skips characters outside the alphabet and also
+    # accepts padding, the standard +/ alphabet and non-zero spare bits.
+    # Re-encoding and comparing accepts only the one unpadded base64url form.
     padding = "=" * ((4 - len(s) % 4) % 4)
-    return base64.urlsafe_b64decode(s + padding)
+    data = base64.urlsafe_b64decode(s + padding)
+    if base64.urlsafe_b64encode(data).decode("ascii").rstrip("=") != s:
+        raise ValueError("not canonical unpadded base64url")
+    return data
 
-def verify_receipt(receipt: dict) -> bool:
-    # Ang lagda ay isang istrukturadong bagay: {"alg", "sig", "public_key"}.
+def verify_receipt(receipt: dict, trusted_public_key: str) -> bool:
+    # trusted_public_key is the issuer's key, obtained from somewhere other
+    # than this receipt. Never use receipt["signature"]["public_key"] here:
+    # see "What Receipts Prove (and What They Do Not)" below.
+    # Fails closed: anything malformed returns False instead of raising.
+    if not isinstance(receipt, dict) or not isinstance(trusted_public_key, str):
+        return False
     sig_obj = receipt.get("signature")
-    if not sig_obj or sig_obj.get("alg") != "EdDSA":
+    if not isinstance(sig_obj, dict) or sig_obj.get("alg") != "EdDSA":
+        return False
+    sig_b64 = sig_obj.get("sig")
+    if not isinstance(sig_b64, str):
         return False
 
-    # Ibalik ang payload na talagang nilagdaan (lahat maliban sa lagda).
-    payload = {k: v for k, v in receipt.items() if k != "signature"}
-
-    canonical_bytes = canonicalize(payload)
-
     try:
-        verify_key = signing.VerifyKey(b64url_decode(sig_obj["public_key"]))
-        verify_key.verify(canonical_bytes, b64url_decode(sig_obj["sig"]))
+        # Reconstruct the payload that was actually signed (everything except signature).
+        payload = {k: v for k, v in receipt.items() if k != "signature"}
+        canonical_bytes = canonicalize(payload)
+        verify_key = signing.VerifyKey(b64url_decode(trusted_public_key))
+        verify_key.verify(canonical_bytes, b64url_decode(sig_b64))
         return True
-    except BadSignatureError:
+    except (CryptoError, TypeError, ValueError, KeyError, OverflowError):
+        return False
+    except Exception:
+        # An undecodable key or signature, or a payload that cannot be
+        # canonicalized: fail closed rather than raise.
         return False
 ```
 
-Tumatanggap ang function na ito ng receipt at bumabalik ng `True` kung tama ang pirma, `False` kung hindi. Walang network call, walang service dependency, walang kinakailangang tiwala sa kahit anong third party.
+Tumatanggap ang function na ito ng receipt at pampublikong key ng nagbigay, at nagbabalik ng `True` kung wasto ang lagda at `False` kung hindi, kabilang na kapag mali ang pagkakabuo ng input. Walang tawag sa network at walang serbisyo ng beripikasyon: kapag hawak mo na ang key ng nagbigay, ganap na lokal at offline ang beripikasyon. Ang kailangan pa rin nito ay ang key na iyon, na dapat makuha sa ibang lugar at hindi mula sa receipt mismo.
 
-Upang makita ang pagtukoy ng pamemeke sa aksyon, tinatalakay ng notebook ang:
+Para makita kung paano gumagana ang pagtuklas ng pakikialam, ipinapakita ng notebook ang:
 
-1. Paggawa ng valid na receipt at pagkumpirma na ito ay nae-verify.
-2. Pagbabago ng isang byte sa field na `tool_args_hash`.
-3. Muling pag-verify at pagtanggap ng pagkabigo.
+1. Paggawa ng wastong receipt at pagkumpirmang napapatunayan ito.
+2. Pagbabago sa isang byte ng field na `tool_args_hash`.
+3. Muling pagpapatakbo ng beripikasyon at pagkakita sa pagkabigo nito.
+4. Muling pakikialam, ngunit sa pagkakataong ito ay muling paglagda gamit ang key na ginawa ng umaatake at pag-embed sa key na iyon sa receipt.
 
-Ito ang praktikal na demonstrasyon na ang mga receipt ay tamper-evident: anumang pagbabago, gaano man kaliit, ay nagpapasira ng pirma.
+Ang hakbang 4 ang dapat pag-isipan nang mabuti. Konsistente ang receipt na iyon sa sarili nito: tunay ang lagda nito para sa nilalaman at key na dala nito, kaya napapatunayan ito gamit ang key na nasa loob nito. Mabibigo lamang ito kapag sinuri gamit ang totoong key ng nagbigay. Nahuhuli sa mga hakbang 2 at 3 ang umaatakeng hindi nag-abala na muling lumagda; nahuhuli naman sa hakbang 4 ang umatakeng gumawa nito.
 
-## Pagkabit ng Mga Receipt para sa Multi-Step Agents
+Ito ang praktikal na pagpapakita na natutukoy ang pakikialam sa mga receipt: sinisira ng anumang pagbabago sa nilagdaang field ang lagda, basta’t ibeberipika mo ito gamit ang key na hindi ibinigay ng umaatake. Nasa labas ng mga nilagdaang byte ang mismong object na `signature`, kaya kailangang manggaling sa ibang lugar at hindi sa receipt ang key na gagamitin mo sa beripikasyon.
 
-Ang isang signed receipt ay nagpoprotekta sa isang aksyon. Ang chain ng mga receipt ay nagpoprotekta sa isang sunod-sunod na proseso.
+## Pagdudugtong ng mga Receipt para sa mga Multi-Step na Agent
+
+Isang kilos ang pinoprotektahan ng iisang nilagdaang receipt. Isang pagkakasunod-sunod naman ang pinoprotektahan ng hanay ng mga receipt.
 
 ```mermaid
 flowchart LR
-    R0[Resibo 0<br/>simula] --> R1[Resibo 1]
-    R1 --> R2[Resibo 2]
-    R2 --> R3[Resibo 3]
+    R0[Receipt 0<br/>genesis] --> R1[Receipt 1]
+    R1 --> R2[Receipt 2]
+    R2 --> R3[Receipt 3]
     R1 -. previous_receipt_hash .-> R0
     R2 -. previous_receipt_hash .-> R1
     R3 -. previous_receipt_hash .-> R2
 ```
 
-Ang bawat receipt ay nagtatala ng hash ng naunang receipt. Upang tahimik na tanggalin ang receipt 2, kailangang ang atacker ay:
+Itinatala ng bawat receipt ang hash ng naunang receipt. Para palihim na alisin ang receipt 2, kailangang gawin ng umaatake ang alinman sa mga sumusunod:
 
-- Baguhin ang `previous_receipt_hash` ng receipt 3 (masisira ang pirma ng receipt 3), O
-- Gumawa ng bagong pirma sa binagong receipt 3 (kailangan ng private key ng agent).
+- Baguhin ang field na `previous_receipt_hash` ng receipt 3 (masisira ang lagda ng receipt 3), O
+- Pekein ang bagong lagda sa binagong receipt 3 (nangangailangan ng pribadong key ng agent).
 
-Kung ang private key ay nasa hardware key vault at inilathala mo ang public key kasama ng bawat receipt, hindi posible ang alinmang atake nang hindi mahahuli.
+Kung nasa hardware key vault ang pribadong key at sinusuri ng mga verifier ang bawat receipt gamit ang pampublikong key ng nagbigay na nakuha nang hiwalay (isang inilathalang JWK Set o naka-pin na value ng config), hindi magagawa ang alinman sa mga pag-atakeng ito nang hindi natutuklasan. Hindi sapat ang paglalathala ng key sa loob ng bawat receipt: maaaring muling lumagda ang umaatake gamit ang sarili niyang key at i-embed iyon sa halip, na siyang fixture na `04_resigned_receipt.json`.
 
-Tinatalakay ng notebook ang:
+Ipinapakita ng notebook ang:
 
-1. Pagbuo ng chain ng tatlong receipt.
-2. Pag-verify na ang `previous_receipt_hash` ng bawat receipt ay tumutugma sa aktwal na hash ng naunang receipt.
-3. Pamemeke sa isang receipt sa gitna at pagtapos ng chain sa puntong iyon.
+1. Pagbuo ng hanay ng tatlong receipt.
+2. Pagberipika na tumutugma ang `previous_receipt_hash` ng bawat receipt sa aktuwal na hash ng naunang receipt.
+3. Pakikialam sa isang receipt sa gitna at pagkakita kung saan mismo napuputol ang pagkakadugtong.
 
-Ganito mo ginagawa ang audit trail na pwedeng i-verify ng external auditor nang hindi kailangan magtiwala sa iyo.
+Ganito ka makakagawa ng audit trail na mabeberipika ng isang panlabas na auditor gamit ang sarili nitong
+mga naka-pin na key ng nagbigay at checkpoint ng chain, nang hindi pinagkakatiwalaan ang nababagong imbakan ng log mo.
 
-## Ano ang Pinatutunayan ng Mga Receipt (at Ano ang Hindi)
+## Ano ang Pinatutunayan ng mga Receipt (at Ano ang Hindi Nila Pinatutunayan)
 
-Ito ang pinakamahalagang seksyon ng leksyong ito. Makapangyarihan ang mga receipt ngunit may hangganan ang kapangyarihan nila.
+Ito ang pinakamahalagang seksyon ng araling ito. Makapangyarihan ang mga receipt, ngunit may hangganan ang kapangyarihan ng mga ito.
 
-**Tatlong bagay ang pinatutunayan ng mga Receipt:**
+**Tatlong bagay ang pinatutunayan ng mga receipt:**
 
-1. **Atribusyon**: isang partikular na key ang pumirma sa isang partikular na payload.
-2. **Integridad**: hindi nagbago ang payload mula noong napirmahan.
-3. **Pagkakasunod-sunod**: ang receipt na ito ay sumunod sa receipt na iyon sa hash chain.
+1. **Pag-uugnay sa lumagda**: nilagdaan ng isang partikular na key ang isang partikular na payload.
+2. **Integridad**: hindi nagbago ang payload mula nang lagdaan ito.
+3. **Pagkakasunod-sunod sa loob ng ipinakita at beripikadong hanay**: iniuugnay ng receipt na ito ang sarili nito sa nauunang receipt na iyon.
 
-**Hindi pinatutunayan ng mga Receipt:**
+**HINDI pinatutunayan ng mga receipt ang:**
 
-1. **Katumpakan**: na ang aksyon ng agent ay tamang aksyon. Puwedeng lagdaan ang receipt para sa maling sagot nang kasing linaw ng para sa tamang sagot.
-2. **Pagsunod sa patakaran**: na ang patakarang tinukoy sa `policy_id` ay talagang sinuri, o na ito ay papayag sa aksyon kung sinuri. Itinatala ng receipt kung ano ang ipinahayag, hindi kung ano ang ipinatupad.
-3. **Pagkakakilanlan lampas sa key**: sinasabi ng receipt na "ang key na ito ang pumirma sa nilalaman na ito." Hindi nito sinasabing "isang tao ang nag-autorisa nito." Ang pagkonekta ng key sa tao o organisasyon ay nangangailangan ng hiwalay na identity infrastructure (direktoryo, public key registry, atbp).
-4. **Katotohanan ng inputs**: kung ang agent ay tumanggap ng manipuladong prompt at kumilos base rito, tapat na itinatala ng receipt ang aksyon. Ang mga receipt ay nasa ilalim ng input validation, hindi kapalit nito.
+1. **Kawastuhan**: na tama ang ginawa ng agent. Malinis ding malalagdaan ang isang maling sagot gaya ng tamang sagot.
+2. **Pagsunod sa patakaran**: na aktuwal na sinuri ang patakarang tinutukoy sa `policy_id`, o na papayagan sana nito ang kilos na ito kung sinuri man ito. Itinatala ng receipt ang ipinahayag na ginawa, hindi ang aktuwal na ipinatupad.
+3. **Pagkakakilanlang higit pa sa key**: sinasabi ng receipt na "nilagdaan ng key na ito ang nilalamang ito." Hindi nito sinasabing "pinahintulutan ito ng taong ito." Kailangan ng hiwalay na imprastraktura ng pagkakakilanlan (isang direktoryo, registry ng pampublikong key, atbp.) para maiugnay ang key sa isang tao o organisasyon.
+4. **Pagiging totoo ng mga input**: kung makatanggap ang agent ng minanipulang prompt at kumilos batay rito, tapat na itinatala ng receipt ang kilos na iyon. Kasunod ng pagpapatunay ng input ang mga receipt; hindi kapalit ng pagpapatunay ang mga ito.
+5. **Pagpapatupad o epekto sa totoong mundo**: itinatala ng receipt pagkatapos ng tawag ang sinasabi ng nagbigay na nangyari. Para mapatunayan ang pagtanggap o mapagkasundo ang isang panlabas na epekto, kailangan ng ebidensiya mula sa mismong executor o hangganan ng provider.
+6. **Pagiging kumpleto**: maaaring mangahulugan ang kawalan ng receipt na hinarang, hindi isinama, nawala, o hindi na-instrument. Nagiging ebidensiya lamang ang kawalan sa loob ng isang napatotohanang saradong populasyon.
+7. **Pinagkakatiwalaang oras**: pinatutunayan ng nilagdaang timestamp na dala ng lumagda ang value na iyon, hindi na tama ang value. Nangangailangan ng hiwalay na awtoridad sa oras o nasaksihang checkpoint ang pinagkakatiwalaang oras.
 
-Mahalaga ang hangganang ito para sa dalawang dahilan:
+**Hindi ang key na nasa receipt ang key na gagamitin mo sa beripikasyon.** Bunga ito ng punto 3, at dito kailangang maapektuhan ng pagkakaibang ito ang code mo, hindi lang ang pag-unawa mo. Nasa halimbawang nasa itaas ang `public_key` para kumpleto ang halimbawa. Hindi ito dapat pagkatiwalaan kailanman ng verifier. Maaaring kumuha ang sinuman ng receipt, baguhin ito, lagdaan gamit ang key na ginawa niya, at i-embed ang key na iyon; ganap na mapapatunayan ang resulta gamit ang sarili nitong key. Iyan ang fixture na `04_resigned_receipt.json` sa `sample_receipts/`, at kaya kinukuha ng `verify_receipt` sa itaas ang key bilang argumento sa halip na basahin ito mula sa receipt. Kunin nang hiwalay ang key ng nagbigay, mula sa JWK Set sa Production Checklist sa ibaba o sa ibang anchor na na-pin mo nang maaga, at gamitin iyon sa beripikasyon. Pinatutunayan lamang ng lagdang sinuri gamit ang key na dumating sa parehong sobre na konsistente ang sobre sa sarili nito.
 
-- Sinasabi nito kung para saan kapaki-pakinabang ang mga receipt: upang gawing masusuri at may ebidensiya ng pamemeke ang pag-uugali ng agent, kahit lampas pa sa hangganan ng organisasyon.
-- Sinasabi nito kung anong karagdagang mga layer pa ang kailangan mo: input validation (Leksiyon 6), pagpapatupad ng patakaran (tatalakayin nang maikli sa ibaba), at identity infrastructure (hindi saklaw ng leksyong ito).
+Mahalaga ang hangganang ito sa dalawang dahilan:
 
-Isang karaniwang pagkakamali ang isipin na "mayroon tayong mga receipt" ay nangangahulugang "nasa ilalim tayo ng pamamahala." Hindi ganoon. Ang mga receipt ay pundasyon. Ang pamamahala ay ang sistemang binubuo mo sa ibabaw nito.
+- Ipinakikita nito kung saan kapaki-pakinabang ang mga receipt: ginagawa nitong auditable at natutukoy ang pakikialam sa gawi ng agent, kahit sa pagitan ng mga organisasyon.
+- Ipinakikita nito kung anong mga karagdagang layer ang kailangan mo pa rin: pagpapatunay ng input (Aralin 6), pagpapatupad ng patakaran (maikling tatalakayin sa ibaba), at imprastraktura ng pagkakakilanlan (hindi saklaw ng araling ito).
 
-## Papatunayan na Isang Tao ang Nag-apruba ng Eksaktong Aksyon
+Karaniwang pagkakamali ang isipin na nangangahulugan ang "mayroon kaming mga receipt" na "mayroon kaming pamamahala." Hindi ganoon. Pundasyon ang mga receipt. Ang pamamahala ang sistemang itinatayo mo sa ibabaw nito.
 
-Ang Item 3 sa itaas ay karapat-dapat sa sariling seksyon: sinasabi ng isang action receipt na "ang key na ito ang pumirma sa nilalaman na ito," hindi kailanman na "isang tao ang nag-autorisa nito." Para sa mga mataas na panganib na aksyon (refunds, deletions, wire transfers), laganap na hinihingi ng mga governance frameworks ang eksaktong nawawalang pahayag na iyon, at maaari itong gawin gamit ang parehong mga primitive na itinuro mo na sa leksyong ito.
+## Pag-uugnay ng Lagda ng Tagapag-apruba sa Eksaktong Kilos
 
-Ang kasunod na notebook na `code_samples/human-authorization-receipts.ipynb` ay nagdaragdag ng pangalawang uri ng receipt, `human.approval.v1`, sa parehong envelope na hugis ng mga receipt sa leksyon (isang typed payload na nilagdaan ng Ed25519 sa canonical na JCS bytes nito, na may `signature` object sa labas ng mga nilagdaang bytes). Isang named approver ang pumipirma sa **buong canonical na aksyon at ang digest nito** bago isagawa; ang action receipt ng agent ay may dala ng **parehong action digest** at isang `parent_approval_ref`, ang `receipt_hash` ng pag-apruba, katulad ng convention sa `previous_receipt_hash` sa chain na binuo mo sa itaas. Isang `verify_chain` ang naglalakad sa parehong mga artifacts sa ilalim ng **hiwalay na pinned key registries** (mga susi ng approver kumpara sa mga susi ng agent), kaya ang landas ng code ay ibinabahagi ngunit hindi kailanman ang mga awtoridad.
+Karapat-dapat sa sarili nitong seksyon ang item 3 sa itaas: sinasabi ng receipt ng kilos na "nilagdaan ng key na ito ang nilalamang ito," at hindi kailanman na "pinahintulutan ito ng isang tao." Para sa mga kilos na may mataas na panganib (mga refund, pagtanggal, wire transfer), maaaring iugnay ng hiwalay na lagda ng tagapag-apruba ang eksaktong kilos. Nananatiling magkahiwalay na pananagutan ang pag-uugnay ng key na iyon sa isang tao at pagsuri kung naroon ang tao.
 
-Ang property na ito na binili, maingat na inilahad: *inaprubahan ng tao ang eksaktong aksyong ito, at isinagawa ng agent ang eksaktong inaprubahang aksyon.* Ang mga refusal fixture ng notebook ang ginagawang totoo ang property sa halip na pahayag lamang:
+Nagdaragdag ang kasunod na notebook na `code_samples/human-authorization-receipts.ipynb` ng ikalawang uri ng receipt, ang `human.approval.v1`, na kapareho ang anyo ng sobre sa mga receipt ng aralin (isang typed payload na nilagdaan ng Ed25519 sa ibabaw ng canonical JCS bytes nito, kung saan nasa labas ng mga nilagdaang byte ang object na `signature`). Nilalagdaan ng key ng tagapag-apruba ang **buong canonical na kilos at digest nito**; nilalagdaan naman ng key ng agent ang isang pahayag na nagdadala ng **parehong digest ng kilos** at ng isang `parent_approval_ref`, ang `receipt_hash` ng pag-apruba, na kapareho ng kumbensiyong `previous_receipt_hash` sa chain na binuo mo sa itaas. Sinusuri ng iisang `verify_chain` ang dalawang artifact gamit ang **magkakahiwalay na naka-pin na registry ng key** (mga key ng tagapag-apruba laban sa mga key ng agent), kaya iisa ang code path ngunit hindi kailanman magkapareho ang mga awtoridad.
 
-- ang klasikong set: pamemeke, confused deputy, replay, peke na mga susi sa alinmang panig, maling-input;
-- **stale authority**: pirma na patuloy na nagve-verify, tinanggihan pa rin dahil lumipat ang bersyon ng patakaran, ang approver key ay na-rotate palabas ng pinned registry, o ang pag-apruba ay nag-expire bago isagawa;
-- **digest substitution**: valid na signed action receipt na tumutukoy sa *tunay* na pag-apruba na nag-uugnay sa *ibang* canonical na aksyon.
+Maingat na ilahad ang katangiang ibinibigay nito: *nilagdaan ng naka-pin na key ng tagapag-apruba ang eksaktong
+kilos na ito, at nilagdaan kalaunan ng key ng agent ang pahayag na nagdadala ng parehong digest ng kilos.*
+Kapaki-pakinabang na ebidensiya ito, ngunit hindi nito mismo pinatutunayan na naipatupad ang kilos. Para
+makontrol ang pagpapatupad, dapat ding ireserba at gamitin nang isang beses lamang ang eksaktong pag-apruba sa
+hangganan ng aktuwal na executor; dapat manatiling hindi tiyak ang mga hindi tiyak na resulta mula sa provider sa halip na
+basta ulitin ang mga ito. Sinusubok ng mga refusal fixture ng notebook ang layer ng receipt-chain:
 
-Bawat pagkabigo ay tumatanggi na may natatanging dahilan, kaya ang auditor na bumabasa ng pagtanggi ay maaaring malaman kung ang awtoridad ay naging stale o nagbago ang isinagawang aksyon. Ang tuntunin na itinuturo ng notebook: ang isang signed approval ay hindi awtoridad nang mag-isa. Ang awtoridad ay umiiral lamang kung ang parehong mga receipt ay patuloy na nag-uugnay sa parehong canonical na aksyon sa oras ng pagpapatupad. Ang human-approval receipt ay isang educational composition na itinakda ng leksyong ito, hindi isang uri ng receipt na itinakda ng `draft-farley-acta-signed-receipts`.
+- pakikialam, nalilitong deputy, mga pekeng key sa alinmang panig, at maling pagkakabuo ng input;
+- **lipas na awtoridad**: lagdang napapatunayan pa rin ngunit tinatanggihan pa rin dahil nagbago ang bersyon ng patakaran, inalis na ang key ng tagapag-apruba sa naka-pin na registry, o nag-expire ang pag-apruba bago ang ibinigay na oras ng beripikasyon;
+- **pagpapalit ng digest**: isang wastong nilagdaang receipt ng kilos na tumutukoy sa isang *totoong* pag-apruba na nagbibigkis sa *ibang* canonical na kilos.
 
-## Mga Sanggunian sa Produksiyon
+Tumatanggi ang bawat pagkabigo sa pamamagitan ng natatanging dahilan, kaya matutukoy ng auditor na nagbabasa ng pagtanggi kung nalipasan na ng panahon ang awtoridad o kung nagbago ang inaangking kilos. Read-only at nauulit ang beripikasyon: hindi nito ginagamit ang pag-apruba o tinatawag ang provider. Kailangan ng hiwalay na executor ng matibay at atomic na proteksiyon laban sa muling paggamit at tahasang resulta para sa tagumpay, pagkabigo, at kawalan ng katiyakan. Komposisyong pang-edukasyon na itinatakda ng araling ito ang receipt ng pag-apruba ng tao, hindi uri ng receipt na itinakda ng `draft-farley-acta-signed-receipts`.
 
-Ang Python code sa leksyong ito ay sinadyang minimal upang mabasa mo ang bawat linya at maunawaan nang eksakto kung ano ang nangyayari. Sa produksyon, mayroon kang dalawang pagpipilian:
+## Mga Sanggunian para sa Produksiyon
 
-1. **Direktang bumuo gamit ang cryptographic primitives.** Ang 50 linya na nakita mo sa itaas ay sapat para sa maraming gamit. Ang PyNaCl (Ed25519) at ang `jcs` package (canonical JSON) ay maayos na pinapanatili at sinusuri na mga library.
+Sadyang minimal ang Python code sa araling ito para mabasa mo ang bawat linya at maunawaan nang eksakto kung ano ang nangyayari. Sa production, mayroon kang dalawang pagpipilian:
 
-2. **Gumamit ng production receipt library.** Ilang open-source na proyekto ang nagpapatupad ng parehong pattern na may mga karagdagang tampok (pag-rotate ng susi, batch verification, pamamahagi ng JWK Set, integrasyon sa mga policy engine):
-   - Ginagamit ng signing pipeline ang mga convention ng JCS at signature-scope sa isang independenteng IETF Internet-Draft ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), revision 02). Ang flat educational receipt ng leksyong ito ay naiiba sa draft na `{payload, signature}` envelope at hindi ipinapakita bilang isang conformant na implementasyon. Naglalathala ang draft ng shared conformance suite ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) para sa mga implementasyon na naka-target sa format nito.
-   - Ang Microsoft Agent Governance Toolkit ay nagko-compose ng mga receipt gamit ang Cedar-based policy decisions; tingnan ang Tutorial 33 sa repository na iyon para sa isang end-to-end na halimbawa.
-   - Ang mga package na `protect-mcp` (npm) at `@veritasacta/verify` (npm) ay nagbibigay ng Node-based na implementasyon ng receipt signing at offline verification, na nilalayon para sa pag-wrap ng anumang MCP server na may tamper-evident audit trail, kabilang ang isang held-for-co-sign flow kung saan ang nai-pause na aksyon ay nag-eemit ng approval receipt na naka-bind sa action digest (WebAuthn-backed sa desktop flow), kaparehong pattern ng approval-receipt gaya ng nasa human-authorization notebook sa itaas.
-   - Ang **[nobulex](https://github.com/arian-gogani/nobulex)** Python SDK (`pip install nobulex`) ay nagbibigay ng parehong Ed25519 + JCS signing pattern sa Python kasama ang LangChain at CrewAI integrations, kasama ang mga inilathalang cross-validation test vectors at isang compliance mapping na nilahok sa pamamagitan ng [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
+1. **Direktang bumuo batay sa mga cryptographic primitive.** Sapat na para sa maraming gamit ang 50 linyang nakita mo sa itaas. Mga libraryong maayos na pinananatili at na-audit ang PyNaCl (Ed25519) at ang package na `jcs` (canonical JSON).
 
-Ang pagpili sa pagitan ng paggawa ng sarili mo at paggamit ng library ay parang pagpili sa pagitan ng pagsulat ng sarili mong JWT library at paggamit ng napatunayan nang isa: parehong makatwiran; nakakatipid ang library ng oras at nagpapababa ng audit surface; pinipilit kang maunawaan ng from-scratch na paraan ang bawat primitive. Itinuturo ng leksyong ito ang from-scratch na landas para magkaroon ka ng pundasyon sa alinmang piliin.
+2. **Gumamit ng production receipt library.** May ilang open-source na proyekto na nagpapatupad ng kaparehong pattern na may mga karagdagang feature (pag-ikot ng key, batch verification, pamamahagi ng JWK Set, integrasyon sa mga policy engine):
+   - Ginagamit ng signing pipeline ang mga kumbensiyon ng JCS at signature-scope sa isang independiyenteng IETF Internet-Draft ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), revision 02). Naiiba ang flat educational receipt sa araling ito sa `{payload, signature}` envelope ng draft at hindi ito inilalahad bilang isang implementasyong sumusunod sa pamantayan. Naglalathala ang draft ng shared conformance suite ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) para sa mga implementasyong nagta-target sa wire format nito.
+   - Pinagsasama ng Microsoft Agent Governance Toolkit ang mga receipt at mga pasyang batay sa Cedar; tingnan ang Tutorial 33 sa repositoryong iyon para sa isang end-to-end na halimbawa.
+   - Nagbibigay ang mga package na `protect-mcp` (npm) at `@veritasacta/verify` (npm) ng Node-based na implementasyon ng receipt signing at offline verification, na nilayong pambalot sa anumang MCP server gamit ang audit trail na nagpapakita ng pakikialam, kabilang ang daloy na nakabinbin para sa co-sign kung saan naglalabas ang naka-pause na aksiyon ng approval receipt na nakatali sa action digest (sinusuportahan ng WebAuthn sa desktop flow)—kaparehong pattern ng approval receipt na nasa human-authorization notebook sa itaas.
+   - Nagbibigay ang **[nobulex](https://github.com/arian-gogani/nobulex)** Python SDK (`pip install nobulex`) ng kaparehong pattern ng Ed25519 + JCS signing sa Python, na may mga integrasyon sa LangChain at CrewAI, kabilang ang mga inilathalang cross-validation test vector at compliance mapping na iniambag sa pamamagitan ng [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
+   - Nagbibigay ang **[EMILIA Protocol](https://github.com/emiliaprotocol/emilia-protocol)** ng komplementaryong layer para sa pagpapatupad ng eksaktong aksiyon: mga approval receipt na mabe-verify offline, nakapin na awtoridad ng WebAuthn o quorum, minsanang paggamit sa hangganan ng executor, at tahasang landas para sa hindi tiyak na kinalabasan. Itinuturing ng mga framework adapter nito na kinakailangang ebidensiya ang isang receipt, sa halip na patunay na naganap ang isang panlabas na epekto.
 
-## Pagsusulit sa Kaalaman
+Katulad ng pagpili sa pagitan ng paggawa ng sarili mong JWT library at paggamit ng nasubukan na, ang pagpili sa pagitan ng pagbuo ng sarili mong solusyon at paggamit ng library ay kapwa makatuwiran; nakatitipid ng oras at nagpapaliit ng saklaw ng audit ang library; pinipilit ka naman ng paraang mula sa simula na maunawaan ang bawat primitive. Itinuturo ng araling ito ang paraang mula sa simula para magkaroon ka ng pundasyon para sa alinmang pagpipilian.
 
-Subukan ang iyong pagkaunawa bago lumipat sa praktikal na ehersisyo.
+## Pagsusuri ng Kaalaman
 
-**1. Ang receipt ay nilagdaan gamit ang private Ed25519 key ng agent. Ang auditor ay mayroong pampublikong susi lang. Maaari bang beripikahin ng auditor ang receipt offline?**
+Subukan ang iyong pagkaunawa bago magpatuloy sa pagsasanay.
 
-<details>
-<summary>Sagot</summary>
-
-Oo. Kinakailangan ng Ed25519 verification ang pampublikong susi at ang nilagdang bytes lang. Walang network call, walang service dependency. Ito ang property na ginagawang kapaki-pakinabang ang mga receipt sa air-gapped, multi-organisasyon, o mababang-tiwala na mga setting ng audit.
-</details>
-
-**2. Binago ng isang atacker ang `policy_id` field ng isang receipt upang i-claim na ito ay pinamamahalaan ng mas permissive na patakaran. Ang pirma ay ginawa sa orihinal na payload. Ano ang mangyayari sa pag-beripika?**
-
-<details>
-<summary>Sagot</summary>
-
-
-Nabigo ang beripikasyon. Ang pirma ay kinakalkula sa canonical bytes ng orihinal na payload; ang pagbabago ng anumang bahagi ay nagbabago sa mga bytes na iyon, na nagiging dahilan upang maging hindi wasto ang pirma. Kailangan ng umaatake ang pribadong susi upang makagawa ng bagong wastong pirma, na wala sila.
-</details>
-
-**3. Bakit kasama sa resibo ang `tool_args_hash` at `result_hash` sa halip na ang raw arguments at resulta?**
+**1. Nilagdaan ang isang receipt gamit ang pribadong Ed25519 key ng agent. Pampublikong key lang ang hawak ng auditor. Maaari ba niyang i-verify ang receipt offline?**
 
 <details>
 <summary>Sagot</summary>
 
-Dalawang dahilan. Una, maaaring kailanganing i-archive o ipadala ang resibo sa mga kapaligiran kung saan ang pagbubunyag ng raw na nilalaman (PII, datos ng negosyo) ay isang problema. Pinananatiling maliit ang resibo at pribado ang nilalaman sa pamamagitan ng pag-hash; sinusuri ng auditor na tumutugma ang hash sa hiwalay na naka-imbak na kopya ng aktwal na nilalaman. Pangalawa, ang mga hash ay may nakatakdang laki; ang resibo na may mga hash ay may limitadong laki gaano man kalaki ang input at output.
+Oo, pampublikong key at mga nilagdaang byte lang ang kailangan para sa cryptographic verification. Kailangan pa ring
+kunin at i-pin ng auditor ang tinatanggap na pampublikong key nang hiwalay sa receipt.
+Hindi na kailangan ng network call kapag naitatag na ang configuration ng tiwalang iyon.
 </details>
 
-**4. Ang field na `previous_receipt_hash` ay nag-uugnay sa bawat resibo sa nauna nito. Kung tahimik na tatanggalin ng isang umaatake ang isang resibo mula sa gitna ng isang chain, ano ang nagiging hindi wasto?**
+**2. Binabago ng isang umaatake ang field na `policy_id` ng receipt para palabasing pinamahalaan ito ng mas maluwag na policy. Ang orihinal na payload ang nilagdaan. Ano ang mangyayari sa verification?**
 
 <details>
 <summary>Sagot</summary>
 
-Bawat resibo na sumunod sa tinanggal. Ang kanilang mga field na `previous_receipt_hash` ay hindi na tumutugma sa aktwal na chain (dahil ang resibo na kanilang ni-refer ay wala na, o ang chain ay tumutok sa ibang nauna). Upang itago ang pagtanggal, kailangang muling pirmahan ng umaatake ang bawat huling resibo, na nangangailangan ng pribadong susi.
+Mabibigo ang verification. Kinuwenta ang signature batay sa mga canonical byte ng orihinal na payload; binabago ng pagbabago sa anumang field ng payload ang mga byte na iyon, kaya nagiging invalid ang signature. Kakailanganin ng umaatake ang pribadong key para makagawa ng bagong valid na signature, at wala nito ang umaatake.
 </details>
 
-**5. Ang isang resibo ay malinaw na na-verify. Pinapatunayan ba nito na tama, maayos, o sumusunod sa patakaran ang kilos ng ahente?**
+**3. Bakit may `tool_args_hash` at `result_hash` ang receipt sa halip na ang mga raw argument at resulta?**
 
 <details>
 <summary>Sagot</summary>
 
-Hindi. Ang isang valid na resibo ay nagpapatunay ng tatlong bagay: attribution (ang susi na ito ang pumirma sa nilalaman na ito), integridad (hindi nagbago ang nilalaman), at pagkakasunod-sunod (ang resibo na ito ay sumunod sa resibo na iyon). HINDI nito pinapatunayan na tama ang kilos, na ang patakarang nasa `policy_id` ay talaga namang na-evaluate, o na sinunod ng ahente ang bawat patakaran. Ginagawa ng mga resibo na ma-audit ang kilos ng ahente, hindi palaging tama. Ito ang pinakamahalagang hangganan sa aralin.
+Dalawang dahilan. Una, maaaring kailangang i-archive o ipadala ang receipt sa mga kapaligirang problema ang paglalantad ng raw na nilalaman (PII, datos ng negosyo). Pinananatiling maliit ng hashing ang receipt at pribado ang nilalaman; bine-verify ng auditor na tumutugma ang hash sa hiwalay na nakaimbak na kopya ng aktuwal na nilalaman. Ikalawa, nakapirmi ang laki ng mga hash; may takdang laki ang receipt na gumagamit ng mga hash, gaano man kalaki ang mga input at output.
 </details>
 
-## Pagsasanay na Ehersisyo
+**4. Iniuugnay ng field na `previous_receipt_hash` ang bawat receipt sa nauna rito. Kung palihim na magtatanggal ang umaatake ng isang receipt sa gitna ng chain, ano ang magiging invalid?**
 
-Buksan ang `code_samples/18-signed-receipts.ipynb` at tapusin ang lahat ng apat na seksyon:
+<details>
+<summary>Sagot</summary>
 
-1. **Seksyon 1**: Pirmahan ang iyong unang resibo at i-verify ito.
-2. **Seksyon 2**: Manipulahin ang resibo at obserbahan ang pagkabigo ng beripikasyon.
-3. **Seksyon 3**: Bumuo ng tatlong-resibo na chain at i-verify ang integridad ng chain.
-4. **Seksyon 4**: Ipatupad ang pattern sa isang agent na ginawa gamit ang Microsoft Agent Framework: balutin ang tawag sa tool sa pagbibigay ng pirma sa resibo, pagkatapos ay i-verify ang resibo nang hiwalay.
+Lahat ng receipt na sumunod sa tinanggal. Hindi na tutugma ang mga field nilang `previous_receipt_hash` sa aktuwal na chain (dahil wala na ang receipt na tinukoy ng mga ito, o iba na ang naunang receipt na tinutukoy ng chain). Para maitago ang pagtanggal, kakailanganing lagdaan muli ng umaatake ang bawat kasunod na receipt, na nangangailangan ng pribadong key ng issuer. Mabibigo ang muling paglagda gamit ang anumang ibang key kapag sinuri ito gamit ang key ng issuer.
+</details>
 
-**Stretch challenge 1:** Palawakin ang schema ng resibo na may dagdag na field na iyong sariling pagpili (halimbawa, isang request ID para sa pagsubaybay), i-update ang canonical signing logic upang maisama ito, at kumpirmahin na ang resibo ay nagpapatuloy sa pagtanggap at pag-verify. Pagkatapos baguhin ang field pagkatapos pirmahan at kumpirmahing mabibigo ang beripikasyon. Pinipilit kang maunawaan kung paano nakakatulong ang bawat byte ng canonical encoding sa pirma.
+**5. Malinis na pumapasa sa verification ang isang receipt. Pinatutunayan ba nito na tama, wasto, o sumusunod sa policy ang aksiyon ng agent?**
 
-**Stretch challenge 2:** SHA-256-hash ang dalawang resibo mo nang magkasama (i-konekta ang canonical bytes nila sa deterministikong ayos) at ipaloob ang nagresultang digest bilang bagong field sa ikatlong resibo bago ito pirmahan. I-verify na ang lahat ng tatlong resibo ay nagpapatuloy sa pagtanggap at pag-verify. Nakatayo ka na ngayon ng isang one-step inclusion proof: sinumang may hawak ng ikatlong resibo ay maaaring patunayan na ang unang dalawa ay umiiral noong pirmahan, nang hindi kinakailangang ipakita ang mga nilalaman nila. Ito ang pattern na ginagamit ng selective-disclosure receipts sa malawakang lawak (Merkle commitments, RFC 6962).
+<details>
+<summary>Sagot</summary>
 
-## Konklusyon
+Hindi. Kapag may nakapin na key at konteksto ng chain, pinatutunayan ng valid na receipt ang pagkakaugnay sa lumagda,
+integridad ng nilalaman, at ugnayan sa ipinakitang naunang receipt. HINDI nito pinatutunayan na tama o
+naisagawa ang aksiyon, na nasuri ang policy, na mapagkakatiwalaan ang timestamp, o na kumpleto ang
+hanay ng mga tala. Ito ang pinakamahalagang hangganan sa araling ito.
+</details>
 
-Ang mga cryptographic na resibo ay nagbibigay sa mga AI agent ng audit trail na:
+## Pagsasanay
 
-- **Maaaring i-verify nang hiwalay**: kahit sino na may pampublikong susi ay maaaring mag-verify, walang depensiya sa serbisyo.
-- **Nakakadetect ng pamemeke**: anumang pagbabago ay nagbubwelta sa pirma.
-- **Madadala**: ang resibo ay isang maliit na JSON file; maaari itong i-archive, ipadala, at i-verify kahit saan.
-- **Alinsunod sa pamantayan**: binuo gamit ang Ed25519 (RFC 8032), JCS (RFC 8785), at SHA-256, lahat ay malawakang ginagamit.
+Buksan ang `code_samples/18-signed-receipts.ipynb` at kumpletuhin ang lahat ng apat na seksiyon:
 
-Hindi sila kapalit ng input validation, pagpapatupad ng patakaran, o imprastraktura ng pagkakakilanlan. Sila ay pundasyon para sa mga layer na iyon. Kapag nagde-deploy ka ng mga agent sa mga regulated workloads, multi-organisasyon na mga workflow, o anumang sitwasyon kung saan hindi maaaring pagkatiwalaan ng isang auditor sa hinaharap, ang mga resibo ang paraan para gawing matapat ang audit trail.
+1. **Seksyon 1**: Lagdaan ang una mong receipt at i-verify ito.
+2. **Seksyon 2**: Pakialaman ang receipt at obserbahan kung paano mabibigo ang verification.
+3. **Seksyon 3**: Bumuo ng chain na may tatlong receipt at i-verify ang integridad ng chain.
+4. **Seksyon 4**: Ilapat ang pattern sa isang agent na binuo gamit ang Microsoft Agent Framework: balutin ng receipt-signing ang isang tool call, at pagkatapos ay i-verify nang hiwalay ang receipt.
 
-Ang pinakaimportanteng aral: pinapatunayan ng mga resibo kung sino ang nagsabi ng ano, kailan. Hindi nito pinapatunayan na ang sinabi ay totoo o tama. Mahigpit na hawakan ang pagkakaibang iyon. Ito ang kaibahan ng isang tapat na sistema ng pinagmulan mula sa isang mapanlinlang.
+**Karagdagang hamon 1:** palawakin ang schema ng receipt gamit ang karagdagang field na ikaw ang pipili (halimbawa, isang request ID para sa pagsubaybay), i-update ang canonical signing logic para maisama ito, at tiyaking nananatiling maayos ang round-trip ng receipt sa verification. Pagkatapos, baguhin ang field matapos itong lagdaan at tiyaking mabibigo ang verification. Pinipilit ka nitong maunawaan kung paano nakaaambag sa signature ang bawat byte ng canonical encoding.
 
-## Checklist para sa Produksyon
+**Karagdagang hamon 2:** pagsamahin sa deterministic na pagkakasunod-sunod ang canonical byte ng dalawa sa mga receipt mo at kuwentahin ang SHA-256 hash ng mga ito. Isama ang nagresultang digest bilang bagong field sa ikatlong receipt bago ito lagdaan. Tiyaking maayos pa ring nagro-round-trip sa verification ang lahat ng tatlong receipt. Nakabuo ka na ng one-step inclusion proof: mapatutunayan ng sinumang may hawak ng ikatlong receipt na umiral ang unang dalawa noong nilagdaan ito, nang hindi inilalantad ang mga nilalaman ng mga iyon. Ito ang pattern na ginagamit ng mga selective-disclosure receipt sa malawakang saklaw (Merkle commitment, RFC 6962).
 
-Kapag handa ka nang lumipat mula sa araling ito sa pag-deploy ng mga agent na may pirma sa resibo sa totoong kapaligiran:
+## Kongklusyon
 
-- [ ] **Ilipat ang signing key mula sa developer laptop.** Gumamit ng Azure Key Vault, AWS KMS, o hardware security module. Ang pribadong susi na pumipirma sa iyong mga resibo ay hindi dapat kailanman mapasakamay sa source control o plain text sa mga makina ng aplikasyon.
-- [ ] **I-publish ang pampublikong susi para sa beripikasyon.** Kailangan ito ng mga auditor para mag-verify offline. Ang karaniwang pattern ay isang JWK Set sa kilalang URL (RFC 7517), halimbawa, `https://your-org.example.com/.well-known/agent-keys.json`.
-- [ ] **I-angkla ang chain sa labas.** Paminsan-minsan isulat ang pinakabagong chain head hash sa transparency log (Sigstore Rekor, RFC 3161 timestamp authority, o pangalawang panloob na sistema) upang makumpirma ng panlabas na partido na "umiral ang chain na ito sa oras na ito."
-- [ ] **Mag-imbak ng resibo nang hindi mababago.** Ang append-only blob storage (Azure Storage na may immutability policies, AWS S3 Object Lock) ay pumipigil sa isang insider na baguhin ang kasaysayan sa storage layer.
-- [ ] **Magdesisyon sa retention.** Maraming mga compliance regime ang nangangailangan ng multi-taong retention. Planuhin ang paglago ng resibo (bawat resibo ay humigit-kumulang 500 bytes; isang agent na gumagawa ng 10K tawag bawat araw ay nagtutustos ng ~1.8 GB bawat taon).
-- [ ] **I-documents kung ano ang hindi saklaw ng mga resibo.** Pinapatunayan ng mga resibo ang attribution, integridad, at pagkakasunod-sunod. Ang iyong runbook ay dapat hayagang ilista kung ano pang karagdagang kontrol (input validation, pagpapatupad ng patakaran, rate limiting, imprastraktura ng pagkakakilanlan) ang katabi ng mga resibo sa iyong governance posture.
+Nagbibigay ang mga cryptographic receipt sa mga AI agent ng audit trail na:
 
-### May Iba Ka Pang Mga Tanong tungkol sa Pag-secure ng AI Agents?
+- **Malayang mabe-verify gamit ang nakapin na tiwala**: makapagve-verify nang hindi umaasa sa isang serbisyo ang partidong may mga tinatanggap na pampublikong key at nilagdaang byte.
+- **Nagpapakita ng pakikialam**: ginagawang invalid ng anumang pagbabago ang signature.
+- **Nadadala**: maliit na JSON file ang isang receipt; maaari itong i-archive, ipadala, at i-verify saanman.
+- **Nakaayon sa mga pamantayan**: binuo batay sa Ed25519 (RFC 8032), JCS (RFC 8785), at SHA-256, na pawang mga primitive na malawakang ginagamit.
 
-Sumali sa [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) upang makipagkita sa iba pang nag-aaral, dumalo sa office hours, at sagutin ang iyong mga tanong tungkol sa AI Agents.
+Hindi kapalit ang mga ito ng validation ng input, pagpapatupad ng policy, pag-apruba ng executor,
+ebidensiya ng kinalabasan, mga kontrol sa pagkakumpleto, o imprastraktura ng pagkakakilanlan. Pundasyon
+ang mga ito para sa mga layer na iyon. Sa mga workflow na kinokontrol o kinasasangkutan ng maraming organisasyon, nagiging
+malayang nasusuri ang mga partikular na pahayag ng issuer sa mga receipt gamit ang sariling configuration ng tiwala ng auditor.
 
-## Higit pa sa Araling Ito
+Ang pinakamahalagang aral: pinatutunayan ng mga receipt na nilagdaan ng isang partikular na key ang partikular na
+nilalaman. Pahayag ng lumagda ang timestamp na kasama sa receipt maliban kung hiwalay itong pinatotohanan ng oras. Hindi
+pinatutunayan ng isang receipt na totoo ang nilalaman nito, na naisagawa ang isang aksiyon, o na
+kumpleto ang hanay ng mga tala. Mahigpit na tandaan ang mga pagkakaibang ito.
 
-Saklaw ng araling ito ang pag-sign ng isang resibo at hash-chained sequences. Ang parehong mga primitives ay bumubuo sa ilang mas advanced na pattern na maaari mong makita habang umuunlad ang iyong governance posture:
+## Checklist para sa Production
 
-- **Selective disclosure.** Kapag ang mga field ng resibo ay independiyenteng naipangako (RFC 6962-style Merkle tree), maaari mong ibunyag ang mga partikular na field sa mga partikular na auditor at patunayan na ang iba ay hindi nabago nang hindi ipinapakita ang mga ito. Kapaki-pakinabang kapag kailangang tugunan ng parehong resibo ang komprehensibong audit (na nais ng pagiging kumpleto) at mga regulasyong may data-minimization tulad ng GDPR (na nais na makita ng auditor ang pinakamaliit na kinakailangan).
-- **Receipt revocation.** Kung ang signing key ay nakompromiso, kailangan mo ng paraan upang markahan ang lahat ng resibo na pinirmahan ng susi na iyon bilang hindi mapagkakatiwalaan mula sa isang tiyak na oras pasulong. Mga karaniwang pattern: short-lived signing keys kasama ang isang inilathalang listahan ng revocation, o isang transparency log na may revocation entries.
-- **Bilateral / split-signature receipts.** May ilang implementasyon na hinahati ang pinirmang payload sa pre-execution (`authorization_*`) at post-execution (`result_*`) na bahagi na may magkahiwalay na pirma, kapaki-pakinabang kapag ang desisyon sa awtorisasyon at ang naobserbahang resulta ay ginawa ng magkaibang aktor o sa magkaibang oras. Ito ay additive na bumubuo sa ibabaw ng format ng resibo na itinuro sa araling ito.
-- **Payload composition.** Nilalagyan ng selyo ng isang resibo ang anumang bytes na ilalagay mo sa `result_hash`. Ang mga totoong payload ay kadalasang mas mayaman kaysa sa isang simpleng resulta ng tawag sa tool: ang pang-unang desisyong pangangatwiran (model prediction, mga opsyon na isinasaalang-alang, ebidensya at ang pagiging kumpleto nito, risk posture, chain ng pananagutan, kinalabasan ng gate) ay maaaring lahat na nasa loob ng payload, na sinelyuhan ng isang resibo. Pinananatiling minimal ang format ng resibo habang pinapayagan ang mga schema ng payload na umunlad sa bawat domain.
-- **Cross-implementation conformance.** Maraming independiyenteng implementasyon ng parehong format ng resibo (Python, TypeScript, Rust, Go) ang nagsasagawa ng cross-verify gamit ang mga shared test vector. Kapag gumawa ka ng sarili mong implementasyon, ang pag-validate laban sa mga inilathalang vector ay nagpapatunay ng wire compatibility.
-- **Post-quantum migration.** Ang Ed25519 ay malawakang ginagamit ngayon ngunit hindi ito quantum-resistant. Ang format ng resibo ay algorithm-agile: ang field na `signature.alg` ay maaaring maglaman ng `ML-DSA-65` (ang NIST post-quantum signature standard) kapag kailangan mong mag-migrate. Magplano para sa panahon ng transisyon kung saan ang mga resibo ay dual-signed.
+Kapag handa ka nang lumipat mula sa araling ito tungo sa pag-deploy ng mga agent na nilagdaan ng receipt sa totoong kapaligiran:
 
-## Karagdagang Mga Sanggunian
+- [ ] **Ilipat ang signing key mula sa laptop ng developer.** Gumamit ng Azure Key Vault, AWS KMS, o hardware security module. Hindi dapat mapunta kailanman sa source control o manatili sa plaintext sa mga makina ng application ang pribadong key na lumalagda sa iyong mga receipt.
+- [ ] **Magtatag ng tiwala sa mga key ng verifier.** Ilathala ang mga key sa pamamagitan ng JWK Set o registry, at pagkatapos ay ipa-pin sa mga umaasang partido ang tinatanggap na pagkakakilanlan ng issuer, hanay ng mga key, at policy sa pag-ikot sa labas ng mga indibidwal na receipt. Hindi sapat na trust anchor ang isang inline key lamang.
+- [ ] **I-angkla ang chain sa labas ng system.** Pana-panahong isulat ang pinakahuling chain head hash sa transparency log (Sigstore Rekor, awtoridad sa timestamp ng RFC 3161, o pangalawang panloob na system) para makumpirma ng panlabas na partido na “umiral ang chain na ito sa oras na ito.”
+- [ ] **Imbakang hindi mababago ang mga receipt.** Pinipigilan ng append-only na blob storage (Azure Storage na may mga policy sa immutability, AWS S3 Object Lock) ang isang tagaloob na baguhin muli ang kasaysayan sa antas ng storage.
+- [ ] **Magpasya sa tagal ng pagpapanatili.** Nangangailangan ang maraming compliance regime ng pagpapanatili sa loob ng ilang taon. Magplano para sa paglaki ng mga receipt (humigit-kumulang 500 byte ang bawat receipt; ang agent na gumagawa ng 10K call kada araw ay lilikha ng humigit-kumulang 1.8 GB kada taon).
+- [ ] **Idokumento kung ano ang hindi saklaw ng mga receipt.** Pinatutunayan ng mga receipt ang pagkakaugnay sa lumagda, integridad, at pagkakasunod-sunod. Dapat tahasang ilista sa iyong runbook kung aling mga karagdagang kontrol (validation ng input, pagpapatupad ng policy, paglilimita ng rate, imprastraktura ng pagkakakilanlan) ang kasama ng mga receipt sa iyong pamamaraan sa pamamahala.
 
-- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">IETF Internet-Draft: Signed Decision Receipts for Machine-to-Machine Access Control</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Responsible AI overview (Azure AI)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Edwards-Curve Digital Signature Algorithm (EdDSA)</a>
+### May Iba Ka Pa Bang Tanong Tungkol sa Pag-secure ng mga AI Agent?
+
+Sumali sa [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) para makakilala ng iba pang nag-aaral, dumalo sa mga oras ng konsultasyon, at makakuha ng mga sagot sa iyong mga tanong tungkol sa AI Agents.
+
+## Higit Pa Tungkol sa Araling Ito
+
+Sinasaklaw ng araling ito ang paglagda sa iisang receipt at mga pagkakasunod-sunod na pinagdurugtong ng hash. Pinagsasama ang kaparehong mga primitive sa ilang mas masulong na pattern na maaari mong makaharap habang nahihinog ang iyong pamamaraan sa pamamahala:
+
+- **Piling pagsisiwalat.** Kapag magkakahiwalay na naka-commit ang mga field ng receipt (Merkle tree na gaya ng RFC 6962), maaari mong ihayag ang mga partikular na field sa mga partikular na auditor at patunayang hindi nagbago ang iba pa nang hindi inilalantad ang mga iyon. Kapaki-pakinabang ito kapag kailangang matugunan ng iisang receipt ang komprehensibong audit (na nangangailangan ng pagkakumpleto) at mga regulasyon sa pagpapaliit ng datos gaya ng GDPR (na nangangailangan na kaunti lamang hangga't maaari ang makita ng auditor).
+- **Pagbawi ng receipt.** Kung makompromiso ang signing key, kailangan mo ng paraan para markahang hindi pinagkakatiwalaan ang lahat ng receipt na nilagdaan ng key na iyon mula sa isang partikular na oras pasulong. Mga karaniwang pattern: maiikling-buhay na signing key kasama ng inilathalang listahan ng pagbawi, o transparency log na may mga entry ng pagbawi.
+- **Mga bilateral / split-signature receipt.** Hinahati ng ilang implementasyon ang nilagdaang payload sa mga bahaging bago ang pagpapatupad (`authorization_*`) at pagkatapos ng pagpapatupad (`result_*`), na may magkakahiwalay na signature. Kapaki-pakinabang ito kapag magkaibang aktor o magkaibang oras nagmula ang pasya sa pahintulot at ang naobserbahang resulta. Maidaragdag ito sa format ng receipt na itinuro sa araling ito.
+- **Pagsasama ng payload.** Tinatatakan ng receipt ang anumang byte na inilalagay mo sa `result_hash`. Kadalasang mas mayaman ang mga payload sa totoong mundo kaysa sa resulta ng iisang tool call: maaaring ilagay sa payload ang pangangatwiran bago magpasya (prediksiyon ng modelo, mga opsyong pinag-isipan, ebidensiya at pagkakumpleto nito, antas ng panganib, hanay ng pananagutan, kinalabasan ng gate), na tatatakan ng iisang receipt. Pinananatili nitong minimal ang format ng receipt habang pinahihintulutan ang mga schema ng payload na umunlad ayon sa bawat domain.
+- **Pagsunod ng maraming implementasyon.** Nagbe-verify ang maraming independiyenteng implementasyon ng iisang format ng receipt (Python, TypeScript, Rust, Go) laban sa mga shared test vector. Kung gagawa ka ng sarili mong implementasyon, kinukumpirma ng pagpapatunay nito laban sa mga inilathalang vector ang pagiging tugma ng wire format.
+- **Paglipat sa post-quantum.** Malawakang ginagamit ngayon ang Ed25519 ngunit hindi ito ligtas laban sa quantum computing. Hindi sapat ang label na `alg` para sabihing nagsagawa na ng paglipat: kailangang tukuyin ng isang profile ang encoding ng ML-DSA key, mga canonical na nilagdaang byte, verification, policy ng relying party, paglaban sa downgrade, at mga tuntunin ng transisyon. Magplano at sumubok ng transisyong may dalawang signature laban sa mga shared vector bago magpahayag ng pagiging tugma.
+
+## Mga Karagdagang Mapagkukunan
+
+- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">IETF Internet-Draft: Mga Nilagdaang Decision Receipt para sa Machine-to-Machine Access Control</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Responsableng AI para sa Microsoft Foundry</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Digital Signature Algorithm na Edwards-Curve (EdDSA)</a>
 - <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: JSON Canonicalization Scheme (JCS)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Certificate Transparency</a> (Merkle-tree construction used by selective-disclosure receipts)
-- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, Tutorial 33: Offline-Verifiable Decision Receipts</a>
-- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Cross-implementation conformance test vectors</a> para sa format ng resibo na ginamit sa araling ito (Apache-2.0)
-- <a href="https://pynacl.readthedocs.io/" target="_blank">PyNaCl documentation</a> (Ed25519 sa Python)
+- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Certificate Transparency</a> (konstruksiyon ng Merkle tree na ginagamit ng mga selective-disclosure receipt)
+- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, Tutorial 33: Mga Decision Receipt na Mabe-verify Offline</a>
+- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Mga conformance test vector para sa maraming implementasyon</a> ng format ng receipt na ginamit sa araling ito (Apache-2.0)
+- <a href="https://pynacl.readthedocs.io/" target="_blank">Dokumentasyon ng PyNaCl</a> (Ed25519 sa Python)
 
 ## Nakaraang Aralin
 
-[Creating Local AI Agents](../17-creating-local-ai-agents/README.md)
+[Paglikha ng mga Lokal na Ahente ng AI](../17-creating-local-ai-agents/README.md)
 
 ---
 

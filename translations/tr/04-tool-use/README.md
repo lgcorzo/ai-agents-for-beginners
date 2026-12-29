@@ -1,79 +1,79 @@
-[![İyi AI Ajanları Nasıl Tasarlanır](../../../translated_images/tr/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
+[![İyi Yapay Zekâ Aracıları Nasıl Tasarlanır?](../../../translated_images/tr/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
-> _(Dersi izlemek için yukarıdaki görsele tıklayın)_
+> _(Bu dersin videosunu izlemek için yukarıdaki görsele tıklayın)_
 
 # Araç Kullanımı Tasarım Deseni
 
-Araçlar, AI ajanlarının daha geniş bir yetenek yelpazesine sahip olmasını sağladıkları için ilginçtir. Ajanın gerçekleştirebileceği sınırlı bir eylem seti yerine, bir araç ekleyerek ajan şimdi çok çeşitli eylemleri gerçekleştirebilir. Bu bölümde, AI ajanlarının hedeflerine ulaşmak için belirli araçları nasıl kullanabileceğini tanımlayan Araç Kullanımı Tasarım Deseni'ne bakacağız.
+Araçlar, yapay zekâ aracılarının daha geniş bir yetenek yelpazesine sahip olmasını sağladıkları için ilgi çekicidir. Bir aracının gerçekleştirebileceği sınırlı sayıda eylemle yetinmesi yerine, araç eklenerek çok çeşitli eylemler gerçekleştirmesi sağlanabilir. Bu bölümde, yapay zekâ aracılarının hedeflerine ulaşmak için belirli araçları nasıl kullanabileceğini açıklayan Araç Kullanımı Tasarım Deseni'ni inceleyeceğiz.
 
 ## Giriş
 
-Bu derste şu soruları yanıtlamaya çalışıyoruz:
+Bu derste aşağıdaki soruları yanıtlamaya çalışacağız:
 
 - Araç kullanımı tasarım deseni nedir?
-- Hangi kullanım durumlarına uygulanabilir?
-- Tasarım desenini uygulamak için gereken öğeler/yapı taşları nelerdir?
-- Güvenilir AI ajanları oluşturmak için Araç Kullanımı Tasarım Deseni'ni kullanırken özel dikkat edilmesi gereken noktalar nelerdir?
+- Hangi kullanım senaryolarına uygulanabilir?
+- Tasarım desenini uygulamak için gereken unsurlar/yapı taşları nelerdir?
+- Güvenilir yapay zekâ aracıları oluşturmak için Araç Kullanımı Tasarım Deseni'ni kullanırken nelere özellikle dikkat edilmelidir?
 
 ## Öğrenme Hedefleri
 
 Bu dersi tamamladıktan sonra şunları yapabileceksiniz:
 
-- Araç Kullanımı Tasarım Deseni ve amacını tanımlamak.
-- Araç Kullanımı Tasarım Deseni'nin uygulanabilir olduğu kullanım durumlarını belirlemek.
-- Tasarım desenini uygulamak için gerekli temel öğeleri anlamak.
-- Bu tasarım desenini kullanan AI ajanlarında güvenilirlik sağlamak için dikkate alınması gereken hususları tanımak.
+- Araç Kullanımı Tasarım Deseni'ni ve amacını tanımlamak.
+- Araç Kullanımı Tasarım Deseni'nin uygulanabileceği kullanım senaryolarını belirlemek.
+- Tasarım desenini uygulamak için gereken temel unsurları anlamak.
+- Bu tasarım desenini kullanan yapay zekâ aracılarının güvenilirliğini sağlamak için dikkat edilmesi gerekenleri belirlemek.
 
 ## Araç Kullanımı Tasarım Deseni Nedir?
 
-**Araç Kullanımı Tasarım Deseni**, LLM'lere belirli hedeflere ulaşmak için dış araçlarla etkileşim kurma yeteneği kazandırmaya odaklanır. Araçlar, bir ajan tarafından eylem gerçekleştirmek için çalıştırılabilen koddur. Bir araç, hesap makinesi gibi basit bir fonksiyon veya hisse senedi fiyatı sorgulama ya da hava durumu tahmini gibi üçüncü taraf bir hizmete API çağrısı olabilir. AI ajanları bağlamında, araçlar **model tarafından oluşturulan fonksiyon çağrılarına** yanıt olarak ajanlar tarafından çalıştırılacak şekilde tasarlanmıştır.
+Bu desende **Araç Kullanımı Tasarım Deseni** LLM'lere belirli hedeflere ulaşmak için harici araçlarla etkileşim kurma yeteneği kazandırmaya odaklanır. Araçlar, eylemleri gerçekleştirmek için bir aracı tarafından yürütülebilen kodlardır. Bir araç, hesap makinesi gibi basit bir fonksiyon veya hisse senedi fiyatı sorgulama ya da hava tahmini gibi bir üçüncü taraf hizmetine yapılan API çağrısı olabilir. Yapay zekâ aracıları bağlamında araçlar, aracılar tarafından şu çağrılara yanıt olarak yürütülmek üzere tasarlanır: **model tarafından oluşturulan fonksiyon çağrıları**.
 
-## Hangi kullanım durumlarına uygulanabilir?
+## Hangi kullanım senaryolarına uygulanabilir?
 
-AI Ajanları, karmaşık görevleri tamamlamak, bilgi almak veya karar vermek için araçlardan yararlanabilir. Araç kullanımı tasarım deseni, veritabanları, web servisleri veya kod yorumlayıcılar gibi dış sistemlerle dinamik etkileşim gerektiren senaryolarda sıklıkla kullanılır. Bu yetenek, çeşitli kullanım durumlarında faydalıdır, örneğin:
+Yapay zekâ aracıları, karmaşık görevleri tamamlamak, bilgi almak veya karar vermek için araçlardan yararlanabilir. Araç kullanımı tasarım deseni sıklıkla veritabanları, web hizmetleri veya kod yorumlayıcıları gibi harici sistemlerle dinamik etkileşim gerektiren senaryolarda kullanılır. Bu yetenek, aşağıdakiler de dâhil olmak üzere çeşitli kullanım senaryolarında yararlıdır:
 
-- **Dinamik Bilgi Alımı:** Ajanlar güncel verileri almak için dış API'lere veya veritabanlarına sorgu yapabilir (örneğin, veri analizi için SQLite veritabanı sorgulama, hisse senedi fiyatları veya hava durumu bilgisi çekme).
-- **Kod Çalıştırma ve Yorumlama:** Ajanlar matematiksel problemleri çözmek, raporlar oluşturmak veya simülasyonlar yapmak için kod veya betik çalıştırabilir.
-- **İş Akışı Otomasyonu:** Görev zamanlayıcılar, e-posta servisleri veya veri hatları gibi araçları entegre ederek tekrarlayan veya çok adımlı iş akışlarını otomatikleştirme.
-- **Müşteri Desteği:** Ajanlar CRM sistemleri, biletleme platformları veya bilgi tabanları ile etkileşime girerek kullanıcı sorularını çözebilir.
-- **İçerik Oluşturma ve Düzenleme:** Ajanlar dilbilgisi denetleyicileri, metin özetleyiciler veya içerik güvenliği değerlendirme araçları gibi araçlardan yararlanarak içerik oluşturma görevlerinde yardımcı olabilir.
+- **Dinamik Bilgi Erişimi:** Aracılar güncel verileri almak için harici API'leri veya veritabanlarını sorgulayabilir (örneğin veri analizi için bir SQLite veritabanını sorgulamak, hisse senedi fiyatlarını veya hava durumu bilgilerini almak).
+- **Kod Yürütme ve Yorumlama:** Aracılar matematik problemlerini çözmek, rapor oluşturmak veya simülasyonlar yapmak için kod ya da betik çalıştırabilir.
+- **İş Akışı Otomasyonu:** Görev zamanlayıcıları, e-posta hizmetleri veya veri işlem hatları gibi araçları entegre ederek tekrarlanan ya da çok adımlı iş akışlarını otomatikleştirme.
+- **Müşteri Desteği:** Aracılar kullanıcı sorularını çözmek için CRM sistemleri, destek talebi platformları veya bilgi tabanlarıyla etkileşim kurabilir.
+- **İçerik Oluşturma ve Düzenleme:** Aracılar, içerik oluşturma görevlerine yardımcı olmak için dil bilgisi denetleyicileri, metin özetleyicileri veya içerik güvenliği değerlendiricileri gibi araçlardan yararlanabilir.
 
-## Araç kullanımı tasarım desenini uygulamak için gereken öğeler/yapı taşları nelerdir?
+## Araç kullanımı tasarım desenini uygulamak için gereken unsurlar/yapı taşları nelerdir?
 
-Bu yapı taşları, AI ajanının geniş bir görev yelpazesi gerçekleştirmesine olanak tanır. Araç Kullanımı Tasarım Deseni'ni uygulamak için gereken temel öğelere bakalım:
+Bu yapı taşları yapay zekâ aracısının çok çeşitli görevleri yerine getirmesini sağlar. Araç Kullanımı Tasarım Deseni'ni uygulamak için gereken temel unsurlara bakalım:
 
-- **Fonksiyon/Araç Şemaları:** Mevcut araçların ayrıntılı tanımları; fonksiyon adı, amacı, gereken parametreler ve beklenen çıktılar dahil. Bu şemalar, LLM'nin hangi araçların mevcut olduğunu ve geçerli isteklerin nasıl oluşturulacağını anlamasını sağlar.
+- **Fonksiyon/Araç Şemaları**: Fonksiyon adı, amacı, gerekli parametreleri ve beklenen çıktıları da dâhil olmak üzere kullanılabilir araçların ayrıntılı tanımlarıdır. Bu şemalar, LLM'nin hangi araçların kullanılabilir olduğunu ve geçerli isteklerin nasıl oluşturulacağını anlamasını sağlar.
 
-- **Fonksiyon Çalıştırma Mantığı:** Araçların kullanıcı niyeti ve konuşma bağlamına göre ne zaman ve nasıl çağrılacağını belirler. Bu, planlayıcı modüller, yönlendirme mekanizmaları veya araç kullanımını dinamik olarak belirleyen koşullu akışlar içerebilir.
+- **Fonksiyon Yürütme Mantığı**: Kullanıcının niyetine ve konuşma bağlamına göre araçların nasıl ve ne zaman çağrılacağını yönetir. Araç kullanımını dinamik olarak belirleyen planlayıcı modülleri, yönlendirme mekanizmaları veya koşullu akışlar içerebilir.
 
-- **Mesaj Yönetim Sistemi:** Kullanıcı girdileri, LLM yanıtları, araç çağrıları ve araç çıktıları arasındaki konuşma akışını yöneten bileşenler.
+- **Mesaj Yönetim Sistemi**: Kullanıcı girdileri, LLM yanıtları, araç çağrıları ve araç çıktıları arasındaki konuşma akışını yöneten bileşenlerdir.
 
-- **Araç Entegrasyon Çerçevesi:** Ajanı, basit fonksiyonlar veya karmaşık dış hizmetler olsun çeşitli araçlara bağlayan altyapı.
+- **Araç Entegrasyon Çerçevesi**: Aracıyı basit fonksiyonlar veya karmaşık harici hizmetler gibi çeşitli araçlara bağlayan altyapıdır.
 
-- **Hata Yönetimi ve Doğrulama:** Araç çalıştırma hatalarını yönetmek, parametreleri doğrulamak ve beklenmedik yanıtları ele almak için mekanizmalar.
+- **Hata Yönetimi ve Doğrulama**: Araç yürütme hatalarını ele alan, parametreleri doğrulayan ve beklenmeyen yanıtları yöneten mekanizmalardır.
 
-- **Durum Yönetimi:** Çok turlu etkileşimlerde tutarlılığı sağlamak için konuşma bağlamını, önceki araç etkileşimlerini ve kalıcı verileri izler.
+- **Durum Yönetimi**: Çok turlu etkileşimlerde tutarlılığı sağlamak için konuşma bağlamını, önceki araç etkileşimlerini ve kalıcı verileri takip eder.
 
-Şimdi, Fonksiyon/Araç Çağrısını daha ayrıntılı ele alalım.
+Şimdi fonksiyon/araç çağrısını daha ayrıntılı inceleyelim.
  
 ### Fonksiyon/Araç Çağrısı
 
-Fonksiyon çağrısı, Büyük Dil Modellerinin (LLM) araçlarla etkileşime girmesini sağlayan temel yoldur. Genellikle 'Fonksiyon' ve 'Araç' terimleri birbirinin yerine kullanılır çünkü ajanların görevleri yürütmek için kullandığı 'araçlar', yeniden kullanılabilir kod blokları olan 'fonksiyonlardır'. Bir fonksiyonun kodunun çağrılması için, LLM'nin kullanıcı talebini fonksiyon açıklamasıyla karşılaştırması gerekir. Bunun için tüm mevcut fonksiyonların açıklamalarını içeren bir şema LLM'ye gönderilir. LLM, görev için en uygun fonksiyonu seçer ve adını ve argümanlarını döndürür. Seçilen fonksiyon çağrılır; yanıtı LLM'ye geri gönderilir ve LLM bu bilgiyi kullanıcı talebine yanıt vermek için kullanır.
+Fonksiyon çağrısı, Büyük Dil Modellerinin (LLM'ler) araçlarla etkileşim kurmasını sağlamanın başlıca yoludur. 'Fonksiyon' ve 'Araç' sözcüklerinin sıklıkla birbirinin yerine kullanıldığını görürsünüz; çünkü 'fonksiyonlar' (yeniden kullanılabilir kod blokları) aracıların görevleri yerine getirmek için kullandığı 'araçlardır'. Bir fonksiyonun kodunun çağrılabilmesi için LLM'nin kullanıcı isteğini fonksiyonun açıklamasıyla karşılaştırması gerekir. Bunun için kullanılabilir tüm fonksiyonların açıklamalarını içeren bir şema LLM'ye gönderilir. LLM daha sonra görev için en uygun fonksiyonu seçer ve adını ve argümanlarını döndürür. Seçilen fonksiyon çağrılır, yanıtı LLM'ye geri gönderilir ve LLM bu bilgileri kullanarak kullanıcının isteğini yanıtlar.
 
-Geliştiricilerin ajanlar için fonksiyon çağrısını uygulamaları için gerekli olanlar:
+Geliştiricilerin aracılar için fonksiyon çağrısını uygulaması için şunlar gerekir:
 
 1. Fonksiyon çağrısını destekleyen bir LLM modeli
 2. Fonksiyon açıklamalarını içeren bir şema
 3. Açıklanan her fonksiyonun kodu
 
-Şimdi şehre ait güncel zamanı alma örneği ile açıklayalım:
+Bunu açıklamak için bir şehirdeki geçerli saati öğrenme örneğini kullanalım:
 
-1. **Fonksiyon çağrısını destekleyen bir LLM başlatın:**
+1. **Fonksiyon çağrısını destekleyen bir LLM'yi başlatın:**
 
-    Her model fonksiyon çağrısını desteklemeyebilir, bu yüzden kullandığınız LLM'nin desteklediğini kontrol etmek önemlidir. <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> fonksiyon çağrısını destekler. Azure OpenAI **Responses API**'ye karşı OpenAI istemcisini başlatarak başlayabiliriz (stabil `/openai/v1/` uç noktası — `api_version` gerekmez).
+    Tüm modeller fonksiyon çağrısını desteklemez; bu nedenle kullandığınız LLM'nin bunu desteklediğini kontrol etmek önemlidir.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> fonksiyon çağrısını destekler. OpenAI istemcisini Azure OpenAI üzerinde şu API'yi kullanacak şekilde başlatarak başlayabiliriz: **Responses API** (kararlı `/openai/v1/` uç noktası — `api_version` gerekli değildir). 
 
     ```python
-    # Azure OpenAI (Yanıtlar API'si, v1 uç noktası) için OpenAI istemcisini başlatın
+    # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
     client = OpenAI(
         base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
         api_key=os.environ["AZURE_OPENAI_API_KEY"],
@@ -83,11 +83,11 @@ Geliştiricilerin ajanlar için fonksiyon çağrısını uygulamaları için ger
 
 1. **Bir Fonksiyon Şeması Oluşturun**:
 
-    Sonra, fonksiyonun adı, fonksiyonun ne yaptığına dair açıklama ve fonksiyon parametrelerinin isimleri ile açıklamalarını içeren bir JSON şeması tanımlayacağız.
-    Bu şemayı, önceden oluşturduğumuz istemciye ve kullanıcının San Francisco'da zamanı bulma talebine ileteceğiz. Önemli olan nokta, bir **araç çağrısı**nın döndürülmesidir, **sorunun kesin cevabı değil**. Daha önce belirtildiği gibi, LLM göreve uygun fonksiyonun adını ve bu fonksiyona geçirilecek argümanları döndürür.
+    Ardından fonksiyon adını, fonksiyonun ne yaptığını açıklayan bir metni ve fonksiyon parametrelerinin adlarını ve açıklamalarını içeren bir JSON şeması tanımlayacağız.
+    Daha sonra bu şemayı, kullanıcının San Francisco'daki saati öğrenme isteğiyle birlikte daha önce oluşturulan istemciye ileteceğiz. Dikkat edilmesi gereken önemli nokta, döndürülen şeyin bir **araç çağrısı** olmasıdır; bu, **değildir** sorunun nihai yanıtı. Daha önce belirtildiği gibi LLM, görev için seçtiği fonksiyonun adını ve ona iletilecek argümanları döndürür.
 
     ```python
-    # Modelin okuması için fonksiyon açıklaması (Yanıtlar API düz araç formatı)
+    # Function description for the model to read (Responses API flat tool format)
     tools = [
         {
             "type": "function",
@@ -109,10 +109,10 @@ Geliştiricilerin ajanlar için fonksiyon çağrısını uygulamaları için ger
    
     ```python
   
-    # Başlangıç kullanıcı mesajı
+    # Initial user message
     messages = [{"role": "user", "content": "What's the current time in San Francisco"}]
 
-    # İlk API çağrısı: Modelden fonksiyonu kullanmasını isteyin
+    # First API call: Ask the model to use the function
     response = client.responses.create(
         model=deployment_name,
         input=messages,
@@ -121,8 +121,8 @@ Geliştiricilerin ajanlar için fonksiyon çağrısını uygulamaları için ger
         store=False,
     )
 
-    # Responses API, araç çağrılarını response.output içinde function_call öğeleri olarak döndürür.
-    # Bunları sohbete ekleyin, böylece model bir sonraki turda tam bağlama sahip olur.
+    # The Responses API returns tool calls as function_call items in response.output.
+    # Append them to the conversation so the model has full context on the next turn.
     messages += response.output
 
     print("Model's response:")
@@ -135,10 +135,10 @@ Geliştiricilerin ajanlar için fonksiyon çağrısını uygulamaları için ger
     [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-1. **Görevi yerine getirecek fonksiyon kodu:**
+1. **Görevi yerine getirmek için gereken fonksiyon kodu:**
 
-    LLM hangi fonksiyonun çalıştırılacağını seçtikten sonra görevi yerine getirecek kodun uygulanması ve çalıştırılması gerekir.
-    Python ile mevcut zamanı alma kodunu uygulayabiliriz. Yanıttan fonksiyon adını ve argümanlarını çıkaracak kodu da yazmamız gerekiyor.
+    LLM hangi fonksiyonun çalıştırılması gerektiğini seçtiğine göre, görevi yerine getiren kodun uygulanıp yürütülmesi gerekir.
+    Geçerli saati almak için kodu Python ile yazabiliriz. Ayrıca nihai sonucu elde etmek üzere response_message içinden adı ve argümanları çıkaran kodu da yazmamız gerekir.
 
     ```python
       def get_current_time(location):
@@ -160,7 +160,7 @@ Geliştiricilerin ajanlar için fonksiyon çağrısını uygulamaları için ger
     ```
 
      ```python
-    # Fonksiyon çağrılarını işleyin
+    # Handle function calls
     tool_calls = [item for item in response.output if item.type == "function_call"]
     if tool_calls:
         for tool_call in tool_calls:
@@ -172,7 +172,7 @@ Geliştiricilerin ajanlar için fonksiyon çağrısını uygulamaları için ger
                     location=function_args.get("location")
                 )
 
-                # Araç sonucunu function_call_output öğesi olarak döndürün
+                # Return the tool result as a function_call_output item
                 messages.append({
                     "type": "function_call_output",
                     "call_id": tool_call.call_id,
@@ -181,7 +181,7 @@ Geliştiricilerin ajanlar için fonksiyon çağrısını uygulamaları için ger
     else:
         print("No tool calls were made by the model.")
 
-    # İkinci API çağrısı: Modelden son yanıtı alın
+    # Second API call: Get the final response from the model
     final_response = client.responses.create(
         model=deployment_name,
         input=messages,
@@ -198,22 +198,22 @@ Geliştiricilerin ajanlar için fonksiyon çağrısını uygulamaları için ger
       The current time in San Francisco is 09:24 AM.
      ```
 
-Fonksiyon Çağrısı, çoğu araç kullanımı tasarımının temelidir; ancak sıfırdan uygulamak bazen zorlu olabilir.
-[Ders 2](../../../02-explore-agentic-frameworks) 'de öğrendiğimiz gibi, ajan çerçeveleri bize araç kullanımını uygulamak için önceden hazırlanmış yapı taşları sağlar.
+Fonksiyon Çağrısı, tüm aracı araç kullanımı tasarımlarının olmasa da çoğunun merkezinde yer alır; ancak bunu sıfırdan uygulamak bazen zor olabilir.
+Şurada öğrendiğimiz gibi: [Ders 2](../../../02-explore-agentic-frameworks) aracı çerçeveleri, araç kullanımını uygulamak için önceden hazırlanmış yapı taşları sunar.
  
-## Ajan Çerçeveleri ile Araç Kullanımı Örnekleri
+## Aracı Çerçeveleriyle Araç Kullanımı Örnekleri
 
-Araç Kullanımı Tasarım Deseni'ni farklı ajan çerçeveleri kullanarak nasıl uygulayabileceğinize dair bazı örnekler:
+Farklı aracı çerçevelerini kullanarak Araç Kullanımı Tasarım Deseni'ni nasıl uygulayabileceğinize ilişkin bazı örnekler aşağıda verilmiştir:
 
 ### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework</a>, AI ajanları oluşturmak için açık kaynaklı bir AI çerçevesidir. `@tool` dekoratörü ile araçları Python fonksiyonları olarak tanımlamanıza izin vererek fonksiyon çağrısı kullanımını kolaylaştırır. Çerçeve, model ile kodunuz arasındaki iletişimi yönetir. Ayrıca File Search ve Code Interpreter gibi önceden oluşturulmuş araçlara `FoundryChatClient` üzerinden erişim sağlar.
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> yapay zekâ aracıları oluşturmak için kullanılan açık kaynaklı bir yapay zekâ çerçevesidir. Araçları Python fonksiyonları olarak şu dekoratörle tanımlamanıza izin vererek fonksiyon çağrısı kullanımını kolaylaştırır: `@tool` Çerçeve, model ile kodunuz arasındaki karşılıklı iletişimi yönetir. Ayrıca şu yolla File Search ve Code Interpreter gibi önceden hazırlanmış araçlara erişim sağlar: `FoundryChatClient`.
 
-Aşağıdaki diyagram Microsoft Agent Framework ile fonksiyon çağrısı sürecini göstermektedir:
+Aşağıdaki diyagram, Microsoft Agent Framework ile fonksiyon çağrısı sürecini göstermektedir:
 
 ![fonksiyon çağrısı](../../../translated_images/tr/functioncalling-diagram.a84006fc287f6014.webp)
 
-Microsoft Agent Framework'te araçlar dekoratörlü fonksiyonlar olarak tanımlanır. Daha önce gördüğümüz `get_current_time` fonksiyonunu `@tool` dekoratörü kullanarak araca dönüştürebiliriz. Çerçeve otomatik olarak fonksiyonu ve parametrelerini serileştirerek LLM'ye gönderilecek şemayı oluşturur.
+Microsoft Agent Framework'te araçlar, dekoratör uygulanmış fonksiyonlar olarak tanımlanır. Daha önce gördüğümüz `get_current_time` fonksiyonunu şu dekoratörü kullanarak bir araca dönüştürebiliriz: `@tool` Çerçeve, fonksiyonu ve parametrelerini otomatik olarak serileştirerek LLM'ye gönderilecek şemayı oluşturur.
 
 ```python
 import os
@@ -226,112 +226,108 @@ def get_current_time(location: str) -> str:
     """Get the current time for a given location"""
     ...
 
-# İstemciyi oluştur
+# Create the client
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
     model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
     credential=AzureCliCredential(),
 )
 
-# Bir ajan oluştur ve araç ile çalıştır
+# Create an agent and run with the tool
 agent = provider.as_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
 response = await agent.run("What time is it?")
 ```
+
+#### Bir MCP sunucusundan alınan araçlar
+
+Araçların kendi kodunuzdaki fonksiyonlar olması gerekmez. Model Context Protocol kullanan bir sunucu (MCP, şu derste ele alınmıştır: [Ders 11](../11-agentic-protocols/README.md)) araçlarını şemalarıyla birlikte yayımlar ve çerçeve bunları, dekoratör uygulanmış bir fonksiyonu serileştirdiği şekilde yükleyebilir. `MCPStreamableHTTPTool` böyle bir sunucuya HTTP üzerinden bağlanır, araç şemalarını okur ve bunları yerel araçların yanında modele sunar.
+
+Aşağıdaki örnek, şu kuruluşun barındırdığı web arama sunucusunu kullanır: <a href="https://keenable.ai" target="_blank">Keenable</a>. Hesap veya API anahtarı olmadan ücretsiz kullanılabilir (istekler IP başına hız sınırına tabidir), dolayısıyla ihtiyacınız olan tek kimlik bilgileri modelinize ait olanlardır. Her uzak araçta olduğu gibi, modelin yazdığı sorgular bu sunucuya gönderilir.
+
+```python
+from agent_framework import MCPStreamableHTTPTool
+
+web_search = MCPStreamableHTTPTool(
+    name="Keenable web search",
+    url="https://api.keenable.ai/mcp",
+)
+
+# Connecting loads the server's tool schemas; the agent decides when to call them
+async with web_search:
+    agent = provider.as_agent(
+        name="ResearchAgent",
+        instructions="Use available tools to answer questions.",
+        tools=[web_search],
+    )
+    response = await agent.run("What is new in the latest Python release?")
+    print(response.text)
+```
+
+Sunucu iki araç yayımlar: `search_web_pages` ve `fetch_page_content`. Bir soru güncel bilgi gerektirdiğinde model şunu çağırır: `search_web_pages`, karşılığında başlıkları, URL'leri ve metin parçacıklarını alır ve yanıtını bunlardan yazar; bu, yukarıdaki `get_current_time` örneğiyle aynı döngüdür.
   
 ### Microsoft Foundry Agent Service
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Foundry Agent Service</a>, geliştiricilerin temel bilişim ve depolama kaynaklarını yönetmeden yüksek kaliteli ve genişletilebilir AI ajanları güvenli bir şekilde oluşturup dağıtmasını ve ölçeklemesini sağlamak için tasarlanmış daha yeni bir ajan çerçevesidir. Özellikle kurumsal uygulamalar için kullanışlıdır çünkü tam yönetilen bir hizmettir ve kurumsal düzeyde güvenlik sağlar.
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) yönetilen bir hizmettir, ikinci bir aracı çerçevesi değildir. Bir aracın nerede çalıştığı önemlidir: Foundry, Code Interpreter gibi barındırılan araçları yürütürken uygulamanız özel bir fonksiyon çağrısını yürütüp sonucunu döndürmelidir. Bir konuşma, turlar arasındaki geçmişi saklayabilir; klasik thread/run API'si gerekli değildir.
 
-LLM API'yi doğrudan kullanmakla karşılaştırıldığında Microsoft Foundry Agent Service şu avantajları sunar:
+Contoso'da çalışan bir satış analisti düşünün. Yerel bir fonksiyon, erişimine izin verilmiş satış rakamlarını alabilir. Ardından barındırılan bir araç, analistin iş istasyonunda model tarafından üretilen kodu çalıştırmadan bu rakamları analiz edebilir.
 
-- Otomatik araç çağırma – araç çağrısını ayrıştırmaya, aracı çalıştırmaya ve yanıtı yönetmeye gerek yok; tümü artık sunucu tarafında yapılır
-- Güvenli yönetilen veriler – kendi konuşma durumunuzu yönetmek yerine, ihtiyacınız olan tüm bilgileri saklamak için thread'lere güvenebilirsiniz
-- Kutudan çıktığı gibi araçlar – Bing, Azure AI Search ve Azure Functions gibi veri kaynaklarınızla etkileşim kurabileceğiniz araçlar
+![Aracı Hizmeti İş Başında](../../../translated_images/tr/agent-service-in-action.34fb465c9a84659e.webp)
 
-Microsoft Foundry Agent Service içinde mevcut araçlar iki kategoriye ayrılabilir:
+Aşağıdaki örnek, sentetik rakamlar kullanarak analiz adımını bağımsız olarak gösterir. Kalıcı bir aracı oluşturmadan projenin Responses API'sini doğrudan çağırır. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) desteklenen bir model ve bölge gerektirir ve ayrıca konteyner ücreti doğurabilir. Ders not defteri için **gerekli değildir** ve kullanılmadan da ders tamamlanabilir.
 
-1. Bilgi Araçları:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">Bing Araması ile Donatım</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">Dosya Arama</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=overview-azure-ai-search" target="_blank">Azure AI Araması</a>
-
-2. Eylem Araçları:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/function-calling?tabs=python&pivots=overview" target="_blank">Fonksiyon Çağrısı</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">Kod Yorumlayıcı</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">OpenAPI tanımlı araçlar</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-functions?pivots=overview" target="_blank">Azure Functions</a>
-
-Agent Service, bu araçları birlikte bir `toolset` olarak kullanmamıza olanak sağlar. Ayrıca belirli bir konuşmadan gelen mesaj geçmişini izleyen `threads` mekanizmasını kullanır.
-
-Contoso adlı bir şirkette satış temsilcisi olduğunuzu hayal edin. Satış verilerinizle ilgili soruları yanıtlayabilen bir sohbet ajanı geliştirmek istiyorsunuz.
-
-Aşağıdaki görsel, Microsoft Foundry Agent Service kullanarak satış verilerinizi nasıl analiz edebileceğinizi göstermektedir:
-
-![Agentic Service Uygulamada](../../../translated_images/tr/agent-service-in-action.34fb465c9a84659e.webp)
-
-Bu araçlardan herhangi birini kullanmak için bir istemci oluşturabilir ve bir araç veya araç seti tanımlayabiliriz. Bunu pratikte uygulamak için aşağıdaki Python kodunu kullanabiliriz. LLM araç setine bakarak, kullanıcı talebine bağlı olarak kullanıcı tarafından oluşturulan `fetch_sales_data_using_sqlite_query` fonksiyonunu mu yoksa önceden oluşturulmuş Kod Yorumlayıcıyı mı kullanacağına karar verecektir.
-
-```python 
+```python
 import os
+
 from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
-from fetch_sales_data_functions import fetch_sales_data_using_sqlite_query # fetch_sales_data_functions.py dosyasında bulunan fetch_sales_data_using_sqlite_query fonksiyonu.
-from azure.ai.projects.models import ToolSet, FunctionTool, CodeInterpreterTool
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
 
-project_client = AIProjectClient.from_connection_string(
-    credential=DefaultAzureCredential(),
-    conn_str=os.environ["PROJECT_CONNECTION_STRING"],
-)
-
-# Araç setini başlat
-toolset = ToolSet()
-
-# fetch_sales_data_using_sqlite_query fonksiyonu ile fonksiyon çağırma aracını başlat ve araç setine ekle
-fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
-toolset.add(fetch_data_function)
-
-# Kod Yorumlayıcı aracını başlat ve araç setine ekle.
-code_interpreter = CodeInterpreterTool()toolset.add(code_interpreter)
-
-agent = project_client.agents.create_agent(
-    model="gpt-5-mini", name="my-agent", instructions="You are helpful agent", 
-    toolset=toolset
-)
+load_dotenv()
+credential = AzureCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID") or "")
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    with project.get_openai_client() as client:
+        response = client.responses.create(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            tools=[{"type": "code_interpreter", "container": {"type": "auto"}}],
+            input="Use Python to calculate the mean of these quarterly sales figures: 120, 135, 128, 157.",
+        )
+        print(response.output_text)
 ```
 
-## Güvenilir AI ajanları oluşturmak için Araç Kullanımı Tasarım Deseni'ni kullanırken özel dikkate alınması gerekenler nelerdir?
+## Güvenilir yapay zekâ aracıları oluşturmak için Araç Kullanımı Tasarım Deseni'ni kullanırken nelere özellikle dikkat edilmelidir?
 
-LLM'ler tarafından dinamik olarak oluşturulan SQL'de yaygın bir endişe güvenliktir; özellikle SQL enjeksiyonu riski veya veritabanını düşürmek ya da üzerinde değişiklik yapmak gibi kötü niyetli işlemler. Bu endişeler geçerli olmakla birlikte, veritabanı erişim izinlerini doğru yapılandırarak etkili bir şekilde önlenebilir. Çoğu veritabanında bunun için veritabanının salt okunur olarak yapılandırılması gerekir. PostgreSQL veya Azure SQL gibi veritabanı hizmetlerinde uygulamaya salt okunur (SELECT) rolü atanmalıdır.
+LLM'ler tarafından dinamik olarak oluşturulan SQL ile ilgili yaygın bir endişe güvenliktir; özellikle SQL enjeksiyonu veya veritabanını silme ya da kurcalama gibi kötü amaçlı eylem riskleridir. Bu endişeler geçerli olmakla birlikte, veritabanı erişim izinleri doğru yapılandırılarak etkili biçimde azaltılabilir. Çoğu veritabanında bu, veritabanının salt okunur olarak yapılandırılmasını içerir. PostgreSQL veya Azure SQL gibi veritabanı hizmetlerinde uygulamaya salt okunur bir (SELECT) rolü atanmalıdır.
 
-Uygulamanın güvenli bir ortamda çalıştırılması da korumayı artırır. Kurumsal senaryolarda, veriler genellikle operasyonel sistemlerden çıkarılır ve kullanıcı dostu bir şema ile salt okunur bir veritabanı veya veri ambarına dönüştürülür. Bu yaklaşım, verilerin güvenli, performans ve erişilebilirlik açısından optimize edilmiş olmasını sağlar ve uygulamanın kısıtlı, salt okunur erişime sahip olmasını temin eder.
+Uygulamanın güvenli bir ortamda çalıştırılması korumayı daha da artırır. Kurumsal senaryolarda veriler genellikle operasyonel sistemlerden çıkarılıp dönüştürülerek kullanıcı dostu bir şemaya sahip salt okunur bir veritabanına veya veri ambarına aktarılır. Bu yaklaşım, verilerin güvenli, performans ve erişilebilirlik açısından optimize edilmiş olmasını ve uygulamanın kısıtlı, salt okunur erişime sahip olmasını sağlar.
 
 ## Örnek Kodlar
+
+Şu kurulumu tamamlayın: [Foundry not defteri kurulumu](../00-course-setup/README.md#verify-your-setup). Python not defteri yerel araç fonksiyonları kullanır; uzak bir araç sunucusuna veya model API anahtarına ihtiyaç duymaz.
 
 - Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
-## Araç Kullanımı Tasarım Desenleri hakkında daha fazla sorunuz mu var?
+## Araç Kullanımı Tasarım Desenleri Hakkında Başka Sorularınız mı Var?
 
-Sorularınızı sormak, diğer öğrenenlerle tanışmak ve ofis saatlerine katılmak için [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)'a katılın.
+Diğer öğrencilerle tanışmak, soru-cevap saatlerine katılmak ve yapay zekâ aracıları hakkındaki sorularınıza yanıt almak için şu topluluğa katılın: [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) topluluğunda sizinle buluşmayı bekliyor.
 
 ## Ek Kaynaklar
 
-- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service Atölyesi</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writer Çok Ajanlı Atölyesi</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework Genel Bakış</a>
+- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service Workshop</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writer Multi-Agent Workshop</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework'e genel bakış</a>
 
+## Bu Aracıyı Duman Testinden Geçirme (İsteğe bağlı)
 
-## Bu Ajanı Duman Testi Yapmak (Opsiyonel)
-
-[Ders 16](../16-deploying-scalable-agents/README.md) içinde ajanların nasıl dağıtılacağını öğrendikten sonra, bu dersin `TravelToolAgent`'ını (hala araçlarını çağırıp cevap veriyor mu?) [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) ile duman testinden geçirebilirsiniz. Nasıl çalıştırılacağı için [`tests/README.md`](../tests/README.md) dosyasına bakın.
+Aracıları dağıtmayı şu derste öğrendikten sonra: [Ders 16](../16-deploying-scalable-agents/README.md), bu dersin şu öğesine duman testi uygulayabilirsiniz: `TravelToolAgent` (hâlâ araçlarını çağırıp yanıt veriyor mu?) kullanılacak araç: [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Nasıl çalıştırılacağı için bkz. [`tests/README.md`](../tests/README.md) buradaki açıklamalar.
 
 ## Önceki Ders
 
-[Ajan Tasarım Kalıplarını Anlamak](../03-agentic-design-patterns/README.md)
+[Aracı Tasarım Desenlerini Anlamak](../03-agentic-design-patterns/README.md)
 
 ## Sonraki Ders
 
-[Ajan RAG](../05-agentic-rag/README.md)
+[Aracı RAG](../05-agentic-rag/README.md)
 
 ---
 

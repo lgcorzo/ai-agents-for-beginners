@@ -1,63 +1,107 @@
-# Primjeri računa
+# Primjeri računa (Receipt Fixtures)
 
-Tri unaprijed generirane datoteke računa za pregled bez pokretanja bilježnice.
+Četiri unaprijed generirane datoteke računa za pregled bez pokretanja bilježnice.
 
 | Datoteka | Što je to |
 |---|---|
-| `01_valid_receipt.json` | Važeći potpisani račun za poziv alata `lookup_flights`. Verifikacija vraća True. |
-| `02_tampered_receipt.json` | Isti račun s jednom izmijenjenom stavkom nakon potpisivanja. Verifikacija vraća False. |
-| `03_chain_three_receipts.json` | Lanac od tri važeća računa (pretraživanje, rezervacija, potvrda) s `previous_receipt_hash` koji povezuje svaki s prethodnim. |
+| `01_valid_receipt.json` | Valjani potpisani račun za poziv alata `lookup_flights`. Verifikacija vraća True. |
+| `02_tampered_receipt.json` | Isti račun s jednim izmijenjenim poljem nakon potpisivanja. Verifikacija vraća False. |
+| `03_chain_three_receipts.json` | Lanac od tri valjana računa (search, hold, book) s `previous_receipt_hash` koji povezuje svaki s prethodnim. |
+| `04_resigned_receipt.json` | Isti račun izmijenjen, a zatim ponovo potpisan od strane napadača, s javnim ključem napadača ugrađenim u njega. Verificira se prema ključu unutar njega. Ne uspijeva prema ključu izdavatelja. |
 
-Primjeri izravno potpisuju kanonske JCS bajtove tereta s Ed25519.
-SHA-256 se i dalje koristi za sažetke sadržaja i veze lanca računa, ne kao
-dodatni pred-hash prije potpisivanja.
+Primjeri direktno potpisuju kanonske JCS bajtove sadržaja s Ed25519.
+SHA-256 ostaje u upotrebi za sažetke sadržaja i veze lanaca računa, ne kao
+dodatni predsažetak prije potpisivanja.
 
 ## Verifikacija primjera
 
-Bilježnica prolazi kroz verifikaciju u četiri dijela. Za izravnu provjeru ovih primjera
-bez prolaska kroz narativ bilježnice:
+U `18-signed-receipts.ipynb` najprije pokrenite Setup i Sekcije 1 do 3.
+Sekcija 3 definira `verify_chain`; samotne Sekcije 1 i 2 nisu dovoljne.
+Zatim pokrenite sljedeći blok u novoj ćeliji, s radnim direktorijem bilježnice
+postavljenim na `18-securing-ai-agents/code_samples`. Putanje primjera u nastavku su relativne
+prema tom direktoriju.
 
 ```python
 import json
 from pathlib import Path
 
-# Pretpostavlja se da ste završili uvoze i pomoćne funkcije
-# iz odjeljaka 1 i 2 datoteke 18-signed-receipts.ipynb.
+fixture_dir = Path("sample_receipts")
 
-valid = json.loads(Path("01_valid_receipt.json").read_text())
-print(f"Valid receipt: {verify_receipt(valid)}")        # Točno
+# The issuer's key, pinned here rather than read from any receipt. In a real
+# deployment it comes from the issuer's JWK Set or a pinned config value.
+# This is the public half of the fixed signing key in generate_fixtures.py.
+ISSUER_KEY = "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
 
-tampered = json.loads(Path("02_tampered_receipt.json").read_text())
-print(f"Tampered receipt: {verify_receipt(tampered)}")  # Netočno
+valid = json.loads((fixture_dir / "01_valid_receipt.json").read_text(encoding="utf-8"))
+print(f"Valid receipt: {verify_receipt(valid, ISSUER_KEY)}")        # True
 
-chain = json.loads(Path("03_chain_three_receipts.json").read_text())
-for r in verify_chain(chain):
+tampered = json.loads((fixture_dir / "02_tampered_receipt.json").read_text(encoding="utf-8"))
+print(f"Tampered receipt: {verify_receipt(tampered, ISSUER_KEY)}")  # False
+
+chain = json.loads((fixture_dir / "03_chain_three_receipts.json").read_text(encoding="utf-8"))
+for r in verify_chain(chain, ISSUER_KEY):
     print(f"  Receipt {r['index']} ({r['tool']}): {'VALID' if r['overall_valid'] else 'INVALID'}")
+
+# The forgery. Verified against the key it carries, it passes. Against the
+# issuer's key, it fails. Only the second question is worth asking.
+forged = json.loads((fixture_dir / "04_resigned_receipt.json").read_text(encoding="utf-8"))
+print(f"Forged, checked against its own key: "
+      f"{verify_receipt(forged, forged['signature']['public_key'])}")  # True
+print(f"Forged, checked against issuer key:  "
+      f"{verify_receipt(forged, ISSUER_KEY)}")                        # False
 ```
+
+### Provjera primjera bez Jupyter-a
+
+Iz korijena repozitorija instalirajte ovisnosti lekcije i pokrenite:
+
+```bash
+python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
+python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
+```
+
+Ovi testovi izvršavaju Python primjere iz bilježnice i točan README blok
+gore. Također provjeravaju da se izmjene i nepotpisani ključevi odbacuju od strane
+verifikatora. Testovi preskaču ćeliju za postavljanje `%pip` jer se ovisnosti
+instaliraju zasebno. Ne mijenjaju bilježnicu ni primjere.
 
 ## Kako su generirani
 
-Primjeri koriste isti kodni put kao bilježnica, s jednim fiksnim ključem za potpis
-i fiksnim vremenskim oznakama radi ponovljivosti bajtova. Za ponovnu generaciju:
+Primjeri koriste isti kod kao i bilježnica, s jednim fiksnim potpisnim ključem
+i fiksnim vremenskim oznakama radi višekratne reproducibilnosti bajtova. Za ponovnu generaciju:
 
 ```bash
 python3 generate_fixtures.py
 ```
 
-(Skripta se nalazi u `generate_fixtures.py` u ovom direktoriju.)
+(Skripta se nalazi na `generate_fixtures.py` u ovom direktoriju.)
+
+`../test_signed_receipts.py` automatski provjerava sve ovo: izvršava
+kod bilježnice, verificira ove četiri primjere s bilježničkim
+`verify_receipt` i `verify_chain`, i potvrđuje da ponovna generacija
+primjera daje identične bajtove. Iz `code_samples`:
+
+```bash
+python -m unittest test_signed_receipts
+```
 
 ## Što studenti nauče pregledom sirovog JSON-a
 
-Čitanje sirovog formata računa gradi intuitivno razumijevanje koje stanice u bilježnici
-ne uvijek pružaju. Studenti koji brzo pregledaju JSON često primijete:
+Čitanje sirovog formata računa razvija intuiciju koju ćelije u bilježnici
+ne pružaju uvijek. Studenti koji pregledaju JSON često primijete:
 
-1. Potpis je neprozirni base64url niz, ali svaki drugi element je običan
-   čitljiv JSON. Potpis ne šifrira sadržaj; on ga potvrđuje.
-2. `public_key` je ugrađen u račun. Revizor ne treba ništa drugo
-   za verifikaciju (pod uvjetom da vjeruje da ključ stvarno pripada navedenom
-   izdavaču; vidi README lekcije o infrastrukturi identiteta).
-3. Promjena jednog znaka bilo kojeg polja, a zatim usporedba s
-   `02_tampered_receipt.json`, čini mehanizam na razini bajtova opipljivim.
+1. Potpis je neproziran base64url niz, ali svako drugo polje je čitljiv
+   običan JSON. Potpis ne šifrira sadržaj; potvrđuje ga.
+2. `public_key` je ugrađen u račun, što čini datoteku
+   samodostatnom, ali nije ono što revizor verificira. Usporedite
+   `02_tampered_receipt.json` s `04_resigned_receipt.json`: oba su
+   izmijenjena nakon potpisivanja, ali drugi je ponovno potpisan s napadačevim
+   vlastitim ključem, pa se verificira prema ključeu koji sadrži. Ugrađeni ključ
+   govori vam da je datoteka interna dosljedna. Samo ključ dobiven
+   negdje drugdje govori tko ju je izdao.
+3. Izmjena jednog znaka bilo kojeg polja izvan `signature`, zatim
+   usporedba ove datoteke s `02_tampered_receipt.json`, konkretizira
+   mehanizam na razini bajtova.
 
 ---
 

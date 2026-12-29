@@ -1,79 +1,79 @@
-[![Hoe Ontwerp je Goede AI-Agenten](../../../translated_images/nl/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
+[![Hoe ontwerp je goede AI-agenten](../../../translated_images/nl/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
 > _(Klik op de afbeelding hierboven om de video van deze les te bekijken)_
 
-# Tool Gebruik Ontwerppatroon
+# Ontwerppatroon voor toolgebruik
 
-Tools zijn interessant omdat ze AI-agenten een breder scala aan mogelijkheden bieden. In plaats van dat de agent een beperkte set acties kan uitvoeren, kan de agent door het toevoegen van een tool nu een breed scala aan acties uitvoeren. In dit hoofdstuk bekijken we het Tool Gebruik Ontwerppatroon, dat beschrijft hoe AI-agenten specifieke tools kunnen gebruiken om hun doelen te bereiken.
+Tools zijn interessant omdat ze AI-agenten een breder scala aan mogelijkheden bieden. In plaats van dat de agent een beperkte set acties kan uitvoeren, kan de agent met een tool nu een breed scala aan acties uitvoeren. In dit hoofdstuk bekijken we het ontwerppatroon voor toolgebruik, dat beschrijft hoe AI-agenten specifieke tools kunnen gebruiken om hun doelen te bereiken.
 
-## Introductie
+## Inleiding
 
-In deze les willen we de volgende vragen beantwoorden:
+In deze les willen we antwoord geven op de volgende vragen:
 
-- Wat is het tool gebruik ontwerppatroon?
-- Op welke toepassingsgevallen kan het worden toegepast?
-- Wat zijn de elementen/bouwstenen die nodig zijn om het ontwerppatroon te implementeren?
-- Wat zijn de speciale overwegingen bij het gebruik van het Tool Gebruik Ontwerppatroon om betrouwbare AI-agenten te bouwen?
+- Wat is het ontwerppatroon voor toolgebruik?
+- Voor welke toepassingen kan het worden gebruikt?
+- Welke elementen/bouwstenen zijn nodig om het ontwerppatroon te implementeren?
+- Met welke speciale aandachtspunten moet rekening worden gehouden om met het ontwerppatroon voor toolgebruik betrouwbare AI-agenten te bouwen?
 
 ## Leerdoelen
 
 Na het voltooien van deze les kun je:
 
-- Het Tool Gebruik Ontwerppatroon definiëren en het doel ervan begrijpen.
-- Toepassingsgevallen identificeren waarin het Tool Gebruik Ontwerppatroon van toepassing is.
+- Het ontwerppatroon voor toolgebruik en het doel ervan definiëren.
+- Toepassingen identificeren waarvoor het ontwerppatroon voor toolgebruik geschikt is.
 - De belangrijkste elementen begrijpen die nodig zijn om het ontwerppatroon te implementeren.
-- Overwegingen herkennen om betrouwbaarheid te waarborgen in AI-agenten die dit ontwerppatroon gebruiken.
+- Aandachtspunten herkennen om de betrouwbaarheid te waarborgen van AI-agenten die dit ontwerppatroon gebruiken.
 
-## Wat is het Tool Gebruik Ontwerppatroon?
+## Wat is het ontwerppatroon voor toolgebruik?
 
-Het **Tool Gebruik Ontwerppatroon** richt zich op het geven van LLM's de mogelijkheid om te interageren met externe tools om specifieke doelen te bereiken. Tools zijn code die door een agent kan worden uitgevoerd om acties uit te voeren. Een tool kan een eenvoudige functie zijn zoals een rekenmachine, of een API-aanroep naar een externe service zoals aandelenkoersen of weersvoorspellingen. In de context van AI-agenten zijn tools ontworpen om door agenten te worden uitgevoerd als reactie op **modelgegenereerde functieaanroepen**.
+Het **ontwerppatroon voor toolgebruik** draait om het geven van de mogelijkheid aan LLM's om met externe tools te communiceren en specifieke doelen te bereiken. Tools zijn code die een agent kan uitvoeren om acties uit te voeren. Een tool kan een eenvoudige functie zijn, zoals een rekenmachine, of een API-aanroep naar een service van derden, zoals een service om aandelenkoersen op te vragen of weersvoorspellingen te bekijken. In de context van AI-agenten zijn tools ontworpen om door agenten te worden uitgevoerd als reactie op **functieaanroepen die door het model zijn gegenereerd**.
 
 ## Voor welke toepassingen kan het worden gebruikt?
 
-AI-agenten kunnen tools benutten om complexe taken te voltooien, informatie op te halen of beslissingen te nemen. Het tool gebruik ontwerppatroon wordt vaak gebruikt in scenario's die dynamische interactie met externe systemen vereisen, zoals databases, webdiensten of code-interpreters. Deze mogelijkheid is nuttig voor verschillende toepassingsgevallen, waaronder:
+AI-agenten kunnen tools gebruiken om complexe taken uit te voeren, informatie op te halen of beslissingen te nemen. Het ontwerppatroon voor toolgebruik wordt vaak gebruikt in scenario's waarin dynamische interactie met externe systemen nodig is, zoals databases, webservices of code-interpreters. Deze mogelijkheid is nuttig voor verschillende toepassingen, waaronder:
 
-- **Dynamische Informatieopvraging:** Agenten kunnen externe API's of databases raadplegen om actuele gegevens op te halen (bijv. het raadplegen van een SQLite-database voor data-analyse, het ophalen van aandelenkoersen of weersinformatie).
-- **Code-uitvoering en interpretatie:** Agenten kunnen code of scripts uitvoeren om wiskundige problemen op te lossen, rapporten te genereren of simulaties uit te voeren.
-- **Workflow Automatisering:** Het automatiseren van repetitieve of meerstapswerkstromen door tools zoals taakplanners, e-maildiensten of datapijplijnen te integreren.
-- **Klantenondersteuning:** Agenten kunnen interageren met CRM-systemen, ticketsystemen of kennisbanken om gebruikersvragen op te lossen.
-- **Contentgeneratie en -bewerking:** Agenten kunnen tools gebruiken zoals grammaticacontroleurs, tekstsamenvatters of contentveiligheidsbeoordelaars om te assisteren bij contentcreatie taken.
+- **Dynamische informatie ophalen:** Agenten kunnen externe API's of databases bevragen om actuele gegevens op te halen (bijvoorbeeld een SQLite-database bevragen voor gegevensanalyse, aandelenkoersen of weersinformatie ophalen).
+- **Code uitvoeren en interpreteren:** Agenten kunnen code of scripts uitvoeren om wiskundige problemen op te lossen, rapporten te genereren of simulaties uit te voeren.
+- **Workflowautomatisering:** Repetitieve workflows of workflows met meerdere stappen automatiseren door tools zoals taakplanners, e-mailservices of datapijplijnen te integreren.
+- **Klantenondersteuning:** Agenten kunnen communiceren met CRM-systemen, ticketplatforms of kennisbanken om vragen van gebruikers op te lossen.
+- **Inhoud genereren en bewerken:** Agenten kunnen tools zoals grammaticacontrole, tekstsamenvatters of evaluatoren voor inhoudsveiligheid gebruiken om te helpen bij taken voor het maken van inhoud.
 
-## Wat zijn de elementen/bouwstenen die nodig zijn om het tool gebruik ontwerppatroon te implementeren?
+## Welke elementen/bouwstenen zijn nodig om het ontwerppatroon voor toolgebruik te implementeren?
 
-Deze bouwstenen stellen de AI-agent in staat om een breed scala aan taken uit te voeren. Laten we de belangrijkste elementen bekijken die nodig zijn om het Tool Gebruik Ontwerppatroon te implementeren:
+Met deze bouwstenen kan de AI-agent een breed scala aan taken uitvoeren. Laten we de belangrijkste elementen bekijken die nodig zijn om het ontwerppatroon voor toolgebruik te implementeren:
 
-- **Functie/Tool Schema's**: Gedetailleerde definities van beschikbare tools, inclusief functienaam, doel, vereiste parameters en verwachte outputs. Deze schema's stellen de LLM in staat te begrijpen welke tools beschikbaar zijn en hoe geldige verzoeken te construeren.
+- **Functie-/toolschema's**: Gedetailleerde definities van beschikbare tools, waaronder de functienaam, het doel, de vereiste parameters en de verwachte uitvoer. Met deze schema's kan de LLM begrijpen welke tools beschikbaar zijn en hoe geldige aanvragen moeten worden samengesteld.
 
-- **Functie Uitvoeringslogica**: Regelt hoe en wanneer tools worden aangeroepen op basis van de intentie van de gebruiker en de context van het gesprek. Dit kan planner modules, routeringsmechanismen of conditionele stromen omvatten die het gebruik van tools dynamisch bepalen.
+- **Logica voor functie-uitvoering**: Bepaalt hoe en wanneer tools worden aangeroepen op basis van de intentie van de gebruiker en de gesprekscontext. Dit kan plannermodules, routeringsmechanismen of voorwaardelijke stromen omvatten die het toolgebruik dynamisch bepalen.
 
-- **Berichtenafhandelingssysteem**: Componenten die de conversatiestroom beheren tussen gebruikersinvoer, LLM-reacties, tool-aanroepen en tool-uitvoer.
+- **Systeem voor berichtverwerking**: Onderdelen die de gespreksstroom beheren tussen gebruikersinvoer, LLM-antwoorden, toolaanroepen en tooluitvoer.
 
-- **Tool Integratiekader**: Infrastructuur die de agent verbindt met verschillende tools, of het nu eenvoudige functies of complexe externe services zijn.
+- **Framework voor toolintegratie**: Infrastructuur die de agent verbindt met verschillende tools, of het nu eenvoudige functies of complexe externe services zijn.
 
-- **Foutafhandeling & Validatie**: Mechanismen om falen in tooluitvoering af te handelen, parameters te valideren en onverwachte reacties te beheren.
+- **Foutafhandeling en validatie**: Mechanismen om fouten bij de uitvoering van tools af te handelen, parameters te valideren en onverwachte antwoorden te beheren.
 
-- **Statusbeheer**: Houdt de gesprekscontext, eerdere toolinteracties en persistente gegevens bij om consistentie te waarborgen over meerledige interacties.
+- **Statusbeheer**: Houdt de gesprekscontext, eerdere toolinteracties en persistente gegevens bij om consistentie tijdens gesprekken met meerdere beurten te waarborgen.
 
-Laten we nu Functie-/Toolaanroepen iets nader bekijken.
+Laten we vervolgens functie-/toolaanroepen in meer detail bekijken.
  
-### Functie-/Toolaanroepen
+### Functie-/toolaanroepen
 
-Functieaanroepen zijn de primaire manier waarop we Large Language Models (LLM's) in staat stellen te interageren met tools. Je zult vaak 'Functie' en 'Tool' door elkaar gebruikt zien omdat 'functies' (herbruikbare codeblokken) de 'tools' zijn die agenten gebruiken om taken uit te voeren. Om de code van een functie aan te roepen, moet een LLM het verzoek van de gebruiker vergelijken met de beschrijving van de functies. Hiervoor wordt een schema met de beschrijvingen van alle beschikbare functies naar de LLM gestuurd. De LLM selecteert de meest geschikte functie voor de taak en retourneert de naam en argumenten ervan. De geselecteerde functie wordt aangeroepen, het antwoord wordt teruggestuurd naar de LLM, die deze informatie gebruikt om te reageren op het verzoek van de gebruiker.
+Functieaanroepen zijn de belangrijkste manier waarop we Large Language Models (LLM's) met tools laten communiceren. Je ziet 'functie' en 'tool' vaak door elkaar gebruikt, omdat 'functies' (blokken herbruikbare code) de 'tools' zijn die agenten gebruiken om taken uit te voeren. Om de code van een functie aan te roepen, moet een LLM het verzoek van de gebruiker vergelijken met de beschrijving van de functies. Daarvoor wordt een schema met beschrijvingen van alle beschikbare functies naar de LLM gestuurd. De LLM selecteert vervolgens de meest geschikte functie voor de taak en geeft de naam en argumenten ervan terug. De geselecteerde functie wordt aangeroepen; het antwoord wordt teruggestuurd naar de LLM, die de informatie gebruikt om op het verzoek van de gebruiker te reageren.
 
-Voor ontwikkelaars die functieaanroepen voor agenten willen implementeren, heb je nodig:
+Om functieaanroepen voor agenten te implementeren, hebben ontwikkelaars het volgende nodig:
 
 1. Een LLM-model dat functieaanroepen ondersteunt
 2. Een schema met functiebeschrijvingen
 3. De code voor elke beschreven functie
 
-Laten we het voorbeeld gebruiken van het opvragen van de huidige tijd in een stad ter illustratie:
+Laten we het voorbeeld gebruiken van het opvragen van de huidige tijd in een stad:
 
-1. **Initialiseer een LLM die functieaanroepen ondersteunt:**
+1. **Een LLM initialiseren dat functieaanroepen ondersteunt:**
 
-    Niet alle modellen ondersteunen functieaanroepen, dus het is belangrijk te controleren of de LLM die je gebruikt dat doet.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> ondersteunt functieaanroepen. We kunnen starten met het initiëren van de OpenAI-client tegen de Azure OpenAI **Responses API** (de stabiele `/openai/v1/` endpoint — geen `api_version` nodig). 
+    Niet alle modellen ondersteunen functieaanroepen, dus het is belangrijk om te controleren of de LLM die je gebruikt dit ondersteunt.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> ondersteunt functieaanroepen. We kunnen beginnen met het initialiseren van de OpenAI-client voor de Azure OpenAI **Responses API** (het stabiele `/openai/v1/`-eindpunt — `api_version` is niet nodig). 
 
     ```python
-    # Initialiseer de OpenAI-client voor Azure OpenAI (Responses API, v1-eindpunt)
+    # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
     client = OpenAI(
         base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
         api_key=os.environ["AZURE_OPENAI_API_KEY"],
@@ -81,13 +81,13 @@ Laten we het voorbeeld gebruiken van het opvragen van de huidige tijd in een sta
     deployment_name = os.environ["AZURE_OPENAI_DEPLOYMENT"]
     ```
 
-1. **Maak een Functie Schema**:
+1. **Een functieschema maken**:
 
-    Vervolgens definiëren we een JSON-schema dat de functienaam bevat, een beschrijving van wat de functie doet, en de namen en beschrijvingen van de functieparameters.
-    We zullen dit schema vervolgens aan de eerder aangemaakte client doorgeven, samen met het gebruikersverzoek om de tijd in San Francisco te vinden. Wat belangrijk is om te weten, is dat er een **toolaanroep** wordt geretourneerd, **niet** het definitieve antwoord op de vraag. Zoals eerder vermeld retourneert de LLM de naam van de functie die hij voor de taak heeft geselecteerd en de argumenten die aan die functie worden doorgegeven.
+    Vervolgens definiëren we een JSON-schema met de functienaam, een beschrijving van wat de functie doet, en de namen en beschrijvingen van de functieparameters.
+    Vervolgens geven we dit schema door aan de eerder gemaakte client, samen met het verzoek van de gebruiker om de tijd in San Francisco op te vragen. Het is belangrijk om te weten dat er een **toolaanroep** wordt geretourneerd, en **niet** het definitieve antwoord op de vraag. Zoals eerder vermeld, retourneert de LLM de naam van de functie die voor de taak is geselecteerd, en de argumenten die eraan worden doorgegeven.
 
     ```python
-    # Functiebeschrijving voor het model om te lezen (Responses API vlak gereedschapsformaat)
+    # Function description for the model to read (Responses API flat tool format)
     tools = [
         {
             "type": "function",
@@ -109,10 +109,10 @@ Laten we het voorbeeld gebruiken van het opvragen van de huidige tijd in een sta
    
     ```python
   
-    # Initiële gebruikersboodschap
+    # Initial user message
     messages = [{"role": "user", "content": "What's the current time in San Francisco"}]
 
-    # Eerste API-aanroep: Vraag het model om de functie te gebruiken
+    # First API call: Ask the model to use the function
     response = client.responses.create(
         model=deployment_name,
         input=messages,
@@ -121,8 +121,8 @@ Laten we het voorbeeld gebruiken van het opvragen van de huidige tijd in een sta
         store=False,
     )
 
-    # De Responses API retourneert tool-aanroepen als function_call-items in response.output.
-    # Voeg ze toe aan het gesprek zodat het model de volledige context heeft bij de volgende beurt.
+    # The Responses API returns tool calls as function_call items in response.output.
+    # Append them to the conversation so the model has full context on the next turn.
     messages += response.output
 
     print("Model's response:")
@@ -135,10 +135,10 @@ Laten we het voorbeeld gebruiken van het opvragen van de huidige tijd in een sta
     [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-1. **De functicode die nodig is om de taak uit te voeren:**
+1. **De functiecode die nodig is om de taak uit te voeren:**
 
     Nu de LLM heeft gekozen welke functie moet worden uitgevoerd, moet de code die de taak uitvoert worden geïmplementeerd en uitgevoerd.
-    We kunnen de code om de huidige tijd op te halen in Python implementeren. We moeten ook code schrijven om de naam en argumenten uit het response_message te halen om het uiteindelijke resultaat te krijgen.
+    We kunnen de code om de huidige tijd in Python op te vragen implementeren. We moeten ook de code schrijven om de naam en argumenten uit het response_message te halen en zo het eindresultaat te verkrijgen.
 
     ```python
       def get_current_time(location):
@@ -160,7 +160,7 @@ Laten we het voorbeeld gebruiken van het opvragen van de huidige tijd in een sta
     ```
 
      ```python
-    # Verwerk functieaanroepen
+    # Handle function calls
     tool_calls = [item for item in response.output if item.type == "function_call"]
     if tool_calls:
         for tool_call in tool_calls:
@@ -172,7 +172,7 @@ Laten we het voorbeeld gebruiken van het opvragen van de huidige tijd in een sta
                     location=function_args.get("location")
                 )
 
-                # Retourneer het gereedschapsresultaat als een functie_aanroep_uitvoer item
+                # Return the tool result as a function_call_output item
                 messages.append({
                     "type": "function_call_output",
                     "call_id": tool_call.call_id,
@@ -181,7 +181,7 @@ Laten we het voorbeeld gebruiken van het opvragen van de huidige tijd in een sta
     else:
         print("No tool calls were made by the model.")
 
-    # Tweede API-aanroep: Krijg de definitieve reactie van het model
+    # Second API call: Get the final response from the model
     final_response = client.responses.create(
         model=deployment_name,
         input=messages,
@@ -198,22 +198,22 @@ Laten we het voorbeeld gebruiken van het opvragen van de huidige tijd in een sta
       The current time in San Francisco is 09:24 AM.
      ```
 
-Functieaanroepen vormen de kern van de meeste, zo niet alle agent-tool gebruik ontwerpen, maar de implementatie ervan helemaal zelf maken kan soms uitdagend zijn.
-Zoals geleerd in [Les 2](../../../02-explore-agentic-frameworks) bieden agentische frameworks kant-en-klare bouwstenen voor toolgebruik.
+Functieaanroepen vormen de kern van de meeste, zo niet alle, ontwerpen voor toolgebruik door agenten. De implementatie ervan vanaf nul kan echter soms een uitdaging zijn.
+Zoals we in [Les 2](../../../02-explore-agentic-frameworks) hebben geleerd, bieden agentframeworks kant-en-klare bouwstenen om toolgebruik te implementeren.
  
-## Tool Gebruik Voorbeelden met Agentische Frameworks
+## Voorbeelden van toolgebruik met agentframeworks
 
-Hier zijn enkele voorbeelden van hoe je het Tool Gebruik Ontwerppatroon kunt implementeren met verschillende agentische frameworks:
+Hier volgen enkele voorbeelden van hoe je het ontwerppatroon voor toolgebruik kunt implementeren met verschillende agentframeworks:
 
 ### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework</a> is een open-source AI-framework voor het bouwen van AI-agenten. Het vereenvoudigt het proces van functieaanroepen door je toe te staan tools te definiëren als Python-functies met de `@tool` decorator. Het framework verzorgt de communicatie heen en weer tussen het model en je code. Daarnaast biedt het toegang tot kant-en-klare tools zoals Bestandzoeken en Code Interpreter via `FoundryChatClient`.
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> is een open-source AI-framework voor het bouwen van AI-agenten. Het vereenvoudigt het gebruik van functieaanroepen doordat je tools als Python-functies met de `@tool`-decorator kunt definiëren. Het framework verzorgt de communicatie heen en weer tussen het model en je code. Het biedt ook toegang tot vooraf gebouwde tools zoals File Search en Code Interpreter via `FoundryChatClient`.
 
-Het volgende diagram illustreert het proces van functieaanroepen met het Microsoft Agent Framework:
+Het volgende diagram illustreert het proces van functieaanroepen met Microsoft Agent Framework:
 
 ![functieaanroepen](../../../translated_images/nl/functioncalling-diagram.a84006fc287f6014.webp)
 
-In het Microsoft Agent Framework worden tools gedefinieerd als gedecoreerde functies. We kunnen de functie `get_current_time` die we eerder zagen omzetten in een tool door de `@tool` decorator te gebruiken. Het framework zal automatisch de functie en de parameters serialiseren, waardoor het schema wordt gemaakt dat naar de LLM wordt gestuurd.
+In Microsoft Agent Framework worden tools gedefinieerd als functies met een decorator. We kunnen de functie `get_current_time` die we eerder zagen omzetten in een tool door de decorator `@tool` te gebruiken. Het framework serialiseert de functie en de parameters automatisch en maakt zo het schema dat naar de LLM wordt gestuurd.
 
 ```python
 import os
@@ -226,112 +226,108 @@ def get_current_time(location: str) -> str:
     """Get the current time for a given location"""
     ...
 
-# Maak de client aan
+# Create the client
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
     model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
     credential=AzureCliCredential(),
 )
 
-# Maak een agent aan en voer deze uit met het hulpmiddel
+# Create an agent and run with the tool
 agent = provider.as_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
 response = await agent.run("What time is it?")
 ```
+
+#### Tools van een MCP-server
+
+Tools hoeven geen functies in je eigen code te zijn. Een server die het Model Context Protocol (MCP, behandeld in [Les 11](../11-agentic-protocols/README.md)) ondersteunt, publiceert zijn tools samen met de bijbehorende schema's, en het framework kan ze op dezelfde manier laden als waarop het een functie met een decorator serialiseert. `MCPStreamableHTTPTool` maakt via HTTP verbinding met zo'n server, leest de toolschema's en biedt deze naast eventuele lokale tools aan het model aan.
+
+In het onderstaande voorbeeld wordt de webzoekserver gebruikt die wordt gehost door <a href="https://keenable.ai" target="_blank">Keenable</a>. Deze is gratis te gebruiken zonder account of API-sleutel (aanvragen worden per IP-adres beperkt), dus de enige inloggegevens die je nodig hebt, zijn die voor je model. Net als bij elke externe tool worden de zoekopdrachten die het model opstelt naar die server verzonden.
+
+```python
+from agent_framework import MCPStreamableHTTPTool
+
+web_search = MCPStreamableHTTPTool(
+    name="Keenable web search",
+    url="https://api.keenable.ai/mcp",
+)
+
+# Connecting loads the server's tool schemas; the agent decides when to call them
+async with web_search:
+    agent = provider.as_agent(
+        name="ResearchAgent",
+        instructions="Use available tools to answer questions.",
+        tools=[web_search],
+    )
+    response = await agent.run("What is new in the latest Python release?")
+    print(response.text)
+```
+
+De server publiceert twee tools, `search_web_pages` en `fetch_page_content`. Wanneer een vraag actuele informatie vereist, roept het model `search_web_pages` aan, ontvangt het titels, URL's en tekstfragmenten, en formuleert het op basis daarvan een antwoord. Dit is dezelfde cyclus als in het bovenstaande voorbeeld met `get_current_time`.
   
 ### Microsoft Foundry Agent Service
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> is een nieuwer agentisch framework dat is ontworpen om ontwikkelaars in staat te stellen veilig hoogwaardige, uitbreidbare AI-agenten te bouwen, implementeren en schalen zonder dat zij de onderliggende reken- en opslagmiddelen hoeven te beheren. Het is vooral nuttig voor bedrijfsapplicaties doordat het een volledig beheerste service is met beveiliging op ondernemingsniveau.
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) is een beheerde service, geen tweede agentframework. Het is van belang waar een tool wordt uitgevoerd: Foundry voert gehoste tools uit, zoals Code Interpreter, terwijl je toepassing een aangepaste functieaanroep moet uitvoeren en het resultaat ervan moet teruggeven. Een gesprek kan de geschiedenis tussen beurten opslaan; de klassieke thread/run-API is niet nodig.
 
-Vergeleken met ontwikkeling met de LLM API direct biedt Microsoft Foundry Agent Service enkele voordelen, waaronder:
+Stel je een verkoopanalist bij Contoso voor. Een lokale functie kan geautoriseerde verkoopcijfers ophalen. Vervolgens kan een gehoste tool die cijfers analyseren zonder modelgegenereerde code op het werkstation van de analist uit te voeren.
 
-- Automatische functieaanroepen – geen noodzaak om een toolaanroep te ontleden, de tool aan te roepen en het antwoord af te handelen; dit wordt nu server-side afgehandeld
-- Beveiligd beheerde data – in plaats van zelf de gespreksstatus te beheren, kun je vertrouwen op threads die alle benodigde informatie bewaren
-- Kant-en-klare tools – tools die je kunt gebruiken om met je databronnen te interacteren, zoals Bing, Azure AI Search en Azure Functions.
+![Agentservice in actie](../../../translated_images/nl/agent-service-in-action.34fb465c9a84659e.webp)
 
-De beschikbare tools in Microsoft Foundry Agent Service zijn onder te verdelen in twee categorieën:
+In het volgende voorbeeld wordt de analysestap geïsoleerd met behulp van synthetische cijfers. Het voorbeeld roept de Responses API van het project rechtstreeks aan, zonder een persistente agent te maken. Voor [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) zijn een ondersteund model en een ondersteunde regio vereist; er kunnen afzonderlijke kosten voor de container in rekening worden gebracht. Deze is **niet** nodig voor het notitieblok van de les.
 
-1. Kennis Tools:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">Aansluiting met Bing Search</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">Bestandszoekfunctie</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=overview-azure-ai-search" target="_blank">Azure AI Search</a>
-
-2. Actie Tools:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/function-calling?tabs=python&pivots=overview" target="_blank">Functieaanroepen</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">Code Interpreter</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">OpenAPI gedefinieerde tools</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-functions?pivots=overview" target="_blank">Azure Functions</a>
-
-De Agent Service stelt ons in staat deze tools gezamenlijk als een `toolset` te gebruiken. Het maakt ook gebruik van `threads` die de geschiedenis van berichten uit een specifiek gesprek bijhouden.
-
-Stel je voor dat je een verkoopagent bent bij een bedrijf genaamd Contoso. Je wilt een conversatie-agent ontwikkelen die vragen over je verkoopgegevens kan beantwoorden.
-
-De volgende afbeelding illustreert hoe je Microsoft Foundry Agent Service zou kunnen gebruiken om je verkoopgegevens te analyseren:
-
-![Agentiedienst in Actie](../../../translated_images/nl/agent-service-in-action.34fb465c9a84659e.webp)
-
-Om een van deze tools met de service te gebruiken, kunnen we een client aanmaken en een tool of toolset definiëren. Om dit praktisch te implementeren kunnen we de volgende Python-code gebruiken. De LLM kan dan kijken naar de toolset en besluiten of hij de door de gebruiker gemaakte functie `fetch_sales_data_using_sqlite_query` gebruikt, of de kant-en-klare Code Interpreter, afhankelijk van de gebruikersvraag.
-
-```python 
+```python
 import os
+
 from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
-from fetch_sales_data_functions import fetch_sales_data_using_sqlite_query # fetch_sales_data_using_sqlite_query functie die te vinden is in een fetch_sales_data_functions.py bestand.
-from azure.ai.projects.models import ToolSet, FunctionTool, CodeInterpreterTool
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
 
-project_client = AIProjectClient.from_connection_string(
-    credential=DefaultAzureCredential(),
-    conn_str=os.environ["PROJECT_CONNECTION_STRING"],
-)
-
-# Initialiseer toolset
-toolset = ToolSet()
-
-# Initialiseer function calling agent met de fetch_sales_data_using_sqlite_query functie en voeg deze toe aan de toolset
-fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
-toolset.add(fetch_data_function)
-
-# Initialiseer Code Interpreter tool en voeg deze toe aan de toolset.
-code_interpreter = CodeInterpreterTool()toolset.add(code_interpreter)
-
-agent = project_client.agents.create_agent(
-    model="gpt-5-mini", name="my-agent", instructions="You are helpful agent", 
-    toolset=toolset
-)
+load_dotenv()
+credential = AzureCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID") or "")
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    with project.get_openai_client() as client:
+        response = client.responses.create(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            tools=[{"type": "code_interpreter", "container": {"type": "auto"}}],
+            input="Use Python to calculate the mean of these quarterly sales figures: 120, 135, 128, 157.",
+        )
+        print(response.output_text)
 ```
 
-## Wat zijn de speciale overwegingen bij het gebruik van het Tool Gebruik Ontwerppatroon om betrouwbare AI-agenten te bouwen?
+## Met welke speciale aandachtspunten moet rekening worden gehouden om met het ontwerppatroon voor toolgebruik betrouwbare AI-agenten te bouwen?
 
-Een veelvoorkomende zorg bij dynamisch door LLM's gegenereerde SQL is de veiligheid, met name het risico op SQL-injectie of kwaadaardige acties zoals het verwijderen of manipuleren van de database. Hoewel deze zorgen terecht zijn, kunnen ze effectief worden verminderd door de toegangsrechten van de database correct te configureren. Voor de meeste databases houdt dit in dat de database als alleen-lezen wordt ingesteld. Voor databaseservices zoals PostgreSQL of Azure SQL moet de app een alleen-lezen (SELECT) rol toegewezen krijgen.
+Een veelvoorkomend probleem bij SQL die dynamisch door LLM's wordt gegenereerd, is beveiliging, met name het risico op SQL-injectie of schadelijke acties, zoals het verwijderen of manipuleren van de database. Hoewel deze zorgen terecht zijn, kunnen ze effectief worden beperkt door de toegangsrechten voor de database goed te configureren. Voor de meeste databases houdt dit in dat de database als alleen-lezen wordt ingesteld. Voor databaseservices zoals PostgreSQL of Azure SQL moet de app een alleen-lezenrol (SELECT) krijgen.
 
-Het draaien van de app in een veilige omgeving verhoogt de bescherming nog verder. In bedrijfsscenario's worden gegevens doorgaans extraheerd en getransformeerd vanuit operationele systemen naar een alleen-lezen database of datawarehouse met een gebruiksvriendelijk schema. Deze aanpak zorgt ervoor dat de data veilig, geoptimaliseerd voor prestaties en toegankelijkheid is, en dat de app beperkte, alleen-lezen toegang heeft.
+De app in een beveiligde omgeving uitvoeren biedt extra bescherming. In bedrijfsscenario's worden gegevens doorgaans uit operationele systemen gehaald en omgezet in een alleen-lezen database of datawarehouse met een gebruiksvriendelijk schema. Zo zijn de gegevens beveiligd en geoptimaliseerd voor prestaties en toegankelijkheid, terwijl de app alleen-lezen toegang met beperkte rechten heeft.
 
-## Voorbeeldcodes
+## Voorbeeldcode
+
+Voltooi de [installatie van het Foundry-notitieblok](../00-course-setup/README.md#verify-your-setup). Het Python-notitieblok gebruikt lokale toolfuncties; er is geen externe toolserver of API-sleutel voor het model nodig.
 
 - Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
-## Meer vragen over het Tool Gebruik Ontwerppatroon?
+## Heb je nog vragen over de ontwerppatronen voor toolgebruik?
 
-Sluit je aan bij de [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) om andere leerlingen te ontmoeten, kantooruren bij te wonen en je vragen over AI-agenten beantwoord te krijgen.
+Word lid van de [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) om andere cursisten te ontmoeten, deel te nemen aan spreekuren en antwoord te krijgen op je vragen over AI-agenten.
 
 ## Aanvullende bronnen
 
-- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service Workshop</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writer Multi-Agent Workshop</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework Overzicht</a>
+- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Workshop Azure AI Agents Service</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Workshop Contoso Creative Writer met meerdere agenten</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Overzicht van Microsoft Agent Framework</a>
 
+## Deze agent testen (optioneel)
 
-## Deze Agent Smoke-Testen (Optioneel)
+Nadat je in [Les 16](../16-deploying-scalable-agents/README.md) hebt geleerd hoe je agenten implementeert, kun je deze les-`TravelToolAgent` kort testen (roept het nog steeds zijn tools aan en geeft het antwoord?) met [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Zie [`tests/README.md`](../tests/README.md) voor instructies om het uit te voeren.
 
-Nadat je hebt geleerd om agents te implementeren in [Les 16](../16-deploying-scalable-agents/README.md), kun je deze les zijn `TravelToolAgent` smoke-testen (roept hij nog steeds zijn tools aan en antwoordt hij?) met [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Zie [`tests/README.md`](../tests/README.md) voor hoe je het kunt uitvoeren.
+## Vorige les
 
-## Vorige Les
+[Inzicht in agentische ontwerppatronen](../03-agentic-design-patterns/README.md)
 
-[Begrip van Agentic Design Patterns](../03-agentic-design-patterns/README.md)
+## Volgende les
 
-## Volgende Les
-
-[Agentic RAG](../05-agentic-rag/README.md)
+[Agentische RAG](../05-agentic-rag/README.md)
 
 ---
 

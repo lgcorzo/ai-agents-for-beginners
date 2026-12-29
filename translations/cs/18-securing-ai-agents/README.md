@@ -1,66 +1,69 @@
-[Sledujte video lekce: Zabezpečení AI agentů pomocí kryptografických potvrzení](https://youtu.be/PLACEHOLDER_VIDEO_ID)
+[Podívejte se na video lekce: Zabezpečení agentů AI pomocí kryptografických potvrzení](https://youtu.be/PLACEHOLDER_VIDEO_ID)
 
-> _(Video lekce a náhled bude přidán týmem Microsoftu po sloučení, v souladu se vzorem lekcí 14 / 15.)_
+> _(Video lekce a miniaturu po sloučení doplní tým Microsoft Content v souladu se vzorem lekcí 14 / 15.)_
 
-# Zabezpečení AI agentů pomocí kryptografických potvrzení
+# Zabezpečení agentů AI pomocí kryptografických potvrzení
 
 ## Úvod
 
-Tato lekce pokryje:
+Tato lekce se bude věnovat:
 
-- Proč jsou auditní stopy pro AI agenty důležité pro shodu, ladění a důvěru.
-- Co je to kryptografické potvrzení a jak se liší od nepodepsané logové položky.
-- Jak vyrobit podepsané potvrzení pro volání nástroje agenta v čistém Pythonu.
-- Jak ověřit potvrzení offline a detekovat manipulaci.
-- Jak propojit potvrzení do řetězce tak, že odstranění nebo přeskupení jednoho způsobí přerušení řetězce.
-- Co potvrzení dokazují a co explicitně nedokazují.
+- Proč jsou auditní záznamy agentů AI důležité pro dodržování předpisů, ladění a důvěru.
+- Co je kryptografické potvrzení a jak se liší od nepodepsaného řádku protokolu.
+- Jak v běžném Pythonu vytvořit podepsané potvrzení volání nástroje agentem.
+- Jak potvrzení ověřit offline a odhalit manipulaci.
+- Jak potvrzení řetězit, aby odstranění nebo změna pořadí některého z nich řetězec porušily.
+- Co potvrzení dokazují a co výslovně nedokazují.
 
-## Výukové cíle
+## Cíle učení
 
-Po absolvování této lekce budete umět:
+Po dokončení této lekce budete vědět, jak:
 
-- Identifikovat způsoby selhání, které motivují kryptografický původ akcí agentů.
-- Vytvořit potvrzení podepsané Ed25519 nad kanonickým JSON payloadem.
-- Ověřit potvrzení nezávisle pomocí pouze veřejného klíče podepisovatele.
-- Detekovat manipulaci opětovným provedením ověření u upraveného potvrzení.
-- Vytvořit sekvenci potvrzení v hash-řetězu a vysvětlit, proč je řetězec důležitý.
-- Rozlišit hranici mezi tím, co potvrzení dokazují (přiřazení, integrita, pořadí) a co nedokazují (správnost akce, správnost politiky).
+- Určit režimy selhání, které vedou k potřebě kryptografického doložení původu akcí agenta.
+- Vytvořit potvrzení podepsané algoritmem Ed25519 nad kanonickou datovou částí JSON.
+- Nezávisle ověřit potvrzení pouze pomocí veřejného klíče podepisujícího.
+- Odhalit manipulaci opětovným ověřením upraveného potvrzení.
+- Vytvořit posloupnost potvrzení propojenou hashi a vysvětlit, proč na řetězci záleží.
+- Rozpoznat hranici mezi tím, co potvrzení dokazují (přiřazení původu, integritu, pořadí), a tím, co nedokazují (správnost akce, řádnost zásad).
 
-## Problém: Auditní stopa vašeho agenta
+## Problém: auditní záznamy vašeho agenta
 
-Představte si, že jste nasadili AI agenta pro Contoso Travel. Agent čte požadavky zákazníků, volá API leteckých společností pro vyhledávání možností a rezervuje místa za zákazníka. Minulý kvartál agent zpracoval 50 000 rezervací.
+Představte si, že jste nasadili agenta AI pro společnost Contoso Travel. Agent čte požadavky zákazníků, volá rozhraní API pro lety, aby vyhledal možnosti, a jménem zákazníků rezervuje místa. V minulém čtvrtletí agent zpracoval 50 000 rezervací.
 
-Dnes přijde auditor. Položí jednoduchou otázku: „Ukažte mi, co váš agent dělal.“
+Dnes přichází auditor. Položí jednoduchou otázku: „Ukažte mi, co váš agent dělal.“
 
-Předáte mu své logy. Auditor se podívá a položí těžší otázku: „Jak vím, že tyto logy nebyly upraveny?“
+Předáte mu soubory protokolů. Auditor si je prohlédne a položí obtížnější otázku: „Jak vím, že tyto protokoly nebyly upraveny?“
 
-To je problém auditní stopy. Většina nasazení agentů dnes spoléhá na:
+To je problém auditních záznamů. Většina dnešních nasazení agentů spoléhá na:
 
-- **Aplikační logy**: psané samotným agentem, upravitelné každý, kdo má přístup k souborovému systému.
-- **Cloudové logovací služby**: odolné proti úpravám na úrovni platformy, ale pouze pokud auditor důvěřuje provozovateli platformy.
-- **Databázové transakční logy**: vhodné pro změny databáze, ale ne pro libovolná volání nástrojů.
+- **Protokoly aplikace**: zapisuje je samotný agent a může je upravit kdokoli s přístupem k souborovému systému.
+- **Cloudové služby pro protokolování**: na úrovni platformy jsou odolné vůči manipulaci, ale pouze pokud auditor důvěřuje provozovateli platformy.
+- **Protokoly databázových transakcí**: hodí se pro změny v databázi, ale ne pro libovolná volání nástrojů.
 
-Žádný z nich nemůže odpovědět na auditorovu otázku, aniž by auditor musel někomu důvěřovat (vám, vašemu cloudovému poskytovateli, vašemu dodavateli databáze). Pro interní použití je tato důvěra často přijatelná. Pro regulované pracovní zátěže (finance, zdravotnictví, cokoliv podléhající EU AI Act) ne.
+Nic z toho nedokáže odpovědět na auditorovu otázku, aniž by auditor musel někomu důvěřovat (vám, vašemu poskytovateli cloudu, dodavateli databáze). Pro interní použití je taková důvěra často přijatelná. U regulovaných úloh (finance, zdravotnictví, cokoli, na co se vztahuje nařízení EU o AI) to přijatelné není.
 
-Kryptografická potvrzení tento problém řeší tím, že každou akci agenta lze ověřit nezávisle. Auditor vám nemusí důvěřovat. Potřebuje pouze váš veřejný klíč a samotné potvrzení.
+Kryptografická potvrzení tento problém zmírňují tím, že podepsané prohlášení lze nezávisle
+ověřit. Auditor stále potřebuje nezávislý důvod k důvěře v podpisový klíč a
+komponentu, která prohlášení vytvořila. Vložený klíč dokazuje vnitřní konzistenci,
+nikoli identitu vydavatele ani místo vynucování.
 
-## Co je to kryptografické potvrzení?
+## Co je kryptografické potvrzení?
 
-Potvrzení je JSON objekt, který zaznamenává, co agent udělal, podepsaný digitálním podpisem.
+Potvrzení je objekt JSON, který zaznamenává, co agent udělal, a je podepsán digitálním podpisem.
 
 ```mermaid
 flowchart LR
-    A[Agent vyvolá nástroj] --> B[Sestavit data účtenky]
-    B --> C[Kanonizovat JSON RFC 8785]
-    C --> E[Ed25519 podepsat kanonické bajty]
-    E --> F[Účtenka s podpisem]
-    F --> G[Auditor ověřuje offline]
-    G --> H{Platný podpis?}
-    H -- yes --> I[Důkaz odolný proti manipulaci]
-    H -- no --> J[Účtenka zamítnuta]
+    A[Agent invokes a tool] --> B[Build receipt payload]
+    B --> C[Canonicalize JSON RFC 8785]
+    C --> E[Ed25519 sign canonical bytes]
+    E --> F[Receipt with signature]
+    F --> G[Auditor verifies offline]
+    G --> H{Signature valid?}
+    H -- yes --> I[Signed statement is intact]
+    H -- no --> J[Receipt rejected]
 ```
 
-Minimalistické potvrzení vypadá takto:
+Minimální potvrzení vypadá takto:
 
 ```json
 {
@@ -81,32 +84,32 @@ Minimalistické potvrzení vypadá takto:
 }
 ```
 
-Tři vlastnosti provádějí práci:
+Zásadní jsou tři vlastnosti:
 
-1. **Podpis**. Potvrzení je podepsané branou agenta (gateway) pomocí soukromého klíče Ed25519. Každý, kdo má odpovídající veřejný klíč, může podpis ověřit offline. Úprava jakéhokoli pole podpis zneplatní.
+1. **Podpis**. Potvrzení podepisuje brána agenta pomocí soukromého klíče Ed25519. Kdokoli s odpovídajícím veřejným klíčem může podpis ověřit offline. Spoléhající se strana musí tento klíč připnout nebo jej získat z důvěryhodného registru mimo samotné potvrzení. Manipulace s libovolným podepsaným polem podpis zneplatní.
 
-2. **Kanonické kódování**. Před podpisem je potvrzení serializováno pomocí JSON Canonicalization Scheme (JCS, RFC 8785). To zajišťuje, že dvě implementace, které vytvoří stejný logický obsah, vytvoří bajtově totožný výstup. Bez kanonizace by různé JSON serializéry vytvářely odlišné podpisy pro stejný obsah.
+2. **Kanonické kódování**. Před podpisem se potvrzení serializuje pomocí schématu JSON Canonicalization Scheme (JCS, RFC 8785). Tím se zajistí, že dvě implementace vytvářející stejné logické potvrzení vytvoří výstup totožný po bajtech. Bez kanonizace by různé serializátory JSON vytvářely pro stejný obsah různé podpisy.
 
-3. **Hashový řetězec**. Pole `previous_receipt_hash` spojuje každé potvrzení s tím předchozím. Odstranění nebo přeskupení potvrzení rozbije každý následující řetězový článek. Manipulace se stává viditelnou na úrovni řetězce i když jsou jednotlivé podpisy obcházeny.
+3. **Řetězení hashů**. Pole `previous_receipt_hash` propojuje každé potvrzení s předchozím. Odstranění nebo změna pořadí potvrzení přeruší předloženou posloupnost. Odhalení zkrácení nebo přepisu provedeného podepisujícím však vyžaduje také připnutou aktuální hlavu řetězce, nezávisle dosvědčený kontrolní bod nebo ověřený závazek vůči uzavřené množině.
 
-Společně tyto vlastnosti zajišťují tři garance:
+Tyto vlastnosti společně poskytují tři záruky:
 
-- **Přiřazení**: tento klíč podepsal tento obsah.
-- **Integrita**: obsah se od doby podpisu nezměnil.
-- **Pořadí**: toto potvrzení přišlo po tomto potvrzení v řetězci.
+- **Přiřazení ke klíči**: tento klíč podepsal tento obsah. Přiřazení k organizaci nebo osobě vyžaduje důvěryhodné propojení s klíčem.
+- **Integrita**: obsah se od podpisu nezměnil.
+- **Pořadí v rámci ověřené posloupnosti**: toto potvrzení odkazuje na dané předchozí potvrzení.
 
 ## Vytvoření potvrzení v Pythonu
 
-K výrobě potvrzení nepotřebujete speciální knihovnu. Kryptografické primitiva jsou široce dostupná a logika zabere pár desítek řádků Pythonu.
+K vytvoření potvrzení nepotřebujete speciální knihovnu. Kryptografické primitivy jsou široce dostupné a logika zabere jen několik desítek řádků Pythonu.
 
-Praktické cvičení v `code_samples/18-signed-receipts.ipynb` provádí celý proces. Stručná verze:
+Praktická cvičení v `code_samples/18-signed-receipts.ipynb` vás provedou celým postupem. Soubor `code_samples/18-signed-receipts.execution-receipt.json` spravovaný ve zdrojové kódové základně zaznamenává přesný hash notebooku, prostředí Pythonu, počet buněk a výsledky kontrol z posledního čistého spuštění, aniž by měnil uložené výstupy lekce. Stručné shrnutí:
 
 ```python
 import json
 import hashlib
 import base64
 from nacl import signing
-from jcs import canonicalize  # Canonical JSON podle RFC 8785
+from jcs import canonicalize  # RFC 8785 canonical JSON
 
 def b64url_nopad(data: bytes) -> str:
     return base64.urlsafe_b64encode(data).decode("ascii").rstrip("=")
@@ -115,11 +118,12 @@ def sha256_canonical(obj) -> str:
     """SHA-256 of a Python object's JCS-canonical JSON form."""
     return f"sha256:{hashlib.sha256(canonicalize(obj)).hexdigest()}"
 
-# Vygenerujte nebo načtěte podpisový klíč (v produkci uložit do trezoru klíčů)
+# Generate or load a signing key (in production, store in a key vault)
 signing_key = signing.SigningKey.generate()
 verify_key = signing_key.verify_key
+TRUSTED_PUBLIC_KEYS = {b64url_nopad(bytes(verify_key))}  # pinned out of band by the verifier
 
-# Sestavte obsah účtenky (zatím bez podpisu)
+# Build the receipt payload (no signature yet)
 tool_args = {"origin": "SYD", "destination": "LAX"}
 tool_result = [{"flight": "QF11", "price": 1850, "stops": 0}]
 
@@ -135,11 +139,11 @@ payload = {
     "previous_receipt_hash": None,
 }
 
-# Kanonizujte a podepište bajty JCS přímo. PureEdDSA interně hashuje.
+# Canonicalize and sign the JCS bytes directly. PureEdDSA hashes internally.
 canonical_bytes = canonicalize(payload)
 signature_bytes = signing_key.sign(canonical_bytes).signature
 
-# Připojte strukturovaný objekt podpisu.
+# Attach a structured signature object.
 receipt = {
     **payload,
     "signature": {
@@ -150,243 +154,283 @@ receipt = {
 }
 ```
 
-To je celý podpisový pipeline. V notebooku jsou probrány všechny kroky.
+To je celý proces podepisování. Cvičení v notebooku vás provedou každým krokem.
 
-## Ověření potvrzení a detekce manipulace
+## Ověření potvrzení a odhalení manipulace
 
-Ověření je inverzní operace:
+Ověření je opačný postup:
 
 ```python
 import base64
 import hashlib
 from nacl import signing
-from nacl.exceptions import BadSignatureError
+from nacl.exceptions import CryptoError
 from jcs import canonicalize
 
 def b64url_decode(s: str) -> bytes:
+    # Strict: Python's decoder skips characters outside the alphabet and also
+    # accepts padding, the standard +/ alphabet and non-zero spare bits.
+    # Re-encoding and comparing accepts only the one unpadded base64url form.
     padding = "=" * ((4 - len(s) % 4) % 4)
-    return base64.urlsafe_b64decode(s + padding)
+    data = base64.urlsafe_b64decode(s + padding)
+    if base64.urlsafe_b64encode(data).decode("ascii").rstrip("=") != s:
+        raise ValueError("not canonical unpadded base64url")
+    return data
 
-def verify_receipt(receipt: dict) -> bool:
-    # Podpis je strukturovaný objekt: {"alg", "sig", "public_key"}.
+def verify_receipt(receipt: dict, trusted_public_key: str) -> bool:
+    # trusted_public_key is the issuer's key, obtained from somewhere other
+    # than this receipt. Never use receipt["signature"]["public_key"] here:
+    # see "What Receipts Prove (and What They Do Not)" below.
+    # Fails closed: anything malformed returns False instead of raising.
+    if not isinstance(receipt, dict) or not isinstance(trusted_public_key, str):
+        return False
     sig_obj = receipt.get("signature")
-    if not sig_obj or sig_obj.get("alg") != "EdDSA":
+    if not isinstance(sig_obj, dict) or sig_obj.get("alg") != "EdDSA":
+        return False
+    sig_b64 = sig_obj.get("sig")
+    if not isinstance(sig_b64, str):
         return False
 
-    # Zrekonstruujte obsah, který byl skutečně podepsán (vše kromě podpisu).
-    payload = {k: v for k, v in receipt.items() if k != "signature"}
-
-    canonical_bytes = canonicalize(payload)
-
     try:
-        verify_key = signing.VerifyKey(b64url_decode(sig_obj["public_key"]))
-        verify_key.verify(canonical_bytes, b64url_decode(sig_obj["sig"]))
+        # Reconstruct the payload that was actually signed (everything except signature).
+        payload = {k: v for k, v in receipt.items() if k != "signature"}
+        canonical_bytes = canonicalize(payload)
+        verify_key = signing.VerifyKey(b64url_decode(trusted_public_key))
+        verify_key.verify(canonical_bytes, b64url_decode(sig_b64))
         return True
-    except BadSignatureError:
+    except (CryptoError, TypeError, ValueError, KeyError, OverflowError):
+        return False
+    except Exception:
+        # An undecodable key or signature, or a payload that cannot be
+        # canonicalized: fail closed rather than raise.
         return False
 ```
 
-Tato funkce přijímá potvrzení a vrací `True`, pokud je podpis platný, jinak `False`. Žádné volání sítě, žádná závislost na službě, žádná důvěra v třetí stranu.
+Tato funkce přijímá potvrzení a veřejný klíč vydavatele a vrací `True`, pokud je podpis platný, jinak `False`, a to i v případě, že je vstup poškozený. Nepotřebuje síťové volání ani ověřovací službu: jakmile máte klíč vydavatele, ověření probíhá zcela lokálně a offline. Stále však potřebujete tento klíč a musíte jej získat odjinud než ze samotného potvrzení.
 
-Pro předvedení detekce manipulace notebook ukazuje:
+Notebook názorně ukazuje odhalení manipulace:
 
-1. Vytvoření platného potvrzení a potvrzení, že ověření projde.
-2. Úpravu jednoho bajtu v poli `tool_args_hash`.
-3. Opětovné spuštění ověření a zjištění jeho selhání.
+1. Vytvoří platné potvrzení a ověří, že projde ověřením.
+2. Upraví jeden bajt pole `tool_args_hash`.
+3. Znovu spustí ověření a zjistí, že selže.
+4. Znovu provede manipulaci, tentokrát ale znovu podepíše potvrzení klíčem, který útočník vytvořil, a vloží tento klíč do potvrzení.
 
-To je praktická ukázka, že potvrzení jsou evidentní vůči manipulaci: jakákoliv úprava, jakkoliv malá, zničí podpis.
+U čtvrtého kroku stojí za to se zastavit. Toto potvrzení je vnitřně konzistentní: jeho podpis je platný vzhledem k jeho obsahu i klíči, který obsahuje, takže při ověření pomocí klíče z něj projde. Selže až při kontrole pomocí skutečného klíče vydavatele. Kroky 2 a 3 odhalí útočníka, který se neobtěžoval s novým podpisem; krok 4 odhalí toho, kdo to udělal.
 
-## Řazení potvrzení pro vícekrokové agenty
+Jde o praktickou ukázku toho, že potvrzení odhalují manipulaci: jakákoli změna podepsaného pole podpis poruší, pokud ověřujete pomocí klíče, který útočník nedodal. Samotný objekt `signature` nepatří mezi podepsané bajty, a proto musí ověřovací klíč pocházet odjinud než z potvrzení.
 
-Jedno podepsané potvrzení chrání jednu akci. Řetězec potvrzení chrání posloupnost.
+## Řetězení potvrzení u agentů s více kroky
+
+Jediné podepsané potvrzení chrání jednu akci. Řetězec potvrzení chrání posloupnost.
 
 ```mermaid
 flowchart LR
-    R0[Výpis 0<br/>genesis] --> R1[Výpis 1]
-    R1 --> R2[Výpis 2]
-    R2 --> R3[Výpis 3]
+    R0[Receipt 0<br/>genesis] --> R1[Receipt 1]
+    R1 --> R2[Receipt 2]
+    R2 --> R3[Receipt 3]
     R1 -. previous_receipt_hash .-> R0
     R2 -. previous_receipt_hash .-> R1
     R3 -. previous_receipt_hash .-> R2
 ```
 
-Každé potvrzení zaznamenává hash potvrzení předchozího. Pro tiché odstranění potvrzení 2 by útočník musel:
+Každé potvrzení zaznamenává hash předchozího potvrzení. Aby útočník mohl bez povšimnutí odstranit potvrzení 2, musel by:
 
-- Upravit pole `previous_receipt_hash` potvrzení 3 (rozbije podpis potvrzení 3), NEBO
-- Padělat nový podpis upraveného potvrzení 3 (vyžaduje soukromý klíč agenta).
+- Upravit pole `previous_receipt_hash` potvrzení 3 (čímž poruší podpis potvrzení 3), NEBO
+- Vytvořit nový podpis upraveného potvrzení 3 (k čemuž potřebuje soukromý klíč agenta).
 
-Pokud je soukromý klíč v hardwarovém úložišti a veřejný klíč zveřejníte s každým potvrzením, žádný z těchto útoků není možný bez odhalení.
+Pokud je soukromý klíč uložen v hardwarovém trezoru klíčů a ověřovatelé kontrolují každé potvrzení pomocí veřejného klíče vydavatele získaného nezávisle (zveřejněná sada JWK nebo připnutá hodnota konfigurace), nelze žádný z těchto útoků provést bez odhalení. Zveřejnění klíče uvnitř každého potvrzení nestačí: útočník může potvrzení znovu podepsat vlastním klíčem a vložit místo něj ten, což je fixture `04_resigned_receipt.json`.
 
-Notebook ukazuje:
+Notebook vás provede těmito kroky:
 
-1. Vytvoření řetězce ze tří potvrzení.
-2. Ověření, že pole `previous_receipt_hash` každého potvrzení odpovídá skutečnému hashi předchozího potvrzení.
-3. Manipulaci s jedním potvrzením uprostřed a zjištění, že se řetězec rozbije právě v tomto bodě.
+1. Vytvoření řetězce tří potvrzení.
+2. Ověření, že `previous_receipt_hash` každého potvrzení odpovídá skutečnému hashi předchozího potvrzení.
+3. Úprava jednoho potvrzení uprostřed řetězce a sledování, jak se řetězec přeruší přesně v daném místě.
 
-Takto vytvoříte auditní stopu, kterou může externí auditor ověřit bez důvěry v vás.
+Takto vytvoříte auditní záznam, který může externí auditor ověřit pomocí vlastních
+připnutých klíčů vydavatele a kontrolních bodů řetězce, aniž by musel důvěřovat vašemu proměnlivému úložišti protokolů.
 
-## Co potvrzení dokazují (a co nedokazují)
+## Co potvrzení dokazují (a co ne)
 
-Toto je nejdůležitější část této lekce. Potvrzení jsou silná, ale jejich síla je omezená.
+Toto je nejdůležitější část této lekce. Potvrzení jsou mocná, ale jejich možnosti mají své hranice.
 
 **Potvrzení dokazují tři věci:**
 
-1. **Přiřazení**: konkrétní klíč podepsal konkrétní payload.
-2. **Integrita**: payload se od doby podpisu nezměnil.
-3. **Pořadí**: toto potvrzení přišlo po tom potvrzení v hashovém řetězci.
+1. **Přiřazení původu**: konkrétní klíč podepsal konkrétní datovou část.
+2. **Integritu**: datová část se od podpisu nezměnila.
+3. **Pořadí v předložené ověřené posloupnosti**: toto potvrzení odkazuje na dané předchozí potvrzení.
 
-**Potvrzení nedokazují:**
+**Potvrzení NEDOKAZUJÍ:**
 
-1. **Správnost**: že akce agenta byla správná akce. Potvrzení může být podepsáno i pro špatnou odpověď stejně jako pro správnou.
+1. **Správnost**: že akce agenta byla správnou akcí. Potvrzení lze stejně snadno podepsat pro nesprávnou odpověď jako pro správnou.
+2. **Dodržení zásad**: že zásady uvedené v `policy_id` byly skutečně vyhodnoceny nebo že by tuto akci povolily, kdyby byly ověřeny. Potvrzení zaznamenává, co bylo tvrzeno, nikoli co bylo vynuceno.
+3. **Identitu nad rámec klíče**: potvrzení říká „tento klíč podepsal tento obsah“. Neříká „tento člověk to schválil“. Propojení klíče s osobou nebo organizací vyžaduje samostatnou infrastrukturu identit (adresář, registr veřejných klíčů atd.).
+4. **Pravdivost vstupů**: pokud agent dostane zmanipulovaný prompt a jedná na jeho základě, potvrzení akci věrně zaznamená. Potvrzení navazují na ověřování vstupů, nenahrazují ho.
+5. **Provedení nebo účinek v reálném světě**: potvrzení vytvořené po volání zaznamenává, co podle vydavatele nastalo. Důkaz o přijetí nebo sladění s externím účinkem vyžaduje důkazy od skutečného vykonavatele nebo na hranici poskytovatele.
+6. **Úplnost**: chybějící potvrzení může znamenat, že akce byla zablokována, vynechána, ztracena nebo nebyla instrumentována. Nepřítomnost se stává důkazem pouze v rámci ověřené uzavřené množiny.
+7. **Důvěryhodný čas**: podepsané časové razítko dokazuje, že podepisující uvedl danou hodnotu, nikoli že byla správná. Důvěryhodný čas vyžaduje samostatnou časovou autoritu nebo dosvědčený kontrolní bod.
 
-2. **Soulad s politikou**: že politika uvedená v `policy_id` byla skutečně vyhodnocena, nebo že by toto jednání povolila, pokud by bylo zkontrolováno. Potvrzení zaznamenává, co bylo tvrzeno, ne co bylo vynuceno.
-3. **Identita za klíčem**: potvrzení říká „tento klíč podepsal tento obsah.“ Neposkytuje informaci „tento člověk to autorizoval.“ Pro propojení klíče s osobou nebo organizací je potřeba samostatná identitní infrastruktura (adresář, rejstřík veřejných klíčů atd.).
-4. **Pravdivost vstupů**: pokud agent dostane zmanipulovaný prompt a podle něj jedná, potvrzení věrně zaznamenává danou akci. Potvrzení jsou následkem validace vstupu, nejsou jejím náhradou.
+**Klíč v potvrzení není klíč, kterým ověřujete.** Vyplývá to z bodu 3 a je to jediné místo, kde tento rozdíl musí změnit váš kód, nejen vaše chápání. `public_key` v ukázce výše je uveden proto, aby byl příklad samostatný. Ověřovatel mu nikdy nesmí důvěřovat. Kdokoli může vzít potvrzení, upravit ho, podepsat klíčem, který si vytvořil, a tento klíč do něj vložit; výsledné potvrzení se při ověření samo proti sobě dokonale shoduje. Jde o fixture `04_resigned_receipt.json` v `sample_receipts/`, a proto `verify_receipt` výše přijímá klíč jako argument, místo aby jej četla z potvrzení. Klíč vydavatele získejte nezávisle, ze sady JWK v kontrolním seznamu pro produkční prostředí níže nebo z jiného předem připnutého důvěryhodného zdroje, a ověřujte pomocí něj. Podpis ověřený klíčem, který dorazil ve stejné obálce, dokazuje pouze to, že je obálka vnitřně konzistentní.
 
 Tato hranice je důležitá ze dvou důvodů:
 
-- Říká vám, k čemu jsou potvrzení užitečná: k tomu, aby bylo možné auditovat chování agenta a aby bylo zřejmé jakékoliv manipulace, a to i přes organizační hranice.
-- Říká vám, jaké další vrstvy ještě potřebujete: validaci vstupu (Lekce 6), vynucování politiky (stručně uvedeno níže) a identitní infrastrukturu (mimo rozsah této lekce).
+- Ukazuje, k čemu jsou potvrzení užitečná: umožňují auditovat chování agenta a odhalit manipulaci, a to i napříč organizačními hranicemi.
+- Ukazuje, jaké další vrstvy stále potřebujete: ověřování vstupů (lekce 6), vynucování zásad (stručně popsáno níže) a infrastrukturu identit (která přesahuje rámec této lekce).
 
-Častou chybou je předpokládat, že „máme potvrzení“ znamená „jsme řízeni.“ Není tomu tak. Potvrzení jsou základ. Řízení je systém, který na něm vybudujete.
+Častou chybou je předpoklad, že „máme potvrzení“ znamená „máme zajištěnou správu a řízení“. Není tomu tak. Potvrzení jsou základem. Správa a řízení je systém, který nad nimi vybudujete.
 
-## Dokázání, že člověk schválil přesnou akci
+## Propojení podpisu schvalovatele s přesnou akcí
 
-Bod 3 výše stojí za vlastní sekci: potvrzení akce říká „tento klíč podepsal tento obsah,“ nikdy ne „člověk to autorizoval.“ Pro akce s vysokým rizikem (vrácení peněz, mazání, bankovní převody) požadují rámce řízení právě tento chybějící výrok, který lze vyrobit pomocí stejných primitiv, která jste v této lekci již použili.
+Bod 3 výše si zaslouží vlastní část: potvrzení akce říká „tento klíč podepsal tento obsah“, nikdy ne „člověk to schválil“. U vysoce rizikových akcí (vrácení peněz, mazání, bankovní převody) může samostatný podpis schvalovatele propojit přesnou akci. Propojení tohoto klíče s člověkem a ověření jeho přítomnosti zůstávají samostatnými odpovědnostmi.
 
-Následující poznámkový blok `code_samples/human-authorization-receipts.ipynb` přidává druhý typ potvrzení, `human.approval.v1`, ve stejném obalovém formátu jako potvrzení z této lekce (typovaný payload podepsaný Ed25519 přes jeho kanonické JCS bajty, s objektem `signature` mimo podepsané bajty). Pojmenovaný schvalovatel podepíše **celou kanonickou akci a její digest** před vykonáním; potvrzení akce agenta nese **stejný digest akce** a `parent_approval_ref`, tj. `receipt_hash` schválení, stejný konvenční způsob jako `previous_receipt_hash` v řetězci, který jste vybudovali výše. Jedno `verify_chain` ověřuje oba artefakty pod **samostatnými registrovanými klíči** (klíče schvalovatele vs klíče agenta), takže kódová cesta je sdílená, ale autority nikdy.
+Navazující notebook `code_samples/human-authorization-receipts.ipynb` přidává druhý druh potvrzení, `human.approval.v1`, ve stejném tvaru obálky jako potvrzení v této lekci (typovaná datová část podepsaná algoritmem Ed25519 nad jejími kanonickými bajty JCS, přičemž objekt `signature` zůstává mimo podepsané bajty). Klíč schvalovatele podepisuje **celou kanonickou akci a její digest**; klíč agenta podepisuje tvrzení obsahující **stejný digest akce** a `parent_approval_ref`, `receipt_hash` schválení, podle stejné konvence jako `previous_receipt_hash` v řetězci vytvořeném výše. Jeden `verify_chain` prochází oba artefakty pomocí **samostatných připnutých registrů klíčů** (klíče schvalovatele oproti klíčům agenta), takže cesta v kódu je společná, ale autority se nikdy neslučují.
 
-Vlastnost, kterou toto umožňuje, pečlivě vyjádřeno: *člověk schválil právě tuto přesnou akci a agent přesně tuto schválenou akci vykonal.* Testovací příklady v poznámkovém bloku dělají tuto vlastnost skutečnou, nikoli jen tvrzenou:
+Vlastnost, kterou tím získáte, lze přesně formulovat takto: *připnutý klíč schvalovatele podepsal tuto přesnou
+akci a klíč agenta později podepsal prohlášení obsahující stejný digest akce.*
+To je užitečný důkaz, ale samo o sobě nedokazuje, že byla akce provedena. Chcete-li
+řídit provedení, je nutné přesné schválení také jednou rezervovat a spotřebovat na
+skutečné hranici vykonavatele; neznámé výsledky od poskytovatele musí zůstat neznámé, nikoli být
+slepě znovu vyhodnoceny. Testovací příklady odmítnutí v notebooku ověřují vrstvu řetězce potvrzení:
 
-- klasická sada: manipulace, zmatkový zástupce, přehrání, padělané klíče na obou stranách, chybný vstup;
-- **zastaralá autorita**: podpis, který stále ověřuje, přesto zamítnuto, protože se posunula verze politiky, klíč schvalovatele byl odstraněn z registrovaného seznamu nebo schválení vypršelo před vykonáním;
-- **náhrada digestu**: platně podepsané potvrzení akce odkazující na *skutečné* schválení, které vázá *jinou* kanonickou akci.
+- manipulaci, zmateného zástupce, zfalšované klíče na kterékoli straně a nesprávně formátovaný vstup;
+- **zastaralou autoritu**: podpis, který je stále platný, ale přesto je odmítnut, protože se změnila verze zásad, klíč schvalovatele byl odebrán z připnutého registru nebo platnost schválení vypršela před zadaným časem ověření;
+- **záměnu digestu**: platně podepsané potvrzení akce odkazující na *skutečné* schválení, které váže *jinou* kanonickou akci.
 
-Každé selhání zamítne z důvodu, takže auditor, který čte zamítnutí, může poznat, zda autorita ztratila platnost nebo zda se změnila vykonaná akce. Pravidlo, které poznámkový blok učí: podepsané schválení samo o sobě není autorita. Autorita existuje pouze tehdy, když obě potvrzení stále vážou v okamžiku vykonání na stejnou kanonickou akci. Potvrzení schválení člověkem je vzdělávací kompozicí definovanou v této lekci, není typem potvrzení definovaným v `draft-farley-acta-signed-receipts`.
+Každé selhání je odmítnuto s odlišným důvodem, takže auditor čtoucí záznam o odmítnutí pozná, zda autorita zastarala, nebo se změnila deklarovaná akce. Ověřování je pouze pro čtení a lze je opakovat: nespotřebovává schválení ani nevolá poskytovatele. Samostatný vykonavatel potřebuje trvalou atomickou ochranu proti opakovanému použití a výslovné výsledky úspěchu, selhání a neurčitého stavu. Potvrzení lidského schválení je vzdělávací kompozice definovaná touto lekcí, nikoli typ potvrzení definovaný v `draft-farley-acta-signed-receipts`.
 
-## Použití v produkci
+## Odkazy pro produkční prostředí
 
-Python kód této lekce je záměrně jednoduchý, abyste mohli každý řádek přečíst a přesně pochopit, co se děje. V produkci máte dvě možnosti:
+Kód Pythonu v této lekci je záměrně minimální, abyste si mohli přečíst každý řádek a přesně pochopit, co se děje. V produkčním prostředí máte dvě možnosti:
 
-1. **Stavět přímo na kryptografických primitivech.** 50 řádků, které jste viděli výše, stačí pro mnoho případů použití. PyNaCl (Ed25519) a balíček `jcs` (kanonický JSON) jsou dobře udržované a auditované knihovny.
+1. **Vycházet přímo z kryptografických primitiv.** 50 řádků, které jste viděli výše, stačí pro mnoho případů použití. PyNaCl (Ed25519) a balíček `jcs` (kanonický JSON) jsou dobře udržované a auditované knihovny.
 
-2. **Použít produkční knihovnu potvrzení.** Několik projektů s otevřeným zdrojovým kódem implementuje stejný vzor s dalšími funkcemi (rotace klíčů, hromadné ověřování, distribuce JWK sad, integrace s politikami):
-   - Podepisovací pipeline používá JCS a signature-scope konvence v nezávislém internetovém návrhu IETF ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), revize 02). Vzdělávací lekce používá jednodušší potvrzení odlišné od obálky návrhu `{payload, signature}` a není prezentována jako konformní implementace. Návrh zveřejňuje sdílený soubor testovacích vektorů ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) pro implementace cílené na jeho formát přenosu dat.
-   - Microsoft Agent Governance Toolkit skládá potvrzení s rozhodnutími politik na bázi Cedar; viz Tutoriál 33 v tomto repozitáři pro reálný příklad od začátku do konce.
-   - Balíčky `protect-mcp` (npm) a `@veritasacta/verify` (npm) poskytují Node.js implementaci podpisu potvrzení a offline ověřování, určené pro zabalení jakéhokoli MCP serveru do důkazu proti manipulaci auditním záznamem, včetně režimu drženého pro spolupodepisování, kdy pozastavená akce vydá schvalovací potvrzení vázané na digest akce (podporované WebAuthn v desktopovém režimu), stejný vzor schvalovacího potvrzení jako v poznámkovém bloku schvalování člověkem výše.
-   - **[nobulex](https://github.com/arian-gogani/nobulex)** Python SDK (`pip install nobulex`) poskytuje stejný vzor Ed25519 + JCS podepisování v Pythonu s integracemi LangChain a CrewAI, včetně zveřejněných testovacích vektorů pro křížovou validaci a mapování souladu přispěné prostřednictvím [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
+2. **Použít produkční knihovnu pro potvrzení.** Několik open-source projektů implementuje stejný vzor s dalšími funkcemi (rotace klíčů, dávkové ověřování, distribuce JWK Set, integrace s nástroji pro správu zásad):
+   - Podepisovací proces používá konvence JCS a rozsahu podpisu z nezávislého internetového návrhu IETF ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), revize 02). Jednoduché výukové potvrzení z této lekce se liší od obálky `{payload, signature}` v návrhu a není prezentováno jako implementace, která by s ním byla v souladu. Návrh zveřejňuje sdílenou sadu testů shody ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) pro implementace, které cílí na jeho formát přenosu.
+   - Microsoft Agent Governance Toolkit kombinuje potvrzení s rozhodnutími o zásadách založenými na Cedar; příklad kompletního procesu najdete v tomto úložišti v kurzu 33.
+   - Balíčky `protect-mcp` (npm) a `@veritasacta/verify` (npm) poskytují implementaci podepisování potvrzení a offline ověřování v Node.js. Jsou určeny k obalení libovolného serveru MCP auditní stopou odolnou proti neoprávněným změnám, včetně toku pozastavení kvůli spolupodepsání, při němž pozastavená akce vytvoří potvrzení o schválení vázané na výtah akce (v desktopovém toku ji zajišťuje WebAuthn). Jde o stejný vzor potvrzení o schválení člověkem jako v sešitu výše.
+   - Pythonové SDK **[nobulex](https://github.com/arian-gogani/nobulex)** (`pip install nobulex`) poskytuje stejný vzor podepisování Ed25519 + JCS v Pythonu s integracemi LangChain a CrewAI, včetně zveřejněných testovacích vektorů pro křížovou validaci a mapování shody přispěného prostřednictvím [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
+   - **[Protokol EMILIA](https://github.com/emiliaprotocol/emilia-protocol)** poskytuje doplňkovou vrstvu vynucování přesných akcí: offline ověřitelná potvrzení o schválení, připnutou autoritu WebAuthn nebo kvóra, jednorázové použití na hranici vykonavatele a explicitní cestu pro neurčitý výsledek. Jeho adaptéry pro frameworky považují potvrzení za nezbytný doklad, nikoli za důkaz, že došlo k externímu účinku.
 
-Rozhodnutí mezi vlastním řešením a použitím knihovny odpovídá rozhodnutí o vlastní nebo knihovní implementaci JWT: obojí je rozumné; knihovna šetří čas a snižuje auditní plochu; cesta od začátku vyžaduje pochopení každé primitivy. Tato lekce učí cestu od začátku, abyste měli základ pro obě možnosti.
+Rozhodnutí, zda si řešení vytvořit sami, nebo použít knihovnu, odpovídá rozhodnutí, zda napsat vlastní knihovnu JWT, nebo použít otestovanou: obě možnosti jsou rozumné; knihovna šetří čas a zmenšuje rozsah auditu; přístup od nuly vás nutí porozumět každému primitivu. Tato lekce vás provede cestou od nuly, abyste měli základ pro obě možnosti.
 
-## Kontrola znalostí
+## Ověření znalostí
 
-Otestujte své porozumění před přechodem na cvičení.
+Než přejdete k praktickému cvičení, ověřte si, co jste se naučili.
 
-**1. Potvrzení je podepsáno privátním Ed25519 klíčem agenta. Auditor má pouze veřejný klíč. Může auditor offline ověřit potvrzení?**
-
-<details>
-<summary>Odpověď</summary>
-
-Ano. Ověření Ed25519 vyžaduje pouze veřejný klíč a podepsané bajty. Žádný síťový požadavek, žádná závislost na službě. To je vlastnost, díky které jsou potvrzení užitečná v uzavřených, víceorganizačních nebo auditních prostředích s nízkou důvěrou.
-</details>
-
-**2. Útočník změní pole `policy_id` v potvrzení, aby tvrdil, že podléhalo benevolentnější politice. Podpis byl však nad původním payloadem. Co se stane při ověření?**
+**1. Potvrzení je podepsáno soukromým klíčem Ed25519 agenta. Auditor má pouze veřejný klíč. Může auditor potvrzení ověřit offline?**
 
 <details>
 <summary>Odpověď</summary>
 
-
-Ověření selhalo. Podpis byl vypočítán nad kanonickými bajty původního obsahu; jakákoli změna pole změní tyto bajty, což činí podpis neplatným. Útočník by potřeboval privátní klíč, aby vytvořil nový platný podpis, což nemá.
+Ano, ke kryptografickému ověření stačí veřejný klíč a podepsané bajty. Auditor
+si ale musí nezávisle na potvrzení opatřit a připnout přijatý veřejný klíč.
+Po nastavení této konfigurace důvěry už není potřeba žádné síťové volání.
 </details>
 
-**3. Proč příjem obsahuje `tool_args_hash` a `result_hash` namísto surových argumentů a výsledku?**
+**2. Útočník upraví pole `policy_id` v potvrzení a tvrdí, že se na něj vztahovaly benevolentnější zásady. Podpis se vztahoval k původní datové části. Co se stane při ověřování?**
 
 <details>
 <summary>Odpověď</summary>
 
-Dva důvody. Za prvé, příjem může být archivován nebo přenášen v prostředích, kde je problémem únik surového obsahu (osobní identifikační údaje, obchodní data). Hashování udržuje příjem malý a obsah soukromý; auditor ověřuje, že hash odpovídá zvlášť uložené kopii skutečného obsahu. Za druhé, hashe mají pevnou velikost; příjem s hashy má omezenou velikost bez ohledu na to, jak velké byly vstupy a výstupy.
+Ověření selže. Podpis byl vypočítán nad kanonickými bajty původní datové části; úpravou libovolného pole datové části se tyto bajty změní, čímž se podpis stane neplatným. Útočník by musel vytvořit nový platný podpis pomocí soukromého klíče, který nemá.
 </details>
 
-**4. Pole `previous_receipt_hash` spojuje každý příjem s jeho předchůdcem. Pokud útočník potichu odstraní jeden příjem ze středu řetězce, co se stane neplatným?**
+**3. Proč potvrzení obsahuje `tool_args_hash` a `result_hash` místo nezpracovaných argumentů a výsledku?**
 
 <details>
 <summary>Odpověď</summary>
 
-Každý příjem, který přišel po smazaném. Jejich pole `previous_receipt_hash` už nesouhlasí se skutečným řetězcem (protože příjem, na který odkazovali, již neexistuje, nebo řetězec nyní ukazuje na jiného předchůdce). Aby útočník skryl smazání, musel by přepodepsat každý pozdější příjem, což vyžaduje privátní klíč.
+Ze dvou důvodů. Zaprvé může být potřeba potvrzení archivovat nebo předávat v prostředích, kde by únik nezpracovaného obsahu (osobních údajů, obchodních dat) představoval problém. Hašování udržuje potvrzení malé a obsah soukromý; auditor ověří, že hash odpovídá samostatně uložené kopii skutečného obsahu. Zadruhé mají hashe pevnou délku; velikost potvrzení obsahujícího hashe je omezená bez ohledu na velikost vstupů a výstupů.
 </details>
 
-**5. Příjem je platně ověřen. Dokazuje to, že akce agenta byla správná, rozumná nebo v souladu s pravidly?**
+**4. Pole `previous_receipt_hash` propojuje každé potvrzení s jeho předchůdcem. Co se stane, když útočník potají odstraní jedno potvrzení ze středu řetězce?**
 
 <details>
 <summary>Odpověď</summary>
 
-Ne. Platný příjem dokazuje tři věci: přiřazení (tento klíč podepsal tento obsah), integritu (obsah se nezměnil) a pořadí (tento příjem přišel po tom příjmu). NEDOKAZUJE, že akce byla správná, že byla skutečně vyhodnocena politika uvedená v `policy_id` nebo že agent dodržel všechna pravidla. Příjmy dělají chování agenta auditovatelné, ne nutně správné. Toto je nejdůležitější hranice této lekce.
+Zneplatní se každé potvrzení, které následovalo po odstraněném potvrzení. Jejich pole `previous_receipt_hash` už neodpovídají skutečnému řetězci (protože odkazované potvrzení už neexistuje nebo nyní řetězec ukazuje na jiného předchůdce). Aby útočník odstranění skryl, musel by znovu podepsat každé pozdější potvrzení, k čemuž potřebuje soukromý klíč vydavatele. Podpis vytvořený jakýmkoli jiným klíčem při ověření pomocí klíče vydavatele neprojde.
 </details>
 
-## Cvičení
+**5. Potvrzení se úspěšně ověří. Dokazuje to, že akce agenta byla správná, bezchybná nebo v souladu se zásadami?**
+
+<details>
+<summary>Odpověď</summary>
+
+Ne. Při použití připnutého klíče a kontextu řetězce platné potvrzení dokazuje přiřazení podpisu,
+integritu obsahu a propojení s předloženým předchůdcem. NEDOKAZUJE, že akce byla správná
+nebo provedena, že byly vyhodnoceny zásady, že je časové razítko důvěryhodné ani že je
+sada záznamů úplná. Toto je nejdůležitější hranice vymezená v této lekci.
+</details>
+
+## Praktické cvičení
 
 Otevřete `code_samples/18-signed-receipts.ipynb` a dokončete všechny čtyři části:
 
-1. **Část 1**: Podepište svůj první příjem a ověřte ho.
-2. **Část 2**: Poškoďte příjem a pozorujte selhání ověření.
-3. **Část 3**: Vytvořte řetězec ze tří příjmů a ověřte integritu řetězce.
-4. **Část 4**: Aplikujte vzor na agenta postaveného s Microsoft Agent Framework: zabalte volání nástroje do podepisování příjmů a potom příjem nezávisle ověřte.
+1. **Část 1**: Podepište své první potvrzení a ověřte ho.
+2. **Část 2**: Změňte potvrzení a sledujte, jak ověření selže.
+3. **Část 3**: Vytvořte řetězec tří potvrzení a ověřte jeho integritu.
+4. **Část 4**: Použijte tento vzor u agenta vytvořeného pomocí Microsoft Agent Framework: obalte volání nástroje podepisováním potvrzení a poté potvrzení nezávisle ověřte.
 
-**Náročnější úkol 1:** rozšiřte schéma příjmu o další vámi vybrané pole (například ID požadavku pro trasování), aktualizujte kanonickou logiku podepisování tak, aby ho zahrnovala, a potvrďte, že příjem stále projde ověřením. Pak pole po podepsání změňte a potvrďte, že ověření selže. To vás nutí pochopit, jak každý bajt kanonického kódování přispívá k podpisu.
+**Rozšiřující výzva 1:** Rozšiřte schéma potvrzení o další pole podle vlastního výběru (například ID požadavku pro sledování), upravte kanonickou logiku podepisování tak, aby ho zahrnovala, a ověřte, že potvrzení lze i nadále beze změny zakódovat a následně dekódovat. Pak pole po podepsání upravte a ověřte, že ověření selže. Tím si ověříte, jak každý bajt kanonického kódování přispívá k podpisu.
 
-**Náročnější úkol 2:** SHA-256 požádejte dva své příjmy dohromady (spojte jejich kanonické bajty v deterministickém pořadí) a vložte výsledný digest jako nové pole do třetího příjmu před jeho podepsáním. Ověřte, že všechny tři příjmy stále projdou ověřením. Právě jste postavili jednorázový důkaz začlenění: kdokoli držící třetí příjem může dokázat, že první dva existovaly v době, kdy byl podepsán, aniž by bylo nutné odhalit jejich obsah. Toto je vzor, který selektivní-disclosure příjmy používají ve velkém měřítku (Merkleovy závazky, RFC 6962).
+**Rozšiřující výzva 2:** Spojte dva z vašich potvrzení a vypočítejte jejich hash SHA-256 (zřetězte jejich kanonické bajty v deterministickém pořadí) a výsledný digest před podepsáním vložte do nového pole třetího potvrzení. Ověřte, že všechna tři potvrzení lze i nadále beze změny zakódovat a následně dekódovat. Právě jste vytvořili jednostupňový důkaz zahrnutí: každý, kdo má třetí potvrzení, může prokázat, že první dvě existovala v okamžiku jeho podpisu, aniž by bylo nutné odhalit jejich obsah. To je vzor, který používají potvrzení se selektivním zpřístupněním ve velkém měřítku (Merkleovy závazky, RFC 6962).
 
 ## Závěr
 
-Kryptografické příjmy dávají AI agentům auditní stopu, která je:
+Kryptografická potvrzení poskytují agentům AI auditní stopu, která je:
 
-- **Nezávisle ověřitelná**: každá strana s veřejným klíčem může ověřit, bez závislosti na službě.
-- **Zřejmá manipulace**: jakákoli změna neplatní podpis.
-- **Přenosná**: příjem je malý JSON soubor; může být archivován, přenášen a ověřen kdekoli.
-- **Shodná se standardy**: postavená na Ed25519 (RFC 8032), JCS (RFC 8785) a SHA-256, všechny široce používané primitivy.
+- **Nezávisle ověřitelná na základě připnuté důvěry**: Strana s přijatými veřejnými klíči a podepsanými bajty může provést ověření bez závislosti na službě.
+- **Odolná proti neoprávněným změnám**: Jakákoli změna zneplatní podpis.
+- **Přenosná**: Potvrzení je malý soubor JSON; lze ho archivovat, předávat a ověřovat kdekoli.
+- **V souladu se standardy**: Je založeno na Ed25519 (RFC 8032), JCS (RFC 8785) a SHA-256, což jsou široce používaná primitiva.
 
-Nejsou náhradou za validaci vstupů, prosazování politik nebo infrastrukturu identity. Jsou základem těchto vrstev. Když nasazujete agenty do regulovaných prostředí, vícestupňových pracovních toků nebo jakéhokoli nastavení, kde budoucí auditor nelze předpokládat jako důvěryhodný, příjmy jsou způsobem, jak zajistit poctivost auditní stopy.
+Nejsou náhradou za ověřování vstupů, vynucování zásad, přijetí vykonavatelem,
+doklady o výsledku, kontroly úplnosti ani infrastrukturu identity. Jsou základem
+pro tyto vrstvy. V regulovaných procesech nebo procesech zahrnujících více organizací
+umožňují potvrzení nezávisle ověřovat konkrétní tvrzení vydavatele na základě vlastní konfigurace důvěry auditora.
 
-Nejdůležitější poznatek: příjmy dokazují, kdo co kdy řekl. Nedokazují, že to, co bylo řečeno, bylo pravdivé nebo správné. Udržujte tuto distinkci pevně. Je to rozdíl mezi poctivým systémem původu a zavádějícím.
+Nejdůležitější poznatek: potvrzení dokazují, že určitý klíč podepsal určitý
+obsah. Připojené časové razítko je tvrzením podepisujícího, pokud není samostatně ověřeno časovým razítkem. Potvrzení
+nedokazuje, že jeho obsah byl pravdivý, že byla provedena nějaká akce ani že je
+sada záznamů úplná. Důsledně tato rozlišení dodržujte.
 
-## Kontrolní seznam pro produkci
+## Kontrolní seznam pro produkční nasazení
 
-Až budete připraveni přejít z této lekce k nasazení agentů s podepisovanými příjmy v reálném prostředí:
+Až budete připraveni přejít od této lekce k nasazení agentů podepisujících potvrzení v reálném prostředí:
 
-- [ ] **Přemístěte podepisovací klíč z vývojářského notebooku.** Použijte Azure Key Vault, AWS KMS nebo hardwarový bezpečnostní modul. Soukromý klíč podepisující vaše příjmy nesmí nikdy žít ve verzovací kontrole nebo v prostém textu na aplikačních strojích.
-- [ ] **Publikujte veřejný klíč pro ověřování.** Auditoři ho potřebují k offline ověřování. Standardní vzor je JWK Set na známé URL (RFC 7517), např. `https://your-org.example.com/.well-known/agent-keys.json`.
-- [ ] **Externě ukotvěte řetězec.** Pravidelně zapisujte nejnovější hash hlavy řetězce do transparentního logu (Sigstore Rekor, RFC 3161 autorita časových razítek nebo druhý interní systém), aby externí strana mohla potvrdit „tento řetězec existoval v tomto čase.“
-- [ ] **Ukládejte příjmy neměnitelně.** Použití jen přidávajícího se úložiště (Azure Storage s nepřepisovatelnými zásadami, AWS S3 Object Lock) zabrání insiderovi přepisovat historii na úrovni úložiště.
-- [ ] **Rozhodněte o archivaci.** Mnoho režimů shody vyžaduje mnohaletou archivaci. Plánujte růst příjmů (každý příjem má ~500 bajtů; agent s 10 000 voláními denně produkuje ~1,8 GB ročně).
-- [ ] **Zdokumentujte, co příjmy nepokrývají.** Příjmy dokazují přiřazení, integritu a pořadí. Váš runbook by měl explicitně uvést, jaké další kontroly (validace vstupů, prosazování politik, omezování frekvence, identitní infrastruktura) jsou vedle příjmů součástí vaší správy.
+- [ ] **Přesuňte podpisový klíč z vývojářova notebooku.** Použijte Azure Key Vault, AWS KMS nebo hardwarový bezpečnostní modul. Soukromý klíč, kterým podepisujete potvrzení, nesmí být nikdy uložen v systému pro správu verzí ani v nešifrované podobě na počítačích s aplikacemi.
+- [ ] **Nastavte důvěru ve verifikační klíče.** Zveřejněte klíče prostřednictvím JWK Set nebo registru a poté zajistěte, aby spoléhající strany připnuly přijatou identitu vydavatele, sadu klíčů a zásady rotace mimo jednotlivá potvrzení. Samotný vložený klíč není kořenem důvěry.
+- [ ] **Ukotvěte řetězec externě.** Pravidelně zapisujte hash aktuálního konce řetězce do protokolu transparentnosti (Sigstore Rekor, autorita časových razítek RFC 3161 nebo druhý interní systém), aby externí strana mohla potvrdit, že „tento řetězec v daném čase existoval“.
+- [ ] **Ukládejte potvrzení neměnným způsobem.** Úložiště blobů pouze pro přidávání (Azure Storage se zásadami neměnnosti, AWS S3 Object Lock) brání zasvěceným osobám v přepisování historie na úrovni úložiště.
+- [ ] **Rozhodněte o době uchovávání.** Mnohé předpisy vyžadují uchovávání po dobu několika let. Plánujte, jak naložíte s růstem objemu potvrzení (každé potvrzení má přibližně 500 bajtů; agent, který denně provede 10 tisíc volání, vytvoří přibližně 1,8 GB ročně).
+- [ ] **Zdokumentujte, na co se potvrzení nevztahují.** Potvrzení dokazují přiřazení, integritu a pořadí. Provozní příručka by měla výslovně uvádět, které další kontroly (ověřování vstupů, vynucování zásad, omezení rychlosti, infrastruktura identity) jsou ve vašem přístupu ke správě součástí ochrany vedle potvrzení.
 
-### Máte další otázky ohledně zabezpečení AI agentů?
+### Máte další otázky ohledně zabezpečení agentů AI?
 
-Připojte se k [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord), kde potkáte další studenty, zúčastníte se konzultačních hodin a získáte odpovědi na své otázky o AI agentech.
+Připojte se na [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord), kde se můžete setkat s dalšími studenty, účastnit se konzultačních hodin a získat odpovědi na otázky týkající se agentů AI.
 
-## Za touto lekcí
+## Co dalšího se můžete naučit
 
-Tato lekce pokrývá podepisování jednoho příjmu a řetězení pomocí hashů. Stejné primitivy tvoří základ několika pokročilejších vzorů, na které můžete narazit, jak vaše správa zrání:
+Tato lekce se zabývá podepisováním jednotlivých potvrzení a sekvencemi propojenými pomocí hashů. Stejná primitiva lze zkombinovat do několika pokročilejších vzorů, se kterými se můžete setkat, až váš přístup ke správě vyspěje:
 
-- **Selektivní zveřejňování.** Když jsou pole příjmu nezávisle závazná (Merkleův strom ve stylu RFC 6962), můžete odhalit konkrétní pole konkrétním auditorům a dokázat, že zbytek zůstal nezměněn, aniž byste je odhalili. Užitečné, když tentýž příjem musí vyhovět jak komplexnímu auditu (který chce úplnost), tak regulacím minimalizace dat jako GDPR (které chtějí, aby auditor viděl co nejméně).
-- **Zrušení příjmů.** Pokud dojde ke kompromitaci podepisovacího klíče, potřebujete způsob, jak označit všechny příjmy podepsané tímto klíčem jako nedůvěryhodné od určitého okamžiku. Standardní vzory: krátkodobé podepisovací klíče plus zveřejněný seznam zrušení nebo transparentní log s položkami zrušení.
-- **Oboustranné / dělené podpisy příjmů.** Některé implementace rozdělují podepsaný obsah na předvykonávací (`authorization_*`) a po vykonávací (`result_*`) poloviny s nezávislými podpisy, užitečné, když rozhodnutí o autorizaci a pozorovaný výsledek vytvářejí různí aktéři nebo v různých časech. Tyto vzory se aditivně skládají na formát příjmu vyučovaný v této lekci.
-- **Složení obsahu.** Příjem uzavírá jakékoli bajty, které vložíte do `result_hash`. Reálné obsahy jsou často bohatší než jediný výsledek volání nástroje: předrozhodovací uvažování (predikce modelu, zvážené možnosti, důkazy a jejich úplnost, rizikový postoj, odpovědnost, výsledek kontroly) vše může žít uvnitř obsahu, který je uzavřen jedním příjmem. To udržuje formát příjmu minimální a zároveň umožňuje vývoj obsahových schémat podle domény.
-- **Shoda mezi implementacemi.** Více nezávislých implementací stejného formátu příjmů (Python, TypeScript, Rust, Go) provádí křížové ověřování proti sdíleným testovacím vektorům. Pokud vytvoříte vlastní implementaci, ověření proti zveřejněným vektorům potvrzuje kompatibilitu na přenosové úrovni.
-- **Migrace postkvantová.** Ed25519 je dnes široce nasazený, ale není odolný vůči kvantovým počítačům. Formát příjmu je algoritmicky flexibilní: pole `signature.alg` může nést `ML-DSA-65` (standard postkvantového podpisu NIST) kdykoli potřebujete migrovat. Plánujte přechodné období, kdy jsou příjmy podepisovány oběma způsoby.
+- **Selektivní zpřístupnění.** Pokud jsou pole potvrzení nezávisle opatřena závazky (pomocí Merkleova stromu ve stylu RFC 6962), můžete zpřístupnit konkrétní pole konkrétním auditorům a prokázat, že ostatní zůstala beze změny, aniž byste je odhalili. Hodí se, když musí stejné potvrzení vyhovět jak komplexnímu auditu (který vyžaduje úplnost), tak předpisům o minimalizaci údajů, jako je GDPR (které požadují, aby auditor viděl jen nezbytné minimum).
+- **Odvolání potvrzení.** Pokud dojde ke kompromitaci podpisového klíče, potřebujete způsob, jak označit všechna potvrzení podepsaná tímto klíčem od určitého okamžiku za nedůvěryhodná. Standardní vzory: krátkodobé podpisové klíče spolu se zveřejněným seznamem odvolání, nebo protokol transparentnosti se záznamy o odvolání.
+- **Bilaterální potvrzení / potvrzení s rozděleným podpisem.** Některé implementace rozdělují podepsanou datovou část na polovinu před provedením (`authorization_*`) a po provedení (`result_*`), přičemž každá má nezávislý podpis. To se hodí, když rozhodnutí o autorizaci a pozorovaný výsledek vytvářejí různí aktéři nebo vznikají v různých okamžicích. Tento přístup lze přidat nad formát potvrzení, který se vyučuje v této lekci.
+- **Skládání datových částí.** Potvrzení zapečetí libovolné bajty, které vložíte do `result_hash`. Datové části v reálném světě často obsahují víc než jen výsledek jediného volání nástroje: uvnitř datové části může být předběžné zdůvodnění rozhodnutí (předpověď modelu, zvažované možnosti, důkazy a jejich úplnost, míra rizika, řetězec odpovědnosti, výsledek kontroly), zapečetěné jediným potvrzením. Formát potvrzení tak zůstává minimální a schémata datových částí se mohou vyvíjet podle jednotlivých oborů.
+- **Shoda mezi implementacemi.** Více nezávislých implementací stejného formátu potvrzení (Python, TypeScript, Rust, Go) se vzájemně ověřuje pomocí sdílených testovacích vektorů. Pokud vytváříte vlastní implementaci, ověření proti zveřejněným vektorům potvrdí kompatibilitu formátu přenosu.
+- **Přechod na postkvantovou kryptografii.** Ed25519 je dnes široce nasazený, ale není odolný vůči kvantovým počítačům. Samotný štítek `alg` přechod nezajišťuje: profil musí definovat kódování klíčů ML-DSA, kanonické podepsané bajty, ověřování, zásady spoléhajících stran, odolnost proti snížení úrovně zabezpečení a sémantiku přechodu. Než začnete tvrdit, že je zajištěna kompatibilita, naplánujte a otestujte přechod s dvojitým podpisem pomocí sdílených testovacích vektorů.
 
 ## Další zdroje
 
-- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">IETF Internet-Draft: Podepsané rozhodovací příjmy pro strojový přístupový dohled</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Přehled odpovědného AI (Azure AI)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Edwardsova křivková digitální podpisová algoritmus (EdDSA)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: Schéma kanonizace JSON (JCS)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Transparentnost certifikátů</a> (strukturace Merkleovým stromem používaná u selektivních příjmů)
-- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, výukový program 33: Offline ověřitelné rozhodovací příjmy</a>
-- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Testovací vektory konformity mezi implementacemi</a> pro formát příjmu použitý v této lekci (Apache-2.0)
+- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">Internetový návrh IETF: Podepsaná potvrzení rozhodnutí pro řízení přístupu mezi stroji</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Odpovědná AI pro Microsoft Foundry</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Algoritmus digitálního podpisu na Edwardsových křivkách (EdDSA)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: Schéma kanonikalizace JSON (JCS)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Transparentnost certifikátů</a> (konstrukce Merkleova stromu používaná potvrzeními se selektivním zpřístupněním)
+- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, kurz 33: Offline ověřitelná potvrzení rozhodnutí</a>
+- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Testovací vektory pro ověření shody mezi implementacemi</a> pro formát potvrzení používaný v této lekci (Apache-2.0)
 - <a href="https://pynacl.readthedocs.io/" target="_blank">Dokumentace PyNaCl</a> (Ed25519 v Pythonu)
 
-## Předešlá lekce
+## Předchozí lekce
 
 [Vytváření lokálních AI agentů](../17-creating-local-ai-agents/README.md)
 

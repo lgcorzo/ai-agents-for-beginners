@@ -1,72 +1,72 @@
-# AI ügynökök éles környezetben: Megfigyelhetőség és értékelés
+# MI-ügynökök éles környezetben: megfigyelhetőség és értékelés
 
-[![AI ügynökök éles környezetben](../../../translated_images/hu/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
+[![MI-ügynökök éles környezetben](../../../translated_images/hu/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
 
-Ahogy az AI ügynökök az kísérleti prototípusoktól a valódi alkalmazások felé haladnak, egyre fontosabbá válik viselkedésük megértése, teljesítményük figyelése és kimeneteik szisztematikus értékelése.
+Ahogy az MI-ügynökök kísérleti prototípusokból valós alkalmazásokká válnak, egyre fontosabbá válik, hogy megértsük a viselkedésüket, nyomon kövessük a teljesítményüket, és rendszeresen értékeljük a kimeneteiket.
 
 ## Tanulási célok
 
-A leckét elvégezve tudni fogod/érteni fogod:
-- Az ügynökök megfigyelhetőségének és értékelésének alapvető fogalmait
-- Technikákat az ügynökök teljesítményének, költségeinek és hatékonyságának javítására
-- Mit és hogyan érdemes szisztematikusan értékelni AI ügynökeiddel kapcsolatban
-- Hogyan kontrolláld a költségeket az AI ügynökök éles környezetbe való telepítésekor
-- Hogyan lehet műszerelni az Microsoft Agent Frameworkkel épített ügynököket
+A lecke elvégzése után meg fogja érteni, hogyan/lehet megismerni:
+- az ügynökök megfigyelhetőségének és értékelésének alapfogalmait
+- az ügynökök teljesítményének, költségeinek és hatékonyságának javítására szolgáló technikákat
+- az MI-ügynökök rendszeres értékelésének módját és szempontjait
+- az MI-ügynökök éles környezetben történő bevezetésekor felmerülő költségek kezelését
+- a Microsoft Agent Frameworkkel készült ügynökök műszerezését
 
-A cél, hogy olyan tudással vértezd fel magad, amely révén „fekete doboz” ügynökeidet átlátható, kezelhető és megbízható rendszerként alakíthatod át.
+A cél, hogy olyan tudással vértezzük fel, amellyel az „átláthatatlan dobozként” működő ügynököket átlátható, kezelhető és megbízható rendszerekké alakíthatja.
 
-_**Megjegyzés:** Fontos, hogy biztonságos és megbízható AI ügynököket telepítsünk. Nézd meg a [Megbízható AI ügynökök építése](../06-building-trustworthy-agents/README.md) leckét is._
+_**Megjegyzés:** Fontos, hogy biztonságos és megbízható MI-ügynököket vezessünk be. Tekintse meg a [Megbízható MI-ügynökök készítése](../06-building-trustworthy-agents/README.md) című leckét is._
 
-## Nyomok és szegmensek
+## Nyomkövetések és szakaszok
 
-A megfigyelhetőségi eszközök, mint például a [Langfuse](https://langfuse.com/) vagy a [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry) jellemzően az ügynök futásokat nyomok és szegmensek formájában jelenítik meg.
+Az olyan megfigyelhetőségi eszközök, mint a [Langfuse](https://langfuse.com/) vagy a [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry) általában nyomkövetések és szakaszok formájában jelenítik meg az ügynökök futásait.
 
-- **Nyom** egy teljes ügynöki feladatot jelöl a kezdetétől a végéig (például egy felhasználói lekérdezés kezelése).
-- **Szegmensek** a nyomon belüli egyes lépések (például egy nyelvi modell hívása vagy adatlekérés).
+- **Nyomkövetés** egy teljes ügynökfeladatot ábrázol az elejétől a végéig (például egy felhasználói kérdés kezelését).
+- **A szakaszok** a nyomkövetés egyes lépései (például egy nyelvi modell meghívása vagy adatok lekérése).
 
-![Trace tree in Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
+![Nyomkövetési fa a Langfuse-ban](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
 <!-- Image URL retained for illustration purposes -->
 
-Megfigyelhetőség nélkül egy AI ügynök „fekete doboznak” tűnhet – belső állapota és érvelése átláthatatlan, ami megnehezíti a hibák felderítését vagy a teljesítmény optimalizálását. A megfigyelhetőséggel az ügynökök „üveg dobozzá” válnak, átláthatóságot nyújtva, ami létfontosságú a bizalom építéséhez és a kívánt működés biztosításához.
+Megfigyelhetőség nélkül az MI-ügynökök „átláthatatlan doboznak” tűnhetnek: belső állapotuk és gondolatmenetük nem látható, ezért nehéz a problémákat diagnosztizálni vagy a teljesítményt optimalizálni. A megfigyelhetőség „üvegdobozzá” teszi az ügynököket, átláthatóságot biztosítva, ami létfontosságú a bizalom kiépítéséhez és annak garantálásához, hogy az elvárásoknak megfelelően működjenek. 
 
-## Miért fontos a megfigyelhetőség az éles környezetekben
+## Miért fontos a megfigyelhetőség éles környezetben?
 
-Az AI ügynökök éles környezetbe helyezése új kihívásokat és követelményeket hoz. A megfigyelhetőség már nem „jó, ha van”, hanem kritikus képesség:
+Az MI-ügynökök éles környezetbe helyezése új kihívásokkal és követelményekkel jár. A megfigyelhetőség már nem csupán „jó, ha van”, hanem kritikus képesség:
 
-*   **Hibakeresés és ok-okozati elemzés**: Ha egy ügynök hibázik vagy váratlan kimenetet produkál, a megfigyelhetőségi eszközök olyan nyomokat biztosítanak, amelyek segítségével pontosan meg lehet határozni a hiba forrását. Különösen fontos ez bonyolult ügynökök esetén, amelyek több LLM hívást, eszközhasználatot és feltételes logikát foglalhatnak magukban.
-*   **Válaszidő és költségkezelés**: Az AI ügynökök gyakran LLM-ekre és más külső API-kra támaszkodnak, melyeket tokenenként vagy hívásonként számolnak el. A megfigyelhetőség lehetővé teszi ezen hívások pontos nyomon követését, segít azonosítani a túl lassú vagy drága műveleteket. Ezáltal a csapatok optimalizálhatják a promptokat, hatékonyabb modelleket választhatnak vagy áttervezhetik a munkafolyamatokat az üzemeltetési költségek csökkentése és a jó felhasználói élmény biztosítása érdekében.
-*   **Bizalom, biztonság és megfelelőség**: Sok alkalmazásnál alapvető fontosságú, hogy az ügynökök biztonságosan és etikusan viselkedjenek. A megfigyelhetőség audit nyomot biztosít az ügynök műveleteiről és döntéseiről. Ez felhasználható például prompt injekció, káros tartalom generálása vagy személyes adatok helytelen kezelése (PII) észlelésére és enyhítésére. Például visszanézheted a nyomokat, hogy megértsd, egy adott válasz vagy eszközhasználat miért történt.
-*   **Folyamatos fejlesztési ciklusok**: A megfigyelhetőségi adatok az iteratív fejlesztési folyamat alapját képezik. A valós környezetben nyújtott teljesítmény figyelése révén a csapatok javítási területeket azonosíthatnak, adatokat gyűjthetnek modellek finomhangolásához, valamint validálhatják a változtatások hatását. Ez olyan visszacsatolási hurkot hoz létre, amelyben az online értékelésből származó éles betekintések offline kísérletezést és finomítást táplálnak, egyre jobb ügynöki teljesítményt eredményezve.
+*   **Hibakeresés és a kiváltó ok elemzése**: Ha egy ügynök hibát jelez vagy váratlan kimenetet ad, a megfigyelhetőségi eszközök olyan nyomkövetéseket biztosítanak, amelyek segítségével megállapítható a hiba forrása. Ez különösen fontos az összetett ügynököknél, amelyek több LLM-hívást, eszközhasználatot és feltételes logikát is magukban foglalhatnak.
+*   **Késleltetés- és költségkezelés**: Az MI-ügynökök gyakran LLM-ekre és más külső API-kra támaszkodnak, amelyeknél tokenenként vagy hívásonként kell fizetni. A megfigyelhetőség lehetővé teszi e hívások pontos nyomon követését, így azonosíthatók a túl lassú vagy költséges műveletek. Ez lehetővé teszi a csapatok számára az utasítások optimalizálását, hatékonyabb modellek választását vagy a munkafolyamatok újratervezését, így kezelhetők a működési költségek és biztosítható a jó felhasználói élmény.
+*   **Bizalom, biztonság és megfelelőség**: Számos alkalmazás esetében fontos biztosítani, hogy az ügynökök biztonságosan és etikusan viselkedjenek. A megfigyelhetőség auditálható nyomot biztosít az ügynökök műveleteiről és döntéseiről. Ez felhasználható az olyan problémák észlelésére és mérséklésére, mint az utasításinjektálás, a káros tartalom létrehozása vagy a személyazonosításra alkalmas adatok nem megfelelő kezelése (PII). A nyomkövetések áttekintésével például megértheti, hogy az ügynök miért adott egy adott választ, vagy miért használt egy bizonyos eszközt.
+*   **Folyamatos fejlesztési ciklusok**: A megfigyelhetőségi adatok az iteratív fejlesztési folyamat alapját képezik. Az ügynökök valós környezetben nyújtott teljesítményének figyelésével a csapatok azonosíthatják a fejlesztendő területeket, adatokat gyűjthetnek a modellek finomhangolásához, és ellenőrizhetik a módosítások hatását. Így visszacsatolási ciklus jön létre, amelyben az online értékelésből származó éles környezeti tapasztalatok irányítják az offline kísérletezést és finomítást, fokozatosan javítva az ügynökök teljesítményét.
 
-## Nyomon követendő kulcsmutatók
+## Nyomon követendő fő mérőszámok
 
-Az ügynök viselkedésének figyeléséhez és megértéséhez számos mutatót és jelet érdemes követni. A konkrét mutatók változhatnak az ügynök céljától függően, de vannak általánosan fontosak is.
+Az ügynökök viselkedésének nyomon követéséhez és megértéséhez számos mérőszámot és jelzést érdemes figyelni. Bár a konkrét mérőszámok az ügynök céljától függően eltérhetnek, néhány minden esetben fontos.
 
-Íme néhány a leggyakoribb, megfigyelhetőségi eszközök által követett mutatók közül:
+Íme néhány a megfigyelhetőségi eszközök által leggyakrabban figyelt mérőszámok közül:
 
-**Válaszidő:** Milyen gyorsan válaszol az ügynök? A hosszú várakozási idők negatívan befolyásolják a felhasználói élményt. A válaszidőt érdemes mérni feladatokra és egyéni lépésekre, az ügynök futásának nyomon követésével. Például egy olyan ügynök, amely az összes modellhívásra 20 másodpercet vesz igénybe, felgyorsítható gyorsabb modellel vagy párhuzamos hívások futtatásával.
+**Késleltetés:** Milyen gyorsan válaszol az ügynök? A hosszú várakozási idő rontja a felhasználói élményt. Az ügynökfutások nyomkövetésével mérje a feladatok és az egyes lépések késleltetését. Például egy ügynök, amelynek az összes modellhívása 20 másodpercig tart, felgyorsítható egy gyorsabb modell használatával vagy a modellhívások párhuzamos futtatásával.
 
-**Költségek:** Mennyibe kerül egy ügynök futtatása? Az AI ügynökök LLM hívásokra támaszkodnak, amelyeket tokenenként vagy hívásonként számláznak, illetve külső API-kra. Gyakori eszközhasználat vagy sok prompt gyorsan növelheti a költségeket. Például, ha egy ügynök ötször hív egy LLM-et egy marginális minőségjavításért, mérlegelned kell, hogy megéri-e a költség, vagy csökkentheted a hívások számát vagy olcsóbb modellt használhatsz. Az élő monitorozás szintén segíthet váratlan költséghullámokat azonosítani (például hibák okozta túlzott API hívásokat).
+**Költségek:** Mennyibe kerül egy ügynökfutás? Az MI-ügynökök tokenenként számlázott LLM-hívásokra vagy külső API-kra támaszkodnak. A gyakori eszközhasználat vagy a több utasítás gyorsan megnövelheti a költségeket. Ha például egy ügynök ötször hív meg egy LLM-et a minőség csekély javulásáért, mérlegelnie kell, hogy indokolt-e a költség, vagy csökkenthető-e a hívások száma, esetleg használható-e olcsóbb modell. A valós idejű megfigyelés a váratlan kiugrások felismerésében is segíthet (például a túl sok API-hívást okozó hibákéban).
 
-**Kéréshibák:** Hány kérést nem tudott teljesíteni az ügynök? Ide tartozhatnak API hibák vagy sikertelen eszközhívások. A robosztusabb ügynök érdekében érdemes fallbacks vagy újrapróbálkozások beállítása, például ha LLM szolgáltató A leállt, akkor kapcsolj át LLM szolgáltató B-re tartalékba.
+**Kéréshibák:** Hány kérést nem tudott teljesíteni az ügynök? Ide tartozhatnak az API-hibák vagy a sikertelen eszközhívások. Ha éles környezetben ellenállóbbá szeretné tenni az ügynököt ezekkel szemben, tartalékmegoldásokat vagy újrapróbálkozásokat állíthat be. Például ha az A LLM-szolgáltató nem működik, tartalékként átválthat a B LLM-szolgáltatóra.
 
-**Felhasználói visszajelzés:** Közvetlen felhasználói értékelések bevezetése értékes betekintést nyújt. Ide tartozhatnak explicit értékelések (👍jóváhagyás/👎elutasítás, ⭐1-5 csillag) vagy szöveges megjegyzések. Az ismétlődő negatív visszajelzés figyelmeztető jel, hogy az ügynök nem úgy működik, ahogy kellene.
+**Felhasználói visszajelzés:** A közvetlen felhasználói értékelések értékes információkkal szolgálnak. Ezek közé tartozhatnak a kifejezett értékelések (👍 pozitív értékelés/👎 negatív értékelés, ⭐ 1–5 csillag) vagy szöveges megjegyzések. A rendszeres negatív visszajelzésekre érdemes odafigyelni, mert azt jelezhetik, hogy az ügynök nem az elvárásoknak megfelelően működik. 
 
-**Implicit felhasználói visszajelzés:** A felhasználói viselkedések közvetett visszajelzést is adnak explicit értékelés nélkül. Ide tartoznak az azonnali kérdés átfogalmazások, ismételt lekérdezések vagy újrapróbálkozás gomb megnyomása. Például, ha azt látod, hogy a felhasználók ismételten ugyanazt a kérdést teszik fel, az azt jelzi, hogy az ügynök nem működik jól.
+**Közvetett felhasználói visszajelzés:** A felhasználói viselkedés kifejezett értékelés nélkül is közvetett visszajelzést ad. Ide tartozhat a kérdés azonnali átfogalmazása, az ismételt kérdezés vagy az újrapróbálkozás gombra kattintás. Ha például azt látja, hogy a felhasználók újra meg újra felteszik ugyanazt a kérdést, az azt jelzi, hogy az ügynök nem az elvárásoknak megfelelően működik.
 
-**Pontosság:** Milyen gyakran ad az ügynök helyes vagy kívánatos kimenetet? A pontosság definíciója változó (pl. probléma megoldás helyessége, információkeresés pontossága, felhasználói elégedettség). Az első lépés annak meghatározása, hogy mi a siker az ügynököd számára. Nyomon követheted a pontosságot automatikus ellenőrzéseken, értékelési pontszámokon vagy feladat teljesítési címkéken keresztül. Például a nyomok megjelölése „sikeres” vagy „sikertelen” státusszal.
+**Pontosság:** Milyen gyakran ad az ügynök helyes vagy kívánatos kimenetet? A pontosság meghatározása eltérő lehet (például a problémamegoldás helyessége, az információkeresés pontossága vagy a felhasználói elégedettség). Első lépésként határozza meg, mit jelent a siker az ügynök esetében. A pontosságot automatizált ellenőrzésekkel, értékelési pontszámokkal vagy a feladat teljesítését jelző címkékkel követheti nyomon. A nyomkövetéseket például „sikeres” vagy „sikertelen” címkével láthatja el. 
 
-**Automatikus értékelési mutatók:** Automatikus értékelések is beállíthatók. Például egy LLM-et használhatsz az ügynök kimenetének pontozására, például mennyire segítőkész vagy pontos. Számos nyílt forráskódú könyvtár is létezik, melyek segítenek az ügynök különböző aspektusainak pontozásában. Például a [RAGAS](https://docs.ragas.io/) RAG ügynökökhöz vagy az [LLM Guard](https://llm-guard.com/) a káros nyelvezet vagy prompt injekció detektálására.
+**Automatizált értékelési mérőszámok:** Automatizált értékeléseket is beállíthat. Például egy LLM-mel pontozhatja az ügynök kimenetét, például aszerint, hogy hasznos és pontos-e. Emellett számos nyílt forráskódú könyvtár segít az ügynök különböző szempontjainak pontozásában. Például a [RAGAS](https://docs.ragas.io/) RAG-ügynökökhöz, illetve az [LLM Guard](https://github.com/protectai/llm-guard) a káros nyelvezet vagy az utasításinjektálás észleléséhez. 
 
-Gyakorlatban ezeknek a mutatóknak a kombinációja adja az AI ügynök egészségügyi állapotának legjobb lefedettségét. Ebben a fejezetben a [példa jegyzetfüzetben](./code_samples/10-expense_claim-demo.ipynb) megmutatjuk, hogyan néznek ki ezek a mutatók valós példákban, de először megtanuljuk, hogy néz ki egy tipikus értékelési munkafolyamat.
+A gyakorlatban e mérőszámok kombinációjával kaphatunk a legteljesebb képet az MI-ügynök állapotáról. Ebben a fejezetben található [példajegyzetfüzetben](./code_samples/10-expense_claim-demo.ipynb)megmutatjuk, hogyan néznek ki ezek a mérőszámok valós példákban, előtte azonban megismerjük egy tipikus értékelési munkafolyamat felépítését.
 
-## Műszereld az ügynököt
+## Műszerezze az ügynökét
 
-Annak érdekében, hogy nyomkövetési adatokat gyűjts, műszerelned kell a kódodat. A cél az, hogy az ügynök kódját olyan módon szereld fel, hogy nyomokat és mutatókat generáljon, melyeket egy megfigyelhetőségi platform be tud fogadni, feldolgozni és megjeleníteni.
+A nyomkövetési adatok gyűjtéséhez műszereznie kell a kódot. A cél az ügynökkód úgy történő műszerezése, hogy nyomkövetéseket és mérőszámokat bocsásson ki, amelyeket egy megfigyelhetőségi platform rögzíteni, feldolgozni és megjeleníteni tud.
 
-**OpenTelemetry (OTel):** Az [OpenTelemetry](https://opentelemetry.io/) ipari szabvánnyá vált az LLM megfigyelhetőség terén. API-k, SDK-k és eszközök gyűjteményét nyújtja a telemetriai adatok generálásához, gyűjtéséhez és exportálásához.
+**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) az LLM-ek megfigyelhetőségének iparági szabványává vált. API-k, SDK-k és eszközök készletét biztosítja telemetriai adatok létrehozásához, gyűjtéséhez és exportálásához. 
 
-Sok olyan műszerelési könyvtár létezik, amely a meglévő ügynök keretrendszereket burkolja, megkönnyítve az OpenTelemetry szegmensek exportálását megfigyelhetőségi eszközbe. A Microsoft Agent Framework natív módon integrálódik az OpenTelemetry-vel. Alább egy példa MAF ügynök műszerelésére:
+Számos műszerezési könyvtár fogja körül a meglévő ügynökkeretrendszereket, így könnyen exportálhatók az OpenTelemetry-szakaszok egy megfigyelhetőségi eszközbe. A Microsoft Agent Framework natív módon integrálódik az OpenTelemetryvel. Az alábbi példa bemutatja egy MAF-ügynök műszerezését:
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -75,15 +75,15 @@ tracer = get_tracer()
 meter = get_meter()
 
 with tracer.start_as_current_span("agent_run"):
-    # Az ügynök végrehajtása automatikusan követve van
+    # Agent execution is traced automatically
     pass
 ```
 
-Ebben a fejezetben a [példa jegyzetfüzet](./code_samples/10-expense_claim-demo.ipynb) bemutatja, hogyan műszereld a MAF ügynöködet.
+A fejezetben található [példajegyzetfüzet](./code_samples/10-expense_claim-demo.ipynb) bemutatja, hogyan műszerezheti a MAF-ügynökét.
 
-**Kézi szegmens létrehozás:** Bár a műszerelési könyvtárak jó alapot adnak, gyakran szükség van részletesebb vagy egyedi információkra. Kézzel is létrehozhatsz szegmenseket, hogy egyedi alkalmazáslogikát adj hozzá. Fontosabb, hogy a kézzel vagy automatikusan létrehozott szegmenseket egyedi attribútumokkal (más néven címkék vagy metaadatok) gazdagíthatod. Ezek az attribútumok tartalmazhatnak üzlet-specifikus adatokat, köztes számításokat vagy bármilyen kontextust, mely a hibakereséshez vagy elemzéshez hasznos lehet, például `user_id`, `session_id`, vagy `model_version`.
+**Szakaszok manuális létrehozása:** A műszerezési könyvtárak jó alapot biztosítanak, de gyakran szükség van részletesebb vagy egyéni információkra is. Egyéni alkalmazáslogika hozzáadásához manuálisan is létrehozhat szakaszokat. Ennél is fontosabb, hogy egyéni attribútumokkal gazdagíthatja az automatikusan vagy manuálisan létrehozott szakaszokat (más néven címkékkel vagy metaadatokkal). Ezek az attribútumok tartalmazhatnak az üzleti területre jellemző adatokat, köztes számításokat vagy bármilyen, hibakereséshez vagy elemzéshez hasznos kontextust, például `user_id`, `session_id`, illetve `model_version`.
 
-Példa az eljárásra a [Langfuse Python SDK](https://langfuse.com/docs/sdk/python/sdk-v3) használatával:
+Példa nyomkövetések és szakaszok manuális létrehozására a [Langfuse Python SDK-val](https://langfuse.com/docs/sdk/python/sdk-v3): 
 
 ```python
 from langfuse import get_client
@@ -95,82 +95,95 @@ span = langfuse.start_span(name="my-span")
 span.end()
 ```
 
-## Ügynök értékelés
+## Ügynökértékelés
 
-A megfigyelhetőség mutatókat ad, de az értékelés arra szolgál, hogy ezeket az adatokat elemezve (és teszteket végezve) meghatározzuk, az AI ügynök mennyire jól teljesít és hogyan lehet javítani rajta. Más szóval, miután megvan a nyom és a mutatók, hogyan használod ezeket az ügynök megítélésére és döntések meghozatalára?
+A megfigyelhetőség mérőszámokat biztosít, az értékelés viszont ezen adatok elemzésének folyamata (és tesztek elvégzése) annak megállapítására, hogy milyen jól teljesít egy MI-ügynök, és hogyan javítható. Más szóval: ha már rendelkezésére állnak ezek a nyomkövetések és mérőszámok, hogyan használja fel őket az ügynök megítélésére és a döntéshozatalra? 
 
-A rendszeres értékelés fontos, mert az AI ügynökök gyakran nem determinisztikusak és fejlődhetnek (frissítések vagy model viselkedési elmozdulás révén) – értékelés nélkül nem tudnád, hogy az „okos ügynököd” valóban jól végzi-e a dolgát vagy visszaesett.
+A rendszeres értékelés azért fontos, mert az MI-ügynökök gyakran nem determinisztikusak, és változhatnak (frissítések vagy a modell viselkedésének eltolódása miatt) – értékelés nélkül nem tudhatja, hogy az „okos ügynök” valóban jól végzi-e a dolgát, vagy romlott a teljesítménye.
 
-Az AI ügynökök értékelésének két kategóriája van: **online értékelés** és **offline értékelés**. Mindkettő értékes és kiegészítik egymást. Általában offline értékeléssel kezdjük, mivel ez a minimum lépés az ügynök telepítése előtt.
+Az MI-ügynökök értékelése két kategóriába sorolható: **online értékelésre** és **offline értékelésre**. Mindkettő hasznos, és kiegészítik egymást. Általában az offline értékeléssel kezdünk, mivel ez a minimálisan szükséges lépés bármely ügynök bevezetése előtt.
 
 ### Offline értékelés
 
-![Dataset items in Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
+![Adatkészlet-elemek a Langfuse-ban](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
 
-Ez az ügynök kontrollált környezetben való értékelését jelenti, általában tesztadatkészletek használatával, nem élő felhasználói lekérdezésekkel. Kurált adatbázisokat használsz, ahol tudod, mi az elvárt kimenet vagy helyes viselkedés, majd lefuttatod az ügynököt ezeken.
+Ennek során az ügynököt ellenőrzött környezetben értékeljük, jellemzően tesztadatkészletek, nem pedig élő felhasználói lekérdezések segítségével. Összeállított adatkészleteket használunk, amelyeknél ismerjük az elvárt kimenetet vagy helyes viselkedést, majd ezeken futtatjuk az ügynököt. 
 
-Például ha egy matematikai szöveges feladatokat megoldó ügynököt építettél, lehet, hogy van egy [tesztadatkészleted](https://huggingface.co/datasets/gsm8k) 100 jól ismert megoldású problémával. Az offline értékelés gyakran a fejlesztés során történik (és része lehet a CI/CD folyamatoknak) a javulás ellenőrzésére vagy a visszalépések megakadályozására. Ennek az az előnye, hogy **ismételhető és tiszta pontossági mutatókat kapsz, mert van igazságalap**. Szimulálhatod a felhasználói kérdéseket és mérheted az ügynök válaszait az ideális válaszokhoz képest, vagy használhatsz automatikus mutatókat, ahogy fentebb leírtuk.
+Ha például egy szöveges matematikai feladatokat megoldó ügynököt készített, lehet egy [tesztadatkészlete](https://huggingface.co/datasets/openai/gsm8k) 100 olyan feladattal, amelynek ismert a megoldása. Az offline értékelést gyakran a fejlesztés során végzik (és a CI/CD-folyamatok része is lehet) a fejlesztések ellenőrzésére vagy a visszaesések megelőzésére. Előnye, hogy **megismételhető, és egyértelmű pontossági mérőszámokat kaphat, mivel ismertek a helyes válaszok**. A fentiek szerint felhasználói lekérdezéseket is szimulálhat, és az ügynök válaszait ideális válaszokkal vetheti össze, vagy automatizált mérőszámokat használhat. 
 
-Az offline értékelés fő kihívása annak biztosítása, hogy a tesztadatkészlet átfogó és releváns maradjon – az ügynök lehet, hogy jól teljesít egy fix tesztkészleten, de éles környezetben egészen más kérdésekkel találkozik. Ezért az adatkészletet folyamatosan frissíteni kell új szélső esetekkel és olyan példákkal, amelyek a valós helyzeteket tükrözik. Hasznos egy kis „gyors teszt” készlet és a nagyobb értékelő készletek kombinációja: a kis készletek gyors ellenőrzésekhez, a nagyobbak szélesebb körű teljesítménymutatókhoz.
+Az offline értékelés legnagyobb kihívása annak biztosítása, hogy a tesztadatkészlet átfogó és releváns maradjon – az ügynök jól teljesíthet egy rögzített tesztkészleten, de éles környezetben egészen más lekérdezésekkel találkozhat. Ezért a tesztkészleteket folyamatosan frissíteni kell az új szélső esetekkel és a valós helyzeteket tükröző példákkal. Hasznos a kis méretű „gyors ellenőrző” esetek és a nagyobb értékelőkészletek vegyes használata: a kis készletek gyors ellenőrzésekhez, a nagyobbak pedig átfogóbb teljesítménymérőszámokhoz.
 
-### Online értékelés
+### Online értékelés 
 
-![Observability metrics overview](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
+![A megfigyelhetőségi mérőszámok áttekintése](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
 
-Ez az ügynök élő, valós környezetben történő értékelését jelenti, azaz az éles használat alatt. Az online értékelés folyamatosan figyeli az ügynök teljesítményét valós felhasználói interakciók alapján, és elemzi az eredményeket.
+Ez az ügynök értékelését jelenti élő, valós környezetben, vagyis éles környezetben, tényleges használat közben. Az online értékelés során nyomon követjük az ügynök valós felhasználói interakciók során nyújtott teljesítményét, és folyamatosan elemezzük az eredményeket. 
 
-Például követheted a sikerarányokat, felhasználói elégedettségi pontszámokat vagy más mutatókat élő forgalomban. Az online értékelés előnye, hogy **megragadja azokat a dolgokat, amelyeket a laboratóriumi környezetben nem feltétlenül várnál** – megfigyelheted az idővel bekövetkező modell eltolódást (ha az ügynök hatékonysága romlik az input minták változása miatt) és észreveheted az váratlan lekérdezéseket vagy helyzeteket, amelyek nem voltak jelen a tesztadatban. Ez valós képet ad az ügynök viselkedéséről a terepen.
+Például nyomon követheti az éles forgalom sikerességi arányait, a felhasználói elégedettségi pontszámokat vagy más mérőszámokat. Az online értékelés előnye, hogy **olyan dolgokat is feltár, amelyekre laboratóriumi környezetben nem feltétlenül számítana** – idővel megfigyelheti a modell sodródását (ha a bemeneti minták változásával romlik az ügynök hatékonysága) és észreveheti azokat a váratlan lekérdezéseket vagy helyzeteket, amelyek nem szerepeltek a tesztadatokban. Így valós képet kaphat arról, hogyan viselkedik az ügynök a gyakorlatban. 
 
-Az online értékelés gyakran magában foglalja a közvetett és közvetlen felhasználói visszajelzések gyűjtését, valamint árnyéktesztek vagy A/B tesztek futtatását (ahol az ügynök új verziója párhuzamosan fut a régi verzióval összehasonlítás céljából). Az kihívás az, hogy megbízható címkék vagy pontszámok beszerzése az élő interakciókhoz nehéz lehet – támaszkodhatsz a felhasználói visszajelzésekre vagy a további mutatókra (például hogy a felhasználó rákattintott-e az eredményre).
+Az online értékelés gyakran magában foglalja a már említett közvetett és kifejezett felhasználói visszajelzések gyűjtését, és esetleg árnyékteszteket vagy A/B teszteket (is, amelyek során az ügynök új verziója a régivel párhuzamosan fut, hogy össze lehessen hasonlítani őket). Kihívást jelenthet azonban az élő interakciókhoz megbízható címkéket vagy pontszámokat rendelni – támaszkodhat a felhasználói visszajelzésekre vagy későbbi mérőszámokra (például arra, hogy a felhasználó rákattintott-e az eredményre). 
 
 ### A kettő kombinálása
 
-Az online és offline értékelések nem zárják ki egymást; nagyon kiegészítik egymást. Az online monitorozásból származó betekintések (pl. új típusú felhasználói kérdések, ahol az ügynök rosszul teljesít) felhasználhatók az offline tesztadatok bővítésére és javítására. Ezzel szemben az offline teszteken jól teljesítő ügynököket bátrabban lehet élesíteni és online figyelni.
+Az online és az offline értékelések nem zárják ki egymást, hanem jól kiegészítik egymást. Az online megfigyelésből származó információk (például olyan új típusú felhasználói lekérdezések, amelyeknél az ügynök gyengén teljesít) felhasználhatók az offline tesztadatkészletek bővítésére és javítására. Ezzel szemben az offline teszteken jól teljesítő ügynökök nagyobb biztonsággal vezethetők be, majd figyelhetők meg online. 
 
-Valójában sok csapat egy ciklust alkalmaz:
+Valójában sok csapat ciklust alkalmaz: 
 
-_offline értékelés -> telepítés -> online monitorozás -> új hibás esetek gyűjtése -> hozzáadás az offline adatbázishoz -> ügynök finomítása -> ismétlés_.
+_offline értékelés –> bevezetés –> online megfigyelés –> új hibás esetek gyűjtése –> hozzáadás az offline adatkészlethez –> az ügynök finomítása –> ismétlés_.
 
 ## Gyakori problémák
 
-AI ügynökök élesítésénél különféle kihívásokkal találkozhatsz. Íme néhány gyakori probléma és lehetséges megoldásuk:
+Az MI-ügynökök éles környezetbe helyezésekor különféle kihívásokkal találkozhat. Íme néhány gyakori probléma és lehetséges megoldásuk:
 
 | **Probléma**    | **Lehetséges megoldás**   |
 | ------------- | ------------------ |
-| Az AI ügynök nem végzi következetesen a feladatokat | - Finomítsd az AI ügynök számára adott promptot; legyél egyértelmű a célokkal.<br>- Azonosítsd, hol lehet a feladatokat alküldetésekre bontani és több ügynökre bízni. |
-| Az AI ügynök ismétlődő hurkokba kerül | - Biztosíts egyértelmű leállítási feltételeket, hogy az ügynök tudja, mikor kell leállítani a folyamatot.<br>- Összetettebb, érvelést és tervezést igénylő feladatokhoz használj nagyobb, erre specializált modellt. |
-| Az AI ügynök eszközhívásai nem működnek jól | - Teszteld és érvényesítsd az eszköz kimenetét az ügynök rendszerén kívül.<br>- Finomítsd az eszközök paramétereit, promptjait és elnevezéseit.  |
-| Többügynökös rendszer nem működik következetesen | - Finomítsd azon ügynökök promptjait, hogy azok specifikusak és jól elkülönüljenek egymástól.<br>- Építs fel egy hierarchikus rendszert „irányító” vagy kontroller ügynökkel, amely meghatározza, melyik ügynök a megfelelő. |
+| Az MI-ügynök nem végzi következetesen a feladatokat | - Finomítsa az MI-ügynöknek adott utasítást; fogalmazza meg egyértelműen a célokat.<br>- Mérje fel, hogy a feladatok részfeladatokra bontása és több ügynök általi kezelése hol segíthet. |
+| Az MI-ügynök folyamatos ciklusokba kerül  | - Határozzon meg egyértelmű leállítási feltételeket, hogy az ügynök tudja, mikor kell befejeznie a folyamatot.<br>- Következtetést és tervezést igénylő összetett feladatokhoz használjon nagyobb, következtetési feladatokra specializált modellt. |
+| Az MI-ügynök eszközhívásai nem működnek megfelelően   | - Tesztelje és ellenőrizze az eszköz kimenetét az ügynökrendszeren kívül.<br>- Finomítsa az eszközök meghatározott paramétereit, utasításait és elnevezését.  |
+| A többügynökös rendszer teljesítménye nem következetes | - Finomítsa az egyes ügynököknek adott utasításokat, hogy azok konkrétak legyenek, és egyértelműen különbözzenek egymástól.<br>- Építsen hierarchikus rendszert egy „útválasztó” vagy vezérlő ügynökkel, amely meghatározza, melyik ügynök a megfelelő. |
 
-Sok ilyen problémát hatékonyabban lehet azonosítani megfigyelhetőség alkalmazásával. A korábban említett nyomok és mutatók segítenek pontosan behatárolni, hogy az ügynök munkafolyamatában hol fordulnak elő gondok, így a hibakeresés és optimalizálás sokkal eredményesebb.
+E problémák közül sok hatékonyabban azonosítható, ha rendelkezésre áll a megfigyelhetőség. A korábban tárgyalt nyomkövetések és mérőszámok segítenek pontosan meghatározni, hogy az ügynök munkafolyamatának mely pontján jelentkeznek a problémák, így a hibakeresés és az optimalizálás sokkal hatékonyabbá válik.
 
-## Költségek kezelése
+## Költségkezelés
+
+Íme néhány stratégia az MI-ügynökök éles környezetbe helyezésével járó költségek kezelésére:
+
+**Kisebb modellek használata:** Kis nyelvi modellek (SLM-ek) jól teljesíthetnek bizonyos ügynökalapú felhasználási esetekben, és jelentősen csökkenthetik a költségeket. Ahogy korábban említettük, egy értékelőrendszer kialakítása a nagyobb modellekhez viszonyított teljesítmény mérésére és összehasonlítására a legjobb módja annak, hogy megértsd, milyen jól teljesít majd egy SLM a felhasználási esetedben. Érdemes SLM-eket használni egyszerűbb feladatokhoz, például szándékbesoroláshoz vagy paraméterkinyeréshez, a nagyobb modelleket pedig az összetett következtetést igénylő feladatokra tartogatni.
+
+**Útválasztó modell használata:** Hasonló stratégia a különböző típusú és méretű modellek használata. Használhatsz LLM/SLM-et vagy kiszolgáló nélküli függvényt, hogy az összetettség alapján a legmegfelelőbb modellekhez irányítsd a kéréseket. Ez a költségek csökkentésében is segít, miközben biztosítja a megfelelő teljesítményt az egyes feladatokhoz. Például irányítsd az egyszerű lekérdezéseket kisebb, gyorsabb modellekhez, a költséges nagy modelleket pedig csak összetett következtetést igénylő feladatokhoz használd.
+
+**Válaszok gyorsítótárazása:** A gyakori kérések és feladatok azonosítása, valamint a válaszok megadása még azelőtt, hogy azok eljutnának az ügynökalapú rendszeredhez, jó módszer a hasonló kérések mennyiségének csökkentésére. Akár egy folyamatot is megvalósíthatsz, amely egyszerűbb AI-modellek segítségével megállapítja, mennyire hasonlít egy kérés a gyorsítótárban tárolt kérésekhez. Ez a stratégia jelentősen csökkentheti a gyakran ismételt kérdések vagy a gyakori munkafolyamatok költségeit.
+
+## Nézzük meg, hogyan működik ez a gyakorlatban
+
+A [Foundry-értékelési jegyzetfüzet](./code_samples/10-python-agent-framework.ipynb)futtatásához végezd el a [kurzus beállítását](../00-course-setup/README.md#verify-your-setup). Az értékelő ugyanazt a modelltelepítést használja, és nincs szüksége külső telemetriai szolgáltatásra.
+
+Ennek a szakasznak a [példajegyzetfüzetében](./code_samples/10-expense_claim-demo.ipynb)példákat nézünk meg arra, hogyan használhatunk megfigyelhetőségi eszközöket az ügynökünk felügyeletére és értékelésére.
 
 
-Íme néhány stratégia az AI ügynökök élesbe állítási költségeinek kezelésére:
+### További kérdéseid vannak az éles környezetben működő AI-ügynökökről?
 
-**Kisebb modellek használata:** A kis nyelvi modellek (Small Language Models, SLM-k) bizonyos ügynöki alkalmazásokban jól teljesíthetnek, és jelentősen csökkentik a költségeket. Ahogy korábban említettük, a teljesítmény értékelésére és a nagyobb modellekkel való összehasonlításra szolgáló rendszer kiépítése a legjobb módja annak, hogy megértsük, egy SLM mennyire lesz hatékony az adott használati esetben. Érdemes SLM-eket használni egyszerűbb feladatokra, például szándék osztályozásra vagy paraméterkinyerésre, míg az összetettebb következtetésekhez tartalékolhatjuk a nagyobb modelleket.
+Csatlakozz a [Microsoft Foundry Discord-közösséghez](https://discord.com/invite/ATgtXmAS5D) , ahol találkozhatsz más tanulókkal, részt vehetsz fogadóórákon, és választ kaphatsz az AI-ügynökökkel kapcsolatos kérdéseidre.
 
-**Útválasztó modell használata:** Egy hasonló stratégia, hogy különféle modelleket és méreteket alkalmazunk. Használhatunk LLM-et/SLM-et vagy szerver nélküli funkciót arra, hogy a bonyolultság alapján irányítsuk a kéréseket a legmegfelelőbb modellekhez. Ez szintén segít csökkenteni a költségeket, miközben biztosítja a teljesítményt a megfelelő feladatokhoz. Például az egyszerű lekérdezéseket irányítsuk kisebb, gyorsabb modellekhez, és csak a drága nagy modelleket használjuk összetett következtetésekhez.
+## Készen állsz az élesítésre?
 
-**Válaszok gyorsítótárazása:** Gyakori kérések és feladatok azonosítása, valamint a válaszok előzetes biztosítása az ügynöki rendszer előtt jó módszer a hasonló kérések számának csökkentésére. Akár egy olyan folyamatot is kialakíthatunk, amely egy egyszerűbb AI modell segítségével megállapítja, mennyire hasonló egy kérés a gyorsítótárazott kérésekhez. Ez a stratégia jelentősen csökkentheti a költségeket gyakran feltett kérdések vagy gyakori munkafolyamatok esetén.
+Most már tudod, hogyan figyelhetsz meg egy ügynököt nyomkövetésekkel, szakaszokkal és metrikákkal, valamint hogyan értékelheted offline és online. Ezekre az alapokra építenek a későbbi leckék, köztük a 16. lecke, amely a nagy léptékű üzembe helyezésről szól. Ha egy különálló, teljes körű kurzust keresel, amely egyetlen ügynökön keresztül mutatja be az éles környezetre vonatkozó gyakorlatokat, nézd meg ezt:
 
-## Nézzük, hogyan működik ez a gyakorlatban
+**[AI-ügynökök építése a nulláról az éles üzemig](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production)** úgy készült, hogy sorrendben végezd el, egyetlen példát használva: egy **fejlesztői betanító ügynök**. Az ügynököt végigvezeti a teljes életcikluson:
 
-Ebben a [szakasz példafüzetében](./code_samples/10-expense_claim-demo.ipynb) példákat látunk arra, hogyan használhatunk megfigyelhetőségi eszközöket az ügynökünk monitorozására és értékelésére.
+- **Tervezés**, majd **megvalósítás** a Microsoft Agent Framework használatával.
+- **Értékelés** a Microsoft Foundryban, a leckében bemutatott offline és online értékelési elvek alkalmazásával.
+- **Üzembe helyezés** hosztolt ügynökként, és felkészítés az éles használatra: irányítás, memória, MCP-alapú eszköztár és A2A.
 
+Ez a kurzus több leckén keresztül mutatja be az éles használat fogalmait, a Zero To Production viszont egyetlen ügynökön keresztüli, teljes körű folyamatban egyesíti őket.
 
-### További kérdéseid vannak az AI ügynökökről éles környezetben?
-
-Csatlakozz a [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) közösséghez, hogy találkozz más tanulókkal, részt vegyél konzultációs órákon, és választ kapj az AI ügynökökkel kapcsolatos kérdéseidre.
-
-## Előző lecké
+## Előző lecke
 
 [Metakogníciós tervezési minta](../09-metacognition/README.md)
 
-## Következő lecké
+## Következő lecke
 
-[Ügynöki protokollok](../11-agentic-protocols/README.md)
+[Ügynökalapú protokollok](../11-agentic-protocols/README.md)
 
 ---
 

@@ -1,63 +1,66 @@
-[Xem video bài học: Bảo mật các tác nhân AI với Biên nhận Mã hóa](https://youtu.be/PLACEHOLDER_VIDEO_ID)
+[Xem video bài học: Bảo mật tác tử AI bằng biên nhận mật mã](https://youtu.be/PLACEHOLDER_VIDEO_ID)
 
-> _(Video bài học và hình thu nhỏ sẽ được nhóm nội dung Microsoft bổ sung sau khi hợp nhất, phù hợp với mẫu bài học 14 / 15.)_
+> _(Video bài học và hình thu nhỏ sẽ được nhóm nội dung Microsoft bổ sung sau khi hợp nhất, theo mẫu của bài học 14 / 15.)_
 
-# Bảo mật các tác nhân AI với Biên nhận Mã hóa
+# Bảo mật tác tử AI bằng biên nhận mật mã
 
 ## Giới thiệu
 
-Bài học này sẽ đề cập đến:
+Bài học này sẽ trình bày:
 
-- Tại sao dấu vết kiểm toán đối với các tác nhân AI lại quan trọng cho việc tuân thủ, gỡ lỗi và tin cậy.
-- Biên nhận mã hóa là gì và nó khác gì so với một dòng nhật ký không ký.
-- Cách tạo biên nhận đã ký cho cuộc gọi công cụ của tác nhân bằng Python thuần.
-- Cách xác minh biên nhận ngoại tuyến và phát hiện sửa đổi.
-- Cách xâu chuỗi các biên nhận để việc loại bỏ hoặc thay đổi thứ tự một biên nhận sẽ làm đứt chuỗi.
-- Biên nhận chứng minh điều gì và không chứng minh điều gì một cách rõ ràng.
+- Vì sao nhật ký kiểm toán cho tác tử AI quan trọng đối với việc tuân thủ, gỡ lỗi và niềm tin.
+- Biên nhận mật mã là gì và khác với một dòng nhật ký không có chữ ký như thế nào.
+- Cách tạo biên nhận có chữ ký cho lệnh gọi công cụ của tác tử bằng Python thuần.
+- Cách xác minh biên nhận ngoại tuyến và phát hiện hành vi giả mạo.
+- Cách nối chuỗi biên nhận để việc xóa hoặc sắp xếp lại một biên nhận sẽ làm đứt chuỗi.
+- Biên nhận chứng minh được điều gì và rõ ràng không chứng minh được điều gì.
 
 ## Mục tiêu học tập
 
 Sau khi hoàn thành bài học này, bạn sẽ biết cách:
 
-- Xác định các chế độ lỗi thúc đẩy việc chứng minh nguồn gốc mã hóa cho các hành động của tác nhân.
-- Tạo một biên nhận có chữ ký Ed25519 trên một tải trọng JSON chuẩn.
-- Xác minh biên nhận một cách độc lập chỉ bằng cách sử dụng khóa công khai của người ký.
-- Phát hiện sửa đổi bằng cách chạy lại việc xác minh trên biên nhận đã bị sửa đổi.
-- Xây dựng một chuỗi các biên nhận qua hàm băm và giải thích tại sao chuỗi này lại quan trọng.
-- Nhận biết ranh giới giữa những gì biên nhận chứng minh (định danh, tính toàn vẹn, thứ tự) và những gì nó không chứng minh (độ chính xác của hành động, sự hợp lý của chính sách).
+- Nhận diện các chế độ lỗi thúc đẩy nhu cầu về nguồn gốc mật mã cho hành động của tác tử.
+- Tạo biên nhận được ký bằng Ed25519 trên tải trọng JSON chuẩn tắc.
+- Xác minh biên nhận độc lập chỉ bằng khóa công khai của người ký.
+- Phát hiện hành vi giả mạo bằng cách chạy lại xác minh trên một biên nhận đã bị sửa đổi.
+- Tạo chuỗi biên nhận được liên kết bằng hàm băm và giải thích vì sao chuỗi này quan trọng.
+- Nhận biết ranh giới giữa những gì biên nhận chứng minh (quy kết, tính toàn vẹn, thứ tự) và những gì chúng không chứng minh (tính đúng đắn của hành động, tính hợp lý của chính sách).
 
-## Vấn đề: Dấu vết kiểm toán của tác nhân bạn
+## Vấn đề: Nhật ký kiểm toán của tác tử
 
-Hãy tưởng tượng bạn đã triển khai một tác nhân AI cho Contoso Travel. Tác nhân này đọc yêu cầu của khách hàng, gọi API chuyến bay để tìm các lựa chọn, và đặt chỗ cho khách hàng. Quý trước, tác nhân đã xử lý 50.000 giao dịch đặt chỗ.
+Hãy tưởng tượng bạn đã triển khai một tác tử AI cho Contoso Travel. Tác tử đọc yêu cầu của khách hàng, gọi API chuyến bay để tra cứu các lựa chọn và đặt chỗ thay mặt khách hàng. Quý trước, tác tử đã xử lý 50,000 lượt đặt chỗ.
 
-Hôm nay, một kiểm toán viên đến. Họ hỏi một câu đơn giản: "Cho tôi xem tác nhân của bạn đã làm gì."
+Hôm nay, một kiểm toán viên đến. Họ hỏi một câu đơn giản: "Hãy cho tôi xem tác tử của bạn đã làm gì."
 
-Bạn trao cho họ các tập tin nhật ký. Kiểm toán viên xem và hỏi câu khó hơn: "Làm sao tôi biết các nhật ký này không bị chỉnh sửa?"
+Bạn đưa các tệp nhật ký cho họ. Kiểm toán viên xem qua rồi hỏi câu khó hơn: "Làm sao tôi biết những nhật ký này chưa bị chỉnh sửa?"
 
-Đây là vấn đề về dấu vết kiểm toán. Hầu hết các triển khai tác nhân ngày nay dựa vào:
+Đây là vấn đề về nhật ký kiểm toán. Hiện nay, hầu hết các triển khai tác tử dựa vào:
 
-- **Nhật ký ứng dụng**: do chính tác nhân ghi, có thể chỉnh sửa bởi bất kỳ ai có quyền truy cập hệ thống tập tin.
-- **Dịch vụ ghi nhật ký đám mây**: có khả năng phát hiện sửa đổi ở cấp nền tảng nhưng chỉ khi kiểm toán viên tin tưởng nhà điều hành nền tảng.
-- **Nhật ký giao dịch cơ sở dữ liệu**: phù hợp cho các thay đổi cơ sở dữ liệu nhưng không phù hợp cho các cuộc gọi công cụ tùy ý.
+- **Nhật ký ứng dụng**: do chính tác tử ghi lại, bất kỳ ai có quyền truy cập hệ thống tệp đều có thể chỉnh sửa.
+- **Dịch vụ ghi nhật ký đám mây**: có thể phát hiện việc giả mạo ở cấp nền tảng, nhưng chỉ khi kiểm toán viên tin tưởng đơn vị vận hành nền tảng.
+- **Nhật ký giao dịch cơ sở dữ liệu**: phù hợp với các thay đổi cơ sở dữ liệu, nhưng không phù hợp với các lệnh gọi công cụ tùy ý.
 
-Không cái nào trong số này có thể trả lời câu hỏi của kiểm toán viên mà không yêu cầu họ phải tin ai đó (bạn, nhà cung cấp đám mây, nhà cung cấp cơ sở dữ liệu). Đối với sử dụng nội bộ, sự tin tưởng này thường là chấp nhận được. Nhưng đối với các quy trình được điều chỉnh (tài chính, chăm sóc sức khỏe, bất kỳ gì thuộc về Đạo luật AI của EU), thì không phải vậy.
+Không cách nào trong số này trả lời được câu hỏi của kiểm toán viên mà không yêu cầu họ tin tưởng một bên nào đó (bạn, nhà cung cấp đám mây hoặc nhà cung cấp cơ sở dữ liệu). Với mục đích sử dụng nội bộ, mức độ tin tưởng đó thường chấp nhận được. Với các khối lượng công việc chịu sự quản lý (tài chính, chăm sóc sức khỏe, bất cứ lĩnh vực nào chịu sự điều chỉnh của Đạo luật AI EU), thì không.
 
-Biên nhận mã hóa giải quyết vấn đề này bằng cách làm cho mỗi hành động của tác nhân có thể xác minh độc lập. Kiểm toán viên không cần tin bạn. Họ chỉ cần khóa công khai của bạn và biên nhận.
+Biên nhận mật mã thu hẹp vấn đề này bằng cách tạo ra một tuyên bố có chữ ký mà người khác có thể
+tự xác minh. Kiểm toán viên vẫn cần có lý do độc lập để tin tưởng khóa ký và
+thành phần đã tạo ra tuyên bố đó. Khóa được nhúng chỉ chứng minh tính nhất quán nội tại,
+chứ không chứng minh danh tính bên phát hành hoặc vị trí thực thi.
 
-## Biên nhận mã hóa là gì?
+## Biên nhận mật mã là gì?
 
-Biên nhận là một đối tượng JSON ghi lại tác nhân đã làm gì, được ký bằng chữ ký số.
+Biên nhận là một đối tượng JSON ghi lại những gì tác tử đã làm, được ký bằng chữ ký số.
 
 ```mermaid
 flowchart LR
-    A[Đại lý gọi công cụ] --> B[Xây dựng tải trọng biên nhận]
-    B --> C[Chuẩn hóa JSON RFC 8785]
-    C --> E[Ký Ed25519 các byte chuẩn hóa]
-    E --> F[Biên nhận kèm chữ ký]
-    F --> G[Kiểm toán viên xác minh ngoại tuyến]
-    G --> H{Chữ ký hợp lệ?}
-    H -- yes --> I[Bằng chứng chống giả mạo]
-    H -- no --> J[Biên nhận bị từ chối]
+    A[Agent invokes a tool] --> B[Build receipt payload]
+    B --> C[Canonicalize JSON RFC 8785]
+    C --> E[Ed25519 sign canonical bytes]
+    E --> F[Receipt with signature]
+    F --> G[Auditor verifies offline]
+    G --> H{Signature valid?}
+    H -- yes --> I[Signed statement is intact]
+    H -- no --> J[Receipt rejected]
 ```
 
 Một biên nhận tối giản trông như sau:
@@ -81,32 +84,32 @@ Một biên nhận tối giản trông như sau:
 }
 ```
 
-Ba tính chất thực hiện công việc:
+Ba thuộc tính sau tạo nên hiệu quả:
 
-1. **Chữ ký**. Biên nhận được ký bởi cổng của tác nhân bằng khóa riêng Ed25519. Bất kỳ ai có khóa công khai tương ứng đều có thể xác minh chữ ký ngoại tuyến. Việc sửa đổi bất kỳ trường nào sẽ làm chữ ký không hợp lệ.
+1. **Chữ ký**. Biên nhận được cổng của tác tử ký bằng khóa riêng Ed25519. Bất kỳ ai có khóa công khai tương ứng đều có thể xác minh chữ ký ngoại tuyến. Bên dựa vào chữ ký phải ghim khóa đó hoặc tra cứu khóa từ một danh mục đáng tin cậy nằm ngoài biên nhận. Việc giả mạo bất kỳ trường nào đã ký sẽ làm chữ ký mất hiệu lực.
 
-2. **Mã hóa chuẩn**. Trước khi ký, biên nhận được tuần tự hóa sử dụng JSON Canonicalization Scheme (JCS, RFC 8785). Điều này đảm bảo hai bộ triển khai tạo ra cùng một biên nhận logic sẽ tạo ra đầu ra byte giống hệt nhau. Nếu không có chuẩn hóa, các trình tuần tự JSON khác nhau sẽ tạo ra các chữ ký khác nhau cho cùng nội dung.
+2. **Mã hóa chuẩn tắc**. Trước khi ký, biên nhận được tuần tự hóa bằng JSON Canonicalization Scheme (JCS, RFC 8785). Điều này đảm bảo hai cách triển khai tạo ra cùng một biên nhận về mặt logic sẽ cho ra đầu ra giống hệt từng byte. Nếu không chuẩn tắc hóa, các bộ tuần tự hóa JSON khác nhau sẽ tạo ra chữ ký khác nhau cho cùng một nội dung.
 
-3. **Xâu chuỗi băm**. Trường `previous_receipt_hash` liên kết mỗi biên nhận với biên nhận trước nó. Việc loại bỏ hoặc thay đổi thứ tự biên nhận sẽ làm hỏng tất cả các biên nhận sau đó. Việc sửa đổi trở nên rõ ràng ở cấp chuỗi ngay cả khi chữ ký cá nhân bị vượt qua.
+3. **Liên kết bằng hàm băm**. Trường `previous_receipt_hash` liên kết mỗi biên nhận với biên nhận đứng trước nó. Xóa hoặc sắp xếp lại một biên nhận sẽ làm đứt chuỗi được trình bày. Việc phát hiện cắt cụt hoặc viết lại do người ký kiểm soát cũng đòi hỏi phải ghim đầu chuỗi hiện tại, có điểm kiểm tra được nhân chứng độc lập xác nhận hoặc có cam kết về một tập hợp đầy đủ đã được xác thực.
 
-Ba tính chất này cùng nhau cung cấp ba đảm bảo:
+Kết hợp lại, các thuộc tính này cung cấp ba đảm bảo:
 
-- **Định danh**: khóa này đã ký nội dung này.
-- **Tính toàn vẹn**: nội dung không thay đổi kể từ lúc ký.
-- **Thứ tự**: biên nhận này đến sau biên nhận kia trong chuỗi.
+- **Quy kết cho một khóa**: khóa này đã ký nội dung này. Muốn xác định danh tính tổ chức hoặc con người thì cần có liên kết khóa đáng tin cậy.
+- **Tính toàn vẹn**: nội dung không thay đổi kể từ khi được ký.
+- **Thứ tự trong chuỗi đã xác minh**: biên nhận này liên kết với biên nhận đứng trước.
 
-## Tạo một Biên nhận trong Python
+## Tạo biên nhận bằng Python
 
-Bạn không cần thư viện đặc biệt để tạo một biên nhận. Các nguyên lý mã hóa có sẵn rộng rãi và logic chỉ là vài chục dòng Python.
+Bạn không cần thư viện đặc biệt để tạo biên nhận. Các nguyên hàm mật mã được phổ biến rộng rãi và chỉ cần vài chục dòng Python để triển khai logic.
 
-Các bài tập thực hành trong `code_samples/18-signed-receipts.ipynb` hướng dẫn toàn bộ quy trình. Phiên bản tóm tắt:
+Các bài tập thực hành trong `code_samples/18-signed-receipts.ipynb` hướng dẫn toàn bộ quy trình. `code_samples/18-signed-receipts.execution-receipt.json` được quản lý bằng mã nguồn ghi lại chính xác hàm băm của sổ tay, môi trường Python, số lượng ô và các bước kiểm tra từ lần chạy sạch mới nhất mà không thay đổi kết quả đã lưu của bài học. Bản tóm tắt:
 
 ```python
 import json
 import hashlib
 import base64
 from nacl import signing
-from jcs import canonicalize  # JSON chuẩn RFC 8785
+from jcs import canonicalize  # RFC 8785 canonical JSON
 
 def b64url_nopad(data: bytes) -> str:
     return base64.urlsafe_b64encode(data).decode("ascii").rstrip("=")
@@ -115,11 +118,12 @@ def sha256_canonical(obj) -> str:
     """SHA-256 of a Python object's JCS-canonical JSON form."""
     return f"sha256:{hashlib.sha256(canonicalize(obj)).hexdigest()}"
 
-# Tạo hoặc tải khóa ký (trong sản xuất, lưu trữ trong khoá bảo mật)
+# Generate or load a signing key (in production, store in a key vault)
 signing_key = signing.SigningKey.generate()
 verify_key = signing_key.verify_key
+TRUSTED_PUBLIC_KEYS = {b64url_nopad(bytes(verify_key))}  # pinned out of band by the verifier
 
-# Xây dựng nội dung biên nhận (chưa có chữ ký)
+# Build the receipt payload (no signature yet)
 tool_args = {"origin": "SYD", "destination": "LAX"}
 tool_result = [{"flight": "QF11", "price": 1850, "stops": 0}]
 
@@ -135,11 +139,11 @@ payload = {
     "previous_receipt_hash": None,
 }
 
-# Chuẩn hóa và ký trực tiếp các byte JCS. PureEdDSA tự băm nội bộ.
+# Canonicalize and sign the JCS bytes directly. PureEdDSA hashes internally.
 canonical_bytes = canonicalize(payload)
 signature_bytes = signing_key.sign(canonical_bytes).signature
 
-# Đính kèm một đối tượng chữ ký có cấu trúc.
+# Attach a structured signature object.
 receipt = {
     **payload,
     "signature": {
@@ -150,244 +154,285 @@ receipt = {
 }
 ```
 
-Đó là toàn bộ chuỗi ký. Các bài tập trong sổ tay sẽ hướng dẫn từng bước.
+Đó là toàn bộ quy trình ký. Các bài tập trong sổ tay hướng dẫn từng bước.
 
-## Xác minh Biên nhận và Phát hiện Sửa đổi
+## Xác minh biên nhận và phát hiện hành vi giả mạo
 
-Việc xác minh là thao tác nghịch đảo:
+Xác minh là thao tác ngược lại:
 
 ```python
 import base64
 import hashlib
 from nacl import signing
-from nacl.exceptions import BadSignatureError
+from nacl.exceptions import CryptoError
 from jcs import canonicalize
 
 def b64url_decode(s: str) -> bytes:
+    # Strict: Python's decoder skips characters outside the alphabet and also
+    # accepts padding, the standard +/ alphabet and non-zero spare bits.
+    # Re-encoding and comparing accepts only the one unpadded base64url form.
     padding = "=" * ((4 - len(s) % 4) % 4)
-    return base64.urlsafe_b64decode(s + padding)
+    data = base64.urlsafe_b64decode(s + padding)
+    if base64.urlsafe_b64encode(data).decode("ascii").rstrip("=") != s:
+        raise ValueError("not canonical unpadded base64url")
+    return data
 
-def verify_receipt(receipt: dict) -> bool:
-    # Chữ ký là một đối tượng có cấu trúc: {"alg", "sig", "public_key"}.
+def verify_receipt(receipt: dict, trusted_public_key: str) -> bool:
+    # trusted_public_key is the issuer's key, obtained from somewhere other
+    # than this receipt. Never use receipt["signature"]["public_key"] here:
+    # see "What Receipts Prove (and What They Do Not)" below.
+    # Fails closed: anything malformed returns False instead of raising.
+    if not isinstance(receipt, dict) or not isinstance(trusted_public_key, str):
+        return False
     sig_obj = receipt.get("signature")
-    if not sig_obj or sig_obj.get("alg") != "EdDSA":
+    if not isinstance(sig_obj, dict) or sig_obj.get("alg") != "EdDSA":
+        return False
+    sig_b64 = sig_obj.get("sig")
+    if not isinstance(sig_b64, str):
         return False
 
-    # Tái tạo lại phần dữ liệu gốc thực sự đã được ký (mọi thứ ngoại trừ chữ ký).
-    payload = {k: v for k, v in receipt.items() if k != "signature"}
-
-    canonical_bytes = canonicalize(payload)
-
     try:
-        verify_key = signing.VerifyKey(b64url_decode(sig_obj["public_key"]))
-        verify_key.verify(canonical_bytes, b64url_decode(sig_obj["sig"]))
+        # Reconstruct the payload that was actually signed (everything except signature).
+        payload = {k: v for k, v in receipt.items() if k != "signature"}
+        canonical_bytes = canonicalize(payload)
+        verify_key = signing.VerifyKey(b64url_decode(trusted_public_key))
+        verify_key.verify(canonical_bytes, b64url_decode(sig_b64))
         return True
-    except BadSignatureError:
+    except (CryptoError, TypeError, ValueError, KeyError, OverflowError):
+        return False
+    except Exception:
+        # An undecodable key or signature, or a payload that cannot be
+        # canonicalized: fail closed rather than raise.
         return False
 ```
 
-Hàm này nhận một biên nhận và trả về `True` nếu chữ ký hợp lệ, `False` nếu không. Không gọi mạng, không phụ thuộc dịch vụ, không cần tin tưởng bên thứ ba nào.
+Hàm này nhận một biên nhận và khóa công khai của bên phát hành, rồi trả về `True` nếu chữ ký hợp lệ và `False` trong các trường hợp còn lại, kể cả khi đầu vào sai định dạng. Không cần gọi mạng hay dịch vụ xác minh: một khi đã có khóa của bên phát hành, việc xác minh hoàn toàn cục bộ và ngoại tuyến. Tuy nhiên, thao tác này vẫn cần khóa đó, được lấy từ một nơi khác chứ không phải từ chính biên nhận.
 
-Để thấy việc phát hiện sửa đổi hoạt động, sổ tay sẽ hướng dẫn:
+Để xem cách phát hiện hành vi giả mạo trong thực tế, sổ tay hướng dẫn:
 
-1. Tạo một biên nhận hợp lệ và xác nhận biên nhận xác minh được.
+1. Tạo một biên nhận hợp lệ và xác nhận rằng biên nhận đó được xác minh thành công.
 2. Sửa đổi một byte trong trường `tool_args_hash`.
-3. Chạy lại xác minh và thấy nó thất bại.
+3. Chạy lại bước xác minh và thấy nó thất bại.
+4. Tiếp tục giả mạo, nhưng lần này ký lại bằng khóa do kẻ tấn công tạo ra và nhúng khóa đó vào biên nhận.
 
-Đây là minh chứng thực tế rằng các biên nhận có khả năng phát hiện sửa đổi: bất kỳ thay đổi nào, dù rất nhỏ, cũng làm hỏng chữ ký.
+Bước 4 là bước đáng để suy ngẫm. Biên nhận đó nhất quán nội tại: chữ ký của nó là thật đối với nội dung và khóa mà nó mang theo, nên nó xác minh thành công khi dùng khóa bên trong. Biên nhận chỉ thất bại khi được kiểm tra bằng khóa thật của bên phát hành. Bước 2 và 3 phát hiện kẻ tấn công không ký lại; bước 4 phát hiện kẻ đã ký lại.
 
-## Xâu Chuỗi Biên nhận cho Các tác nhân đa bước
+Đây là minh chứng thực tế cho thấy biên nhận có thể phát hiện việc giả mạo: mọi thay đổi đối với trường đã ký đều làm chữ ký mất hiệu lực, miễn là bạn xác minh bằng một khóa không do kẻ tấn công cung cấp. Bản thân đối tượng `signature` nằm ngoài các byte được ký, đó là lý do khóa dùng để xác minh phải được lấy từ một nơi khác chứ không phải từ biên nhận.
 
-Một biên nhận duy nhất đã ký bảo vệ một hành động. Một chuỗi các biên nhận bảo vệ một chuỗi hành động.
+## Nối chuỗi biên nhận cho tác tử nhiều bước
+
+Một biên nhận có chữ ký bảo vệ một hành động. Một chuỗi biên nhận bảo vệ một trình tự hành động.
 
 ```mermaid
 flowchart LR
-    R0[Biên nhận 0<br/>khởi đầu] --> R1[Biên nhận 1]
-    R1 --> R2[Biên nhận 2]
-    R2 --> R3[Biên nhận 3]
+    R0[Receipt 0<br/>genesis] --> R1[Receipt 1]
+    R1 --> R2[Receipt 2]
+    R2 --> R3[Receipt 3]
     R1 -. previous_receipt_hash .-> R0
     R2 -. previous_receipt_hash .-> R1
     R3 -. previous_receipt_hash .-> R2
 ```
 
-Mỗi biên nhận ghi lại băm của biên nhận trước nó. Để lặng lẽ loại bỏ biên nhận số 2, kẻ tấn công phải:
+Mỗi biên nhận ghi lại hàm băm của biên nhận đứng trước nó. Để âm thầm xóa biên nhận 2, kẻ tấn công phải:
 
-- Sửa đổi trường `previous_receipt_hash` của biên nhận 3 (làm hỏng chữ ký của biên nhận 3), HOẶC
-- Giả mạo chữ ký mới trên biên nhận 3 đã sửa đổi (cần khóa riêng của tác nhân).
+- Sửa đổi trường `previous_receipt_hash` của biên nhận 3 (làm chữ ký của biên nhận 3 mất hiệu lực), HOẶC
+- Làm giả chữ ký mới trên biên nhận 3 đã sửa đổi (cần có khóa riêng của tác tử).
 
-Nếu khóa riêng được giữ trong khoá phần cứng và bạn công bố khóa công khai cùng với mỗi biên nhận, thì không cuộc tấn công nào khả thi mà không bị phát hiện.
+Nếu khóa riêng nằm trong kho khóa phần cứng và bên xác minh kiểm tra từng biên nhận bằng khóa công khai của bên phát hành lấy từ nguồn độc lập (bộ JWK Set được công bố hoặc giá trị cấu hình đã ghim), thì không thể thực hiện cả hai cuộc tấn công mà không bị phát hiện. Công bố khóa bên trong mỗi biên nhận là chưa đủ: kẻ tấn công có thể ký lại bằng khóa của riêng mình rồi nhúng khóa đó thay thế, đây là fixture `04_resigned_receipt.json`.
 
 Sổ tay hướng dẫn:
 
-1. Xây dựng chuỗi gồm ba biên nhận.
-2. Xác minh rằng trường `previous_receipt_hash` của mỗi biên nhận bằng đúng băm thực tế của biên nhận trước đó.
-3. Thực hiện sửa đổi một biên nhận ở giữa và thấy chuỗi đứt ngay tại điểm đó.
+1. Tạo chuỗi gồm ba biên nhận.
+2. Xác minh rằng `previous_receipt_hash` của mỗi biên nhận khớp với hàm băm thực tế của biên nhận trước đó.
+3. Giả mạo một biên nhận ở giữa chuỗi và thấy chuỗi bị đứt chính xác tại điểm đó.
 
-Đây là cách bạn tạo dấu vết kiểm toán mà kiểm toán viên bên ngoài có thể xác minh mà không cần tin bạn.
+Đây là cách tạo nhật ký kiểm toán mà kiểm toán viên bên ngoài có thể xác minh bằng các khóa
+của bên phát hành đã ghim và các điểm kiểm tra chuỗi riêng, mà không cần tin tưởng kho nhật ký có thể bị chỉnh sửa của bạn.
 
-## Biên nhận chứng minh điều gì (và điều gì không)
+## Biên nhận chứng minh điều gì (và không chứng minh điều gì)
 
-Đây là phần quan trọng nhất của bài học này. Biên nhận rất mạnh mẽ nhưng quyền lực của nó có giới hạn.
+Đây là phần quan trọng nhất của bài học. Biên nhận rất mạnh mẽ, nhưng khả năng của chúng có giới hạn.
 
 **Biên nhận chứng minh ba điều:**
 
-1. **Định danh**: một khóa cụ thể đã ký một tải trọng cụ thể.
-2. **Tính toàn vẹn**: tải trọng không thay đổi kể từ khi ký.
-3. **Thứ tự**: biên nhận này đến sau biên nhận kia trong chuỗi băm.
+1. **Quy kết**: một khóa cụ thể đã ký một tải trọng cụ thể.
+2. **Tính toàn vẹn**: tải trọng không thay đổi kể từ khi được ký.
+3. **Thứ tự trong chuỗi được trình bày và xác minh**: biên nhận này liên kết với biên nhận đứng trước.
 
 **Biên nhận KHÔNG chứng minh:**
 
-1. **Độ chính xác**: rằng hành động của tác nhân là đúng đắn. Một biên nhận có thể được ký cho câu trả lời sai cũng sạch sẽ như câu trả lời đúng.
-2. **Tuân thủ chính sách**: rằng chính sách được tham chiếu trong `policy_id` thực sự đã được đánh giá, hoặc rằng nó sẽ cho phép hành động này nếu được kiểm tra. Biên nhận ghi lại những gì được tuyên bố, không phải những gì đã được thực thi.
-3. **Danh tính ngoài khóa**: biên nhận nói "khóa này ký nội dung này." Nó không nói "con người này phê duyệt." Việc kết nối khóa với người hoặc tổ chức yêu cầu hạ tầng danh tính riêng biệt (thư mục, đăng ký khóa công khai, v.v.).
-4. **Tính trung thực của đầu vào**: nếu tác nhân nhận được lời nhắc đã bị thao túng và hành động theo đó, biên nhận vẫn ghi lại hành động một cách chính xác. Biên nhận là giai đoạn sau của việc xác thực đầu vào, không thể thay thế cho việc đó.
+1. **Tính đúng đắn**: hành động của tác tử là hành động đúng. Một biên nhận có thể được ký cho một câu trả lời sai dễ dàng như cho một câu trả lời đúng.
+2. **Tuân thủ chính sách**: chính sách được tham chiếu trong `policy_id` thực sự đã được đánh giá, hoặc chính sách đó sẽ cho phép hành động này nếu được kiểm tra. Biên nhận ghi lại điều được tuyên bố, chứ không phải điều đã được thực thi.
+3. **Danh tính ngoài phạm vi khóa**: biên nhận nói rằng "khóa này đã ký nội dung này". Nó không nói rằng "con người này đã cho phép việc này". Việc liên kết khóa với một cá nhân hoặc tổ chức đòi hỏi cơ sở hạ tầng danh tính riêng (thư mục, danh mục khóa công khai, v.v.).
+4. **Tính chân thực của đầu vào**: nếu tác tử nhận được lời nhắc đã bị thao túng và hành động dựa trên đó, biên nhận sẽ ghi lại hành động một cách trung thực. Biên nhận nằm sau bước xác thực đầu vào, không phải là sự thay thế cho bước đó.
+5. **Việc thực thi hoặc tác động ngoài đời thực**: biên nhận sau lệnh gọi ghi lại điều mà bên phát hành tuyên bố đã xảy ra. Muốn chứng minh việc chấp nhận hoặc đối soát một tác động bên ngoài thì cần có bằng chứng từ chính bên thực thi hoặc ranh giới nhà cung cấp.
+6. **Tính đầy đủ**: không có biên nhận có thể có nghĩa là hành động bị chặn, bị bỏ sót, bị thất lạc hoặc chưa được ghi nhận. Việc vắng mặt chỉ trở thành bằng chứng trong một tập hợp khép kín đã được xác thực.
+7. **Thời gian đáng tin cậy**: dấu thời gian có chữ ký chứng minh người ký đã mang theo giá trị đó, chứ không chứng minh giá trị đó chính xác. Muốn có thời gian đáng tin cậy cần một cơ quan cung cấp thời gian riêng hoặc một điểm kiểm tra có nhân chứng.
+
+**Khóa trong biên nhận không phải là khóa bạn dùng để xác minh.** Điều này xuất phát từ điểm 3 và là nơi duy nhất mà sự phân biệt này cần làm thay đổi mã của bạn, chứ không chỉ cách bạn hiểu vấn đề. `public_key` trong ví dụ phía trên có mặt để ví dụ được đầy đủ. Bên xác minh tuyệt đối không được tin vào khóa này. Bất kỳ ai cũng có thể lấy một biên nhận, sửa đổi nó, ký bằng khóa do họ tạo ra rồi nhúng khóa đó vào; kết quả sẽ xác minh hoàn hảo với chính nó. Đó là fixture `04_resigned_receipt.json` trong `sample_receipts/`, và cũng là lý do `verify_receipt` phía trên nhận khóa làm đối số thay vì đọc khóa từ biên nhận. Hãy lấy khóa của bên phát hành một cách độc lập, từ JWK Set trong Danh sách kiểm tra sản xuất bên dưới hoặc một nguồn xác thực khác mà bạn đã ghim từ trước, rồi dùng khóa đó để xác minh. Một chữ ký được kiểm tra bằng khóa nằm trong cùng phong bì chỉ chứng minh rằng phong bì đó nhất quán với chính nó.
 
 Ranh giới này quan trọng vì hai lý do:
 
-- Nó cho bạn biết biên nhận hữu ích cho mục đích gì: làm cho hành vi của tác nhân có thể kiểm toán và phát hiện sửa đổi, ngay cả qua các ranh giới tổ chức.
-- Nó cho bạn biết những lớp bổ sung bạn vẫn cần: xác thực đầu vào (Bài học 6), thực thi chính sách (được đề cập ngắn dưới đây), và hạ tầng danh tính (không thuộc phạm vi bài học này).
+- Nó cho bạn biết biên nhận hữu ích ở điểm nào: giúp hành vi của tác tử có thể kiểm toán và phát hiện giả mạo, kể cả giữa các tổ chức.
+- Nó cho bạn biết bạn vẫn cần những lớp bổ sung nào: xác thực đầu vào (Bài học 6), thực thi chính sách (được đề cập ngắn gọn bên dưới) và cơ sở hạ tầng danh tính (nằm ngoài phạm vi bài học này).
 
-Một sai lầm phổ biến là cho rằng "chúng ta có biên nhận" có nghĩa là "chúng ta được quản trị." Không phải vậy. Biên nhận là nền tảng. Quản trị là hệ thống bạn xây dựng trên nền tảng đó.
+Một sai lầm thường gặp là cho rằng "chúng tôi có biên nhận" nghĩa là "chúng tôi có cơ chế quản trị". Điều đó không đúng. Biên nhận là nền tảng. Quản trị là hệ thống bạn xây dựng bên trên nền tảng đó.
 
-## Chứng minh Có Người Phê duyệt Hành động Chính xác
+## Gắn chữ ký của người phê duyệt với chính xác hành động
 
-Mục 3 trên đáng được một phần riêng: một biên nhận hành động nói "khóa này ký nội dung này," không bao giờ nói "một con người phê duyệt điều này." Đối với các hành động rủi ro cao (hoàn tiền, xóa, chuyển tiền), các khung quản trị ngày càng yêu cầu chính xác câu nói còn thiếu đó, và điều này có thể thực hiện được với cùng các nguyên lý bạn đã xây dựng trong bài học này.
+Điểm 3 ở trên đáng được trình bày thành một phần riêng: biên nhận hành động nói rằng "khóa này đã ký nội dung này", chứ không bao giờ nói rằng "con người đã cho phép việc này". Với các hành động rủi ro cao (hoàn tiền, xóa dữ liệu, chuyển khoản), một chữ ký phê duyệt riêng có thể gắn với chính xác hành động đó. Việc liên kết khóa đó với một con người và xác minh sự hiện diện của con người vẫn là những trách nhiệm riêng.
 
-Sổ tay kế tiếp `code_samples/human-authorization-receipts.ipynb` thêm một loại biên nhận thứ hai, `human.approval.v1`, cùng kiểu phong bì với biên nhận trong bài học (một tải trọng có kiểu ký bằng Ed25519 trên bytes canonical JCS, với đối tượng `signature` nằm ngoài bytes đã ký). Một người phê duyệt được đặt tên ký **toàn bộ hành động chuẩn và băm của nó** trước khi thực hiện; biên nhận hành động của tác nhân mang **cùng băm hành động đó** và `parent_approval_ref`, là `receipt_hash` của biên nhận phê duyệt, theo cùng quy tắc với `previous_receipt_hash` trong chuỗi bạn đã xây dựng ở trên. Một `verify_chain` duy nhất xử lý cả hai chứng từ này dưới **đăng ký khóa riêng biệt đã được khoá cố định** (khóa người phê duyệt và khóa tác nhân), nên mã dùng chung nhưng các quyền lực không bao giờ chung.
+Sổ tay tiếp nối `code_samples/human-authorization-receipts.ipynb` bổ sung loại biên nhận thứ hai, `human.approval.v1`, với cùng cấu trúc phong bì như các biên nhận trong bài học (một tải trọng có kiểu được ký bằng Ed25519 trên các byte JCS chuẩn tắc, với đối tượng `signature` nằm ngoài các byte được ký). Khóa của người phê duyệt ký **hành động chuẩn tắc đầy đủ và giá trị băm của hành động đó**; khóa của tác tử ký một tuyên bố mang **cùng giá trị băm của hành động** và một `parent_approval_ref`, `receipt_hash` của lần phê duyệt, theo cùng quy ước với `previous_receipt_hash` trong chuỗi bạn đã tạo ở trên. Một `verify_chain` xử lý cả hai tạo tác bằng **các danh mục khóa được ghim riêng biệt** (khóa người phê duyệt và khóa tác tử), nên đường dẫn mã được dùng chung nhưng các bên có thẩm quyền thì không bao giờ được dùng chung.
 
-Đặc tính này, được phát biểu cẩn thận: *con người đã phê duyệt chính xác hành động này, và tác nhân thực hiện đúng hành động được phê duyệt đó.* Các tình huống từ chối trong sổ tay làm cho đặc tính này thực thể thay vì chỉ là giả định:
+Nếu diễn đạt cẩn thận, thuộc tính mà cách này mang lại là: *khóa người phê duyệt đã ghim đã ký chính xác
+hành động này, và khóa của tác tử sau đó đã ký một tuyên bố mang cùng giá trị băm của hành động.*
+Đây là bằng chứng hữu ích, nhưng tự nó không chứng minh rằng hành động đã được thực thi. Để
+kiểm soát việc thực thi, phê duyệt chính xác đó cũng phải được dành riêng và sử dụng đúng một lần tại
+ranh giới bên thực thi thực tế; các kết quả không xác định từ nhà cung cấp phải tiếp tục được coi là không xác định thay vì
+mù quáng thử lại. Các fixture từ chối của sổ tay kiểm tra lớp chuỗi biên nhận:
 
-- bộ kinh điển: sửa đổi, đại diện bị nhầm lẫn, phát lại, giả mạo khóa ở cả hai bên, đầu vào sai hình dạng;
-- **quyền lực lỗi thời**: chữ ký vẫn xác minh được, nhưng bị từ chối vì phiên bản chính sách đã thay đổi, khóa người phê duyệt đã được xoay vòng ra khỏi đăng ký cố định hoặc phê duyệt hết hạn trước khi thực hiện;
-- **thay thế băm**: biên nhận hành động hợp lệ chỉ tới phê duyệt *thật* nhưng lại gán cho hành động chuẩn *khác*.
+- giả mạo, deputy bị nhầm lẫn, khóa giả ở cả hai phía và đầu vào sai định dạng;
+- **thẩm quyền đã lỗi thời**: chữ ký vẫn xác minh thành công nhưng vẫn bị từ chối vì phiên bản chính sách đã thay đổi, khóa của người phê duyệt đã bị loại khỏi danh mục đã ghim hoặc phê duyệt đã hết hạn trước thời điểm xác minh được cung cấp;
+- **thay thế giá trị băm**: biên nhận hành động được ký hợp lệ nhưng trỏ đến một phê duyệt *có thật* ràng buộc với một hành động chuẩn tắc *khác*.
 
-Mỗi lỗi từ chối với một lý do riêng biệt, nên kiểm toán viên đọc từ chối có thể biết được quyền lực có bị lỗi thời hay hành động thực hiện có thay đổi không. Quy tắc sổ tay dạy: một phê duyệt đã ký không phải là quyền lực tự thân. Quyền lực chỉ tồn tại khi cả hai biên nhận vẫn liên kết với cùng một hành động chuẩn tại thời điểm thực hiện. Biên nhận phê duyệt con người là một thành phần giáo dục do bài học này định nghĩa, không phải loại biên nhận được định nghĩa bởi `draft-farley-acta-signed-receipts`.
+Mỗi trường hợp lỗi đều bị từ chối với một lý do riêng biệt, để kiểm toán viên đọc lý do từ chối có thể phân biệt được liệu thẩm quyền đã lỗi thời hay hành động được tuyên bố đã thay đổi. Việc xác minh chỉ đọc và có thể lặp lại: nó không sử dụng phê duyệt hoặc gọi nhà cung cấp. Một bên thực thi riêng cần cơ chế chống phát lại bền vững, nguyên tử và các kết quả thành công, thất bại, không xác định rõ ràng. Biên nhận phê duyệt của con người là một cách kết hợp mang tính giáo dục do bài học này định nghĩa, không phải là loại biên nhận được `draft-farley-acta-signed-receipts` định nghĩa.
 
-## Tài liệu tham khảo trong sản xuất
+## Tài liệu tham khảo cho môi trường sản xuất
 
-Mã Python trong bài học này rất tối giản để bạn có thể đọc từng dòng và hiểu chính xác những gì đang diễn ra. Trong môi trường sản xuất, bạn có hai lựa chọn:
+Mã Python trong bài học này được cố ý giữ ở mức tối giản để bạn có thể đọc từng dòng và hiểu chính xác điều gì đang diễn ra. Trong môi trường sản xuất, bạn có hai lựa chọn:
 
-1. **Xây dựng trực tiếp trên các nguyên lý mã hóa.** 50 dòng bạn thấy ở trên đủ cho nhiều trường hợp sử dụng. PyNaCl (Ed25519) và gói `jcs` (JSON chuẩn) là các thư viện được duy trì tốt và được kiểm toán.
+1. **Xây dựng trực tiếp trên các nguyên hàm mật mã.** 50 dòng bạn đã thấy ở trên đủ dùng cho nhiều trường hợp. PyNaCl (Ed25519) và gói `jcs` (JSON chuẩn tắc) là các thư viện được bảo trì tốt và đã được kiểm toán.
 
-2. **Sử dụng thư viện biên nhận sản xuất.** Một số dự án mã nguồn mở triển khai mẫu tương tự với các tính năng bổ sung (xoay vòng khóa, xác minh hàng loạt, phân phối Bộ JWK, tích hợp với công cụ chính sách):
-   - Chuỗi ký sử dụng các quy ước JCS và phạm vi chữ ký theo bản thảo độc lập của IETF ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), phiên bản 02). Biên nhận phẳng giáo dục trong bài học khác với phong bì `{payload, signature}` của bản thảo và không được trình bày như một thực thi tuân thủ. Bản thảo công bố bộ kiểm thử tuân thủ chung ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) dành cho các triển khai nhắm tới định dạng dây của nó.
-   - Bộ công cụ Quản trị Tác nhân Microsoft kết hợp biên nhận với quyết định chính sách dựa trên Cedar; xem Tutorial 33 trong kho lưu trữ đó để biết ví dụ đầu cuối.
-   - Các gói `protect-mcp` (npm) và `@veritasacta/verify` (npm) cung cấp triển khai Node cho việc ký biên nhận và xác minh ngoại tuyến, nhằm mục đích bọc bất kỳ máy chủ MCP nào với dấu vết kiểm toán phát hiện sửa đổi, bao gồm luồng giữ để đồng ký trong đó hành động tạm dừng phát ra biên nhận phê duyệt liên kết với băm hành động (dựa trên WebAuthn trong luồng trên máy tính để bàn), cùng mẫu biên nhận phê duyệt người dùng như sổ tay phê duyệt con người phía trên.
-   - Bộ SDK Python **[nobulex](https://github.com/arian-gogani/nobulex)** (`pip install nobulex`) cung cấp mẫu ký Ed25519 + JCS tương tự trong Python với tích hợp LangChain và CrewAI, bao gồm các vectơ kiểm thử xác nhận chéo được công bố và bản đồ tuân thủ đóng góp qua [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
+2. **Sử dụng thư viện biên nhận dành cho môi trường sản xuất.** Một số dự án mã nguồn mở triển khai cùng một mẫu với các tính năng bổ sung (xoay vòng khóa, xác minh hàng loạt, phân phối JWK Set, tích hợp với các công cụ chính sách):
+   - Quy trình ký sử dụng các quy ước JCS và phạm vi chữ ký trong một Bản nháp Internet IETF độc lập ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), bản sửa đổi 02). Biên nhận giáo dục dạng phẳng trong bài học này khác với phong bì `{payload, signature}` của bản nháp và không được giới thiệu là một triển khai tuân thủ. Bản nháp công bố một bộ kiểm thử tuân thủ dùng chung ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) cho các triển khai nhắm đến định dạng dữ liệu trên đường truyền của bản nháp.
+   - Microsoft Agent Governance Toolkit kết hợp biên nhận với các quyết định chính sách dựa trên Cedar; xem Hướng dẫn 33 trong kho lưu trữ đó để biết ví dụ đầu cuối.
+   - Các gói `protect-mcp` (npm) và `@veritasacta/verify` (npm) cung cấp một triển khai dựa trên Node.js để ký biên nhận và xác minh ngoại tuyến, nhằm bọc bất kỳ máy chủ MCP nào bằng dấu vết kiểm toán chống giả mạo; bao gồm quy trình chờ đồng ký, trong đó một hành động bị tạm dừng sẽ phát ra biên nhận phê duyệt gắn với digest của hành động (được hỗ trợ bởi WebAuthn trong quy trình trên máy tính), cùng mẫu biên nhận phê duyệt như trong sổ tay về ủy quyền của con người ở trên.
+   - SDK Python **[nobulex](https://github.com/arian-gogani/nobulex)** (`pip install nobulex`) cung cấp cùng mẫu ký Ed25519 + JCS bằng Python với các tích hợp LangChain và CrewAI, bao gồm các vectơ kiểm thử xác thực chéo đã công bố và bản ánh xạ tuân thủ được đóng góp thông qua [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
+   - **[EMILIA Protocol](https://github.com/emiliaprotocol/emilia-protocol)** cung cấp một lớp thực thi chính xác cho từng hành động bổ trợ: biên nhận phê duyệt có thể xác minh ngoại tuyến, thẩm quyền WebAuthn hoặc số đại biểu được ghim, tiêu thụ một lần tại ranh giới bộ thực thi và đường xử lý kết quả bất định được nêu rõ. Các bộ điều hợp khung của giao thức xem biên nhận là bằng chứng cần thiết, chứ không phải bằng chứng rằng một hiệu ứng bên ngoài đã xảy ra.
 
-Quyết định giữa việc tự tạo và dùng thư viện tương tự như quyết định giữa viết thư viện JWT riêng và dùng thư viện đã được kiểm thử: đều hợp lý; thư viện tiết kiệm thời gian và giảm diện kiểm toán; cách tự viết buộc bạn hiểu từng nguyên lý. Bài học này dạy cách tự viết để bạn có nền tảng cho cả hai lựa chọn.
+Quyết định tự xây dựng hay dùng thư viện tương tự như quyết định tự viết thư viện JWT hay dùng thư viện đã được kiểm thử: cả hai đều hợp lý; thư viện giúp tiết kiệm thời gian và giảm phạm vi cần kiểm toán; cách tiếp cận từ đầu buộc bạn phải hiểu từng nguyên hàm. Bài học này hướng dẫn cách làm từ đầu để bạn có nền tảng cho cả hai lựa chọn.
 
 ## Kiểm tra kiến thức
 
-Kiểm tra hiểu biết của bạn trước khi chuyển sang bài tập thực hành.
+Hãy kiểm tra mức độ hiểu bài trước khi chuyển sang bài thực hành.
 
-**1. Một biên nhận được ký bằng khóa riêng Ed25519 của tác nhân. Kiểm toán viên chỉ có khóa công khai. Kiểm toán viên có thể xác minh biên nhận ngoại tuyến không?**
-
-<details>
-<summary>Trả lời</summary>
-
-Có. Việc xác minh Ed25519 chỉ cần khóa công khai và bytes được ký. Không gọi mạng, không phụ thuộc dịch vụ. Đây là đặc điểm làm cho các biên nhận hữu dụng trong các môi trường kiểm toán ngắt mạng, đa tổ chức hoặc tin cậy thấp.
-</details>
-
-**2. Kẻ tấn công sửa đổi trường `policy_id` của một biên nhận để tuyên bố nó được quản lý bởi chính sách ưu đãi hơn. Chữ ký đã được tạo trên tải trọng gốc. Chuyện gì xảy ra trong quá trình xác minh?**
+**1. Biên nhận được ký bằng khóa riêng Ed25519 của tác tử. Kiểm toán viên chỉ có khóa công khai. Kiểm toán viên có thể xác minh biên nhận ngoại tuyến không?**
 
 <details>
-<summary>Trả lời</summary>
+<summary>Đáp án</summary>
 
-
-Xác minh thất bại. Chữ ký được tính trên các byte chuẩn của payload gốc; thay đổi bất kỳ trường nào sẽ làm thay đổi các byte đó, dẫn đến chữ ký không hợp lệ. Kẻ tấn công sẽ cần khóa riêng để tạo chữ ký hợp lệ mới, mà họ không có.
+Có, việc xác minh mật mã chỉ cần khóa công khai và các byte đã ký. Kiểm toán viên
+vẫn phải tự lấy và ghim khóa công khai được chấp nhận, độc lập với biên nhận.
+Sau khi thiết lập cấu hình tin cậy đó, không cần gọi mạng.
 </details>
 
-**3. Tại sao biên nhận lại bao gồm `tool_args_hash` và `result_hash` thay vì các đối số thô và kết quả?**
+**2. Kẻ tấn công sửa trường `policy_id` của biên nhận để tuyên bố rằng biên nhận được chi phối bởi một chính sách dễ dãi hơn. Chữ ký được tạo trên payload gốc. Điều gì xảy ra trong quá trình xác minh?**
 
 <details>
-<summary>Trả lời</summary>
+<summary>Đáp án</summary>
 
-Có hai lý do. Thứ nhất, biên nhận có thể cần được lưu trữ hoặc truyền trong các môi trường mà việc tiết lộ nội dung thô (PII, dữ liệu kinh doanh) là vấn đề. Băm giữ cho biên nhận nhỏ gọn và nội dung riêng tư; kiểm toán viên xác minh rằng băm khớp với bản sao nội dung thực tế được lưu riêng. Thứ hai, các giá trị băm có kích thước cố định; một biên nhận có băm có kích thước giới hạn bất kể đầu vào và đầu ra lớn thế nào.
+Việc xác minh thất bại. Chữ ký được tính trên các byte chuẩn tắc của payload gốc; sửa đổi bất kỳ trường nào trong payload đều làm thay đổi các byte đó, khiến chữ ký không hợp lệ. Kẻ tấn công cần khóa riêng để tạo chữ ký hợp lệ mới, nhưng họ không có khóa đó.
 </details>
 
-**4. Trường `previous_receipt_hash` liên kết mỗi biên nhận với người tiền nhiệm của nó. Nếu kẻ tấn công lặng lẽ xóa một biên nhận ở giữa chuỗi, điều gì sẽ trở nên không hợp lệ?**
+**3. Tại sao biên nhận bao gồm `tool_args_hash` và `result_hash` thay vì các đối số và kết quả thô?**
 
 <details>
-<summary>Trả lời</summary>
+<summary>Đáp án</summary>
 
-Mọi biên nhận đến sau biên nhận bị xóa. Trường `previous_receipt_hash` của chúng không còn khớp với chuỗi thực (vì biên nhận mà chúng tham chiếu không còn tồn tại, hoặc chuỗi giờ trỏ tới một người tiền nhiệm khác). Để che giấu việc xóa, kẻ tấn công sẽ phải ký lại mọi biên nhận sau đó, điều này đòi hỏi khóa riêng.
+Có hai lý do. Thứ nhất, có thể cần lưu trữ hoặc truyền biên nhận trong các môi trường mà việc làm lộ nội dung thô (thông tin nhận dạng cá nhân, dữ liệu kinh doanh) là vấn đề. Băm giúp biên nhận nhỏ gọn và giữ kín nội dung; kiểm toán viên xác minh rằng giá trị băm khớp với bản sao nội dung thực tế được lưu riêng. Thứ hai, giá trị băm có kích thước cố định; biên nhận chứa giá trị băm có kích thước giới hạn bất kể đầu vào và đầu ra lớn đến đâu.
 </details>
 
-**5. Một biên nhận xác minh thành công. Điều đó có chứng tỏ hành động của tác nhân là đúng, hợp lệ hay tuân thủ chính sách không?**
+**4. Trường `previous_receipt_hash` liên kết mỗi biên nhận với biên nhận đứng trước nó. Nếu kẻ tấn công âm thầm xóa một biên nhận ở giữa chuỗi, điều gì sẽ trở nên không hợp lệ?**
 
 <details>
-<summary>Trả lời</summary>
+<summary>Đáp án</summary>
 
-Không. Một biên nhận hợp lệ chứng minh ba điều: xác thực (khóa này đã ký nội dung này), toàn vẹn (nội dung không thay đổi), và thứ tự (biên nhận này đến sau biên nhận kia). Nó KHÔNG chứng minh rằng hành động là đúng, rằng chính sách được liệt kê trong `policy_id` đã thực sự được đánh giá, hoặc rằng tác nhân tuân thủ mọi quy tắc. Biên nhận làm cho hành vi tác nhân có thể kiểm toán, không nhất thiết là đúng. Đây là ranh giới quan trọng nhất trong bài học.
+Mọi biên nhận xuất hiện sau biên nhận bị xóa. Các trường `previous_receipt_hash` của chúng không còn khớp với chuỗi thực tế (vì biên nhận mà chúng tham chiếu không còn tồn tại, hoặc chuỗi hiện trỏ đến một biên nhận đứng trước khác). Để che giấu việc xóa, kẻ tấn công phải ký lại mọi biên nhận sau đó, việc này đòi hỏi khóa riêng của bên phát hành. Chữ ký lại bằng bất kỳ khóa nào khác sẽ không vượt qua kiểm tra bằng khóa của bên phát hành.
 </details>
 
-## Bài Tập Thực Hành
+**5. Biên nhận được xác minh thành công. Điều đó có chứng minh rằng hành động của tác tử là đúng, hợp lý hoặc tuân thủ chính sách không?**
+
+<details>
+<summary>Đáp án</summary>
+
+Không. Khi có khóa được ghim và ngữ cảnh chuỗi, biên nhận hợp lệ chứng minh nguồn gốc chữ ký,
+tính toàn vẹn nội dung và liên kết đến biên nhận đứng trước được đưa ra. Điều đó KHÔNG chứng minh rằng
+hành động là đúng hoặc đã được thực thi, rằng chính sách đã được đánh giá, rằng dấu thời gian là
+đáng tin cậy, hay rằng tập bản ghi là đầy đủ. Đây là ranh giới quan trọng nhất trong bài học.
+</details>
+
+## Bài thực hành
 
 Mở `code_samples/18-signed-receipts.ipynb` và hoàn thành cả bốn phần:
 
-1. **Phần 1**: Ký biên nhận đầu tiên của bạn và xác minh nó.
-2. **Phần 2**: Thao túng biên nhận và quan sát xác minh thất bại.
-3. **Phần 3**: Xây dựng chuỗi ba biên nhận và xác minh tính toàn vẹn chuỗi.
-4. **Phần 4**: Áp dụng mẫu này cho một tác nhân xây dựng với Microsoft Agent Framework: bao một cuộc gọi công cụ trong ký biên nhận, sau đó xác minh biên nhận độc lập.
+1. **Phần 1**: Ký biên nhận đầu tiên và xác minh biên nhận đó.
+2. **Phần 2**: Giả mạo biên nhận và quan sát quá trình xác minh thất bại.
+3. **Phần 3**: Tạo chuỗi gồm ba biên nhận và xác minh tính toàn vẹn của chuỗi.
+4. **Phần 4**: Áp dụng mẫu này cho một tác tử được xây dựng bằng Microsoft Agent Framework: bọc một lệnh gọi công cụ bằng thao tác ký biên nhận, sau đó xác minh biên nhận một cách độc lập.
 
-**Thách thức mở rộng 1:** mở rộng schema biên nhận với một trường bổ sung do bạn chọn (ví dụ, ID yêu cầu để theo dõi), cập nhật logic ký chuẩn hóa để bao gồm trường đó, và xác nhận biên nhận vẫn có thể qua lại vòng xác minh. Sau đó sửa đổi trường này sau khi ký và xác nhận xác minh thất bại. Điều này buộc bạn phải hiểu cách từng byte của mã hóa chuẩn đóng góp vào chữ ký.
+**Thử thách mở rộng 1:** mở rộng lược đồ biên nhận bằng một trường bổ sung do bạn tự chọn (ví dụ: ID yêu cầu để truy vết), cập nhật logic ký chuẩn tắc để đưa trường đó vào, rồi xác nhận rằng biên nhận vẫn có thể được tuần tự hóa và giải tuần tự hóa qua bước xác minh. Sau đó sửa đổi trường này sau khi ký và xác nhận rằng việc xác minh thất bại. Bài tập này buộc bạn hiểu cách mỗi byte trong mã hóa chuẩn tắc góp phần tạo nên chữ ký.
 
-**Thách thức mở rộng 2:** Băm SHA-256 hai biên nhận của bạn lại với nhau (nối các byte chuẩn của chúng theo thứ tự xác định) và nhúng kết quả băm ấy như một trường mới trên biên nhận thứ ba trước khi ký nó. Xác minh cả ba biên nhận vẫn có thể qua lại vòng xác minh. Bạn vừa xây dựng bằng chứng bao gồm một bước: bất kỳ ai giữ biên nhận thứ ba có thể chứng minh hai biên nhận đầu tiên đã tồn tại tại thời điểm nó được ký, mà không cần tiết lộ nội dung chúng. Đây là mẫu được các biên nhận tiết lộ có chọn lọc sử dụng ở quy mô lớn (Cam kết Merkle, RFC 6962).
+**Thử thách mở rộng 2:** băm SHA-256 hai biên nhận của bạn cùng nhau (nối các byte chuẩn tắc của chúng theo một thứ tự xác định) và nhúng digest thu được thành một trường mới trên biên nhận thứ ba trước khi ký biên nhận đó. Xác minh rằng cả ba biên nhận vẫn có thể được tuần tự hóa và giải tuần tự hóa. Bạn vừa xây dựng một bằng chứng bao hàm một bước: bất kỳ ai nắm giữ biên nhận thứ ba đều có thể chứng minh rằng hai biên nhận đầu đã tồn tại vào thời điểm biên nhận thứ ba được ký mà không cần tiết lộ nội dung của chúng. Đây là mẫu mà các biên nhận tiết lộ có chọn lọc sử dụng ở quy mô lớn (cam kết Merkle, RFC 6962).
 
-## Kết Luận
+## Kết luận
 
-Biên nhận mật mã cho các tác nhân AI một chuỗi kiểm toán mà:
+Biên nhận mật mã cung cấp cho tác tử AI một dấu vết kiểm toán có các đặc điểm:
 
-- **Có thể xác minh độc lập**: bất kỳ bên nào có khóa công khai cũng có thể xác minh, không phụ thuộc dịch vụ.
-- **Phát hiện bị giả mạo**: mọi sửa đổi làm chữ ký không hợp lệ.
-- **Di động**: biên nhận là một file JSON nhỏ; có thể lưu trữ, truyền và xác minh ở bất cứ đâu.
-- **Phù hợp chuẩn**: xây dựng trên Ed25519 (RFC 8032), JCS (RFC 8785), và SHA-256, tất cả đều là các nguyên thủy được triển khai rộng rãi.
+- **Có thể xác minh độc lập dựa trên độ tin cậy đã ghim**: một bên có khóa công khai được chấp nhận và các byte đã ký có thể xác minh mà không phụ thuộc vào dịch vụ.
+- **Có thể phát hiện giả mạo**: mọi sửa đổi đều làm chữ ký mất hiệu lực.
+- **Có tính di động**: biên nhận là một tệp JSON nhỏ; có thể lưu trữ, truyền đi và xác minh ở bất kỳ đâu.
+- **Phù hợp với tiêu chuẩn**: được xây dựng trên Ed25519 (RFC 8032), JCS (RFC 8785) và SHA-256, đều là các nguyên hàm được triển khai rộng rãi.
 
-Chúng không thay thế cho việc kiểm tra đầu vào, thực thi chính sách, hay hạ tầng định danh. Chúng là nền tảng cho các lớp đó. Khi bạn triển khai tác nhân vào các khối công việc có quy định, quy trình đa tổ chức, hoặc bất kỳ nơi nào mà kiểm toán viên tương lai không thể coi bạn là tin cậy, biên nhận là cách bạn làm cho chuỗi kiểm toán trung thực.
+Chúng không thay thế cho việc xác thực đầu vào, thực thi chính sách, kiểm soát tiếp nhận của bộ thực thi,
+bằng chứng kết quả, kiểm soát tính đầy đủ hoặc hạ tầng danh tính. Chúng là nền tảng
+cho các lớp đó. Trong quy trình làm việc được quản lý hoặc giữa nhiều tổ chức, biên nhận giúp các tuyên bố cụ thể
+của bên phát hành có thể được kiểm tra độc lập theo cấu hình tin cậy riêng của kiểm toán viên.
 
-Điều quan trọng nhất: biên nhận chứng minh ai đã nói gì, khi nào. Chúng không chứng minh những gì được nói là đúng hay chính xác. Giữ chặt sự khác biệt đó. Đây là sự khác biệt giữa một hệ thống nguồn gốc trung thực và một hệ thống gây hiểu lầm.
+Điều quan trọng nhất cần nhớ: biên nhận chứng minh rằng một khóa cụ thể đã ký
+nội dung cụ thể. Dấu thời gian đi kèm chỉ là lời xác nhận của bên ký, trừ khi được chứng thực thời gian riêng. Biên nhận
+không chứng minh nội dung của nó là đúng, một hành động đã được thực thi hay
+tập bản ghi là đầy đủ. Hãy luôn phân biệt rõ những điều này.
 
-## Danh Sách Kiểm Tra Sản Xuất
+## Danh sách kiểm tra triển khai sản xuất
 
-Khi bạn sẵn sàng để tốt nghiệp khỏi bài học này và triển khai tác nhân có ký biên nhận trong môi trường thực:
+Khi bạn sẵn sàng chuyển từ bài học này sang triển khai các tác tử ký biên nhận trong môi trường thực tế:
 
-- [ ] **Di chuyển khóa ký ra khỏi máy tính lập trình viên.** Sử dụng Azure Key Vault, AWS KMS hoặc module bảo mật phần cứng. Khóa riêng dùng để ký biên nhận không bao giờ được lưu trong mã nguồn hay ở dạng văn bản thuần trên máy ứng dụng.
-- [ ] **Công bố khóa công khai xác minh.** Kiểm toán viên cần nó để xác minh ngoại tuyến. Mẫu chuẩn là một JWK Set tại URL phổ biến (RFC 7517), ví dụ `https://your-org.example.com/.well-known/agent-keys.json`.
-- [ ] **Ghim chuỗi ra bên ngoài.** Thường xuyên ghi băm đầu chuỗi mới nhất vào một nhật ký minh bạch (Sigstore Rekor, RFC 3161 timestamp authority hoặc hệ thống nội bộ thứ hai) để bên ngoài xác nhận "chuỗi này tồn tại tại thời điểm đó."
-- [ ] **Lưu biên nhận không thể thay đổi.** Lưu trữ blob chỉ thêm (Azure Storage với chính sách không thay đổi, AWS S3 Object Lock) ngăn không cho người trong tổ chức ghi đè lịch sử ở tầng lưu trữ.
-- [ ] **Quyết định về thời gian lưu trữ.** Nhiều quy định yêu cầu lưu giữ nhiều năm. Lên kế hoạch cho sự tăng trưởng biên nhận (mỗi biên nhận ~500 byte; tác nhân gọi 10.000 lần mỗi ngày sinh ~1,8 GB mỗi năm).
-- [ ] **Ghi chép rõ biên nhận không bao gồm điều gì.** Biên nhận chứng minh xác thực, toàn vẹn, và thứ tự. Sổ tay vận hành của bạn nên liệt kê rõ các kiểm soát bổ sung (kiểm tra đầu vào, thực thi chính sách, giới hạn tốc độ, hạ tầng định danh) nằm bên cạnh biên nhận trong chính sách quản trị.
+- [ ] **Đưa khóa ký ra khỏi máy tính xách tay của nhà phát triển.** Sử dụng Azure Key Vault, AWS KMS hoặc mô-đun bảo mật phần cứng. Khóa riêng dùng để ký biên nhận tuyệt đối không được lưu trong hệ thống quản lý mã nguồn hoặc dưới dạng văn bản thuần trên các máy chạy ứng dụng.
+- [ ] **Thiết lập độ tin cậy cho khóa xác minh.** Công bố khóa thông qua JWK Set hoặc một sổ đăng ký, sau đó yêu cầu các bên dựa vào khóa ghim riêng danh tính bên phát hành, bộ khóa và chính sách xoay vòng được chấp nhận, bên ngoài từng biên nhận. Chỉ có khóa nội tuyến không đủ làm điểm neo tin cậy.
+- [ ] **Neo chuỗi ra bên ngoài.** Định kỳ ghi giá trị băm đầu chuỗi mới nhất vào nhật ký minh bạch (Sigstore Rekor, cơ quan đóng dấu thời gian RFC 3161 hoặc hệ thống nội bộ thứ hai) để bên ngoài có thể xác nhận rằng “chuỗi này đã tồn tại vào thời điểm này”.
+- [ ] **Lưu trữ biên nhận theo cách bất biến.** Kho lưu trữ đối tượng chỉ cho phép ghi nối tiếp (Azure Storage với chính sách bất biến, AWS S3 Object Lock) ngăn người nội bộ viết lại lịch sử ở lớp lưu trữ.
+- [ ] **Quyết định thời hạn lưu trữ.** Nhiều chế độ tuân thủ yêu cầu lưu trữ trong nhiều năm. Hãy lập kế hoạch cho mức tăng trưởng của biên nhận (mỗi biên nhận khoảng 500 byte; một tác tử thực hiện 10K lệnh gọi mỗi ngày tạo ra khoảng 1,8 GB mỗi năm).
+- [ ] **Ghi lại những gì biên nhận không bao quát.** Biên nhận chứng minh nguồn gốc, tính toàn vẹn và thứ tự. Tài liệu vận hành của bạn nên liệt kê rõ những kiểm soát bổ sung nào (xác thực đầu vào, thực thi chính sách, giới hạn tốc độ, hạ tầng danh tính) được áp dụng song song với biên nhận trong cấu trúc quản trị của bạn.
 
-### Còn Nhiều Câu Hỏi Về Bảo Mật Tác Nhân AI?
+### Bạn còn câu hỏi nào về việc bảo vệ tác tử AI?
 
-Tham gia [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) để gặp gỡ những người học khác, tham dự giờ hỗ trợ, và nhận được trả lời cho các câu hỏi về Tác Nhân AI.
+Tham gia [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) để gặp gỡ những người học khác, tham dự giờ tư vấn và được giải đáp các câu hỏi về Tác tử AI.
 
-## Bên Ngoài Bài Học Này
+## Mở rộng nội dung bài học này
 
-Bài học này trình bày ký đơn biên nhận và chuỗi băm liên kết. Các nguyên thủy này kết hợp để tạo ra nhiều mẫu nâng cao hơn bạn có thể gặp khi chính sách quản trị của bạn phát triển:
+Bài học này đề cập đến việc ký biên nhận đơn lẻ và các chuỗi liên kết bằng giá trị băm. Những nguyên hàm tương tự có thể kết hợp thành một số mẫu nâng cao hơn mà bạn có thể gặp khi cấu trúc quản trị của mình trưởng thành:
 
-- **Tiết lộ có chọn lọc.** Khi các trường biên nhận được cam kết riêng biệt (cây Merkle kiểu RFC 6962), bạn có thể tiết lộ trường cụ thể cho kiểm toán viên cụ thể và chứng minh các trường khác không thay đổi mà không tiết lộ chúng. Hữu ích khi cùng một biên nhận phải đáp ứng cả kiểm toán toàn diện (muốn đầy đủ) và quy định giảm thiểu dữ liệu như GDPR (muốn kiểm toán viên thấy ít nhất có thể).
-- **Thu hồi biên nhận.** Nếu khóa ký bị lộ, bạn cần cách đánh dấu tất cả biên nhận ký bằng khóa đó là không tin cậy từ một thời điểm nhất định trở đi. Mẫu chuẩn: khóa ký có thời hạn ngắn kết hợp danh sách thu hồi được công bố, hoặc nhật ký minh bạch có mục thu hồi.
-- **Biên nhận song phương / ký tách.** Một số triển khai tách payload đã ký thành nửa trước thực thi (`authorization_*`) và nửa sau (`result_*`) với các chữ ký độc lập, hữu ích khi quyết định ủy quyền và kết quả quan sát do các thực thể khác nhau hoặc thời điểm khác nhau tạo ra. Điều này bổ sung trên định dạng biên nhận được dạy trong bài.
-- **Tổng hợp payload.** Biên nhận niêm phong bất kỳ byte nào bạn đặt trong `result_hash`. Payload thực tế thường giàu dữ liệu hơn kết quả gọi công cụ duy nhất: luận lý trước quyết định (dự đoán mô hình, lựa chọn xem xét, bằng chứng và tính đầy đủ, hiện trạng rủi ro, chuỗi trách nhiệm, kết quả kiểm soát) đều có thể nằm trong payload, niêm phong bởi một biên nhận duy nhất. Điều này giữ định dạng biên nhận tối giản đồng thời cho phép schema payload phát triển theo lĩnh vực.
-- **Tuân thủ đa triển khai.** Nhiều triển khai độc lập cùng định dạng biên nhận (Python, TypeScript, Rust, Go) kiểm tra chéo với bộ vector kiểm thử chung. Nếu bạn xây dựng triển khai riêng, xác minh với các vector công bố xác nhận tương thích giao thức.
-- **Di cư hậu lượng tử.** Ed25519 hiện được triển khai rộng rãi nhưng không chống lượng tử. Định dạng biên nhận linh hoạt thuật toán: trường `signature.alg` có thể chứa `ML-DSA-65` (chuẩn chữ ký hậu lượng tử của NIST) khi bạn cần di cư. Lập kế hoạch giai đoạn chuyển tiếp dùng hai chữ ký.
+- **Tiết lộ có chọn lọc.** Khi các trường của biên nhận được cam kết độc lập (cây Merkle theo kiểu RFC 6962), bạn có thể tiết lộ các trường cụ thể cho từng kiểm toán viên và chứng minh rằng các trường còn lại không thay đổi mà không cần phơi bày chúng. Hữu ích khi cùng một biên nhận cần đáp ứng cả yêu cầu kiểm toán toàn diện (đòi hỏi tính đầy đủ) lẫn các quy định giảm thiểu dữ liệu như GDPR (muốn kiểm toán viên chỉ xem những gì cần thiết).
+- **Thu hồi biên nhận.** Nếu khóa ký bị xâm phạm, bạn cần có cách đánh dấu mọi biên nhận được ký bằng khóa đó là không đáng tin cậy kể từ một thời điểm trở đi. Các mẫu tiêu chuẩn gồm: khóa ký có thời hạn ngắn cùng danh sách thu hồi được công bố, hoặc nhật ký minh bạch có các mục thu hồi.
+- **Biên nhận song phương / chữ ký tách đôi.** Một số triển khai chia payload đã ký thành hai phần tiền thực thi (`authorization_*`) và hậu thực thi (`result_*`), mỗi phần có chữ ký riêng; hữu ích khi quyết định ủy quyền và kết quả quan sát được tạo ra bởi các tác nhân khác nhau hoặc vào các thời điểm khác nhau. Mẫu này có thể bổ sung vào định dạng biên nhận được dạy trong bài học này.
+- **Kết hợp payload.** Biên nhận niêm phong bất kỳ byte nào bạn đặt trong `result_hash`. Payload trong thực tế thường phong phú hơn kết quả của một lệnh gọi công cụ đơn lẻ: suy luận trước quyết định (dự đoán của mô hình, các phương án được cân nhắc, bằng chứng và mức độ đầy đủ của bằng chứng, trạng thái rủi ro, chuỗi trách nhiệm giải trình, kết quả cổng kiểm soát) đều có thể nằm trong payload và được niêm phong bằng một biên nhận duy nhất. Cách này giữ định dạng biên nhận ở mức tối giản, đồng thời cho phép các lược đồ payload phát triển theo từng lĩnh vực.
+- **Tuân thủ chéo giữa các triển khai.** Nhiều triển khai độc lập cùng định dạng biên nhận (Python, TypeScript, Rust, Go) xác minh chéo dựa trên các vectơ kiểm thử dùng chung. Nếu tự xây dựng triển khai, việc xác thực bằng các vectơ đã công bố sẽ xác nhận khả năng tương thích trên đường truyền.
+- **Chuyển đổi hậu lượng tử.** Ed25519 hiện được triển khai rộng rãi nhưng không có khả năng chống lượng tử. Chỉ gắn nhãn `alg` không có nghĩa là đã chuyển đổi: một hồ sơ phải xác định cách mã hóa khóa ML-DSA, các byte ký chuẩn tắc, quy trình xác minh, chính sách của bên dựa vào khóa, khả năng chống hạ cấp và ngữ nghĩa chuyển đổi. Hãy lập kế hoạch và kiểm thử quá trình chuyển đổi chữ ký kép dựa trên các vectơ dùng chung trước khi đưa ra tuyên bố về khả năng tương thích.
 
-## Tài Nguyên Thêm
+## Tài nguyên bổ sung
 
-- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">IETF Internet-Draft: Biên nhận quyết định có ký cho kiểm soát truy cập máy-máy</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Tổng quan AI có trách nhiệm (Azure AI)</a>
+- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">Bản nháp Internet IETF: Biên nhận quyết định có chữ ký cho kiểm soát truy cập giữa máy với máy</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">AI có trách nhiệm cho Microsoft Foundry</a>
 - <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Thuật toán chữ ký số đường cong Edwards (EdDSA)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: Kế hoạch chuẩn hóa JSON (JCS)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Minh bạch chứng chỉ</a> (cấu trúc cây Merkle dùng trong biên nhận tiết lộ có chọn lọc)
-- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Bộ công cụ quản trị tác nhân Microsoft, Hướng dẫn 33: Biên nhận quyết định xác minh ngoại tuyến</a>
-- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Vector kiểm thử tuân thủ đa triển khai</a> cho định dạng biên nhận dùng trong bài học này (Apache-2.0)
+- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: Lược đồ chuẩn hóa JSON (JCS)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Tính minh bạch của chứng chỉ</a> (cấu trúc cây Merkle được dùng trong biên nhận tiết lộ có chọn lọc)
+- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, Hướng dẫn 33: Biên nhận quyết định có thể xác minh ngoại tuyến</a>
+- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Các vectơ kiểm thử tuân thủ chéo giữa các triển khai</a> cho định dạng biên nhận được dùng trong bài học này (Apache-2.0)
 - <a href="https://pynacl.readthedocs.io/" target="_blank">Tài liệu PyNaCl</a> (Ed25519 trong Python)
 
-## Bài Học Trước
+## Bài học trước
 
-[Tạo Tác Nhân AI Cục Bộ](../17-creating-local-ai-agents/README.md)
+[Tạo các tác nhân AI cục bộ](../17-creating-local-ai-agents/README.md)
 
 ---
 

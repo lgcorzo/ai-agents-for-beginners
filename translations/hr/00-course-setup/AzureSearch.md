@@ -1,91 +1,91 @@
-# Vodič za postavljanje Azure AI pretraživanja
+# Vodič za postavljanje Foundry IQ-a (Azure AI Search)
 
-Ovaj vodič pomoći će vam postaviti Azure AI pretraživanje pomoću Azure portala. Slijedite korake u nastavku za kreiranje i konfiguriranje vaše Azure AI pretraživačke usluge.
+Ovaj vodič konfigurira uslugu i indeks Azure AI Search za primjere izravnog pretraživanja u tečaju. Trenutačni naziv proizvoda je **Foundry IQ (Azure AI Search)**. Povezivanje indeksa kao upravljanog alata agenta Foundry zasebna je integracija; pogledajte [Vodič za alat Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
 
 ## Preduvjeti
 
-Prije nego počnete, provjerite imate li sljedeće:
+Prije početka provjerite imate li sljedeće:
 
-- Azure pretplatu. Ako nemate Azure pretplatu, možete kreirati besplatan račun na [Azure Free Account](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
+- Pretplatu na Azure. Ako nemate pretplatu na Azure, možete otvoriti besplatan račun na stranici [Besplatan račun za Azure](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
 
-## Korak 1: Kreirajte Azure Storage račun
+## 1. korak: Stvaranje računa za pohranu u Azureu
 
-1. Slijedite ovaj uputu, [Create an Azure storage account](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), da biste kreirali novi Azure Storage račun.
-   **NAPOMENA**: Provjerite da je tip Storage računa Standard General Purpose V2.
+1. Slijedite ove upute, [Stvaranje računa za pohranu u Azureu](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), kako biste stvorili novi račun za pohranu u Azureu.
+   **NAPOMENA**: Provjerite je li vrsta računa za pohranu Standard General Purpose V2.
 
-## Korak 2: Kreirajte Azure AI pretraživačku uslugu
+## 2. korak: Stvaranje usluge Foundry IQ (Azure AI Search)
 
-1. Prijavite se na [Azure portal](https://portal.azure.com/?wt.mc_id=studentamb_258691).
-2. U lijevom navigacijskom izborniku kliknite na **Create a resource**.
-3. U tražilicu upišite "Azure AI Search" i odaberite **Azure AI Search** s popisa rezultata.
-4. Kliknite na gumb **Create**.
-5. Na kartici **Basics** unesite sljedeće informacije:
-   - **Subscription**: Odaberite vašu Azure pretplatu.
-   - **Resource group**: Kreirajte novu grupu resursa ili odaberite postojeću.
-   - **Resource name**: Unesite jedinstveno ime za vašu pretraživačku uslugu.
-   - **Region**: Odaberite regiju najbližu vašim korisnicima.
-   - **Pricing tier**: Odaberite sloj cijena koji odgovara vašim zahtjevima. Možete početi s besplatnim slojem za testiranje.
-6. Kliknite **Review + create**.
-7. Pregledajte postavke i kliknite **Create** za kreiranje pretraživačke usluge.
+1. Prijavite se na [portal Azure](https://portal.azure.com/?wt.mc_id=studentamb_258691).
+2. U navigacijskom oknu s lijeve strane kliknite **Stvori resurs**.
+3. U okvir za pretraživanje upišite „Azure AI Search” i na popisu rezultata odaberite **Azure AI Search**.
+4. Kliknite gumb **Stvori**.
+5. Na kartici **Osnove** navedite sljedeće podatke:
+   - **Pretplata**: Odaberite svoju pretplatu na Azure.
+   - **Grupa resursa**: Stvorite novu grupu resursa ili odaberite postojeću.
+   - **Naziv resursa**: Unesite jedinstveni naziv usluge pretraživanja.
+   - **Regija**: Odaberite regiju koja je najbliža vašim korisnicima.
+   - **Razina cijena**: Odaberite razinu cijena koja odgovara vašim zahtjevima. Za testiranje možete započeti s besplatnom razinom.
+6. Kliknite **Pregled + stvaranje**.
+7. Pregledajte postavke i kliknite **Stvori** da biste stvorili uslugu pretraživanja.
 
-## Korak 3: Počnite raditi s Azure AI pretraživanjem
+## 3. korak: Početak rada s Foundry IQ-om (Azure AI Search)
 
-1. Kada je implementacija završena, idite na vašu pretraživačku uslugu u Azure portalu.
-2. U preglednom prozoru pretraživačke usluge kopirajte URL. Trebao bi izgledati kao `https://<service-name>.search.windows.net`.
-3. **(Preporučeno)** Omogućite pristup bez ključa s Microsoft Entra ID (RBAC) kao što je prikazano u Koraku 4 u nastavku — nije potreban ključ. Primjeri u ovom vodiču kreiraju/ ažuriraju indekse i učitavaju dokumente, što zahtijeva uloge **Search Service Contributor** i **Search Index Data Contributor** (ili za autentifikaciju baziranu na ključu, **primarni administratorski ključ** — ne query ključ). Samo ako ne možete koristiti RBAC, otvorite prozor **Settings > Keys** i kopirajte **primarni administratorski ključ**.
-4. Slijedite korake u [Quickstart vodiču](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) da biste kreirali indeks, učitali podatke i izvršili pretraživanje.
+1. Nakon dovršetka implementacije otvorite svoju uslugu pretraživanja na portalu Azure.
+2. U oknu pregleda usluge pretraživanja kopirajte URL. Trebao bi izgledati ovako: `https://<service-name>.search.windows.net`.
+3. **(Preporučeno)** Omogućite pristup bez ključa pomoću Microsoft Entra ID-a (RBAC), kao što je prikazano u 4. koraku u nastavku — ključ nije potreban. Primjeri u ovom vodiču stvaraju/ažuriraju indekse i prenose dokumente, za što su potrebne uloge **Suradnik usluge pretraživanja** i **Suradnik podataka indeksa pretraživanja** (ili, za provjeru autentičnosti pomoću ključa, **primarni administratorski ključ** — ne ključ upita). Samo ako ne možete koristiti RBAC, otvorite okno **Postavke > Ključevi** i kopirajte **primarni administratorski ključ**.
+4. Slijedite korake na stranici [Vodič za brzi početak](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) kako biste stvorili indeks, prenijeli podatke i izvršili pretraživanje.
 
-## Korak 4: Upotreba alata Azure AI pretraživanja
+## 4. korak: Korištenje alata Azure AI Search
 
-Azure AI pretraživanje integrira se s različitim alatima za poboljšanje vaših mogućnosti pretraživanja. Možete koristiti Azure CLI, Python SDK, .NET SDK i druge alate za napredne konfiguracije i operacije.
+Azure AI Search integrira se s raznim alatima kako bi poboljšao mogućnosti pretraživanja. Za napredne konfiguracije i operacije možete koristiti Azure CLI, Python SDK, .NET SDK i druge alate.
 
-### Korištenje Azure CLI
+### Korištenje Azure CLI-ja
 
-1. Instalirajte Azure CLI slijedeći upute na [Install Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691).
-2. Prijavite se u Azure CLI koristeći naredbu:
+1. Instalirajte Azure CLI slijedeći upute na stranici [Instalacija Azure CLI-ja](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691).
+2. Prijavite se u Azure CLI pomoću naredbe:
 
    ```bash
    az login
    ```
-3. **(Preporučeno) Omogućite pristup bez ključa s Microsoft Entra ID (RBAC):**
+3. **(Preporučeno) Omogućite pristup bez ključa pomoću Microsoft Entra ID-a (RBAC):**
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Service Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Index Data Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
-    # az search service show nema polje "endpoint"; izgradi URL iz naziva usluge.
+    # az search service show has no "endpoint" field; build the URL from the service name.
     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    Kada je RBAC omogućen, Python i .NET SDK primjeri dolje autentificiraju se pomoću `DefaultAzureCredential`, koji koristi vašu `az login` sesiju tijekom lokalnog razvoja — nije potreban administratorski ključ. Pogledajte [Connect to Azure AI Search using roles](https://learn.microsoft.com/azure/search/search-security-rbac).
+    Ako je RBAC omogućen, donji primjeri za Python i .NET SDK provjeravaju autentičnost pomoću `DefaultAzureCredential`, koji tijekom lokalnog razvoja koristi vašu sesiju `az login` — administratorski ključ nije potreban. Pogledajte [Povezivanje s Azure AI Searchom pomoću uloga](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-4. **(Zamjenski način) Autentifikacija pomoću ključa** — samo ako ne možete koristiti RBAC, pohranite administratorski ključ također:
+4. **(Zamjenska mogućnost) Provjera autentičnosti pomoću ključa** — samo ako ne možete koristiti RBAC, pohranite i administratorski ključ:
 
-#### Pohranite i endpoint i API ključ Azure AI pretraživačke instance u varijable okoline.
+#### Pohranite krajnju točku i API ključ za instancu Azure AI Searcha u varijable okruženja.
 
-    ```bash
-    # zsh/bash
-    # az search service show nema polje "endpoint"; izgradite URL od imena usluge.
-    export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
-    export AZURE_SEARCH_API_KEY=$(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
-    ```
+   * **zsh / bash**
+     ```bash
+     # az search service show has no "endpoint" field; build the URL from the service name.
+     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
+     export AZURE_SEARCH_API_KEY=$(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
+     ```
 
-    ```powershell
-    # PowerShell
-    # az search service show nema polje "endpoint"; izgradite URL od imena usluge.
-    $env:AZURE_SEARCH_SERVICE_ENDPOINT = "https://<service-name>.search.windows.net"
-    $env:AZURE_SEARCH_API_KEY = $(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
-    ```
+   * **PowerShell**
+     ```powershell
+     # az search service show has no "endpoint" field; build the URL from the service name.
+     $env:AZURE_SEARCH_SERVICE_ENDPOINT = "https://<service-name>.search.windows.net"
+     $env:AZURE_SEARCH_API_KEY = $(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
+     ```
 
 ### Korištenje Python SDK-a
 
-1. Instalirajte Azure Cognitive Search klijentsku biblioteku i Azure Identity za Python:
+1. Instalirajte klijentsku biblioteku Azure Cognitive Search i Azure Identity za Python:
 
    ```bash
    pip install azure-search-documents azure-identity
    ```
 
-2. Koristite sljedeći Python kod za kreiranje indeksa i učitavanje dokumenata:
+2. Upotrijebite sljedeći Python kod za stvaranje indeksa i prijenos dokumenata:
 
     ```python
     import os
@@ -97,11 +97,11 @@ Azure AI pretraživanje integrira se s različitim alatima za poboljšanje vaši
     service_endpoint = os.getenv("AZURE_SEARCH_SERVICE_ENDPOINT")
     index_name = "sample-index"
 
-    # Keyless (preporučeno): koristi vaš `az login` identitet putem Entra ID RBAC.
-    # Zahtijeva uloge "Search Service Contributor" i "Search Index Data Contributor".
+    # Keyless (recommended): uses your `az login` identity via Entra ID RBAC.
+    # Requires the "Search Service Contributor" and "Search Index Data Contributor" roles.
     credential = DefaultAzureCredential()
-    # Rezervna opcija (autentikacija temeljena na ključu):
-    # iz azure.core.credentials uvozi AzureKeyCredential
+    # Fallback (key-based auth):
+    # from azure.core.credentials import AzureKeyCredential
     # credential = AzureKeyCredential(os.getenv("AZURE_SEARCH_API_KEY"))
     index_client = SearchIndexClient(service_endpoint, credential)
 
@@ -126,72 +126,27 @@ Azure AI pretraživanje integrira se s različitim alatima za poboljšanje vaši
 
 ### Korištenje .NET SDK-a
 
-1. Pokrenite sljedeću naredbu za kreiranje indeksa i učitavanje dokumenata:
+1. Pomoću .NET 10 SDK-a pokrenite sljedeću naredbu za stvaranje indeksa i prijenos dokumenata:
 
     ```bash
     dotnet run ./AzureSearch.cs
     ```
 
-    Donji .NET primjer koristi `DefaultAzureCredential`, koji može koristiti vašu Azure CLI prijavu iz `az login` tijekom lokalnog razvoja.
+    Primjer za .NET koristi `DefaultAzureCredential`, koji tijekom lokalnog razvoja može upotrijebiti vašu prijavu u Azure CLI iz `az login`.
 
-2. Evo .NET koda iz `AzureSearch.cs`:
+2. U datoteci [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) potražite zaključane verzije paketa, shemu indeksa, prijenos dokumenata i neobaveznu provjeru autentičnosti pomoću ključa.
 
-    ```csharp
-    #:package Azure.Search.Documents@11.*
-    #:package Azure.Identity@1.21.0
-    #:property PublishAot=false
+Za detaljnije informacije pogledajte sljedeću dokumentaciju:
 
-    using Azure;
-    using Azure.Identity;
-    using Azure.Search.Documents;
-    using Azure.Search.Documents.Indexes;
-    using Azure.Search.Documents.Indexes.Models;
-
-    var serviceEndpoint = new Uri(Environment.GetEnvironmentVariable("AZURE_SEARCH_SERVICE_ENDPOINT")!);
-    var indexName = "sample-index";
-
-    // Keyless (recommended): uses your `az login` identity via Entra ID RBAC.
-    // Requires the "Search Service Contributor" and "Search Index Data Contributor" roles.
-    var credential = new DefaultAzureCredential();
-    // Fallback (key-based auth): the `using Azure;` directive above already imports
-    // AzureKeyCredential; replace the credential line above with:
-    // var credential = new AzureKeyCredential(Environment.GetEnvironmentVariable("AZURE_SEARCH_API_KEY")!);
-    var indexClient = new SearchIndexClient(serviceEndpoint, credential);
-
-    var fields = new List<SearchField>()
-    {
-        new SimpleField("id", SearchFieldDataType.String) { IsKey = true },
-        new SearchableField("content")
-    };
-
-    var index = new SearchIndex(name: indexName, fields: fields);
-
-    var response = await indexClient.CreateOrUpdateIndexAsync(index);
-    Console.WriteLine($"Index '{response.Value.Name}' ready.");
-
-    var searchClient = new SearchClient(serviceEndpoint, indexName, credential);
-
-    var documents = new[]
-    {
-        new { id = "1", content = "Hello world" },
-        new { id = "2", content = "Azure Cognitive Search" }
-    };
-
-    var result = await searchClient.UploadDocumentsAsync(documents);
-    Console.WriteLine($"Uploaded {result.Value.Results.Count} documents to index '{response.Value.Name}'.");
-    ```
-
-Za detaljnije informacije, pogledajte sljedeću dokumentaciju:
-
-- [Create an Azure Cognitive Search service](https://learn.microsoft.com/azure/search/search-create-service-portal?wt.mc_id=studentamb_258691)
-- [Get started with Azure Cognitive Search](https://learn.microsoft.com/azure/search/search-get-started-portal?wt.mc_id=studentamb_258691)
-- [Azure AI Search Tools](https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=code-examples?wt.mc_id=studentamb_258691)
+- [Stvaranje usluge Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [Početak rada s Foundry IQ-om (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
+- [Alat Foundry IQ (Azure AI Search) za agente](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
 ## Zaključak
 
-Uspješno ste postavili Azure AI pretraživanje koristeći Azure portal i integrirane alate. Sada možete istražiti naprednije značajke i mogućnosti Azure AI pretraživanja kako biste unaprijedili vaša pretraživačka rješenja.
+Uspješno ste postavili Azure AI Search pomoću portala Azure i integriranih alata. Sada možete istražiti naprednije značajke i mogućnosti Azure AI Searcha kako biste poboljšali svoja rješenja za pretraživanje.
 
-Za dodatnu pomoć, posjetite [Azure Cognitive Search dokumentaciju](https://learn.microsoft.com/azure/search/?wt.mc_id=studentamb_258691).
+Za dodatnu pomoć posjetite [dokumentaciju za Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/).
 
 ---
 

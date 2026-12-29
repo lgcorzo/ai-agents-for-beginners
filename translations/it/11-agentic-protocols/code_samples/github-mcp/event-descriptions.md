@@ -2,149 +2,149 @@
 
 ## Descrizione
 
-Microsoft Foundry Agent Service è una perfetta combinazione di servizio e SDK che semplifica lo sviluppo di soluzioni AI robuste. In questa sessione imparerai come creare il tuo agente AI code-first con Azure in grado di rispondere a domande, eseguire analisi dei dati e integrare fonti di dati esterne. Esplorerai anche architetture più complesse, inclusi più agenti che lavorano insieme.
+Microsoft Foundry Agent Service è una perfetta combinazione di servizio e SDK che semplifica lo sviluppo di solide soluzioni basate sull'IA. In questa sessione imparerai a creare con Azure un agente IA code-first che può rispondere a domande, eseguire analisi dei dati e integrare fonti di dati esterne. Esplorerai anche architetture più complesse, che includono più agenti che collaborano.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25325/>
 
 ---
 
-## Nome evento: Trasformare i processi aziendali con Multi-Agent AI usando Semantic Kernel
+## Nome evento: Trasformare i processi aziendali con l'IA multi-agente usando Semantic Kernel
 
 ## Descrizione
 
-Scopri la potenza dei sistemi multi-agente AI attraverso dimostrazioni dal vivo e apprendimento pratico con pattern come group-chat, reflection, selector e swarm. Sfrutta il Semantic Kernel Process Framework per automatizzare e scalare i processi aziendali critici, dall'assistenza clienti alla gestione di progetti usando Python
+Scopri le potenzialità dei sistemi di IA multi-agente attraverso dimostrazioni dal vivo e attività pratiche con pattern come group-chat, reflection, selector e swarm. Sfrutta Semantic Kernel Process Framework per automatizzare e scalare processi aziendali fondamentali, dall'assistenza clienti alla gestione dei progetti, usando Python
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25313/>
 
 ---
 
-## Nome evento: Costruire Applicazioni Agentiche con AutoGen v0.4
+## Nome evento: Creare applicazioni agentiche con AutoGen v0.4
 
 ## Descrizione
 
-Inizia a costruire agenti e team multi-agente usando AutoGen v0.4. Copriremo una panoramica della nuova architettura AutoGen v0.4 e ti guideremo nella costruzione di un team multi-agente con un’interfaccia web-based.
+Inizia a creare agenti e team multi-agente con AutoGen v0.4. Ti presenteremo una panoramica della nuova architettura AutoGen v0.4 e ti guideremo nella creazione di un team multi-agente con un'interfaccia utente basata sul Web.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25327/>
 
 ---
 
-## Nome evento: Prototipazione di Agenti AI con GitHub Models
+## Nome evento: Prototipare agenti IA con GitHub Models
 
 ## Descrizione
 
-Grazie a GitHub Models, tutto ciò che serve per costruire il tuo primo agente AI è un account GitHub! GitHub Models include modelli potenti come OpenAI gpt-4.1, DeepSeek-R1, Llama-3.1 e molti altri, pronti per essere provati nel playground o nel tuo codice.
-In questa sessione dimostreremo come connettersi a GitHub Models da Python, e poi costruire agenti usando popolari pacchetti Python come PydanticAI, AutoGen e Semantic Kernel.
-Puoi seguire live in GitHub Codespaces, o provare gli esempi tu stesso in qualsiasi momento dopo la sessione.
+Grazie a GitHub Models, per creare il tuo primo agente IA ti basta un account GitHub! GitHub Models include modelli potenti come OpenAI gpt-4.1, DeepSeek-R1, Llama-3.1 e molti altri, pronti per essere provati nel playground o nel tuo codice.
+In questa sessione mostreremo come connettersi a GitHub Models da Python e poi creare agenti usando pacchetti Python molto diffusi come PydanticAI, AutoGen e Semantic Kernel.
+Puoi seguire la dimostrazione dal vivo in GitHub Codespaces oppure provare gli esempi in qualsiasi momento dopo la sessione.
 
-> **Nota:** GitHub Models è deprecato (ritiro previsto per luglio 2026). Non usare GitHub Models per nuovi progetti — usa i modelli **Microsoft Foundry**.
+> **Nota sulla registrazione archiviata:** GitHub Models è stato ritirato nel luglio 2026. Questo evento descrive un'integrazione storica; per i progetti attuali, usa i modelli **Microsoft Foundry**.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25481/>
 
 ---
 
-## Nome evento: Costruire agenti con un esercito di modelli dal catalogo AI di Azure
+## Nome evento: Creare agenti con un arsenale di modelli dal catalogo di modelli di Azure AI
 
 ## Descrizione
 
-Il catalogo AI di Azure offre una grande varietà di modelli, con diverse competenze e capacità. Mentre si usa un modello pronto all'uso per iniziare, man mano che gli sviluppatori adottano workflow più sofisticati, possono sfruttare modelli specializzati per eseguire il lavoro nel loro framework preferito. In questa presentazione esamineremo l'offerta del catalogo modelli e come costruire agenti che si appoggiano a un esercito di modelli – senza spendere una fortuna.
+Il catalogo di modelli di Azure AI offre un'ampia varietà di modelli, con competenze e funzionalità diverse. Puoi iniziare con un modello disponibile già pronto all'uso, ma man mano che gli sviluppatori adottano flussi di lavoro più sofisticati possono sfruttare modelli specializzati per svolgere le attività nel framework che preferiscono. In questa presentazione esamineremo l'offerta del catalogo di modelli e vedremo come creare agenti basati su un arsenale di modelli, senza spendere una fortuna.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25328/>
 
 ---
 
-## Nome evento: API Multi-Agent con LangGraph e Azure Cosmos DB
+## Nome evento: API multi-agente con LangGraph e Azure Cosmos DB
 
 ## Descrizione
 
-L’ascesa delle applicazioni AI multi-agente sta trasformando il modo in cui costruiamo sistemi intelligenti – ma come progettarli per scalabilità e prestazioni nel mondo reale? In questa sessione faremo un deep dive in una applicazione multi-agente di livello produzione costruita con LangGraph per l’orchestrazione degli agenti, FastAPI per lo strato API, e Azure Cosmos DB come spina dorsale per gestione dello stato, archiviazione vettoriale e dati transazionali.
+La diffusione delle applicazioni di IA multi-agente sta trasformando il modo in cui costruiamo sistemi intelligenti, ma come si progettano architetture scalabili e performanti nel mondo reale? In questa sessione approfondiremo un'applicazione multi-agente di livello produttivo, creata con LangGraph per l'orchestrazione degli agenti, FastAPI per il livello API e Azure Cosmos DB come base per la gestione dello stato, l'archiviazione vettoriale e i dati transazionali.
 
-Attraverso un dettagliato walkthrough di codice, vedrai come progettare e implementare un workflow guidato da agenti che integra senza soluzione di continuità retrieval-augmented generation (RAG), persistenza della memoria e transizioni dinamiche di stato. Copriremo:
+Attraverso un'analisi dettagliata del codice, vedrai come progettare e implementare un flusso di lavoro basato su agenti che integra perfettamente la generazione aumentata tramite recupero (RAG), la persistenza della memoria e le transizioni dinamiche di stato. Tratteremo:
 
-Collaborazione tra agenti con LangGraph per ragionamento strutturato
-Archiviazione in tempo reale della cronologia chat usando Azure Cosmos DB – lo stesso database che supporta la cronologia chat in ChatGPT, l’applicazione AI agente a crescita più rapida nella storia
-Ricerca vettoriale per recupero della conoscenza con il supporto nativo agli embeddings di Cosmos DB
-Capacità asincrone di FastAPI per mantenere le interazioni reattive e scalabili
-Al termine di questa sessione avrai un chiaro blueprint per costruire e distribuire le tue applicazioni multi-agente scalabili e cloud-native che sfruttano il potere delle moderne AI e infrastrutture cloud. Che tu sia un ingegnere AI, un architetto cloud o uno sviluppatore Python, questo intervento ti fornirà insight pratici e pattern testati per costruire la prossima generazione di applicazioni abilitate dall’AI.
+La collaborazione tra agenti con LangGraph per un ragionamento strutturato
+L'archiviazione in tempo reale della cronologia delle chat con Azure Cosmos DB, lo stesso database che alimenta la cronologia delle chat di ChatGPT, l'applicazione di agenti IA con la crescita più rapida della storia
+La ricerca vettoriale per il recupero delle conoscenze con il supporto nativo degli embedding di Cosmos DB
+Le funzionalità asincrone di FastAPI per mantenere le interazioni reattive e scalabili
+Al termine della sessione, avrai uno schema chiaro per creare e distribuire applicazioni multi-agente scalabili e cloud-native, che sfruttano la potenza dell'IA moderna e dell'infrastruttura cloud. Che tu sia un ingegnere IA, un architetto cloud o uno sviluppatore Python, questo intervento ti fornirà indicazioni pratiche e pattern collaudati per creare la prossima generazione di applicazioni basate sull'IA
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25314/>
 
 ---
 
-## Nome evento: Il tuo primo agente AI in JS con Microsoft Foundry Agent Service
+## Nome evento: Il tuo primo agente IA in JS con Microsoft Foundry Agent Service
 
 ## Descrizione
 
-Impara a costruire il tuo primo agente AI utilizzando l'SDK JavaScript per Microsoft Foundry Agent Service, una piattaforma completamente gestita che semplifica lo sviluppo. Vedrai come configurarlo, collegare strumenti come Azure AI Search e distribuire un semplice agente di risposta a domande. Con una demo dal vivo scoprirai come la chiamata automatica di strumenti e la gestione dello stato semplificano il processo. Perfetto per principianti, questa sessione ti offre passaggi pratici e suggerimenti per iniziare con sicurezza nel tuo percorso con agenti AI.
+Impara a creare il tuo primo agente IA usando l'SDK JavaScript per Microsoft Foundry Agent Service, una piattaforma completamente gestita che semplifica lo sviluppo. Vedrai come configurarlo, connettere strumenti come Azure AI Search e distribuire un semplice agente per rispondere alle domande. Con una dimostrazione dal vivo, scoprirai come le chiamate automatiche agli strumenti e la gestione dello stato semplificano il processo. Ideale per chi è alle prime armi, questa sessione ti offre passaggi pratici e suggerimenti per iniziare con sicurezza il tuo percorso nel mondo degli agenti IA.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25381/>
 
 ---
 
-## Nome evento: Prompting è il nuovo scripting: conosci GenAIScript
+## Nome evento: Il prompting è il nuovo scripting: scopri GenAIScript
 
 ## Descrizione
 
-jQuery una volta ha semplificato lo sviluppo web astrando complessità, permettendo agli sviluppatori di concentrarsi sulla costruzione anziché combattere con le stranezze del browser. Oggi, lo sviluppo AI affronta una sfida simile. Nuovi pattern emergono continuamente e stare al passo può essere opprimente, specialmente mentre gli strumenti AI — in particolare quelli agentici — diventano più potenti e complessi. Cosa succederebbe se potessi sfruttare capacità AI all’avanguardia per automatizzare compiti usando semplici astrazioni JavaScript familiari? Entra in scena GenAIScript — un modo per integrare AI nel tuo workflow senza sforzo, trattando i prompt come snippet di codice riutilizzabili. In questo intervento esploreremo come GenAIScript rende l’automazione AI intuitiva come scrivere JavaScript, aiutandoti a semplificare lavori ripetitivi senza bisogno di profonda esperienza AI.
+Un tempo jQuery semplificava lo sviluppo Web astraendo le complessità e consentendo agli sviluppatori di concentrarsi sulla creazione, anziché lottare con le particolarità dei browser. Oggi lo sviluppo dell'IA affronta una sfida simile. Emergono continuamente nuovi pattern e stare al passo può essere complicato, soprattutto perché gli strumenti di IA, in particolare quelli agentici, diventano sempre più potenti e complessi. E se potessi sfruttare le funzionalità IA più avanzate per automatizzare le attività usando semplici e familiari astrazioni JavaScript? Ecco GenAIScript: un modo per integrare facilmente l'IA nel tuo flusso di lavoro, trattando i prompt come frammenti di codice riutilizzabili. In questo intervento esploreremo come GenAIScript renda gli agenti di automazione IA intuitivi quanto scrivere codice JavaScript, aiutandoti a semplificare le attività ripetitive senza dover possedere competenze approfondite in IA.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25441/>
 
 ---
 
-## Nome evento: Agenti arricchiti dalla conoscenza con LlamaIndex.TS
+## Nome evento: Agenti arricchiti con conoscenze con LlamaIndex.TS
 
 ## Descrizione
 
-LlamaIndex è noto per semplificare la costruzione di Retrieval-Augmented Generation (RAG), ma i nostri framework rendono facile costruire agenti e sistemi multi-agente! In questa sessione introdurremo Workflows, il nostro blocco base per costruire sistemi agentici, e costruiremo un agente che usa RAG e altri strumenti.
+LlamaIndex è noto per semplificare la creazione di sistemi di generazione aumentata tramite recupero (RAG), ma i nostri framework semplificano anche la creazione di agenti e sistemi multi-agente! In questa sessione presenteremo Workflows, il nostro elemento fondamentale per creare sistemi agentici, e realizzeremo un agente che usa RAG e altri strumenti.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25440/>
 
 ---
 
-## Nome evento: Agenti AI per Java usando Microsoft Foundry e GitHub Copilot
+## Nome evento: Agenti IA per Java con Microsoft Foundry e GitHub Copilot
 
 ## Descrizione
 
-In questa sessione ti mostreremo come integrare capacità avanzate di agenti AI nelle tue applicazioni Java usando Microsoft Foundry, inclusi definizione degli obiettivi di progetto, sperimentazione con modelli e distribuzione sicura di soluzioni pronte per la produzione a scala. Nel frattempo, imparerai come GitHub Copilot (in IntelliJ, VS Code e Eclipse) può semplificare la scrittura e la creazione di prompt, mentre le best practice nella selezione dei modelli, nell’affinamento e nei workflow agentici garantiscono uno sviluppo responsabile ed efficiente. Che tu sia nuovo agli agenti AI o cerchi tecniche avanzate, questa sessione ti fornirà gli strumenti per offrire esperienze di livello superiore con gli strumenti che già conosci.
+In questa sessione ti mostreremo come integrare funzionalità avanzate di agenti IA nelle tue applicazioni Java usando Microsoft Foundry, dalla definizione degli obiettivi del progetto alla sperimentazione con i modelli e alla distribuzione sicura di soluzioni pronte per la produzione su vasta scala. Nel corso della sessione imparerai come GitHub Copilot (in IntelliJ, VS Code ed Eclipse) può semplificare la scrittura del codice e la creazione dei prompt, mentre le procedure consigliate per la selezione dei modelli, il fine-tuning e i flussi di lavoro agentici assicurano uno sviluppo responsabile ed efficiente. Che tu sia alle prime armi con gli agenti IA o cerchi tecniche avanzate per crearli, questa sessione ti fornirà gli strumenti per offrire esperienze di livello superiore con gli strumenti che già conosci.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25336/>
 
 ---
 
-## Nome evento: Costruire agenti AI Java usando LangChain4j e Sessioni Dinamiche
+## Nome evento: Creare agenti IA Java con LangChain4j e sessioni dinamiche
 
 ## Descrizione
 
-Sblocca il potenziale degli agenti AI nelle tue applicazioni Java combinando LangChain4j con sessioni dinamiche di Azure Container Apps (ACA) collegate ai servizi Azure AI. Questa sessione mostra un esempio pratico di costruzione di un agente capace di interagire con un ambiente remoto, inclusa la gestione file. Impara a definire strumenti personalizzati, integrarli nei workflow agentici e sfruttare l’infrastruttura scalabile di Azure per distribuire soluzioni intelligenti e dinamiche.
+Sfrutta il potenziale degli agenti IA nelle tue applicazioni Java combinando LangChain4j con le sessioni dinamiche di Azure Container Apps (ACA), connesse ai servizi Azure AI. Questa sessione presenta un esempio pratico di creazione di un agente in grado di interagire con un ambiente remoto, inclusa la gestione dei file. Impara a definire strumenti personalizzati, integrarli nei flussi di lavoro degli agenti e sfruttare l'infrastruttura scalabile di Azure per distribuire soluzioni intelligenti e dinamiche.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25337/>
 
 ---
 
-## Nome evento: Agenti AI irresponsabili
+## Nome evento: Agenti IA irresponsabili
 
 ## Descrizione
 
-Unisciti a noi mentre esploriamo i potenziali rischi degli agenti AI e affrontiamo la sfida di integrare pratiche AI affidabili nelle piattaforme di AI conversazionale! Questa sessione si immerge profondamente negli esempi di agenti AI irresponsabili — mostrando esempi sorprendenti di fallimenti dei modelli, jailbreak avversari e altri rischi che erodono fiducia e conformità.
+Unisciti a noi per esplorare i potenziali rischi degli agenti IA e affrontare la sfida di integrare pratiche di IA affidabile nelle piattaforme di IA conversazionale! Questa sessione approfondisce esempi di agenti IA irresponsabili, mostrando casi sbalorditivi di errori dei modelli, jailbreak avversari e altri rischi che minano la fiducia e la conformità.
 
-Esploreremo gli strumenti all’avanguardia Microsoft per AI affidabile, inclusi filtri di contenuto, strategie di red teaming e valutazioni — con demo live di agenti AI che si comportano in modo responsabile e irresponsabile in modi che non crederai.
+Esploreremo gli strumenti all'avanguardia di Microsoft per un'IA affidabile, tra cui filtri dei contenuti, strategie di red teaming e valutazioni, con dimostrazioni dal vivo di agenti IA che si comportano in modo responsabile e irresponsabile in modi incredibili.
 
-🔥 Cosa porterai a casa:
-✅ Come individuare e mitigare i rischi AI prima che possano essere sfruttati
-✅ Come distribuire Azure AI Content Safety per rilevare e mitigare comportamenti rischiosi
-✅ Il segreto per rendere gli agenti AI affidabili
+🔥 Cosa imparerai:
+✅ Come individuare e mitigare i rischi dell'IA prima che possano essere sfruttati
+✅ Come distribuire Azure AI Content Safety per rilevare e mitigare i comportamenti rischiosi
+✅ Il segreto per rendere affidabili gli agenti IA
 
-Preparati a una sessione ricca di hype, drammi AI ad alto rischio e strategie essenziali per mantenere la tua AI dalla parte giusta della storia. Non costruire solo AI—costruisci AI che conta!
+Preparati a una sessione ricca di entusiasmo, colpi di scena ad alto rischio nel mondo dell'IA e strategie indispensabili per mantenere la tua IA dalla parte giusta della storia. Non limitarti a creare IA: crea un'IA che faccia la differenza!
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25388/>
@@ -155,29 +155,29 @@ Preparati a una sessione ricca di hype, drammi AI ad alto rischio e strategie es
 
 ## Descrizione
 
-Microsoft Foundry Agent Service è una perfetta combinazione di servizio e SDK che semplifica lo sviluppo di soluzioni AI robuste. In questa sessione imparerai come creare il tuo agente AI code-first con Azure e C# in grado di rispondere a domande, eseguire analisi dei dati e integrare fonti di dati esterne. Esplorerai anche architetture più complesse, inclusi più agenti che lavorano insieme.
+Microsoft Foundry Agent Service è una perfetta combinazione di servizio e SDK che semplifica lo sviluppo di solide soluzioni basate sull'IA. In questa sessione imparerai a creare con Azure e C# un agente IA code-first che può rispondere a domande, eseguire analisi dei dati e integrare fonti di dati esterne. Esplorerai anche architetture più complesse, che includono più agenti che collaborano.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25370/>
 
 ---
 
-## Nome evento: Agenti AI + .NET Aspire
+## Nome evento: Agenti IA + Aspire
 
 ## Descrizione
 
-In questa sessione condivideremo alcuni degli sviluppi più entusiasmanti sulla piattaforma .NET intorno agli Agenti. Scopri lo stato attuale di .NET, incluse le nuove funzionalità e miglioramenti. Esplora le potenti capacità degli Agenti AI. E realizzeremo del live coding con Agenti e .NET Aspire.
+In questa sessione condivideremo alcuni degli sviluppi più entusiasmanti relativi agli agenti sulla piattaforma .NET. Scopri lo stato attuale di .NET, comprese le nuove funzionalità e i miglioramenti. Esplora le potenti funzionalità degli agenti IA. E realizzeremo del codice dal vivo con Agents e Aspire.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25332/>
 
 ---
 
-## Nome evento: Semantic Kernel con C# per costruire applicazioni AI multi-agente alimentate da Azure Cosmos
+## Nome evento: Semantic Kernel con C# per creare applicazioni IA multi-agente basate su Azure Cosmos
 
 ## Descrizione
 
-Ti guideremo attraverso un’applicazione multi-agente in C# costruita sopra il framework Semantic Kernel. Comprenderai i concetti dietro applicazioni agentiche, dettagli di implementazione e sfumature, e imparerai come integrare Azure Cosmos DB come database per vari casi d’uso.
+Ti guideremo attraverso un'applicazione multi-agente in C# basata sul framework Semantic Kernel. Comprenderai i concetti alla base delle applicazioni agentiche, i dettagli e le specificità dell'implementazione e imparerai a integrare Azure Cosmos DB come database per diversi casi d'uso.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25455/>

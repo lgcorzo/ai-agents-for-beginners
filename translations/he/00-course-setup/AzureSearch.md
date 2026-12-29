@@ -1,91 +1,91 @@
-# מדריך התקנת Azure AI Search
+# מדריך הגדרה של Foundry IQ (Azure AI Search)
 
-מדריך זה יעזור לך להגדיר את Azure AI Search באמצעות פורטל Azure. עקוב אחר השלבים שלמטה כדי ליצור ולהגדיר את שירות Azure AI Search שלך.
+מדריך זה מגדיר שירות Azure AI Search ואינדקס עבור דוגמאות החיפוש הישיר של הקורס. שם המוצר הנוכחי הוא **Foundry IQ (Azure AI Search)**. חיבור אינדקס ככלי מנוהל של Foundry agent הוא שילוב נפרד; עיינו ב[מדריך הכלי Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
 
 ## דרישות מוקדמות
 
-לפני שתתחיל, וודא שיש לך את הדברים הבאים:
+לפני שתתחילו, ודאו שברשותכם הפריטים הבאים:
 
-- מנוי ל-Azure. אם אין לך מנוי ל-Azure, תוכל ליצור חשבון חינמי ב-[Azure Free Account](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
+- מנוי Azure. אם אין לכם מנוי Azure, תוכלו ליצור חשבון בחינם בכתובת [חשבון Azure בחינם](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
 
-## שלב 1: יצירת חשבון אחסון ב-Azure
+## שלב 1: יצירת חשבון Azure Storage
 
-1. עקוב אחר ההוראות ב-[Create an Azure storage account](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal) כדי ליצור חשבון אחסון חדש ב-Azure.
-   **הערה**: ודא שסוג חשבון האחסון הוא Standard General Purpose V2.
+1. פעלו לפי ההוראות שב[יצירת חשבון Azure Storage](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal) כדי ליצור חשבון Azure Storage חדש.
+   **הערה**: ודאו שסוג חשבון Storage הוא Standard General Purpose V2.
 
-## שלב 2: יצירת שירות Azure AI Search
+## שלב 2: יצירת שירות Foundry IQ (Azure AI Search)
 
-1. היכנס ל[פורטל Azure](https://portal.azure.com/?wt.mc_id=studentamb_258691).
-2. בפאנל הניווט בצד שמאל, לחץ על **Create a resource**.
-3. בתיבת החיפוש, הקלד "Azure AI Search" ובחר **Azure AI Search** מתוך רשימת התוצאות.
-4. לחץ על כפתור **Create**.
-5. בכרטיסיית **Basics**, ספק את המידע הבא:
-   - **Subscription**: בחר את מנוי ה-Azure שלך.
-   - **Resource group**: צור קבוצת משאבים חדשה או בחר קיימת.
-   - **Resource name**: הזן שם ייחודי לשירות החיפוש שלך.
-   - **Region**: בחר את האזור הקרוב ביותר למשתמשים שלך.
-   - **Pricing tier**: בחר דרגת תמחור שתתאים לצרכים שלך. תוכל להתחיל עם דרגת ה-Free לבדיקות.
-6. לחץ על **Review + create**.
-7. סקור את ההגדרות ולחץ על **Create** כדי ליצור את שירות החיפוש.
+1. היכנסו ל[פורטל Azure](https://portal.azure.com/?wt.mc_id=studentamb_258691).
+2. בחלונית הניווט שבצד שמאל, לחצו על **יצירת משאב**.
+3. בתיבת החיפוש, הקלידו "Azure AI Search" ובחרו **Azure AI Search** מרשימת התוצאות.
+4. לחצו על הלחצן **יצירה**.
+5. בכרטיסייה **יסודות**, ספקו את המידע הבא:
+   - **מנוי**: בחרו את מנוי Azure שלכם.
+   - **קבוצת משאבים**: צרו קבוצת משאבים חדשה או בחרו קבוצה קיימת.
+   - **שם המשאב**: הזינו שם ייחודי לשירות החיפוש שלכם.
+   - **אזור**: בחרו את האזור הקרוב ביותר למשתמשים שלכם.
+   - **רמת תמחור**: בחרו רמת תמחור שמתאימה לדרישות שלכם. תוכלו להתחיל עם הרמה החינמית לצורכי בדיקה.
+6. לחצו על **סקירה ויצירה**.
+7. בדקו את ההגדרות ולחצו על **יצירה** כדי ליצור את שירות החיפוש.
 
-## שלב 3: התחלת עבודה עם Azure AI Search
+## שלב 3: תחילת העבודה עם Foundry IQ (Azure AI Search)
 
-1. לאחר שהפריסה הושלמה, נווט לשירות החיפוש שלך בפורטל Azure.
-2. בפאנל סקירת שירות החיפוש, העתק את כתובת ה-URL. היא אמורה להיראות כך: `https://<service-name>.search.windows.net`.
-3. **(מומלץ)** הפעל גישה ללא מפתח באמצעות Microsoft Entra ID (RBAC) כפי שמוצג בשלב 4 למטה — אין צורך במפתח. הדוגמאות במדריך זה יוצרות/מעדכנות אינדקסים ומעלות מסמכים, הדורשים את תפקידים **Search Service Contributor** ו-**Search Index Data Contributor** (או, בשיטה של אימות עם מפתח, את **מפתח המנהל הראשי** — לא את מפתח השאילתה). רק אם אינך יכול להשתמש ב-RBAC, פתח את הפאנל **Settings > Keys** והעתק את **מפתח המנהל הראשי**.
-4. עקוב אחר השלבים בדף ה-[Quickstart guide](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) כדי ליצור אינדקס, להעלות נתונים ולבצע חיפוש.
+1. לאחר השלמת הפריסה, נווטו אל שירות החיפוש שלכם בפורטל Azure.
+2. בחלונית הסקירה הכללית של שירות החיפוש, העתיקו את כתובת ה-URL. היא אמורה להיראות כך: `https://<service-name>.search.windows.net`.
+3. **(מומלץ)** הפעילו גישה ללא מפתח באמצעות Microsoft Entra ID (RBAC), כפי שמוצג בשלב 4 להלן — אין צורך במפתח. הדוגמאות במדריך זה יוצרות/מעדכנות אינדקסים ומעלות מסמכים, פעולות הדורשות את התפקידים **Search Service Contributor** ו-**Search Index Data Contributor** (או, עבור אימות מבוסס מפתח, את **המפתח הראשי של מנהל המערכת** — לא את מפתח השאילתה). רק אם אינכם יכולים להשתמש ב-RBAC, פתחו את החלונית **הגדרות > מפתחות** והעתיקו את **המפתח הראשי של מנהל המערכת**.
+4. פעלו לפי השלבים שבדף [מדריך ההתחלה המהירה](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) כדי ליצור אינדקס, להעלות נתונים ולבצע חיפוש.
 
 ## שלב 4: שימוש בכלי Azure AI Search
 
-Azure AI Search משתלב עם כלים שונים לשיפור יכולות החיפוש שלך. תוכל להשתמש ב-Azure CLI, Python SDK, .NET SDK וכלים נוספים להגדרות ופעולות מתקדמות.
+Azure AI Search משתלב עם כלים שונים כדי לשפר את יכולות החיפוש שלכם. תוכלו להשתמש ב-Azure CLI, ב-Python SDK, ב-.NET SDK ובכלים נוספים עבור תצורות ופעולות מתקדמות.
 
 ### שימוש ב-Azure CLI
 
-1. התקן את Azure CLI על ידי ביצוע ההוראות ב-[Install Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691).
-2. התחבר ל-Azure CLI באמצעות הפקודה:
+1. התקינו את Azure CLI לפי ההוראות שב[התקנת Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691).
+2. היכנסו ל-Azure CLI באמצעות הפקודה:
 
    ```bash
    az login
    ```
-3. **(מומלץ) הפעל גישה ללא מפתח עם Microsoft Entra ID (RBAC):**
+3. **(מומלץ) הפעילו גישה ללא מפתח באמצעות Microsoft Entra ID (RBAC):**
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Service Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Index Data Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
-    # שירות החיפוש az search show אינו מכיל שדה "endpoint"; יש להרכיב את כתובת ה-URL משם השירות.
+    # az search service show has no "endpoint" field; build the URL from the service name.
     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    עם RBAC מופעל, הדוגמאות של Python ו-.NET SDK מטה מתבצעות אימות עם `DefaultAzureCredential`, המשתמש במפגש `az login` שלך במהלך הפיתוח המקומי — אין צורך במפתח מנהל. ראה [Connect to Azure AI Search using roles](https://learn.microsoft.com/azure/search/search-security-rbac).
+    כאשר RBAC מופעל, דוגמאות ה-Python וה-.NET שלהלן מבצעות אימות באמצעות `DefaultAzureCredential`, שמשתמש בהפעלה שלכם של `az login` במהלך פיתוח מקומי — אין צורך במפתח מנהל מערכת. ראו [התחברות ל-Azure AI Search באמצעות תפקידים](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-4. **(באפשרות חלופית) אימות מבוסס מפתח** — רק אם אינך יכול להשתמש ב-RBAC, אחסן גם את מפתח המנהל:
+4. **(חלופה) אימות מבוסס מפתח** — רק אם אינכם יכולים להשתמש ב-RBAC, שמרו גם את מפתח מנהל המערכת:
 
-#### אחסן גם את נקודת הקצה וגם את מפתח ה-API של Azure AI Search במשתני סביבה.
+#### שמירת נקודת הקצה ומפתח ה-API של מופע Azure AI Search במשתני סביבה.
 
-    ```bash
-    # zsh/bash
-    # ל-az search service show אין שדה "endpoint"; הרכב את כתובת ה-URL משם השירות.
-    export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
-    export AZURE_SEARCH_API_KEY=$(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
-    ```
+   * **zsh / bash**
+     ```bash
+     # az search service show has no "endpoint" field; build the URL from the service name.
+     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
+     export AZURE_SEARCH_API_KEY=$(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
+     ```
 
-    ```powershell
-    # PowerShell
-    # ל-az search service show אין שדה "endpoint"; הרכב את כתובת ה-URL משם השירות.
-    $env:AZURE_SEARCH_SERVICE_ENDPOINT = "https://<service-name>.search.windows.net"
-    $env:AZURE_SEARCH_API_KEY = $(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
-    ```
+   * **PowerShell**
+     ```powershell
+     # az search service show has no "endpoint" field; build the URL from the service name.
+     $env:AZURE_SEARCH_SERVICE_ENDPOINT = "https://<service-name>.search.windows.net"
+     $env:AZURE_SEARCH_API_KEY = $(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
+     ```
 
 ### שימוש ב-Python SDK
 
-1. התקן את ספריית הלקוח של Azure Cognitive Search ואת Azure Identity עבור Python:
+1. התקינו את ספריית הלקוח Azure Cognitive Search ואת Azure Identity עבור Python:
 
    ```bash
    pip install azure-search-documents azure-identity
    ```
 
-2. השתמש בקוד Python הבא כדי ליצור אינדקס ולהעלות מסמכים:
+2. השתמשו בקוד Python הבא כדי ליצור אינדקס ולהעלות מסמכים:
 
     ```python
     import os
@@ -97,11 +97,11 @@ Azure AI Search משתלב עם כלים שונים לשיפור יכולות ה
     service_endpoint = os.getenv("AZURE_SEARCH_SERVICE_ENDPOINT")
     index_name = "sample-index"
 
-    # ללא מפתח (מומלץ): משתמש בזהות שלך `az login` דרך RBAC של Entra ID.
-    # דורש את התפקידים "תורם שירות חיפוש" ו"תורם נתוני אינדקס חיפוש".
+    # Keyless (recommended): uses your `az login` identity via Entra ID RBAC.
+    # Requires the "Search Service Contributor" and "Search Index Data Contributor" roles.
     credential = DefaultAzureCredential()
-    # גישה חלופית (אימות מבוסס מפתח):
-    # מייבא את AzureKeyCredential מ-azure.core.credentials
+    # Fallback (key-based auth):
+    # from azure.core.credentials import AzureKeyCredential
     # credential = AzureKeyCredential(os.getenv("AZURE_SEARCH_API_KEY"))
     index_client = SearchIndexClient(service_endpoint, credential)
 
@@ -126,72 +126,27 @@ Azure AI Search משתלב עם כלים שונים לשיפור יכולות ה
 
 ### שימוש ב-.NET SDK
 
-1. הפעל את הפקודה הבאה כדי ליצור אינדקס ולהעלות מסמכים:
+1. עם .NET 10 SDK, הריצו את הפקודה הבאה כדי ליצור אינדקס ולהעלות מסמכים:
 
     ```bash
     dotnet run ./AzureSearch.cs
     ```
 
-    דוגמת ה-.NET למטה משתמשת ב-`DefaultAzureCredential`, שיכולה להשתמש בכניסת Azure CLI שלך מ-`az login` במהלך הפיתוח המקומי.
+    דוגמת .NET משתמשת ב-`DefaultAzureCredential`, שיכול להשתמש בפרטי הכניסה שלכם ל-Azure CLI מתוך `az login` במהלך פיתוח מקומי.
 
-2. הנה קוד ה-.NET של `AzureSearch.cs`:
+2. ראו את [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) עבור החבילות המקובעות, סכמת האינדקס, העלאת המסמכים ואימות אופציונלי מבוסס מפתח.
 
-    ```csharp
-    #:package Azure.Search.Documents@11.*
-    #:package Azure.Identity@1.21.0
-    #:property PublishAot=false
+לקבלת מידע מפורט יותר, עיינו בתיעוד הבא:
 
-    using Azure;
-    using Azure.Identity;
-    using Azure.Search.Documents;
-    using Azure.Search.Documents.Indexes;
-    using Azure.Search.Documents.Indexes.Models;
-
-    var serviceEndpoint = new Uri(Environment.GetEnvironmentVariable("AZURE_SEARCH_SERVICE_ENDPOINT")!);
-    var indexName = "sample-index";
-
-    // Keyless (recommended): uses your `az login` identity via Entra ID RBAC.
-    // Requires the "Search Service Contributor" and "Search Index Data Contributor" roles.
-    var credential = new DefaultAzureCredential();
-    // Fallback (key-based auth): the `using Azure;` directive above already imports
-    // AzureKeyCredential; replace the credential line above with:
-    // var credential = new AzureKeyCredential(Environment.GetEnvironmentVariable("AZURE_SEARCH_API_KEY")!);
-    var indexClient = new SearchIndexClient(serviceEndpoint, credential);
-
-    var fields = new List<SearchField>()
-    {
-        new SimpleField("id", SearchFieldDataType.String) { IsKey = true },
-        new SearchableField("content")
-    };
-
-    var index = new SearchIndex(name: indexName, fields: fields);
-
-    var response = await indexClient.CreateOrUpdateIndexAsync(index);
-    Console.WriteLine($"Index '{response.Value.Name}' ready.");
-
-    var searchClient = new SearchClient(serviceEndpoint, indexName, credential);
-
-    var documents = new[]
-    {
-        new { id = "1", content = "Hello world" },
-        new { id = "2", content = "Azure Cognitive Search" }
-    };
-
-    var result = await searchClient.UploadDocumentsAsync(documents);
-    Console.WriteLine($"Uploaded {result.Value.Results.Count} documents to index '{response.Value.Name}'.");
-    ```
-
-למידע מפורט יותר, עיין בתיעוד הבא:
-
-- [Create an Azure Cognitive Search service](https://learn.microsoft.com/azure/search/search-create-service-portal?wt.mc_id=studentamb_258691)
-- [Get started with Azure Cognitive Search](https://learn.microsoft.com/azure/search/search-get-started-portal?wt.mc_id=studentamb_258691)
-- [Azure AI Search Tools](https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=code-examples?wt.mc_id=studentamb_258691)
+- [יצירת שירות Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [תחילת העבודה עם Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
+- [כלי Foundry IQ (Azure AI Search) לסוכנים](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
 ## סיכום
 
-הצלחת להגדיר את Azure AI Search באמצעות פורטל Azure והכלים המשולבים. כעת תוכל לחקור תכונות ויכולות מתקדמות יותר של Azure AI Search לשיפור פתרונות החיפוש שלך.
+הגדרתם בהצלחה את Azure AI Search באמצעות פורטל Azure וכלים משולבים. כעת תוכלו לבחון תכונות ויכולות מתקדמות יותר של Azure AI Search כדי לשפר את פתרונות החיפוש שלכם.
 
-לעזרה נוספת, בקר ב-[תיעוד Azure Cognitive Search](https://learn.microsoft.com/azure/search/?wt.mc_id=studentamb_258691).
+לקבלת עזרה נוספת, בקרו ב[תיעוד של Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/).
 
 ---
 

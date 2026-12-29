@@ -1,38 +1,74 @@
 # ಮಾದರಿ ರಸೀದಿ ಫಿಕ್ಸ್ಚರ್ಸ್
 
-ನೋಟ್ಬುಕ್ ಅನ್ನು ಚಾಲನೆಯಲ್ಲಿಡದೇ ಪರಿಶೀಲನೆಗಾಗಿ ಮೂರು ಪೂರ್ವ ಉತ್ಪಾದಿತ ರಸೀದಿ ಕಡತಗಳು.
+ನೋಟ್ಬುಕ್ ಓಡಿಸದೆ ಪರಿಶೀಲನೆಗಾಗಿ ಮುಂಚಿತವಾಗಿ ರಚಿಸಲಾದ ನಾಲ್ಕು ರಸೀದಿ ಫೈಲ್‌ಗಳು.
 
 | ಫೈಲ್ | ಅದು ಏನು |
 |---|---|
-| `01_valid_receipt.json` | `lookup_flights` ಸಾಧನ ಕರೆಗಾಗಿ ಮಾನ್ಯವಾದ ಸಹಿ ಪಡೆದ ರಸೀದಿ. ಪರಿಶೀಲನೆ ಸತ್ಯವನ್ನು ನೀಡುತ್ತದೆ. |
-| `02_tampered_receipt.json` | ಸಹಿ ಸೂಚಿಸುವ ನಂತರ ಒಂದು ಕ್ಷೇತ್ರವನ್ನು ಬದಲಿಸಿದ ಅದೇ ರಸೀದಿ. ಪರಿಶೀಲನೆ ಸುಳ್ಳನ್ನು ನೀಡುತ್ತದೆ. |
-| `03_chain_three_receipts.json` | ಮೂರು ಮಾನ್ಯ ರಸೀದಿಗಳ ಸರಪಳಿ (ಹುಡುಕು, ಹೂಡಿಕೆ, ಬುಕ್) `previous_receipt_hash` ಮೂಲಕ ಪ್ರತಿ ರಸೀದಿಯನ್ನು ಹಿಂದಿನುದಕ್ಕೆ ಲಿಂಕ್ ಮಾಡಿದ್ದು. |
+| `01_valid_receipt.json` | `lookup_flights` ಉಪಕರಣ ಕರೆಗಾಗಿ ಮಾನ್ಯವಾದ ಸಹಿ ಮಾಡಿದ ರಸೀದಿ. ಪರಿಶೀಲನೆ ಸತ್ಯವನ್ನು ನೀಡುತ್ತದೆ. |
+| `02_tampered_receipt.json` | ಸಹಿ ಮಾಡಿದ ನಂತರ ಒಂದೊಂದರ ಕ್ಷೇತ್ರವನ್ನು ಬದಲಾಯಿಸಿದ ಅದೇ ರಸೀದಿ. ಪರಿಶೀಲನೆ ಅಸತ್ಯವನ್ನು ನೀಡುತ್ತದೆ. |
+| `03_chain_three_receipts.json` | ಮೂರು ಮಾನ್ಯ ರಸೀದಿಗಳ ಸರಪಳಿ (ಹುಡುಕು, ಹಿಡಿದಿಡು, ಪುಸ್ತಕ) ಪ್ರತಿಯೊಂದನ್ನು ಹಿಂದಿನದೊಂದಕ್ಕೆ ಜೋಡಿಸುವ `previous_receipt_hash` ಸಹಿತ. |
+| `04_resigned_receipt.json` | ಅದೇ ರಸೀದಿಯನ್ನು ದಾಳಿಕೋರನು ತಿರುಮಾಡಿ ಪುನಃ ಸಹಿ ಮಾಡಿದದ್ದು, ದಾಳಿಕೋರನ ಸ್ವಂತ ಸಾರ್ವಜನಿಕ ಕೀಲನ್ನು ಒಳಗೊಂಡಿದೆ. ಅದರಲ್ಲಿ ಇರುವ ಕೀಲಿಗೆ ವಿರುದ್ಧ ಪರಿಶೀಲಿಸುತ್ತದೆ. ಮುದ్రಣಕರ ಕೀಲಿಗೆ ವಿರುದ್ಧ ವಿಫಲವಾಗುತ್ತದೆ. |
+
+ಫಿಕ್ಸ್ಚರ್ಸ್ ಪೇಲೋಡ್‌ನ ಮಾನ್ಯ JCS ಬೈಟ್‌ಗಳನ್ನು ನೇರವಾಗಿ Ed25519 ಮೂಲಕ ಸಹಿ ಮಾಡುತ್ತವೆ.
+ವಸ್ತು ಸಂಕ್ಷೇಪಣೆ ಮತ್ತು ರಸೀದಿ-ಸ೦ಪರ್ಕಿಕ ಸಂಪರ್ಕಗಳಿಗೆ SHA-256 ಬಳಸಲಾಗುತ್ತದೆ, ಸಹಿ ಮಾಡುವ ಮೊದಲು ಹೆಚ್ಚುವರಿ ಪೂರ್ವ-ಹ್ಯಾಷ್ ಆಗಿ ಅಲ್ಲ.
+
 
 ## ಮಾದರಿಗಳನ್ನು ಪರಿಶೀಲಿಸುವುದು
 
-ನೋಟ್ಬುಕ್ ನಾಲ್ಕು ವಿಭಾಗಗಳಲ್ಲಿ ಪರಿಶೀಲನೆಯನ್ನು ವಿವರಿಸುತ್ತದೆ. ಈ ಫಿಕ್ಸ್ಚರ್ಗಳನ್ನು ನೋಟ್ಬುಕ್ ಹಾಡು ಹೇಳಿಕೆಯಿಲ್ಲದೆ ನೇರವಾಗಿ ಪರಿಶೀಲಿಸಲು:
+`18-signed-receipts.ipynb` ನಲ್ಲಿ, ಮೊದಲು Setup ಮತ್ತು ವಿಭಾಗಗಳು 1 ರಿಂದ 3 ರವರೆಗೆ ಓಡಿಸಿ.
+ವಿಭಾಗ 3 `verify_chain` ವ್ಯಾಖ್ಯಾನಿಸುತ್ತದೆ; ವಿಭಾಗ 1 ಮತ್ತು 2 ಮಾತ್ರ ಸಾಕಾಗುವುದಿಲ್ಲ.
+ನಂತರ ಕೆಳಗಿನ ಬ್ಲಾಕ್ ಅನ್ನು ಹೊಸ ಸೆಲ್ ನಲ್ಲಿ ಜಾನುವ, ನೋಟ್ಬುಕ್‌ನ ಕಾರ್ಯ ನಿರ್ವಹಣಾ ಡೈರೆಕ್ಟರಿ
+`18-securing-ai-agents/code_samples` ಗೆ ಹೊಂದಿಸಲಾಗಿದೆ. ಕೆಳಗಿನ ಫಿಕ್ಸ್ಚರ್ ಪಥಗಳು ಆ ಡೈರೆಕ್ಟರಿಗೆ
+ಸಂಬಂಧಿಸಿದೆ.
 
 ```python
 import json
 from pathlib import Path
 
-# ನೀವು ಆಮದುಗಳು ಮತ್ತು ಸಹಾಯಕ ಫಂಕ್ಷನ್‌ಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿದ್ದೀರಿ ಎಂದು فرضಿಸುತ್ತದೆ
-# 18-signed-receipts.ipynb ನ 1 ಮತ್ತು 2 ಭಾಗಗಳಿಂದ.
+fixture_dir = Path("sample_receipts")
 
-valid = json.loads(Path("01_valid_receipt.json").read_text())
-print(f"Valid receipt: {verify_receipt(valid)}")        # ನಿಜ
+# The issuer's key, pinned here rather than read from any receipt. In a real
+# deployment it comes from the issuer's JWK Set or a pinned config value.
+# This is the public half of the fixed signing key in generate_fixtures.py.
+ISSUER_KEY = "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
 
-tampered = json.loads(Path("02_tampered_receipt.json").read_text())
-print(f"Tampered receipt: {verify_receipt(tampered)}")  # ತಪ್ಪು
+valid = json.loads((fixture_dir / "01_valid_receipt.json").read_text(encoding="utf-8"))
+print(f"Valid receipt: {verify_receipt(valid, ISSUER_KEY)}")        # True
 
-chain = json.loads(Path("03_chain_three_receipts.json").read_text())
-for r in verify_chain(chain):
+tampered = json.loads((fixture_dir / "02_tampered_receipt.json").read_text(encoding="utf-8"))
+print(f"Tampered receipt: {verify_receipt(tampered, ISSUER_KEY)}")  # False
+
+chain = json.loads((fixture_dir / "03_chain_three_receipts.json").read_text(encoding="utf-8"))
+for r in verify_chain(chain, ISSUER_KEY):
     print(f"  Receipt {r['index']} ({r['tool']}): {'VALID' if r['overall_valid'] else 'INVALID'}")
+
+# The forgery. Verified against the key it carries, it passes. Against the
+# issuer's key, it fails. Only the second question is worth asking.
+forged = json.loads((fixture_dir / "04_resigned_receipt.json").read_text(encoding="utf-8"))
+print(f"Forged, checked against its own key: "
+      f"{verify_receipt(forged, forged['signature']['public_key'])}")  # True
+print(f"Forged, checked against issuer key:  "
+      f"{verify_receipt(forged, ISSUER_KEY)}")                        # False
 ```
 
-## ಇವು ಹೇಗೆ ಉತ್ಪಾದಿಸಲ್ಪಟ್ಟವು
+### ಜೂಪೈಟರ್ ಇಲ್ಲದೆ ಉದಾಹರಣೆಯನ್ನು ಪರಿಶೀಲಿಸುವುದು
 
-ನೋಟ್ಬುಕ್‌ನ ಅನುಸರಣೆ ಜತೆಗೆ ಇವುಗಳಿಗೂ ಒಂದೇ ಸಂಕೇತಿಸುವ ಕೀ ಮತ್ತು ಬೈಟ್ ಪುನಃ ಉತ್ಪಾದನೀಯತೆಯಿಗಾಗಿ ಸ್ಥಿರವಾಗಿರುವ ಟೈಮ್ಸ್‍ಟ್ಯಾಂಪ್ ಬಳಸಲಾಗಿದೆ. ಪುನಃ ಉತ್ಪಾದಿಸಲು:
+ರೆಪೊಸಿಟರಿ ಮೂಲದಿಂದ, ಪಾಠದ ಅವಲಂಬನೆಗಳನ್ನು ಸ್ಥಾಪಿಸಿ ಮತ್ತು ರನ್ ಮಾಡಿ:
+
+```bash
+python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
+python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
+```
+
+ಈ ಪರೀಕ್ಷೆಗಳು Ноಟ್ಬುಕ್‌ನ Python ಉದಾಹರಣೆಗಳನ್ನು ಮತ್ತು ನಿಖರ README ಬ್ಲಾಕ್ ಅನ್ನು ಕಾರ್ಯಗತಗೊಳಿಸುತ್ತವೆ
+ಮೇಲ್ಭಾಗ. ಅವು ತಪಾಸಕರು ತೊಂದರೆಯಾದ ಮತ್ತು ಅంకಿತವಿಲ್ಲದ ಕೀಲುಗಳನ್ನು ತಿರಸ್ಕರಿಸುತ್ತವೆ ಎಂದು ಕೂಡ ಪರಿಶೀಲಿಸುತ್ತವೆ.
+ಪರೀಕ್ಷೆಗಳು ನೋಟ್ಬುಕ್‌ನ `%pip` ಸೆಟ್‌ಅಪ್ ಸೆಲ್ ಅನ್ನು ತಪ್ಪಿಸುವುವು ಏಕೆಂದರೆ ಅವಲಂಬನೆಗಳು
+ಪ್ರತ್ಯೇಕವಾಗಿ ಸ್ಥಾಪಿತವಾಗಿವೆ. ಅವರು ನೋಟ್ಭುಕ್ ಅಥವಾ ಫಿಕ್ಸ್ಚರ್‌ಗಳನ್ನು ಬದಲಿಸುವುದಿಲ್ಲ.
+
+## ಇವು ಹೇಗೆ ರಚಿಸಲ್ಪಟ್ಟವು
+
+ಫಿಕ್ಸ್ಚರ್‌ಗಳು ನೋಟ್ಬುಕ್‌ನಂತೆ ಒಂದೇ ಕೋಡ್ ಮಾರ್ಗವನ್ನು ಬಳಸುತ್ತವೆ, ಒಂದು ಸ್ಥಿರ ಸಹಿಯ ಕೀ ಮತ್ತು
+ಸ್ಥಿರ ಟೈಮ್ಸ್ಟ್ಯಾಂಪ್ಗಳೊಂದಿಗೆ ಬೈಟ್ ಪುನರಾವೃತಿಗಾಗಿ. ಮರುರಚಿಸಲು:
 
 ```bash
 python3 generate_fixtures.py
@@ -40,13 +76,32 @@ python3 generate_fixtures.py
 
 (ಸ್ಕ್ರಿಪ್ಟ್ ಈ ಡೈರೆಕ್ಟರಿಯಲ್ಲಿ `generate_fixtures.py` ನಲ್ಲಿ ಇದೆ.)
 
-## ವಿದ್ಯಾರ್ಥಿಗಳು ಕಚಗುಳಿಯ JSON ಪರಿಶೀಲನೆಯಿಂದ ಏನು ಕಲಿಯುತ್ತಾರೆ
+`../test_signed_receipts.py` ಈ ಎಲ್ಲವನ್ನೂ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪರಿಶೀಲಿಸುತ್ತದೆ: ಇದು
+ನೋಟ್ಬುಕ್‌ನ ಕೋಡ್ ಅನ್ನು ಚಲಾಯಿಸುತ್ತದೆ, ಈ ನಾಲ್ಕು ಫಿಕ್ಸ್ಚರ್‌ಗಳನ್ನೂ ನೋಟ್ಬುಕ್‌ನ
+`verify_receipt` ಮತ್ತು `verify_chain` ಸಹಿತ ಪರಿಶೀಲಿಸುತ್ತದೆ, ಮತ್ತು ಫಿಕ್ಸ್ಚರ್‌ಗಳನ್ನು ಮರುರಚನೆ
+ಯಾಗು ಬಿಟ್ಟೆಟ್‌ಗಳು ಸಮಾನವಾಗಿವೆ ಎಂದು ದೃಢಪಡಿಸುತ್ತದೆ. `code_samples` ನಿಂದ:
 
-ಕಚಗುಳಿಯ ರಸೀದಿ ಸ್ವರೂಪ ಓದುವಿಕೆ ನೋಟ್ಬುಕ್‌ನ ಸೆಲ್‍ಗಳು ಪ್ರತಿದಿನ ನೀಡುವಂತೆ ಇಲ್ಲದ ಸಂವೇದನೆಯನ್ನು ನಿರ್ಮಿಸುತ್ತದೆ. JSON ತಿರುವು ಮಾಡುವ ವಿದ್ಯಾರ್ಥಿಗಳು ಸಾಮಾನ್ಯವಾಗಿ ಗಮನಿಸುವುದು:
+```bash
+python -m unittest test_signed_receipts
+```
 
-1. ಸಹಿ ಒಂದು ಅಸ್ಪಷ್ಟವಾದ base64url ಸರಪಳಿಯಾಗಿದ್ದು, ಇತರೆ ಎಲ್ಲ ಕ್ಷೇತ್ರಗಳು ಸರಳ ಓದಬಹುದಾದ JSON ಆಗಿವೆ. ಸಹಿ ವಿಷಯವನ್ನು ಗೂಢಲಿಪಿಯಾಗಿಸುವುದಿಲ್ಲ; ಅದನ್ನು ದೃಢಪಟ್ಟಿಸುತ್ತದೆ.
-2. `public_key` ರಸೀದಿಯಲ್ಲಿ ಆಳವಾಗಿದೆ. ಪರಿಶೀಲಿಸಲು ಅಕೌಂಟರ್‌ಗೆ ಇನ್ನಾವುದು ಬೇಕಾಗಿಲ್ಲ (ಅದ್ರೆ ಕೀ ನಿಜವಾಗಿಯೂ ತಿಳಿಸಿದ್ದಾರೆ ಎಂಬ ನಂಬಿಕೆ ಇದ್ದರೆ; ಗುರುತು ಮೂಲಸೌಕರ್ಯ ಕುರಿತ ಪಾಠ README ನೋಡಿ).
-3. ಯಾವ ಕ್ಷೇತ್ರದ ಯಾವುದೇ ಅಕ್ಷರವನ್ನು ಬದಲಾಯಿಸಿ ಈ ಕಡತವನ್ನು `02_tampered_receipt.json` ಜೊತೆಗೆ ಮತ್ತೆ ಹೋಲಿಸಿದಾಗ, ಬೈಟ್ ಮಟ್ಟದ ವ್ಯವಸ್ಥೆ ಸ್ಪಷ್ಟವಾಗುತ್ತದೆ.
+## ವಿದ್ಯಾರ್ಥಿಗಳು ಕಚ್ಚಾ JSON ಪರಿಶೀಲಿಸುವ ಮೂಲಕ ಏನು ಕಲಿಯುತ್ತಾರೆ
+
+ಕಚ್ಚಾ ರಸೀದಿ ಫಾರ್ಮ್ಯಾಟ್ ಓದುವುದರಿಂದ ನೋಟ್ಬುಕ್‌ನ ಸೆಲ್‌ಗಳು ಎಂದಿಗೂ ನೀಡದ ಅಂಶಗಳೂ ಸಹ ಗ್ರಹಿಸಬಹುದು.
+JSON ಅನ್ನು ಸ್ಕಿಮ್ ಮಾಡಿದ ವಿದ್ಯಾರ್ಥಿಗಳು ಹೀಗೇ ಗಮನಿಸುತ್ತಾರೆ:
+
+1. ಸಹಿ ಒಂದು ಅಪಾರದ ಅತ್ಯುತ್ತಮ ಬೇರ್ಲ 64-url ಸ್ಟ್ರಿಂಗಾಗಿದ್ದು, ಇತರ ಎಲ್ಲ ಕ್ಷೇತ್ರಗಳು ಸರಳವಾಗಿವೆ
+   ಓದಲು ಸಿಗುವ JSON. ಸಹಿ ವಸ್ತುವನ್ನು ಎನ್ಕ್ರಿಪ್ಟ್ ಮಾಡೋದಿಲ್ಲ; ಅದು ಅದಕ್ಕೆ ಸಾಕ್ಷ್ಯ ಕೊಡುವದು.
+2. `public_key` ರ್ಸಿ ಪ್ರಾಪ್ತಿಯಲ್ಲಿ ನುಡಿದುಹೋಗಿದ್ದು, ಇದರಿಂದ ಫೈಲ್
+   ಸ್ವಯಂ-ಸಂಯೋಜಿತವಾಗಿದೆ ಆದರೆ ಆ ಅದಾಲತಿಗಾರರು ಪರಿಶೀಲಿಸುವುದಕ್ಕಾಗಿರುವುದು ಅಲ್ಲ. ಹೋಲಿಸಿ
+   `02_tampered_receipt.json` ಮತ್ತು `04_resigned_receipt.json`: ಎರಡೂ ಸಹ ಸಹಿ ಹಾಕಿದ ನಂತರ ಬದಲಾವಣೆಗೊಂಡವು,
+   ಆದರೆ ಎರಡನೆಯದು ದಾಳಿಕಾರರ ಸ್ವಂತ ಕೀಯಿಂದ ಮರು-ಸಹಿ ಮಾಡಲಾಯಿತು,
+   ಆದ್ದರಿಂದ ಅದು ಅದರಲ್ಲಿರುವ ಕೀ ವಿರುದ್ಧವಾಗಿ ಪರಿಶೀಲಿಸುತ್ತದೆ. ಆ ಧಾರಿತ ಕೀ
+   ಫೈಲ್ ಆಂತರಿಕವಾಗಿ ಸುಸಂಗತವಾಗಿದೆ ಎಂದು ಮಾತ್ರ ತಿಳಿಸುತ್ತದೆ. ರಸೀದಿಯ ಹೊರಗಿನ ವಿಶ್ವಾಸಾರ್ಹ ಮೂಲದಿಂದ ಸ್ವತಂತ್ರವಾಗಿ ಪಡೆದ ಕೀ ಮಾತ್ರ
+   ಅದನ್ನು ಯಾರು ನೀಡಿದರು ಎಂಬುದನ್ನು ತಿಳಿಸುತ್ತದೆ.
+3. `signature` ಹೊರಗಿನ ಯಾವುದೇ ಕ್ಷೇತ್ರದ ಒಂದು ಅಕ್ಷರವನ್ನು ಸಂಪಾದಿಸಿದ ನಂತರ,
+   ಈ ಫೈಲನ್ನು `02_tampered_receipt.json` ಜೊತೆಗೆ ಮರು-ಹೋಲಿಸಿದರೆ,
+   ಬೈಟ್-ಮಟ್ಟದ ಯಂತ್ರಗಳನ್ನು ಸ್ಪಷ್ಟಪಡಿಸುತ್ತದೆ.
 
 ---
 

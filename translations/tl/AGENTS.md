@@ -2,41 +2,41 @@
 
 ## Pangkalahatang-ideya ng Proyekto
 
-Ang repositoryong ito ay naglalaman ng "AI Agents para sa Mga Nagsisimula" - isang komprehensibong kursong pang-edukasyon na nagtuturo ng lahat ng kinakailangan upang makagawa ng AI Agents. Ang kurso ay binubuo ng 18 na leksiyon (may bilang 00-18) na sumasaklaw sa mga pundasyon, disenyo ng mga pattern, mga framework, pag-deploy sa produksyon, mga lokal/on-device na agents, at seguridad ng mga AI agents.
+Naglalaman ang repositoryong ito ng “AI Agents for Beginners” — isang komprehensibong kursong pang-edukasyon na nagtuturo ng lahat ng kailangan para makabuo ng mga AI Agent. Binubuo ang kurso ng 18 aralin (na may numerong 00-18) na sumasaklaw sa mga pundasyon, pattern ng disenyo, framework, pag-deploy sa produksyon, mga lokal na/agent sa device, at seguridad ng mga AI agent.
 
-**Pangunahing Teknolohiya:**
+**Mga Pangunahing Teknolohiya:**
 - Python 3.12+
-- Jupyter Notebooks para sa interaktibong pag-aaral
-- AI Frameworks: Microsoft Agent Framework (MAF)
-- Azure AI Services: Microsoft Foundry, Microsoft Foundry Agent Service V2
+- Mga Jupyter Notebook para sa interaktibong pag-aaral
+- Mga AI Framework: Microsoft Agent Framework (MAF)
+- Plataporma ng cloud: Microsoft Foundry at Microsoft Foundry Agent Service
 
 **Arkitektura:**
-- Istrukturang nakabatay sa leksiyon (mga direktoryo 00-15+)
-- Bawat leksiyon ay may: dokumentasyong README, mga halimbawa ng code (Jupyter notebooks), at mga larawan
-- Suporta sa maraming wika gamit ang automated translation system
-- Isang Python notebook bawat leksiyon gamit ang Microsoft Agent Framework
+- Istrukturang batay sa aralin (Mga direktoryong 00-18)
+- Bawat aralin ay naglalaman ng: dokumentasyon ng README, mga sample ng code (mga Jupyter notebook), at mga larawan
+- Suporta sa maraming wika sa pamamagitan ng awtomatikong sistema ng pagsasalin
+- Mga Python notebook sa iba’t ibang aralin, na pangunahing gumagamit ng Microsoft Agent Framework para sa mga halimbawa sa cloud, maliban sa mga eksepsiyong partikular sa provider at lokal na runtime
 
-## Mga Utos para sa Setup
+## Mga Utos sa Pag-setup
 
 ### Mga Kinakailangan
-- Python 3.12 o mas mataas pa
-- Azure subscription (para sa Microsoft Foundry)
-- Azure CLI na naka-install at naka-authenticate (`az login`)
+- Python 3.12 o mas bago
+- Subscription sa Azure (para sa Microsoft Foundry)
+- Naka-install at naka-authenticate ang Azure CLI (`az login`)
 
-### Paunang Setup
+### Paunang Pag-setup
 
-1. **I-clone o i-fork ang repositoryo:**
+1. **I-clone o i-fork ang repository:**
    ```bash
    gh repo fork microsoft/ai-agents-for-beginners --clone
-   # O
+   # OR
    git clone https://github.com/microsoft/ai-agents-for-beginners.git
    cd ai-agents-for-beginners
    ```
 
-2. **Gumawa at i-activate ang Python virtual environment:**
+2. **Gumawa at i-activate ang virtual environment ng Python:**
    ```bash
    python3 -m venv venv
-   source venv/bin/activate  # Sa Windows: venv\Scripts\activate
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
 3. **I-install ang mga dependency:**
@@ -44,36 +44,37 @@ Ang repositoryong ito ay naglalaman ng "AI Agents para sa Mga Nagsisimula" - isa
    pip install -r requirements.txt
    ```
 
-4. **I-set up ang mga environment variables:**
+4. **I-set up ang mga variable ng kapaligiran:**
    ```bash
    cp .env.example .env
-   # I-edit ang .env gamit ang iyong mga API key at mga endpoint
+   # Add the endpoints and deployment names needed by the sample you are running.
+   # Add API keys only for samples that explicitly use key-based authentication.
    ```
 
-### Kinakailangang Environment Variables
+### Mga Kinakailangang Variable ng Kapaligiran
 
-Para sa **Microsoft Foundry** (Kailangan):
-- `AZURE_AI_PROJECT_ENDPOINT` - endpoint ng proyekto sa Microsoft Foundry
-- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - pangalan ng pag-deploy ng modelo (hal., gpt-5-mini)
+Para sa **Microsoft Foundry** (Kinakailangan):
+- `AZURE_AI_PROJECT_ENDPOINT` - Endpoint ng proyekto sa Microsoft Foundry
+- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - Pangalan ng deployment ng modelo (hal., gpt-5-mini)
 
-Para sa **Azure AI Search** (Leksiyon 05 - RAG):
-- `AZURE_SEARCH_SERVICE_ENDPOINT` - endpoint ng Azure AI Search
-- `AZURE_SEARCH_API_KEY` - API key ng Azure AI Search
+Para sa **opsyonal na integrasyon ng paghahanap sa Aralin 16**:
+- `AZURE_SEARCH_SERVICE_ENDPOINT` - Foundry IQ (Azure AI Search) service endpoint
+- `AZURE_SEARCH_API_KEY` - Susi ng query para sa umiiral na index. Gumagamit ng data sa memorya ang Python notebook ng Aralin 05.
 
-Pag-authenticate: Patakbuhin ang `az login` bago patakbuhin ang mga notebook (gamit ang `AzureCliCredential`).
+Pag-authenticate: Patakbuhin ang `az login` bago patakbuhin ang mga notebook (gumagamit ng `AzureCliCredential`).
 
-## Daloy ng Pag-unlad
+## Daloy ng Trabaho sa Pag-develop
 
-### Pagpapatakbo ng Jupyter Notebooks
+### Pagpapatakbo ng mga Jupyter Notebook
 
-Ang bawat leksiyon ay naglalaman ng maraming Jupyter notebooks para sa iba't ibang mga framework:
+Naglalaman ang bawat aralin ng maraming Jupyter notebook para sa iba’t ibang framework:
 
 1. **Simulan ang Jupyter:**
    ```bash
    jupyter notebook
    ```
 
-2. **Pumunta sa direktoryo ng leksiyon** (hal., `01-intro-to-ai-agents/code_samples/`)
+2. **Pumunta sa direktoryo ng aralin** (hal., `01-intro-to-ai-agents/code_samples/`)
 
 3. **Buksan at patakbuhin ang mga notebook:**
    - `*-python-agent-framework.ipynb` - Gamit ang Microsoft Agent Framework (Python)
@@ -82,63 +83,63 @@ Ang bawat leksiyon ay naglalaman ng maraming Jupyter notebooks para sa iba't iba
 ### Paggamit ng Microsoft Agent Framework
 
 **Microsoft Agent Framework + Microsoft Foundry:**
-- Nangangailangan ng Azure subscription
-- Gumagamit ng `FoundryChatClient` para sa Agent Service V2 (mga agent na makikita sa Foundry portal)
-- Handa na para sa produksyon na may built-in na observability
+- Nangangailangan ng subscription sa Azure
+- Gumagamit ng `FoundryChatClient` para sa Responses API ng proyekto; `as_agent()` lumilikha ng agent na tumatakbo sa proseso, hindi ng resource sa portal.
+- Handa para sa produksyon, na may built-in na obserbabilidad
 - Pattern ng file: `*-python-agent-framework.ipynb`
 
 ## Mga Tagubilin sa Pagsubok
 
-Ito ay isang repositoryong pang-edukasyon na may mga halimbawa ng code at hindi para sa produksyon na may automated tests. Upang beripikahin ang iyong setup at mga pagbabago:
+Isa itong repositoryong pang-edukasyon na may halimbawang code, hindi code para sa produksyon na may mga awtomatikong pagsubok. Para matiyak na maayos ang iyong setup at mga pagbabago:
 
-### Manwal na Pagsubok
+### Manu-manong Pagsubok
 
-1. **Subukan ang Python environment:**
+1. **Subukan ang kapaligiran ng Python:**
    ```bash
-   python --version  # Dapat ay 3.12+
+   python --version  # Should be 3.12+
    pip list | grep -E "(agent-framework|azure-ai|azure-identity)"
    ```
 
 2. **Subukan ang pagpapatakbo ng notebook:**
    ```bash
-   # I-convert ang notebook sa script at patakbuhin (tumatakbo ang mga import para sa pagsusuri)
+   # Convert notebook to script and run (tests imports)
    jupyter nbconvert --to script <lesson-folder>/code_samples/<notebook>.ipynb --stdout | python
    ```
 
-3. **Beripikahin ang mga environment variables:**
+3. **Tiyakin ang mga variable ng kapaligiran:**
    ```bash
    python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ AZURE_AI_PROJECT_ENDPOINT' if os.getenv('AZURE_AI_PROJECT_ENDPOINT') else '✗ AZURE_AI_PROJECT_ENDPOINT missing')"
    ```
 
-### Pagpapatakbo ng Indibidwal na Mga Notebook
+### Pagpapatakbo ng mga Indibidwal na Notebook
 
-Buksan ang mga notebook sa Jupyter at patakbuhin ng sunud-sunod ang mga cells. Ang bawat notebook ay sapat na at naglalaman ng:
-- Mga import statement
+Buksan ang mga notebook sa Jupyter at patakbuhin nang sunod-sunod ang mga cell. Sariling-sapat ang bawat notebook at naglalaman ito ng:
+- Mga pahayag ng import
 - Pag-load ng configuration
-- Halimbawa ng mga implementasyon ng agent
-- Mga inaasahang output sa mga markdown cell
+- Mga halimbawa ng implementasyon ng agent
+- Mga inaasahang output sa mga Markdown cell
 
-### Smoke-Testing ng Mga Na-deploy na Agents
+### Smoke Test para sa mga Na-deploy na Agent
 
-Para sa mga leksiyon kung saan ang agent ay na-deploy bilang isang Microsoft Foundry hosted agent (01, 04, 05, 16), nagbibigay ang repositoryo ng mga smoke-test catalog sa ilalim ng `tests/` na pinapatakbo ng `.github/workflows/smoke-test.yml` workflow gamit ang [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) action. Ito ay isang magaan na post-deploy na pag-gate (maaabot ba ang agent at sumusunod sa mga pangunahing prompt expectations?), na kumukumpleto sa evaluation pipeline sa Leksiyon 10 at 16. Tingnan ang [tests/README.md](./tests/README.md) para sa catalog-to-lesson-to-agent na pagkakaugnay. Ang Leksiyon 17 ay pinapatakbo nang lokal gamit ang Foundry Local at walang hosted endpoint, kaya ito ay beripikado sa pamamagitan ng direktang pagpapatakbo ng notebook nito.
+Para sa mga araling dine-deploy ang agent bilang naka-host na agent sa Microsoft Foundry (01, 04, 05, 16), may kasamang mga katalogo ng smoke test ang repository sa `tests/` na pinapatakbo ng `.github/workflows/smoke-test.yml` workflow gamit ang [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) action. Mga magagaan itong pagsusuri pagkatapos mag-deploy (naaabot ba ang agent at sumusunod ba ito sa mga pangunahing inaasahan sa prompt?), na pandagdag sa pipeline ng pagsusuri sa Aralin 10 at 16. Tingnan ang [README ng/tests](./tests/README.md) para sa pagmamapa mula katalogo tungo sa aralin at agent. Tumatakbo nang lokal ang Aralin 17 gamit ang Foundry Local at wala itong naka-host na endpoint, kaya sinusuri ito sa pamamagitan ng direktang pagpapatakbo ng notebook nito.
 
 ## Estilo ng Code
 
-### Mga Kumbensyon sa Python
+### Mga Kumbensiyon sa Python
 
 - **Bersyon ng Python**: 3.12+
-- **Estilo ng Code**: Sundin ang standard na PEP 8 na kumbensyon ng Python
-- **Mga Notebook**: Gumamit ng malinaw na mga markdown cell upang ipaliwanag ang mga konsepto
-- **Imports**: Pagsamahin ayon sa standard library, third-party, local imports
+- **Estilo ng Code**: Sundin ang mga karaniwang kumbensiyon ng Python PEP 8
+- **Mga Notebook**: Gumamit ng malinaw na mga Markdown cell para ipaliwanag ang mga konsepto
+- **Mga Import**: Pangkatin ang mga import ayon sa standard library, third-party, at lokal na import
 
-### Mga Kumbensyon sa Jupyter Notebook
+### Mga Kumbensiyon sa Jupyter Notebook
 
-- Isama ang mga deskriptibong markdown cell bago ang mga code cell
-- Magdagdag ng halimbawa ng output sa mga notebook bilang sanggunian
-- Gumamit ng malinaw na mga pangalan ng variable na tumutugma sa mga konsepto ng leksiyon
-- Panatilihin ang linear na pagkakasunod-sunod ng pagpapatakbo ng notebook (cell 1 → 2 → 3...)
+- Maglagay ng mapaglarawang mga Markdown cell bago ang mga code cell
+- Magdagdag ng mga halimbawa ng output sa mga notebook bilang sanggunian
+- Gumamit ng malinaw na mga pangalan ng variable na tumutugma sa mga konsepto ng aralin
+- Panatilihing sunod-sunod ang pagkakasunod ng pagpapatakbo ng notebook (cell 1 → 2 → 3...)
 
-### Organisasyon ng File
+### Pag-aayos ng mga File
 
 ```
 <lesson-number>-<lesson-name>/
@@ -154,161 +155,163 @@ Para sa mga leksiyon kung saan ang agent ay na-deploy bilang isang Microsoft Fou
 
 ### Pagbuo ng Dokumentasyon
 
-Ang repositoryong ito ay gumagamit ng Markdown para sa dokumentasyon:
-- Mga README.md file sa bawat folder ng leksiyon
-- Pangunahing README.md sa ugat ng repositoryo
-- Automated translation system gamit ang GitHub Actions
+Markdown ang ginagamit ng repositoryong ito para sa dokumentasyon:
+- Mga README.md file sa bawat folder ng aralin
+- Pangunahing README.md sa ugat ng repository
+- Awtomatikong sistema ng pagsasalin gamit ang GitHub Actions
 
-### CI/CD Pipeline
+### CI/Pipeline ng CD
 
 Matatagpuan sa `.github/workflows/`:
 
-1. **co-op-translator.yml** - Awtomatikong pagsasalin sa 50+ na mga wika
-2. **welcome-issue.yml** - Pagsalubong sa mga bagong gumawa ng isyu
-3. **welcome-pr.yml** - Pagsalubong sa mga bagong nag-ambag ng pull request
+1. **co-op-translator.yml** - Awtomatikong pagsasalin sa mahigit 50 wika
+2. **welcome-issue.yml** - Bumubuo ng pagbati para sa mga bagong gumawa ng issue
+3. **welcome-pr.yml** - Bumubuo ng pagbati para sa mga bagong contributor ng pull request
 
 ### Pag-deploy
 
-Ito ay isang repositoryong pang-edukasyon - walang proseso ng pag-deploy. Ang mga gumagamit:
-1. Mag-fork o mag-clone ng repositoryo
+Isa itong repositoryong pang-edukasyon — walang proseso ng pag-deploy. Maaaring:
+1. I-fork o i-clone ang repository
 2. Patakbuhin ang mga notebook nang lokal o sa GitHub Codespaces
-3. Matuto sa pamamagitan ng pagbabago at pagsubok sa mga halimbawa
+3. Matuto sa pamamagitan ng pagbabago at pag-eeksperimento sa mga halimbawa
 
 ## Mga Alituntunin sa Pull Request
 
-### Bago Magpadala
+### Bago Magsumite
 
-1. **Subukin ang mga pagbabago:**
-   - Patakbuhin nang buo ang apektadong mga notebook
-   - Siguraduhin na walang error sa pag-execute ng mga cell
-   - Tingnan kung ang mga output ay angkop
+1. **Subukan ang iyong mga pagbabago:**
+   - Patakbuhin nang buo ang mga apektadong notebook
+   - Tiyaking walang error kapag pinapatakbo ang lahat ng cell
+   - Tiyaking angkop ang mga output
 
-2. **Pag-update ng dokumentasyon:**
-   - I-update ang README.md kung magdadagdag ng bagong konsepto
-   - Magdagdag ng mga komento sa mga notebook para sa komplikadong code
-   - Siguraduhing naipaliwanag sa mga markdown cell ang layunin
+2. **Mga update sa dokumentasyon:**
+   - I-update ang README.md kung may idinaragdag na mga bagong konsepto
+   - Magdagdag ng mga komento sa mga notebook para sa masalimuot na code
+   - Tiyaking ipinapaliwanag ng mga Markdown cell ang layunin
 
-3. **Pagbabago ng mga file:**
-   - Iwasang mag-commit ng `.env` files (gamitin ang `.env.example`)
-   - Huwag mag-commit ng `venv/` o `__pycache__/` na mga direktoryo
-   - Panatilihin ang mga output ng notebook kapag nagpapakita ito ng mga konsepto
-   - Alisin ang pansamantalang mga file at backup notebooks (`*-backup.ipynb`)
+3. **Mga pagbabago sa file:**
+   - Iwasang i-commit ang `.env` mga file (gamitin ang `.env.example`)
+   - Huwag i-commit ang `venv/` o `__pycache__/` mga direktoryo
+   - Panatilihin ang mga output ng notebook kapag ipinapakita ng mga ito ang mga konsepto
+   - Alisin ang mga pansamantalang file at backup na notebook (`*-backup.ipynb`)
 
-### Format ng PR Title
+### Format ng Pamagat ng PR
 
-Gumamit ng mga deskriptibong pamagat:
-- `[Lesson-XX] Magdagdag ng bagong halimbawa para sa <konsepto>`
-- `[Fix] Ayusin ang typo sa lesson-XX README`
-- `[Update] Pagbutihin ang halimbawa ng code sa lesson-XX`
-- `[Docs] I-update ang mga tagubilin sa setup`
+Gumamit ng mga mapaglarawang pamagat:
+- `[Lesson-XX] Add new example for <concept>`
+- `[Fix] Correct typo in lesson-XX README`
+- `[Update] Improve code sample in lesson-XX`
+- `[Docs] Update setup instructions`
 
-### Kinakailangang Mga Suriin
+### Mga Kinakailangang Pagsusuri
 
-- Dapat magpatakbo ang mga notebook nang walang error
-- Dapat malinaw at tumpak ang mga README files
-- Sundin ang umiiral na mga pattern ng code sa repositoryo
-- Panatilihin ang pagkakapare-pareho sa ibang mga leksiyon
+- Dapat tumakbo nang walang error ang mga notebook
+- Dapat malinaw at tama ang mga README file
+- Sundin ang mga umiiral na pattern ng code sa repository
+- Panatilihin ang pagkakapare-pareho sa iba pang mga aralin
 
-## Karagdagang Mga Tala
+## Mga Karagdagang Tala
 
-### Mga Karaniwang Palusot
+### Mga Karaniwang Suliranin
 
-1. **Hindi pagtugma ng bersyon ng Python:**
-   - Siguraduhing gumagamit ng Python 3.12+ 
-   - Maaaring hindi gumana ang ilang mga pakete sa mas lumang mga bersyon
+1. **Hindi tugmang bersyon ng Python:**
+   - Tiyaking Python 3.12+ ang ginagamit
+   - Maaaring hindi gumana ang ilang package sa mas lumang mga bersyon
    - Gamitin ang `python3 -m venv` para tahasang tukuyin ang bersyon ng Python
 
-2. **Mga environment variables:**
-   - Laging gumawa ng `.env` mula sa `.env.example`
-   - Huwag mag-commit ng `.env` file (kasama ito sa `.gitignore`)
-   - Mag-sign in gamit ang `az login` para sa keyless Entra ID authentication
+2. **Mga variable ng kapaligiran:**
+   - Palaging gumawa ng `.env` mula sa `.env.example`
+   - Huwag i-commit ang `.env` file (nasa `.gitignore`)
+   - Mag-sign in gamit ang `az login` para sa Entra ID authentication na walang key
 
-3. **Mga tunggalian sa pakete:**
+3. **Mga salungatan sa package:**
    - Gumamit ng bagong virtual environment
-   - Mag-install mula sa `requirements.txt` kaysa sa mga indibidwal na pakete
-   - Ang ilang mga notebook ay maaaring mangailangan ng karagdagang mga pakete na nakasaad sa kanilang mga markdown cell
+   - Mag-install mula sa `requirements.txt` sa halip na mag-install ng mga indibidwal na package
+   - Maaaring mangailangan ang ilang notebook ng mga karagdagang package na binanggit sa mga Markdown cell nito
 
 4. **Mga serbisyo ng Azure:**
-   - Nangangailangan ng aktibong subscription ang mga Azure AI services
-   - Ang ilang mga tampok ay partikular sa rehiyon
-   - Siguraduhing sinusuportahan ng iyong Azure OpenAI model deployment ang Responses API
+   - Nangangailangan ng aktibong subscription ang mga serbisyo ng Azure AI
+   - Nakadepende sa rehiyon ang ilang feature
+   - Tiyaking sinusuportahan ng deployment ng iyong modelo sa Azure OpenAI ang Responses API
 
-### Landas ng Pagkatuto
+### Landas ng Pag-aaral
 
-Inirerekomendang daloy ng mga leksiyon:
-1. **00-course-setup** - Simulan dito para sa setup ng kapaligiran
+Inirerekomendang pagkakasunod-sunod ng mga aralin:
+1. **00-course-setup** - Dito magsimula para i-set up ang kapaligiran
 2. **01-intro-to-ai-agents** - Unawain ang mga pundasyon ng AI agent
-3. **02-explore-agentic-frameworks** - Matuto tungkol sa iba't ibang framework
-4. **03-agentic-design-patterns** - Mga pangunahing disenyo ng patterns
-5. Magpatuloy nang sunud-sunod sa mga numbered lessons
+3. **02-explore-agentic-frameworks** - Alamin ang tungkol sa iba’t ibang framework
+4. **03-agentic-design-patterns** - Mga pangunahing pattern ng disenyo
+5. Magpatuloy nang sunod-sunod sa mga araling may numero
 
 ### Pagpili ng Framework
 
-Pumili ng framework base sa iyong mga layunin:
-- **Lahat ng leksiyon**: Microsoft Agent Framework (MAF) gamit ang `FoundryChatClient`
-- **Mga agent ay nagrerehistro sa server-side** sa Microsoft Foundry Agent Service V2 at makikita sa Foundry portal
+Piliin ang framework at runtime batay sa iyong mga layunin:
+- **Karamihan sa mga halimbawa ng cloud sa Python**: Microsoft Agent Framework (MAF) na may `FoundryChatClient`; `as_agent()` lumilikha ng agent na tumatakbo sa proseso.
+- **Mga Eksepsiyon**: May ilang sample na direktang tumatawag sa Azure OpenAI, at gumagamit ang Aralin 17 ng Foundry Local. Tingnan ang README ng aralin para sa mga kinakailangan nito.
+- **Mga prompt agent sa server** nangangailangan ng tahasang pagtawag para gumawa ng bersyon ng agent. Hiwalay na hakbang sa pag-deploy ang pag-host ng framework code; tingnan ang Aralin 02 at 16.
 
-### Paghahanap ng Tulong
+### Paghingi ng Tulong
 
 - Sumali sa [Microsoft Foundry Community Discord](https://aka.ms/ai-agents/discord)
-- Suriin ang mga README files ng leksiyon para sa tiyak na mga gabay
+- Basahin ang mga README file ng aralin para sa partikular na gabay
 - Tingnan ang pangunahing [README.md](./README.md) para sa pangkalahatang-ideya ng kurso
-- Tumukoy sa [Course Setup](./00-course-setup/README.md) para sa detalyadong mga tagubilin sa setup
+- Sumangguni sa [Course Setup](./00-course-setup/README.md) para sa detalyadong mga tagubilin sa pag-setup
 
-### Pagtutulungan
+### Pag-aambag
 
-Ito ay isang bukas na proyektong pang-edukasyon. Malugod ang pagtanggap ng kontribusyon:
-- Pagbutihin ang mga halimbawa ng code
-- Ayusin ang mga typo o error
-- Magdagdag ng mga komentaryo na nagpapalinaw
-- Magmungkahi ng mga bagong paksang leksiyon
-- Isalin sa karagdagang mga wika
+Isa itong bukas na proyektong pang-edukasyon. Tinatanggap ang mga kontribusyon:
+- Pagandahin ang mga halimbawa ng code
+- Itama ang mga typographical error o pagkakamali
+- Magdagdag ng mga komentong nagbibigay-linaw
+- Magmungkahi ng mga bagong paksa para sa aralin
+- Isalin sa mga karagdagang wika
 
-Tingnan ang [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) para sa kasalukuyang mga pangangailangan.
+Tingnan ang [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) para sa mga kasalukuyang pangangailangan.
 
-## Konteksto na Natatangi sa Proyekto
+## Kontekstong Partikular sa Proyekto
 
-### Suporta sa Maramihang Wika
+### Suporta sa Maraming Wika
 
-Ang repositoryong ito ay gumagamit ng automated translation system:
-- Sinuportahan ang 50+ na mga wika
-- Mga pagsasalin ay nasa mga direktoryo na `/translations/<lang-code>/`
-- Ang GitHub Actions workflow ang humahawak sa pag-update ng mga pagsasalin
-- Ang mga source file ay nasa Ingles sa ugat ng repositoryo
+Gumagamit ang repositoryong ito ng awtomatikong sistema ng pagsasalin:
+- Sinusuportahan ang mahigit 50 wika
+- Mga salin sa mga direktoryong `/translations/<lang-code>/` directories
+- Pinangangasiwaan ng workflow ng GitHub Actions ang mga update sa pagsasalin
+- Nasa Ingles ang mga source file sa ugat ng repository
 
-### Istruktura ng Leksiyon
+### Istruktura ng Aralin
 
-Bawat leksiyon ay sumusunod sa isang pare-parehong pattern:
+Sinusunod ng bawat aralin ang pare-parehong pattern:
 1. Thumbnail ng video na may link
-2. Nakasulat na nilalaman ng leksiyon (README.md)
-3. Mga sample ng code sa maraming mga framework
+2. Nakasulat na nilalaman ng aralin (README.md)
+3. Mga sample ng code sa maraming framework
 4. Mga layunin sa pag-aaral at mga kinakailangan
-5. Karagdagang mga pinagkukunan ng pagkatuto na naka-link
+5. Mga karagdagang mapagkukunan sa pag-aaral na may mga link
 
-### Pangalan ng Sample ng Code
+### Pagpapangalan sa mga Sample ng Code
 
 Format: `<lesson-number>-python-agent-framework.ipynb`
-- `01-python-agent-framework.ipynb` - Leksiyon 1, MAF Python
-- `14-sequential.ipynb` - Leksiyon 14, mga advanced na pattern ng MAF
-- `16-python-agent-framework.ipynb` - Leksiyon 16, production customer-support agent
-- `17-local-agent-foundry-local.ipynb` - Leksiyon 17, lokal na agent gamit ang Foundry Local + Qwen
+- `01-python-agent-framework.ipynb` - Aralin 1, MAF Python
+- `14-sequential.ipynb` - Aralin 14, mga advanced na pattern ng MAF
+- `16-python-agent-framework.ipynb` - Aralin 16, agent para sa suporta sa customer na handa para sa produksyon
+- `17-local-agent-foundry-local.ipynb` - Aralin 17, lokal na agent na gumagamit ng Foundry Local + Qwen
 
-### Espesyal na mga Direktoryo
+### Mga Espesyal na Direktoryo
 
-- `translated_images/` - Mga lokal na larawan para sa mga pagsasalin
-- `images/` - Orihinal na mga larawan para sa nilalamang Ingles
-- `.devcontainer/` - Konfigurasyon ng development container para sa VS Code
+- `translated_images/` - Mga larawang naka-localize para sa mga salin
+- `images/` - Mga orihinal na larawan para sa nilalamang Ingles
+- `.devcontainer/` - Configuration ng development container ng VS Code
 - `.github/` - Mga workflow at template ng GitHub Actions
 
 ### Mga Dependency
 
-Mga pangunahing pakete mula sa `requirements.txt`:
-- `agent-framework` - Microsoft Agent Framework
-- `a2a-sdk` - Suporta sa Agent-to-Agent protocol
-- `azure-ai-inference`, `azure-ai-projects` - Azure AI services
-- `azure-identity` - Azure authentication (AzureCliCredential)
-- `azure-search-documents` - Azure AI Search integration
+Mga pangunahing package mula sa `requirements.txt`:
+- `agent-framework-core`, `agent-framework-foundry`, `agent-framework-openai`, `agent-framework-orchestrations` - Microsoft Agent Framework at mga integrasyon ng kurso
+- `azure-ai-projects` - Mga proyekto sa Microsoft Foundry at mga bersyon ng agent
+- `azure-identity` - Authentication ng Azure (AzureCliCredential)
+- `azure-search-documents` - Integrasyon ng Azure AI Search
 - `mcp[cli]` - Suporta sa Model Context Protocol
+
+Gumagamit ang mga opsyonal na remote A2A client ng `agent-framework-a2a` at `a2a-sdk`, na naka-pin nang magkahiwalay sa `11-agentic-protocols/code_samples/requirements-a2a.txt`.
 
 ---
 
